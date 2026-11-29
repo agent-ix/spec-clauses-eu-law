@@ -26,9 +26,9 @@ jobs:
           repository: agent-ix/spec-clauses-us-health
           ref: main
           path: .deps/spec-clauses-us-health
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.0
         with:
-          toolchain: 1.98.1
+          toolchain: 1.100.0
       - name: Install Python test and packaging tools
         run: python -m pip install poetry pytest PyYAML black ruff
       - name: Install project test dependencies
