@@ -1,55 +1,29 @@
 name: CI
 
+# Manual only. Never on push, pull request, commit, or merge.
+#
+# Runs the Rust tests: the pinned Quire CLI evaluates every clause set against
+# its expected bindings, refuses each invalid case, checks publication rights
+# and validates the specification and the synthetic corpus. Nothing here
+# publishes.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  checks:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - uses: actions/checkout@v4
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          repository: agent-ix/engineering-assurance
-          ref: 19d33f6792ffc731aee2d8de8e46c13d6c54cc58
-          path: .deps/engineering-assurance
-      - uses: actions/checkout@v4
-        with:
-          repository: agent-ix/spec-clauses-us-health
-          ref: main
-          path: .deps/spec-clauses-us-health
-      - uses: dtolnay/rust-toolchain@1.100.0
-        with:
-          toolchain: 1.100.0
-      - name: Install Python test and packaging tools
-        run: python -m pip install poetry pytest PyYAML black ruff
-      - name: Install project test dependencies
-        run: poetry install --no-interaction --no-root
-      - name: Install Quire and Quoin CLIs
-        run: npm ci --userconfig /dev/null --registry https://registry.npmjs.org/ --@agent-ix:registry=https://registry.npmjs.org/
-      - name: Add engine CLIs to PATH
-        run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
-      - name: Install default Quire modules
-        run: quoin module ensure-defaults
-      - name: Validate specification documents
-        run: quire validate 'spec/**/*.md' --module "$GITHUB_WORKSPACE/spec_clauses_eu_law" --module "$HOME/.ix/filament/modules/spec-artifacts-iso" --module "$HOME/.ix/filament/modules/spec-artifacts-process"
-      - name: Check clause-set publication rights
-        run: quire publish-check --module "$GITHUB_WORKSPACE/spec_clauses_eu_law"
-      - name: Install the pinned HIPAA module for crosswalk tests
-        run: quoin module install path:$GITHUB_WORKSPACE/.deps/spec-clauses-us-health/spec_clauses_us_health
-      - name: Build engineering-assurance content rights checker
-        run: cargo build --locked --features full --manifest-path .deps/engineering-assurance/Cargo.toml
-      - name: Add engineering-assurance to PATH
-        run: echo "$GITHUB_WORKSPACE/.deps/engineering-assurance/target/debug" >> "$GITHUB_PATH"
-      - name: Verify module, rights, catalog, and distributions
-        run: pytest
-      - name: Check Python style
-        run: make lint
+          components: rustfmt, clippy
+      - run: make install
+      - run: make modules
+      - run: make lint
+      - run: make test

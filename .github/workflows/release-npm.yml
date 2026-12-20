@@ -1,5 +1,12 @@
 name: Release npm
 
+# Publication gate, then the shared publisher. The gate is the one
+# CONTENT_RIGHTS.md describes:
+#   1. `quire publish-check` refuses a module whose clause sets carry
+#      restricted (licensed) text.
+#   2. engineering-assurance `content-rights-tree` scans every file of the npm
+#      archive that would be published and must accept it; a finding prints
+#      only its path, line and category, never the matched text.
 on:
   workflow_dispatch:
     inputs:
@@ -21,9 +28,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -35,30 +39,29 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.100.0
         with:
           toolchain: 1.100.0
-      - name: Install package tooling
-        run: python -m pip install poetry
-      - name: Install package dependencies
-        run: |
-          poetry install --no-interaction --no-root
-          npm ci --userconfig /dev/null --registry https://registry.npmjs.org/ --@agent-ix:registry=https://registry.npmjs.org/
-      - name: Add Quire and Quoin to PATH
-        run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
-      - name: Install default Quire modules
-        run: quoin module ensure-defaults
+      - name: Install the pinned Quire CLI
+        run: make modules
+      - name: Check clause-set publication rights
+        run: make publish-check
       - name: Build engineering-assurance content rights checker
         run: cargo build --locked --features full --manifest-path .deps/engineering-assurance/Cargo.toml
-      - name: Build wheel and npm archive
+      - name: Build the npm archive
         run: |
           mkdir -p dist
-          poetry build --format wheel --output dist
-          npm pack --json --pack-destination dist > /tmp/npm-pack.json
-      - name: Check module publication rights and packaged content
-        run: >-
-          python scripts/publish_gate.py
-          --module spec_clauses_eu_law
-          --wheel-dir dist
-          --npm-dir dist
-          --engineering-assurance .deps/engineering-assurance/target/debug/engineering-assurance
+          npm pack --pack-destination dist
+      - name: Scan the npm archive with content-rights-tree
+        run: |
+          scan="$(mktemp -d)"
+          tar -xzf dist/*.tgz -C "$scan"
+          git -C "$scan" init --quiet -b main
+          git -C "$scan" add --force --all
+          checker="$GITHUB_WORKSPACE/.deps/engineering-assurance/target/debug/engineering-assurance"
+          if ! "$checker" content-rights-tree --root "$scan" > rights.json; then
+            echo "content-rights-tree withheld the npm archive:" >&2
+            node -e 'for (const f of JSON.parse(require("fs").readFileSync("rights.json", "utf8")).findings ?? []) console.error(`${f.path || "<tree>"}:${f.line ?? 0}: ${f.category ?? "unknown"}`)' || true
+            exit 1
+          fi
+          node -e 'const r = JSON.parse(require("fs").readFileSync("rights.json", "utf8")); if (r.protocol !== "engineering-assurance.content-rights-tree-result/v1" || r.outcome !== "accepted") { console.error("content-rights-tree did not accept the npm archive"); process.exit(1); }'
 
   publish:
     needs: publish-checks

@@ -1,0 +1,34 @@
+# set: eu/gdpr-2016-679@2016-05-04
+# context: gdpr_role=processor
+# context: high_risk_processing=yes
+# context: article_30_records_applicability=applies
+clause_id	force	outcome	expected_outputs	reason_codes
+art-25(1)	mandatory	not_binding	privacy-by-default-settings,data-flow-model,software-architecture,security-risk-records	
+art-25(2)	mandatory	not_binding	privacy-by-default-settings,data-flow-model	
+art-30(1)(a)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(1)(b)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(1)(c)	mandatory	not_binding	records-of-processing	
+art-30(1)(d)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(1)(e)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(1)(f)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(1)(g)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(2)(a)	mandatory	binding	records-of-processing,data-flow-model	
+art-30(2)(b)	mandatory	binding	records-of-processing,data-flow-model	
+art-30(2)(c)	mandatory	binding	records-of-processing,data-flow-model	
+art-30(2)(d)	mandatory	binding	records-of-processing,data-flow-model	
+art-30(3)	mandatory	binding	records-of-processing	
+art-30(4)	mandatory	binding	records-of-processing,written-procedure	
+art-32(1)(a)	mandatory	binding	security-risk-records,verification-records	
+art-32(1)(b)	mandatory	binding	security-risk-records,verification-records	
+art-32(1)(c)	mandatory	binding	security-risk-records,verification-records,backup-restore-record	
+art-32(1)(d)	mandatory	binding	security-risk-records,verification-records	
+art-32(2)	mandatory	binding	security-risk-records	
+art-32(4)	mandatory	binding	processing-access-control,written-procedure,training-record	
+art-35(1)	mandatory	not_binding	dpia,data-flow-model,security-risk-records	
+art-35(2)	mandatory	not_binding	dpia,data-flow-model	
+art-35(7)(a)	mandatory	not_binding	dpia,data-flow-model	
+art-35(7)(b)	mandatory	not_binding	dpia,security-risk-records	
+art-35(7)(c)	mandatory	not_binding	dpia,data-flow-model,privacy-by-default-settings	
+art-35(7)(d)	mandatory	not_binding	dpia,security-risk-records	
+art-35(9)	mandatory	not_binding	dpia	
+art-35(11)	mandatory	not_binding	dpia,data-flow-model,security-risk-records	

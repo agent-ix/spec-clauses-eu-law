@@ -1,0 +1,27 @@
+# set: eu/ai-act-2024-1689-annex-iv@2026-07-27
+# context: ai_high_risk=yes
+# context: ai_role=provider
+clause_id	force	outcome	expected_outputs	reason_codes
+IV-1(a)	mandatory	unresolved	model-description	missing_dimension
+IV-1(b)	mandatory	unresolved	software-architecture	missing_dimension
+IV-1(c)	mandatory	unresolved	model-description	missing_dimension
+IV-1(d)	mandatory	unresolved	model-description	missing_dimension
+IV-1(e)	mandatory	unresolved	software-architecture	missing_dimension
+IV-1(f)	mandatory	unresolved	software-architecture	missing_dimension
+IV-1(g)	mandatory	unresolved	model-description	missing_dimension
+IV-1(h)	mandatory	unresolved	model-description,written-procedure	missing_dimension
+IV-2(a)	mandatory	unresolved	software-architecture,verification-records	missing_dimension
+IV-2(b)	mandatory	unresolved	model-description,software-architecture	missing_dimension
+IV-2(c)	mandatory	unresolved	software-architecture	missing_dimension
+IV-2(d)	mandatory	unresolved	data-lineage	missing_dimension
+IV-2(e)	mandatory	unresolved	human-oversight-design	missing_dimension
+IV-2(f)	mandatory	unresolved	release-record,verification-records	missing_dimension
+IV-2(g)	mandatory	unresolved	verification-records	missing_dimension
+IV-2(h)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+IV-3	mandatory	unresolved	model-description,human-oversight-design,security-risk-records	missing_dimension
+IV-4	mandatory	unresolved	verification-records	missing_dimension
+IV-5	mandatory	unresolved	risk-management-records	missing_dimension
+IV-6	mandatory	unresolved	release-record	missing_dimension
+IV-7	mandatory	unresolved	model-description,verification-records	missing_dimension
+IV-8	mandatory	unresolved	conformity-declaration	missing_dimension
+IV-9	mandatory	unresolved	post-market-monitoring-plan	missing_dimension

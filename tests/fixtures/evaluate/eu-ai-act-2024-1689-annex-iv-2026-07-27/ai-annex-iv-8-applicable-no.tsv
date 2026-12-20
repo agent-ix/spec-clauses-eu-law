@@ -1,0 +1,50 @@
+# set: eu/ai-act-2024-1689-annex-iv@2026-07-27
+# context: ai_high_risk=yes
+# context: ai_role=provider
+# context: ai_annex_iv_1_a_applicable=yes
+# context: ai_annex_iv_1_b_applicable=yes
+# context: ai_annex_iv_1_c_applicable=yes
+# context: ai_annex_iv_1_d_applicable=yes
+# context: ai_annex_iv_1_e_applicable=yes
+# context: ai_annex_iv_1_f_applicable=yes
+# context: ai_annex_iv_1_g_applicable=yes
+# context: ai_annex_iv_1_h_applicable=yes
+# context: ai_annex_iv_2_a_applicable=yes
+# context: ai_annex_iv_2_b_applicable=yes
+# context: ai_annex_iv_2_c_applicable=yes
+# context: ai_annex_iv_2_d_applicable=yes
+# context: ai_annex_iv_2_e_applicable=yes
+# context: ai_annex_iv_2_f_applicable=yes
+# context: ai_annex_iv_2_g_applicable=yes
+# context: ai_annex_iv_2_h_applicable=yes
+# context: ai_annex_iv_3_applicable=yes
+# context: ai_annex_iv_4_applicable=yes
+# context: ai_annex_iv_5_applicable=yes
+# context: ai_annex_iv_6_applicable=yes
+# context: ai_annex_iv_7_applicable=yes
+# context: ai_annex_iv_8_applicable=no
+# context: ai_annex_iv_9_applicable=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+IV-1(a)	mandatory	binding	model-description	
+IV-1(b)	mandatory	binding	software-architecture	
+IV-1(c)	mandatory	binding	model-description	
+IV-1(d)	mandatory	binding	model-description	
+IV-1(e)	mandatory	binding	software-architecture	
+IV-1(f)	mandatory	binding	software-architecture	
+IV-1(g)	mandatory	binding	model-description	
+IV-1(h)	mandatory	binding	model-description,written-procedure	
+IV-2(a)	mandatory	binding	software-architecture,verification-records	
+IV-2(b)	mandatory	binding	model-description,software-architecture	
+IV-2(c)	mandatory	binding	software-architecture	
+IV-2(d)	mandatory	binding	data-lineage	
+IV-2(e)	mandatory	binding	human-oversight-design	
+IV-2(f)	mandatory	binding	release-record,verification-records	
+IV-2(g)	mandatory	binding	verification-records	
+IV-2(h)	mandatory	binding	security-risk-records,verification-records	
+IV-3	mandatory	binding	model-description,human-oversight-design,security-risk-records	
+IV-4	mandatory	binding	verification-records	
+IV-5	mandatory	binding	risk-management-records	
+IV-6	mandatory	binding	release-record	
+IV-7	mandatory	binding	model-description,verification-records	
+IV-8	mandatory	not_binding	conformity-declaration	
+IV-9	mandatory	binding	post-market-monitoring-plan	

@@ -1,0 +1,47 @@
+# set: eu/eu-gmp-annex-11@2011-01
+# context: gmp_regulated_use=yes
+# context: batch_certification_in_system=yes
+# context: batch_release_records=yes
+# context: critical_process_support=yes
+# context: custom_or_customised=yes
+# context: data_archived=yes
+# context: data_exchange=yes
+# context: data_migration=yes
+# context: electronic_signature_use=no
+# context: manual_critical_entry=yes
+# context: third_party_supplier=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+1	recommended	binding	risk-management-records,written-procedure	
+2	recommended	binding	written-procedure,training-record	
+3.1	recommended	binding	supplier-agreement	
+3.2	recommended	binding	supplier-assessment	
+3.3	recommended	binding	soup-list,supplier-assessment	
+3.4	recommended	binding	supplier-assessment	
+4.1	recommended	binding	system-validation,verification-records	
+4.2	recommended	binding	change-assurance-record,anomaly-list	
+4.3	recommended	binding	system-inventory,software-architecture,data-flow-model	
+4.4	recommended	binding	software-requirements	
+4.5	recommended	binding	supplier-assessment,written-procedure	
+4.6	recommended	binding	verification-records,system-validation	
+4.7	recommended	binding	verification-records,system-validation	
+4.8	recommended	binding	verification-records,system-validation	
+5	recommended	binding	data-flow-model,verification-records	
+6	recommended	binding	written-procedure,verification-records	
+7.1	recommended	binding	access-control,signed-record,written-procedure	
+7.2	recommended	binding	backup-restore-record,written-procedure	
+8.1	recommended	binding	record-export	
+8.2	recommended	binding	record-export,audit-trail	
+9	recommended	binding	audit-trail,approval-trail,written-procedure	
+10	recommended	binding	change-assurance-record,baseline-record,written-procedure	
+11	recommended	binding	periodic-evaluation-record	
+12.1	recommended	binding	system-access-control,written-procedure	
+12.2	recommended	binding	security-risk-records,system-access-control	
+12.3	recommended	binding	access-control,signer-registry,audit-trail	
+12.4	recommended	binding	audit-trail,approval-trail,signer-registry	
+13	recommended	binding	anomaly-list,written-procedure	
+14(a)	recommended	not_binding	signature-meaning,signer-registry,written-procedure	
+14(b)	recommended	not_binding	signed-record,approval-trail	
+14(c)	recommended	not_binding	signed-record,approval-trail	
+15	recommended	binding	batch-certification-record,written-procedure	
+16	recommended	binding	business-continuity-plan	
+17	recommended	binding	archive-verification-record,written-procedure	

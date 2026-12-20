@@ -1,0 +1,20 @@
+# set: eu/mdr-2017-745@2026-07-19
+# context: mobile_platform=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+I-1	mandatory	binding	risk-management-records	
+I-2	mandatory	binding	risk-management-records	
+I-3	mandatory	binding	risk-management-records	
+I-4	mandatory	binding	risk-management-records	
+I-5	mandatory	binding	risk-management-records	
+I-8	mandatory	binding	risk-management-records	
+I-14.2(d)	mandatory	binding	it-requirements-statement,security-risk-records	
+I-17.1	mandatory	binding	software-requirements,software-architecture,verification-records	
+I-17.2	mandatory	binding	software-requirements,software-architecture,security-risk-records,verification-records	
+I-17.3	mandatory	binding	software-requirements,software-architecture,verification-records	
+I-17.4	mandatory	binding	it-requirements-statement,security-risk-records	
+I-18.8	mandatory	binding	security-risk-records,verification-records	
+I-23.4(ab)	mandatory	binding	it-requirements-statement	
+II-1.1	mandatory	binding	software-requirements,software-architecture	
+II-4	mandatory	binding	software-requirements,software-architecture,verification-records	
+II-5	mandatory	binding	risk-management-records,software-requirements,verification-records,security-risk-records	
+II-6.1(b)	mandatory	binding	software-architecture,verification-records	

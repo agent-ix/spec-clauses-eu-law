@@ -1,0 +1,21 @@
+# set: eu/ai-act-2024-1689@2026-07-27
+# context: ai_high_risk=no
+# context: ai_role=provider
+clause_id	force	outcome	expected_outputs	reason_codes
+art-9	mandatory	not_binding	risk-management-records	
+art-10	mandatory	not_binding	data-lineage,verification-records	
+art-11	mandatory	not_binding	model-description,software-architecture,verification-records	
+art-12	mandatory	not_binding	event-logging-design	
+art-13	mandatory	not_binding	model-description,written-procedure	
+art-14	mandatory	not_binding	human-oversight-design	
+art-15	mandatory	not_binding	verification-records,security-risk-records	
+art-16	mandatory	not_binding	model-description,release-record,written-procedure	
+art-17	mandatory	not_binding	written-procedure,audit-trail	
+art-18	mandatory	not_binding	model-description,event-logging-design	
+art-19	mandatory	not_binding	event-logging-design	
+art-20	mandatory	not_binding	written-procedure	
+art-26	mandatory	not_binding	human-oversight-design,written-procedure,event-logging-design	
+art-43	mandatory	not_binding	conformity-declaration,verification-records	
+art-47	mandatory	not_binding	conformity-declaration	
+art-72	mandatory	not_binding	post-market-monitoring-plan,event-logging-design	
+art-73	mandatory	not_binding	written-procedure	

@@ -377,3 +377,31 @@ Specification: [`spec/spec.md`](spec/spec.md). Clause data:
 `spec_clauses_eu_law/clauses/`. Content rules:
 [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md). See
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Licensed under the AGPL-3.0-or-later.
+
+The tests are Rust and run the Quire CLI pinned in `tools/package.json`.
+There is no Python.
+
+```bash
+make modules        # npm ci in tools/: the pinned Quire CLI and modules
+make test           # cargo test
+make publish-check  # quire publish-check on the module
+make lint           # cargo fmt --check, clippy
+make pack           # npm pack --dry-run
+```
+
+`cargo test` runs three suites. `clauses` evaluates each case in
+`tests/fixtures/evaluate/<set file>/<case>.tsv`, whose `# set:` and
+`# context:` lines name the set and context and whose body is the exact
+`quire clauses evaluate --format tsv` output, and requires each
+`tests/fixtures/invalid/<case>/` (a changed clause-set file, `command.txt`
+and `expected-diagnostic.txt`) to fail with its named diagnostic. `publish`
+runs `quire publish-check` on the module. `spec` validates `spec/`, the
+synthetic corpus in `tests/corpus/` and the records-of-processing fixture. The
+Cargo package is test-only: it is never published and is not in the npm
+package.
+
+When a clause changes, update its evaluation cases and review the TSV diff:
+it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
+the same targets and is dispatched manually. The release workflow runs the
+publication gate in [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md#publication-gate)
+before publishing.
