@@ -1,0 +1,21 @@
+# set: eu-mdcg/mdcg-2019-16@rev1
+clause_id	force	outcome	expected_outputs	reason_codes
+2.1	recommended	binding	risk-management-records,security-risk-records	
+2.2	recommended	binding	security-risk-records	
+2.3	recommended	binding	it-requirements-statement,security-risk-records	
+2.4	recommended	binding	security-risk-records	
+2.5	recommended	binding	it-requirements-statement,security-risk-records	
+2.6	recommended	binding	it-requirements-statement,security-risk-records	
+3.1	recommended	binding	security-risk-records	
+3.2	recommended	binding	security-risk-records	
+3.3	recommended	binding	security-risk-records,software-architecture	
+3.4	recommended	binding	security-risk-records,software-requirements	
+3.5	recommended	binding	security-risk-records,verification-records	
+3.6	recommended	binding	it-requirements-statement	
+3.7	recommended	binding	verification-records	
+3.8	recommended	binding	anomaly-list,release-record,security-risk-records,soup-list	
+4.1	recommended	binding	it-requirements-statement	
+4.2	recommended	binding	it-requirements-statement	
+4.3	recommended	binding	it-requirements-statement	
+5.1	recommended	binding	security-risk-records,soup-list,written-procedure	
+5.2	recommended	binding	written-procedure	

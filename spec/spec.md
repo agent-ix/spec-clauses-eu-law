@@ -22,7 +22,7 @@ This specification defines the clause-only EU-law module and its sets for softwa
 
 ### In Scope
 
-- Repository `agent-ix/spec-clauses-eu-law`, Python package `spec_clauses_eu_law`, module `clause_sets`.
+- Repository `agent-ix/spec-clauses-eu-law`, npm package `@agent-ix/spec-clauses-eu-law` (module directory `spec_clauses_eu_law`), module `clause_sets`.
 - MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, and AI Act sets `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`.
 - Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, Part 11 crosswalks to `us-fda/21-cfr-11@2026-11-12`, and output bindings stating which tool command produces each expected output or that the customer supplies it.
 - Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, MDCG-to-MDR and GDPR-to-NIST/HIPAA crosswalks, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
@@ -494,6 +494,67 @@ Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-0
 ## Upstream Contracts
 
 The module uses existing `clause-set-v1`, `clause_sets`, `quire clauses evaluate`, `quire publish-check`, `quoin evidence record-discharge`, and `quoin discharge --rmm`. No engine change is specified.
+
+## Verification
+
+Since 2026-12-20 the repository has no Python. The tests are Rust (`cargo test`,
+a test-only Cargo package that is never published) and observe the pack only
+through the Quire CLI pinned in `tools/package.json`:
+
+- `clauses`: each `tests/fixtures/evaluate/<set file>/<case>.tsv` names a set
+  and a context and holds the exact `quire clauses evaluate --format tsv`
+  output, so it pins every clause id, force, outcome, expected output and
+  reason code for that context. Each set has an empty-context case, a
+  baseline that declares every dimension, one case per other dimension value,
+  and the contexts the former tests used (FR-004, FR-005-AC-3, FR-011,
+  FR-017-AC-1 to AC-4, FR-018-AC-3, FR-019, FR-024-AC-3, FR-024-AC-4). Each
+  `tests/fixtures/invalid/<case>/` overlays a changed clause-set file on the
+  module and must fail `quire clauses evaluate` or `quire publish-check` with
+  the named diagnostic: an undeclared output (FR-003-AC-3), a crosswalk with an
+  unknown source clause or no relation (part of FR-021-AC-3), and restricted
+  (`licensed`) text (FR-002-AC-2).
+- `publish`: `quire publish-check` accepts the module (FR-002-AC-2,
+  FR-016-AC-4, FR-023-AC-2).
+- `spec`: `quire validate` accepts `spec/**/*.md` (FR-001-AC-1,
+  FR-014-AC-4), the Markdown of `tests/corpus/` (FR-008-AC-1) and the
+  records-of-processing fixture.
+
+The release workflow keeps the publication gate (`CONTENT_RIGHTS.md`,
+Publication gate): `quire publish-check`, then the engineering-assurance
+`content-rights-tree` scan of the npm archive (NFR-001-AC-2, NFR-003,
+NFR-004-AC-2). No cargo test runs that scan, and the wheel it also scanned no
+longer exists.
+
+These criteria were verified by the removed pytest suite and have no automated
+test now, because no Quire command observes them; they are kept by inspection
+or by running the named tool by hand:
+
+- Comparisons of the clause JSON with this specification's tables: set
+  identity, source and rights metadata (FR-002-AC-1, FR-002-AC-3, FR-009,
+  FR-016-AC-1 to AC-3, FR-022, FR-023-AC-3, FR-023-AC-4, NFR-001-AC-1,
+  NFR-004-AC-1), clause titles, subjects, texts, tool-limit sentences and
+  approval roles (FR-003-AC-1, FR-003-AC-2, FR-012-AC-1, FR-018-AC-1,
+  FR-018-AC-2, FR-018-AC-4, FR-024-AC-1, FR-024-AC-2, FR-024-AC-5,
+  FR-024-AC-6, FR-025-AC-6, FR-028-AC-1), output catalogs, producers and
+  their consistency across sets and with the US pack (FR-003-AC-4,
+  FR-005-AC-4, FR-006, FR-010, FR-013-AC-1, FR-017-AC-5, FR-017-AC-6,
+  FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
+  (FR-007-AC-1). The evaluation cases pin clause ids, force and outputs as
+  the engine reads them.
+- Crosswalks: Quire loads crosswalk rows but does not resolve their targets,
+  so target resolution against MDR, NIST SP 800-53 and the US Part 11 and
+  HIPAA sets, the crosswalk tables, relation values and rationales
+  (FR-005-AC-1, FR-005-AC-2, FR-014-AC-1 to AC-3, FR-021-AC-1, FR-021-AC-2,
+  the target, relation-value and rationale cases of FR-021-AC-3, FR-021-AC-4,
+  FR-021-AC-5, FR-026-AC-1 to AC-3) are not checked. The US health pack is not
+  published on npm, so its sets cannot be loaded as an upstream module.
+- Quoin and engineering-assurance runs over the pack: `quoin module install`
+  (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
+  (FR-008-AC-2, FR-008-AC-3, FR-012-AC-1, FR-013-AC-2, FR-020-AC-1, FR-027,
+  FR-028-AC-1 to AC-3), and content-rights scans of individual clause texts
+  outside the release gate. `tests/corpus/` and
+  `tests/fixtures/gdpr_records_of_processing/` keep their evidence for those
+  runs.
 
 ## References
 

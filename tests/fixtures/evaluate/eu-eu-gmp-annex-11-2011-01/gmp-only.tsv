@@ -1,0 +1,37 @@
+# set: eu/eu-gmp-annex-11@2011-01
+# context: gmp_regulated_use=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+1	recommended	binding	risk-management-records,written-procedure	
+2	recommended	binding	written-procedure,training-record	
+3.1	recommended	unresolved	supplier-agreement	missing_dimension
+3.2	recommended	unresolved	supplier-assessment	missing_dimension
+3.3	recommended	unresolved	soup-list,supplier-assessment	missing_dimension
+3.4	recommended	unresolved	supplier-assessment	missing_dimension
+4.1	recommended	binding	system-validation,verification-records	
+4.2	recommended	binding	change-assurance-record,anomaly-list	
+4.3	recommended	binding	system-inventory,software-architecture,data-flow-model	
+4.4	recommended	binding	software-requirements	
+4.5	recommended	unresolved	supplier-assessment,written-procedure	missing_dimension
+4.6	recommended	unresolved	verification-records,system-validation	missing_dimension
+4.7	recommended	binding	verification-records,system-validation	
+4.8	recommended	unresolved	verification-records,system-validation	missing_dimension
+5	recommended	unresolved	data-flow-model,verification-records	missing_dimension
+6	recommended	unresolved	written-procedure,verification-records	missing_dimension
+7.1	recommended	binding	access-control,signed-record,written-procedure	
+7.2	recommended	binding	backup-restore-record,written-procedure	
+8.1	recommended	binding	record-export	
+8.2	recommended	unresolved	record-export,audit-trail	missing_dimension
+9	recommended	binding	audit-trail,approval-trail,written-procedure	
+10	recommended	binding	change-assurance-record,baseline-record,written-procedure	
+11	recommended	binding	periodic-evaluation-record	
+12.1	recommended	binding	system-access-control,written-procedure	
+12.2	recommended	binding	security-risk-records,system-access-control	
+12.3	recommended	binding	access-control,signer-registry,audit-trail	
+12.4	recommended	binding	audit-trail,approval-trail,signer-registry	
+13	recommended	binding	anomaly-list,written-procedure	
+14(a)	recommended	unresolved	signature-meaning,signer-registry,written-procedure	missing_dimension
+14(b)	recommended	unresolved	signed-record,approval-trail	missing_dimension
+14(c)	recommended	unresolved	signed-record,approval-trail	missing_dimension
+15	recommended	unresolved	batch-certification-record,written-procedure	missing_dimension
+16	recommended	unresolved	business-continuity-plan	missing_dimension
+17	recommended	unresolved	archive-verification-record,written-procedure	missing_dimension

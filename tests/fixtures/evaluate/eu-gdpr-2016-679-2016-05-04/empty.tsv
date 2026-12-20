@@ -1,0 +1,31 @@
+# set: eu/gdpr-2016-679@2016-05-04
+clause_id	force	outcome	expected_outputs	reason_codes
+art-25(1)	mandatory	unresolved	privacy-by-default-settings,data-flow-model,software-architecture,security-risk-records	missing_dimension
+art-25(2)	mandatory	unresolved	privacy-by-default-settings,data-flow-model	missing_dimension
+art-30(1)(a)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(1)(b)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(1)(c)	mandatory	unresolved	records-of-processing	missing_dimension,missing_dimension
+art-30(1)(d)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(1)(e)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(1)(f)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(1)(g)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(2)(a)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(2)(b)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(2)(c)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(2)(d)	mandatory	unresolved	records-of-processing,data-flow-model	missing_dimension,missing_dimension
+art-30(3)	mandatory	unresolved	records-of-processing	missing_dimension
+art-30(4)	mandatory	unresolved	records-of-processing,written-procedure	missing_dimension
+art-32(1)(a)	mandatory	binding	security-risk-records,verification-records	
+art-32(1)(b)	mandatory	binding	security-risk-records,verification-records	
+art-32(1)(c)	mandatory	binding	security-risk-records,verification-records,backup-restore-record	
+art-32(1)(d)	mandatory	binding	security-risk-records,verification-records	
+art-32(2)	mandatory	binding	security-risk-records	
+art-32(4)	mandatory	binding	processing-access-control,written-procedure,training-record	
+art-35(1)	mandatory	unresolved	dpia,data-flow-model,security-risk-records	missing_dimension,missing_dimension
+art-35(2)	mandatory	unresolved	dpia,data-flow-model	missing_dimension,missing_dimension
+art-35(7)(a)	mandatory	unresolved	dpia,data-flow-model	missing_dimension,missing_dimension
+art-35(7)(b)	mandatory	unresolved	dpia,security-risk-records	missing_dimension,missing_dimension
+art-35(7)(c)	mandatory	unresolved	dpia,data-flow-model,privacy-by-default-settings	missing_dimension,missing_dimension
+art-35(7)(d)	mandatory	unresolved	dpia,security-risk-records	missing_dimension,missing_dimension
+art-35(9)	mandatory	unresolved	dpia	missing_dimension,missing_dimension
+art-35(11)	mandatory	unresolved	dpia,data-flow-model,security-risk-records	missing_dimension,missing_dimension

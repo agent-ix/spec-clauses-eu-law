@@ -1,23 +1,60 @@
-POETRY ?= poetry
+# =============================================================================
+# spec-clauses-eu-law
+# =============================================================================
+# The module is data: clause-set JSON under spec_clauses_eu_law/clauses/
+# listed by spec_clauses_eu_law/manifest.yaml. The tests are Rust:
+# `cargo test` runs the pinned Quire CLI over the clause sets, the
+# specification and the synthetic corpus. Node is used only to install the
+# pinned Quire CLI and modules from npm and to stage the npm package.
+# =============================================================================
 
-.PHONY: install test lint format build clean
+CARGO ?= cargo
+QUIRE ?= tools/node_modules/.bin/quire
 
+.PHONY: help
+help:
+	@echo "make install        - npm ci: the root project (it has no dependencies)"
+	@echo "make modules        - install the pinned Quire CLI and modules into tools/"
+	@echo "make test           - cargo test: Quire evaluates and checks the clause sets"
+	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
+	@echo "make lint           - cargo fmt --check and clippy"
+	@echo "make format         - cargo fmt"
+	@echo "make ci             - everything CI runs"
+	@echo "make pack           - npm pack --dry-run"
+	@echo "make clean          - remove installed tools and build output"
+
+.PHONY: install
 install:
-	$(POETRY) install --no-interaction
+	npm ci --no-audit --no-fund
 
+.PHONY: modules
+modules:
+	npm ci --prefix tools --no-audit --no-fund
+
+.PHONY: test
 test:
-	$(POETRY) run pytest
+	$(CARGO) test --locked
 
+.PHONY: publish-check
+publish-check:
+	$(QUIRE) publish-check --module spec_clauses_eu_law
+
+.PHONY: lint
 lint:
-	$(POETRY) run ruff check .
-	$(POETRY) run black --check .
+	$(CARGO) fmt --all --check
+	$(CARGO) clippy --locked --all-targets -- -D warnings
 
+.PHONY: format
 format:
-	$(POETRY) run ruff check --fix .
-	$(POETRY) run black .
+	$(CARGO) fmt --all
 
-build:
-	$(POETRY) build
+.PHONY: ci
+ci: install modules lint test publish-check
 
+.PHONY: pack
+pack:
+	npm pack --dry-run
+
+.PHONY: clean
 clean:
-	rm -rf dist build .pytest_cache .ruff_cache .coverage report.json
+	rm -rf node_modules tools/node_modules target

@@ -45,7 +45,7 @@ The AI Act requires technical documentation to record information about standard
 
 ## Verification
 
-Package metadata tests compare the complete source and rights fields and detect an injected mismatch. The package scan checks the published wheel and npm archive. A reviewer checks authored summaries for copied legal wording and any named or paraphrased paywalled standard.
+Package metadata tests compare the complete source and rights fields and detect an injected mismatch. The release gate's content-rights scan checks the published npm archive (`CONTENT_RIGHTS.md`, Publication gate). A reviewer checks authored summaries for copied legal wording and any named or paraphrased paywalled standard.
 
 ## Dependencies
 

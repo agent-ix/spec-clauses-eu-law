@@ -1,0 +1,19 @@
+# set: eu/ai-act-2024-1689@2026-07-27
+clause_id	force	outcome	expected_outputs	reason_codes
+art-9	mandatory	unresolved	risk-management-records	missing_dimension,missing_dimension
+art-10	mandatory	unresolved	data-lineage,verification-records	missing_dimension,missing_dimension
+art-11	mandatory	unresolved	model-description,software-architecture,verification-records	missing_dimension,missing_dimension
+art-12	mandatory	unresolved	event-logging-design	missing_dimension,missing_dimension
+art-13	mandatory	unresolved	model-description,written-procedure	missing_dimension,missing_dimension
+art-14	mandatory	unresolved	human-oversight-design	missing_dimension,missing_dimension
+art-15	mandatory	unresolved	verification-records,security-risk-records	missing_dimension,missing_dimension
+art-16	mandatory	unresolved	model-description,release-record,written-procedure	missing_dimension,missing_dimension
+art-17	mandatory	unresolved	written-procedure,audit-trail	missing_dimension,missing_dimension
+art-18	mandatory	unresolved	model-description,event-logging-design	missing_dimension,missing_dimension
+art-19	mandatory	unresolved	event-logging-design	missing_dimension,missing_dimension
+art-20	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension
+art-26	mandatory	unresolved	human-oversight-design,written-procedure,event-logging-design	missing_dimension,missing_dimension
+art-43	mandatory	unresolved	conformity-declaration,verification-records	missing_dimension,missing_dimension
+art-47	mandatory	unresolved	conformity-declaration	missing_dimension,missing_dimension
+art-72	mandatory	unresolved	post-market-monitoring-plan,event-logging-design	missing_dimension,missing_dimension
+art-73	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension
