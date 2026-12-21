@@ -17,6 +17,8 @@ The module SHALL declare the selected articles of Commission Delegated Regulatio
 
 Article 27(3) SHALL bind for a critical-impact entity with critical-impact processes or a high-impact entity that identifies a provider serving a critical-impact process. Article 33(4) SHALL bind only for procurement for critical-impact assets of a critical-impact entity. This rule SHALL remain distinct from high-impact perimeter procurement. The Article 28 row SHALL NOT name supplier-security-evidence as an expected output.
 
+Article 35 recommendations SHALL apply only when procurement scope is a high-impact perimeter asset or a critical-impact asset of a high- or critical-impact entity. A procurement scope of `other` SHALL NOT create a supplier-assessment package gap.
+
 The module SHALL ship an `eu-electricity-cybersecurity` `submission-profile-v1` with the electricity clause set. Its sections SHALL map the entity risk report, common control framework, and supply-chain/procurement evidence to registered dossier document kinds and name customer-provided report items. The npm package SHALL contain the profile. The profile and package SHALL expose unresolved applicability and missing client evidence as gaps without deciding legal applicability or control adequacy.
 
 The set SHALL define only its used output-catalog subset. Definitions for outputs shared with other EU sets SHALL match the EU pack catalog in `spec.md`. The module SHALL declare new electricity outputs in that catalog. The module SHALL NOT redefine shared outputs.
@@ -26,7 +28,7 @@ The set SHALL define only its used output-catalog subset. Definitions for output
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-029-AC-1 | A critical entity with critical-impact processes binds Article 27(3), and the same entity without them does not; a high-impact entity binds only when it identifies a provider serving a critical-impact process. | Test |
-| FR-029-AC-2 | Article 33(4) binds procurement for a critical-impact asset of a critical-impact entity and does not bind high-impact perimeter procurement. | Test |
+| FR-029-AC-2 | Article 33(4) binds procurement for a critical-impact asset of a critical-impact entity and does not bind high-impact perimeter procurement; Article 35 is unresolved without procurement scope and does not bind for `other`. | Test |
 | FR-029-AC-3 | Article 28 outputs omit supplier-security-evidence; Articles 33(2) and 33(4) name it. Article 33(2) binds only when `supplier_supports_perimeter=yes`, and Article 33(4) binds only for a critical-impact entity with `procurement_scope=critical-impact-asset`. | Test |
 | FR-029-AC-4 | `submissions/eu-electricity-cybersecurity.yaml` conforms to `submission-profile-v1`, names every selected clause, and selects only registered dossier documents or explicit client-provided items. | Test |
 | FR-029-AC-5 | The staged npm package contains the submission profile and electricity clause set. | Test |

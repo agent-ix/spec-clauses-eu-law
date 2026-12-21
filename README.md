@@ -94,19 +94,27 @@ context:
   procurement_scope: other
 YAML
 
-MODULE="$(npm root)/@agent-ix/spec-clauses-eu-law"
-PROCESS_MODULE="$(npm root)/@agent-ix/spec-artifacts-process"
+IX_ROOT="${IX_HOME:-$HOME/.ix}"
+MODULE="$IX_ROOT/filament/modules/spec-clauses-eu-law"
+PROCESS_MODULE="$IX_ROOT/filament/modules/spec-artifacts-process"
 SCOPE="$(mktemp -d)"
 mkdir -p "$SCOPE/spec"
-quoin profile evaluate > electricity-applicability.json
-quoin dossier generate --version 1.0 --scope "$SCOPE" \
+quoin profile evaluate --out-dir electricity-bindings > electricity-applicability.json
+quoin dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
   --module "$MODULE" --module "$PROCESS_MODULE" \
   --submission eu-electricity-cybersecurity \
-  --applicability electricity-applicability.json --out dossier
+  --applicability electricity-applicability.json \
+  --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
+  --out dossier || { status=$?; [ "$status" -eq 1 ] || exit "$status"; }
 ```
 
-The process module supplies the matrix/traceability model used by the selected
-verification-report document. The temporary scope in this standalone example
+`quoin module install` stores modules in the managed `${IX_HOME:-$HOME/.ix}/filament/modules`
+tree; `MODULE` and `PROCESS_MODULE` point at the pack and process modules there.
+The per-set report is produced by `quoin profile evaluate --out-dir` and supplies
+the clause mappings used by DOS-RMM; `--applicability` supplies the separate
+source-profile evaluation used by DOS-PKG. The process module supplies the
+matrix/traceability model used by the selected verification-report document.
+The temporary scope in this standalone example
 contains only an empty `spec/` root; in a consuming project, set `SCOPE` to the
 project root to include its records and requirements. The resulting DOS-PKG
 reports section applicability and client-evidence gaps. The profile maps

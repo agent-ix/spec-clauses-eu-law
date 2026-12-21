@@ -7,4 +7,4 @@ art-28(2)-(4)	mandatory	unresolved	security-risk-records,verification-records	mi
 art-32	mandatory	unresolved	security-risk-records,written-procedure,verification-records	missing_dimension
 art-33(2)(a),(b),(d)-(f)	mandatory	unresolved	supplier-assessment,supplier-security-evidence,security-risk-records	missing_dimension,missing_dimension
 art-33(4)	mandatory	unresolved	supplier-security-evidence,supplier-assessment,verification-records	missing_dimension,missing_dimension
-art-35(1),(3)	recommended	unresolved	supplier-assessment	missing_dimension
+art-35(1),(3)	recommended	unresolved	supplier-assessment	missing_dimension,missing_dimension

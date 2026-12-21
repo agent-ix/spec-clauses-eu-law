@@ -175,7 +175,17 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["supplier-assessment"],
-      "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] },
+          {
+            "op": "in",
+            "dimension": "procurement_scope",
+            "values": ["critical-impact-asset", "high-impact-perimeter-asset"]
+          }
+        ]
+      }
     }
   ]
 }

@@ -40,6 +40,24 @@ pub fn quire() -> PathBuf {
     )
 }
 
+pub fn quoin() -> PathBuf {
+    env::var_os("QUOIN").map_or_else(|| PathBuf::from("quoin"), PathBuf::from)
+}
+
+pub fn module_named(name: &str) -> PathBuf {
+    let dir = env::var_os("MODULES_DIR").map_or_else(
+        || root().join("tools/node_modules/@agent-ix"),
+        PathBuf::from,
+    );
+    let module = dir.join(name);
+    assert!(
+        module.join("manifest.yaml").is_file(),
+        "{}: missing module; run `make modules`",
+        module.display()
+    );
+    module
+}
+
 /// `--module <dir>` for each installed `spec-*` module, then this one.
 pub fn module_args() -> Vec<String> {
     let dir = env::var_os("MODULES_DIR").map_or_else(
