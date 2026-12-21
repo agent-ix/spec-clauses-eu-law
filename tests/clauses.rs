@@ -206,10 +206,22 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         !package_doc.contains("`section_document_incomplete` supplier-assessment-recommendations"),
         "nonbinding Article 35 section created a DOS-RMM gap\n{package_doc}"
     );
+    assert!(
+        package_doc
+            .lines()
+            .any(|line| line.starts_with("| common-framework |") && line.contains("DOS-SEC")),
+        "applicable common framework section did not select DOS-SEC\n{package_doc}"
+    );
     let rmm = fs::read_to_string(dossier_dir.join("DOS-RMM.md")).expect("generated DOS-RMM");
     assert!(
         !rmm.contains("no_clause_binding"),
         "DOS-RMM did not receive its clause-binding report\n{rmm}"
+    );
+    let security = fs::read_to_string(dossier_dir.join("DOS-SEC.md")).expect("generated DOS-SEC");
+    assert!(
+        security.matches("`no_security_control` DOS-SEC").count() == 1
+            && security.matches("`no_audit_event` DOS-SEC").count() == 1,
+        "empty scope should report the missing DOS-SEC control and audit inputs\n{security}"
     );
 }
 

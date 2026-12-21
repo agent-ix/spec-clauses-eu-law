@@ -117,10 +117,13 @@ matrix/traceability model used by the selected verification-report document.
 The temporary scope in this standalone example
 contains only an empty `spec/` root; in a consuming project, set `SCOPE` to the
 project root to include its records and requirements. The resulting DOS-PKG
-reports section applicability and client-evidence gaps. The profile maps
-supplier security controls to the registered DOS-RMM document and separately
-lists client-supplied control, component-inventory/SBOM and vulnerability
-evidence. Quoin 0.44 does not register a `security-controls` document kind.
+reports section applicability and client-evidence gaps. Applicable control
+sections select the registered DOS-SEC (`security-controls`) and DOS-RMM
+documents. DOS-SEC renders available security records and reports missing
+controls, roles, permissions, audit events and flows, plus binding clauses
+without control mappings, as gaps; DOS-RMM receives the per-set binding
+report. The profile separately lists client-supplied component-inventory/SBOM
+and vulnerability evidence.
 It does not decide legal applicability, control adequacy or whether a
 submission is complete enough for the competent authority. Quire 0.57 does
 not yet accept the generated `submission-package` document for export; this

@@ -28,7 +28,7 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-28(2)-(4)", art-32]
-    documents: [risk-management, verification-report]
+    documents: [risk-management, security-controls, verification-report]
     clientProvided:
       - id: approved-control-mapping
         description: Applicable minimum and advanced controls and the entity's control-to-standard mapping matrix.
@@ -39,14 +39,12 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-33(2)(a),(b),(d)-(f)"]
-    documents: [rmm, threat-model, verification-report]
+    documents: [rmm, security-controls, threat-model, verification-report]
     clientProvided:
       - id: supplier-assessments
         description: Entity-owned supplier competence, risk, access, lifecycle, and assurance assessments.
       - id: supplier-security-evidence
         description: Supplier evidence supporting the entity's review of cybersecurity specifications and procurement verification.
-      - id: security-controls
-        description: Entity and supplier security-control evidence for the relevant perimeter.
       - id: component-inventory-sbom
         description: Supplier component inventory or software bill of materials supporting supply-chain assessment.
       - id: vulnerability-evidence
@@ -56,7 +54,7 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-33(4)"]
-    documents: [rmm, verification-report]
+    documents: [rmm, security-controls, verification-report]
     clientProvided:
       - id: supplier-security-evidence
         description: Supplier evidence supporting procurement verification for critical-impact assets.
