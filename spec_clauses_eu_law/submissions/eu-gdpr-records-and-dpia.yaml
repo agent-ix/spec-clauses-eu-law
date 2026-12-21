@@ -1,0 +1,39 @@
+schemaVersion: submission-profile-v1
+name: eu-gdpr-records-and-dpia
+title: GDPR processing records and privacy by design
+bundleId: EU-GDPR-RECORDS-DPIA
+description: >-
+  Controller or processor records for processing activities, privacy by design,
+  security of processing and data protection impact assessment. The package
+  reports applicability and evidence gaps; it does not decide whether a DPIA
+  is legally required or approve residual risk.
+sections:
+  - id: privacy-by-design
+    title: Data protection by design and by default
+    clauses:
+      - set: {authority: eu, id: gdpr-2016-679, version: "2016-05-04"}
+        ids: ["art-25(1)", "art-25(2)"]
+    clientProvided:
+      - id: privacy-by-design-and-default
+        description: Controller evidence describing technical and organisational measures for data protection by design and by default.
+  - id: records-of-processing
+    title: Records of processing activities
+    clauses:
+      - set: {authority: eu, id: gdpr-2016-679, version: "2016-05-04"}
+        ids: ["art-30(1)(a)", "art-30(1)(b)", "art-30(1)(c)", "art-30(1)(d)", "art-30(1)(e)", "art-30(1)(f)", "art-30(1)(g)", "art-30(2)(a)", "art-30(2)(b)", "art-30(2)(c)", "art-30(2)(d)", "art-30(3)", "art-30(4)"]
+    documents: [records-of-processing]
+  - id: security-of-processing
+    title: Security of processing
+    clauses:
+      - set: {authority: eu, id: gdpr-2016-679, version: "2016-05-04"}
+        ids: ["art-32(1)(a)", "art-32(1)(b)", "art-32(1)(c)", "art-32(1)(d)", "art-32(2)", "art-32(4)"]
+    documents: [security-controls, security-risk-records, verification-report]
+  - id: impact-assessment
+    title: Data protection impact assessment
+    clauses:
+      - set: {authority: eu, id: gdpr-2016-679, version: "2016-05-04"}
+        ids: ["art-35(1)", "art-35(2)", "art-35(7)(a)", "art-35(7)(b)", "art-35(7)(c)", "art-35(7)(d)", "art-35(9)", "art-35(11)"]
+    documents: [dpia, security-risk-records]
+    clientProvided:
+      - id: dpia-consultation-evidence
+        description: Evidence of consultation with the data protection officer and, where applicable, data subjects or their representatives.

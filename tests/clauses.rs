@@ -307,3 +307,27 @@ fn each_invalid_case_raises_its_diagnostic() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+#[test]
+fn eu_report_profiles_cover_mdr_ai_act_and_gdpr_evidence() {
+    let submissions = package().join("submissions");
+    let mdr = fs::read_to_string(submissions.join("eu-mdr-software.yaml"))
+        .expect("EU MDR software submission profile");
+    assert!(mdr.contains("name: eu-mdr-software"));
+    assert!(mdr.contains("id: mdr-2017-745"));
+    assert!(mdr.contains("id: mdcg-2019-16"));
+    assert!(mdr.contains("documents: [threat-model, risk-management, security-controls]"));
+
+    let ai = fs::read_to_string(submissions.join("eu-ai-act-annex-iv.yaml"))
+        .expect("AI Act Annex IV submission profile");
+    assert!(ai.contains("name: eu-ai-act-annex-iv"));
+    assert!(ai.contains("id: ai-act-2024-1689-annex-iv"));
+    assert!(ai.contains("IV-9"));
+
+    let gdpr = fs::read_to_string(submissions.join("eu-gdpr-records-and-dpia.yaml"))
+        .expect("GDPR records and DPIA submission profile");
+    assert!(gdpr.contains("name: eu-gdpr-records-and-dpia"));
+    assert!(gdpr.contains("documents: [records-of-processing]"));
+    assert!(gdpr.contains("documents: [dpia, security-risk-records]"));
+    assert!(gdpr.contains("title: Data protection impact assessment"));
+}

@@ -1,0 +1,36 @@
+schemaVersion: submission-profile-v1
+name: eu-ai-act-annex-iv
+title: EU AI Act Annex IV technical documentation
+bundleId: EU-AI-ACT-ANNEX-IV
+description: >-
+  Provider-prepared technical documentation for a high-risk AI system, mapped
+  to the Annex IV clause set. The profile reports applicability and evidence
+  gaps; the provider remains responsible for regulatory decisions and content.
+sections:
+  - id: system-description
+    title: General description and intended purpose
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: ["IV-1(a)", "IV-1(b)", "IV-1(c)", "IV-1(d)", "IV-1(e)", "IV-1(f)", "IV-1(g)", "IV-1(h)"]
+    documents: [software-description, device-description, architecture]
+  - id: design-and-development
+    title: Design, development and system architecture
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: ["IV-2(a)", "IV-2(b)", "IV-2(c)", "IV-2(d)", "IV-2(e)", "IV-2(f)", "IV-2(g)", "IV-2(h)"]
+    documents: [srs, architecture, risk-management-plan, risk-management]
+  - id: monitoring-and-control
+    title: Monitoring, operation and control
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: [IV-3, IV-4, IV-5, IV-6]
+    documents: [verification-report, security-controls]
+    clientProvided:
+      - id: human-oversight-instructions
+        description: Instructions and procedures for human oversight, operation and interpretation of system outputs.
+  - id: risk-and-change
+    title: Risk management and changes through the lifecycle
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: [IV-7, IV-8, IV-9]
+    documents: [risk-management, release-record, anomalies]
