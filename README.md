@@ -1,7 +1,8 @@
 # EU Law Compliance Pack
 
 A clause-set module for [Quoin](https://github.com/agent-ix/quoin) and Quire
-for teams building medical-device, health or pharma software for the EU. It
+for teams building medical-device, health or pharma software and critical
+electricity infrastructure for the EU. It
 helps you record, clause by clause, the evidence you hold against EU law
 obligations, and render the result as a requirements mapping matrix (RMM).
 
@@ -10,7 +11,7 @@ The pack records evidence. It does not decide whether you comply. See
 
 ## What is in the pack
 
-Six clause sets. Every clause is a short summary in our own words with a
+Seven clause sets. Every clause is a short summary in our own words with a
 citation to the public source, following each set's rights metadata (source,
 licence, attribution). No set reproduces paywalled standard text. Read each
 clause as a pointer to the source, not a replacement for it. See
@@ -24,6 +25,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/ai-act-2024-1689` | AI Act, Regulation (EU) 2024/1689: Articles 9 to 20, 26, 43, 47, 72 and 73 |
 | `eu/ai-act-2024-1689-annex-iv` | AI Act Annex IV, technical documentation elements |
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
+| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -71,6 +73,61 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 ```
 
 ## Use it
+
+The package also ships the `eu-electricity-cybersecurity` submission profile.
+Install the module and select its electricity clause set in the project's
+`.ix/source-profile.yaml`, including the entity's classifications. The package
+ships the selected source profile at
+`profiles/eu-electricity-cybersecurity.yaml`. From the consumer repository,
+write this selection file (replace the sample context values with the entity's
+classifications):
+
+```sh
+mkdir -p .ix
+cat > .ix/source-profile.yaml <<'YAML'
+profile: eu-electricity-cybersecurity
+context:
+  entity_impact: critical
+  supplier_supports_perimeter: no
+  critical_impact_processes: no
+  provider_serves_critical_impact_process: no
+  procurement_scope: other
+YAML
+
+IX_ROOT="${IX_HOME:-$HOME/.ix}"
+MODULE="$IX_ROOT/filament/modules/spec_clauses_eu_law"
+PROCESS_MODULE="$IX_ROOT/filament/modules/spec-artifacts-process"
+SCOPE="$(mktemp -d)"
+mkdir -p "$SCOPE/spec"
+quoin profile evaluate --out-dir electricity-bindings > electricity-applicability.json
+quoin dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
+  --module "$MODULE" --module "$PROCESS_MODULE" \
+  --submission eu-electricity-cybersecurity \
+  --applicability electricity-applicability.json \
+  --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
+  --out dossier || { status=$?; [ "$status" -eq 1 ] || exit "$status"; }
+```
+
+`quoin module install` stores modules in the managed `${IX_HOME:-$HOME/.ix}/filament/modules`
+tree; `MODULE` and `PROCESS_MODULE` point at the pack and process modules there.
+The per-set report is produced by `quoin profile evaluate --out-dir` and supplies
+the clause mappings used by DOS-RMM; `--applicability` supplies the separate
+source-profile evaluation used by DOS-PKG. The process module supplies the
+matrix/traceability model used by the selected verification-report document.
+The temporary scope in this standalone example
+contains only an empty `spec/` root; in a consuming project, set `SCOPE` to the
+project root to include its records and requirements. The resulting DOS-PKG
+reports section applicability and client-evidence gaps. Applicable control
+sections select the registered DOS-SEC (`security-controls`) and DOS-RMM
+documents. DOS-SEC renders available security records and reports missing
+controls, roles, permissions, audit events and flows, plus binding clauses
+without control mappings, as gaps; DOS-RMM receives the per-set binding
+report. The profile separately lists client-supplied component-inventory/SBOM
+and vulnerability evidence.
+It does not decide legal applicability, control adequacy or whether a
+submission is complete enough for the competent authority. Quire 0.57 does
+not yet accept the generated `submission-package` document for export; this
+export limitation is tracked as PLAT-2489.
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause

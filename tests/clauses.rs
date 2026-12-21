@@ -15,9 +15,11 @@ mod support;
 
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 use support::{
-    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, scratch,
+    Query, clause_set_files, copy_tree, evaluate, files, fixtures, module_named, package,
+    publish_check, quoin, root, run, scratch,
 };
 
 struct Case {
@@ -74,6 +76,163 @@ fn each_evaluation_prints_its_expected_binding() {
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn electricity_output_catalog_entries_match_the_pack_catalog() {
+    let path = package().join("clauses/eu-electricity-2024-1366-2025-09-14.json");
+    let set: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display())),
+    )
+    .expect("electricity clause set JSON");
+    let catalog = fs::read_to_string(root().join("spec/spec.md")).expect("pack specification");
+    let outputs = set["outputCatalog"]
+        .as_object()
+        .expect("electricity output catalog");
+    for (name, definition) in outputs {
+        let kind = definition["kind"].as_str().expect("output kind");
+        let description = definition["description"]
+            .as_str()
+            .expect("output description");
+        let row = format!("| {name} | {kind} | {description} |");
+        assert!(catalog.contains(&row), "pack catalog missing `{name}` row");
+        if let Some(producers) = definition["producers"].as_array() {
+            let producers = producers
+                .iter()
+                .map(|producer| producer.as_str().expect("producer kind"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            assert!(
+                catalog.contains(&format!("| {name} | {producers} |")),
+                "pack producer catalog missing `{name}` row"
+            );
+        }
+    }
+}
+
+#[test]
+fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
+    let work = scratch("electricity-submission");
+    let ix_home = work.join("ix-home");
+    let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
+    let process_root = work.join("modules/spec-artifacts-process");
+    copy_tree(&package(), &module_root);
+    copy_tree(&module_named("spec-artifacts-process"), &process_root);
+
+    let scope = work.join("consumer");
+    fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
+    fs::create_dir_all(scope.join("spec")).expect("consumer spec root");
+    fs::write(
+        scope.join(".ix/source-profile.yaml"),
+        "profile: eu-electricity-cybersecurity\ncontext:\n  entity_impact: critical\n  supplier_supports_perimeter: no\n  critical_impact_processes: no\n  provider_serves_critical_impact_process: no\n  procurement_scope: other\n",
+    )
+    .expect("consumer source-profile selection");
+
+    let bindings = work.join("bindings");
+    let evaluated = run(Command::new(quoin())
+        .args(["profile", "evaluate", "--out-dir"])
+        .arg(&bindings)
+        .current_dir(&scope)
+        .env("IX_HOME", &ix_home));
+    assert!(
+        evaluated.success,
+        "quoin profile evaluate:\n{}",
+        evaluated.text
+    );
+    let applicability = work.join("applicability.json");
+    fs::write(&applicability, evaluated.stdout).expect("source-profile evaluation");
+    let binding = bindings.join("01-electricity-cybersecurity-2024-1366.json");
+    assert!(
+        binding.is_file(),
+        "{}: binding report missing",
+        binding.display()
+    );
+
+    let dossier_dir = work.join("dossier");
+    let generated = run(Command::new(quoin())
+        .args(["dossier", "generate", "--scope"])
+        .arg(&scope)
+        .args(["--module"])
+        .arg(&module_root)
+        .args(["--module"])
+        .arg(&process_root)
+        .args([
+            "--submission",
+            "eu-electricity-cybersecurity",
+            "--version",
+            "1.0",
+            "--as-of",
+            "2026-12-21T00:00:00Z",
+            "--applicability",
+        ])
+        .arg(&applicability)
+        .arg("--clause-binding")
+        .arg(&binding)
+        .arg("--out")
+        .arg(&dossier_dir)
+        .current_dir(&scope)
+        .env("IX_HOME", &ix_home));
+    assert!(
+        generated.text.contains("wrote DOS-PKG "),
+        "quoin dossier generate did not produce a package:\n{}",
+        generated.text
+    );
+    assert!(
+        !generated.success,
+        "the intentionally incomplete demonstration package should exit 1"
+    );
+    let package_doc =
+        fs::read_to_string(dossier_dir.join("DOS-PKG.md")).expect("generated DOS-PKG");
+    for item in [
+        "critical-process-service-providers",
+        "supplier-security-evidence",
+        "procurement-records",
+    ] {
+        assert!(
+            !package_doc.lines().any(|line| {
+                line.contains("`client_item_unconfirmed` ")
+                    && line.contains(&format!(": {item} is provided by the client"))
+            }),
+            "nonbinding conditional item `{item}` appears as a package gap"
+        );
+    }
+    assert!(
+        package_doc.contains(
+            "supplier-assessment-recommendations | Supplier assessment recommendations | does not apply"
+        ),
+        "Article 35 package section should not apply to other procurement scope\n{package_doc}"
+    );
+    assert!(
+        !package_doc.contains("`section_document_incomplete` supplier-assessment-recommendations"),
+        "nonbinding Article 35 section created a DOS-RMM gap\n{package_doc}"
+    );
+    assert!(
+        package_doc
+            .lines()
+            .any(|line| line.starts_with("| common-framework |") && line.contains("DOS-SEC")),
+        "applicable common framework section did not select DOS-SEC\n{package_doc}"
+    );
+    let rmm = fs::read_to_string(dossier_dir.join("DOS-RMM.md")).expect("generated DOS-RMM");
+    assert!(
+        !rmm.contains("no_clause_binding"),
+        "DOS-RMM did not receive its clause-binding report\n{rmm}"
+    );
+    let security = fs::read_to_string(dossier_dir.join("DOS-SEC.md")).expect("generated DOS-SEC");
+    assert!(
+        security.matches("`no_security_control` DOS-SEC").count() == 1
+            && security.matches("`no_audit_event` DOS-SEC").count() == 1,
+        "empty scope should report the missing DOS-SEC control and audit inputs\n{security}"
+    );
+}
+
+#[test]
+fn electricity_source_profile_selects_its_clause_set() {
+    let profile = fs::read_to_string(package().join("profiles/eu-electricity-cybersecurity.yaml"))
+        .expect("electricity source profile");
+    assert!(profile.contains("schemaVersion: source-profile-v1"));
+    assert!(profile.contains("name: eu-electricity-cybersecurity"));
+    assert!(profile.contains("id: electricity-cybersecurity-2024-1366"));
+    assert!(profile.contains("version: \"2025-09-14\""));
 }
 
 #[test]
