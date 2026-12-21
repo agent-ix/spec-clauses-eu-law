@@ -50,6 +50,8 @@ relationships:
     type: "constrains"
   - target: "ix://agent-ix/spec-clauses-eu-law/FR-022"
     type: "constrains"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-029"
+    type: "constrains"
 ---
 # NFR-001: Published content respects reuse and standards boundaries
 
@@ -91,6 +93,6 @@ Review source notices and rights fields; scan package files for known designator
 
 ## Dependencies
 
-Constrains FR-001 through FR-022. The source-specific rights boundaries are
+Constrains FR-001 through FR-022 and FR-029. The source-specific rights boundaries are
 defined in `spec.md`; each FR specifies the tests and review methods that
 enforce them.
