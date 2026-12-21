@@ -177,6 +177,10 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "quoin dossier generate did not produce a package:\n{}",
         generated.text
     );
+    assert!(
+        !generated.success,
+        "the intentionally incomplete demonstration package should exit 1"
+    );
     let package_doc =
         fs::read_to_string(dossier_dir.join("DOS-PKG.md")).expect("generated DOS-PKG");
     for item in [
@@ -199,9 +203,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "Article 35 package section should not apply to other procurement scope\n{package_doc}"
     );
     assert!(
-        !package_doc.contains(
-            "`section_document_incomplete` supplier-assessment-recommendations"
-        ),
+        !package_doc.contains("`section_document_incomplete` supplier-assessment-recommendations"),
         "nonbinding Article 35 section created a DOS-RMM gap\n{package_doc}"
     );
     let rmm = fs::read_to_string(dossier_dir.join("DOS-RMM.md")).expect("generated DOS-RMM");
