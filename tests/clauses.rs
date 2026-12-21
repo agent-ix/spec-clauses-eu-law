@@ -148,7 +148,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         binding.display()
     );
 
-    let dossier_dir = work.join("dossier");
+    let dossier_dir = scope.join("dossier");
     let generated = run(Command::new(quoin())
         .args(["dossier", "generate", "--scope"])
         .arg(&scope)
