@@ -3,9 +3,9 @@
 # =============================================================================
 # The module is data: clause-set JSON under spec_clauses_eu_law/clauses/
 # listed by spec_clauses_eu_law/manifest.yaml. The tests are Rust:
-# `cargo test` runs the pinned Quire CLI over the clause sets, the
+# `cargo test` runs the pinned Quire and Quoin CLIs over the clause sets, the
 # specification and the synthetic corpus. Node is used only to install the
-# pinned Quire CLI and modules from npm and to stage the npm package.
+# pinned CLIs and modules from npm and to stage the npm package.
 # =============================================================================
 
 CARGO ?= cargo
@@ -14,8 +14,8 @@ QUIRE ?= tools/node_modules/.bin/quire
 .PHONY: help
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
-	@echo "make modules        - install the pinned Quire CLI and modules into tools/"
-	@echo "make test           - cargo test: Quire evaluates and checks the clause sets"
+	@echo "make modules        - install the pinned Quire and Quoin CLIs and modules into tools/"
+	@echo "make test           - cargo test: Quire checks clause sets; Quoin evaluates submission profiles"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
 	@echo "make format         - cargo fmt"

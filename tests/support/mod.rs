@@ -41,7 +41,10 @@ pub fn quire() -> PathBuf {
 }
 
 pub fn quoin() -> PathBuf {
-    env::var_os("QUOIN").map_or_else(|| PathBuf::from("quoin"), PathBuf::from)
+    env::var_os("QUOIN").map_or_else(
+        || root().join("tools/node_modules/.bin/quoin"),
+        PathBuf::from,
+    )
 }
 
 pub fn module_named(name: &str) -> PathBuf {

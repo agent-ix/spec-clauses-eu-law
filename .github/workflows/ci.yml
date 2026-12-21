@@ -2,10 +2,11 @@ name: CI
 
 # Manual only. Never on push, pull request, commit, or merge.
 #
-# Runs the Rust tests: the pinned Quire CLI evaluates every clause set against
-# its expected bindings, refuses each invalid case, checks publication rights
-# and validates the specification and the synthetic corpus. Nothing here
-# publishes.
+# Runs the Rust tests with the pinned Quire and Quoin CLIs: Quire evaluates
+# every clause set against expected bindings, refuses invalid cases, checks
+# publication rights and validates the specification and synthetic corpus;
+# Quoin evaluates the electricity source profile and generates its DOS-PKG.
+# Nothing here publishes.
 on:
   workflow_dispatch:
 

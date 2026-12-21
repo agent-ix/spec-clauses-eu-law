@@ -95,7 +95,7 @@ context:
 YAML
 
 IX_ROOT="${IX_HOME:-$HOME/.ix}"
-MODULE="$IX_ROOT/filament/modules/spec-clauses-eu-law"
+MODULE="$IX_ROOT/filament/modules/spec_clauses_eu_law"
 PROCESS_MODULE="$IX_ROOT/filament/modules/spec-artifacts-process"
 SCOPE="$(mktemp -d)"
 mkdir -p "$SCOPE/spec"
