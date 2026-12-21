@@ -19,28 +19,31 @@
   "classificationDimensions": {
     "entity_impact": { "values": ["high", "critical", "other"] },
     "supplier_supports_perimeter": { "values": ["yes", "no"] },
-    "critical_ict_service_provider": { "values": ["yes", "no"] }
+    "critical_impact_processes": { "values": ["yes", "no"] },
+    "procurement_scope": {
+      "values": ["critical-impact-asset", "high-impact-perimeter-asset", "other"]
+    }
   },
   "outputCatalog": {
     "electricity-cybersecurity-report-profile": {
-      "kind": "record",
-      "description": "A declared applicability and evidence-gap view for the selected electricity cybersecurity clauses; it reports available records and does not decide legal applicability or accept risk."
+      "kind": "document",
+      "description": "Customer-owned report content on electricity cybersecurity applicability, evidence and gaps; Quoin packages declared items but does not decide legal applicability or accept risk."
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "Entity-owned electricity cybersecurity risk assessment and treatment evidence; includes `spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records supplied or maintained by the responsible entity."
+      "description": "`spec-objects-security` threat, risk, and control records."
     },
     "supplier-security-evidence": {
       "kind": "record",
-      "description": "Supplier-provided security evidence mapped for operator assessment, including threat-model and security-control findings, a software bill of materials where available, and vulnerability findings. The evidence does not itself establish compliance."
+      "description": "Supplier-provided evidence for entity assessment of cybersecurity specifications, supplier access, lifecycle security, updates and auditability; it does not itself establish compliance."
     },
     "supplier-assessment": {
       "kind": "procedure",
-      "description": "Entity-owned assessment of supplier risk, access, lifecycle security, updates, and assurance evidence; no toolchain command decides supplier suitability."
+      "description": "Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it."
     },
     "verification-records": {
       "kind": "record",
@@ -49,7 +52,7 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Entity-owned policy, procedure, or risk-treatment plan."
+      "description": "Customer-owned written procedure."
     }
   },
   "clauses": [
@@ -80,18 +83,18 @@
     {
       "id": "art-27(3)",
       "force": "mandatory",
-      "title": "Critical ICT service provider reporting",
-      "text": "A critical-impact entity includes identified critical ICT service providers for its critical-impact processes in its report to the competent authority. Tool limit: the entity supplies and confirms the provider information.",
+      "title": "Critical-impact process service-provider reporting",
+      "text": "A critical-impact entity lists the critical ICT service providers for its critical-impact processes in its report to the competent authority. Tool limit: the entity supplies and confirms the provider information.",
       "subjects": ["reporting", "suppliers"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
       "styles": {},
-      "expectedOutputs": ["electricity-cybersecurity-report-profile", "supplier-assessment"],
+      "expectedOutputs": ["electricity-cybersecurity-report-profile"],
       "applicability": {
         "op": "all",
         "terms": [
           { "op": "eq", "dimension": "entity_impact", "value": "critical" },
-          { "op": "eq", "dimension": "critical_ict_service_provider", "value": "yes" }
+          { "op": "eq", "dimension": "critical_impact_processes", "value": "yes" }
         ]
       }
     },
@@ -104,7 +107,7 @@
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
       "styles": {},
-      "expectedOutputs": ["security-risk-records", "supplier-security-evidence", "verification-records"],
+      "expectedOutputs": ["security-risk-records", "verification-records"],
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -140,8 +143,8 @@
     {
       "id": "art-33(4)",
       "force": "mandatory",
-      "title": "Critical-impact procurement verification",
-      "text": "Critical-impact entities verify relevant ICT products, services, and processes against cybersecurity specifications during procurement and document risk-reduction steps. Supplier security findings can inform the verification but do not replace the entity's decision or evidence.",
+      "title": "Critical-impact asset procurement verification",
+      "text": "Critical-impact entities verify during procurement that ICT products, services and processes used as critical-impact assets satisfy cybersecurity specifications, through a European cybersecurity certification scheme or verification activities selected and organised by the entity.",
       "subjects": ["procurement", "suppliers"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
@@ -151,7 +154,7 @@
         "op": "all",
         "terms": [
           { "op": "eq", "dimension": "entity_impact", "value": "critical" },
-          { "op": "eq", "dimension": "supplier_supports_perimeter", "value": "yes" }
+          { "op": "eq", "dimension": "procurement_scope", "value": "critical-impact-asset" }
         ]
       }
     },
@@ -164,7 +167,7 @@
       "obligatedActors": [],
       "approvalRoles": [],
       "styles": {},
-      "expectedOutputs": ["supplier-assessment", "supplier-security-evidence"],
+      "expectedOutputs": ["supplier-assessment"],
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     }
   ]

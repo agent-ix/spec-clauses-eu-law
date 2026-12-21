@@ -1,7 +1,8 @@
 # EU Law Compliance Pack
 
 A clause-set module for [Quoin](https://github.com/agent-ix/quoin) and Quire
-for teams building medical-device, health or pharma software for the EU. It
+for teams building medical-device, health or pharma software and critical
+electricity infrastructure for the EU. It
 helps you record, clause by clause, the evidence you hold against EU law
 obligations, and render the result as a requirements mapping matrix (RMM).
 
@@ -10,7 +11,7 @@ The pack records evidence. It does not decide whether you comply. See
 
 ## What is in the pack
 
-Six clause sets. Every clause is a short summary in our own words with a
+Seven clause sets. Every clause is a short summary in our own words with a
 citation to the public source, following each set's rights metadata (source,
 licence, attribution). No set reproduces paywalled standard text. Read each
 clause as a pointer to the source, not a replacement for it. See
@@ -24,6 +25,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/ai-act-2024-1689` | AI Act, Regulation (EU) 2024/1689: Articles 9 to 20, 26, 43, 47, 72 and 73 |
 | `eu/ai-act-2024-1689-annex-iv` | AI Act Annex IV, technical documentation elements |
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
+| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -71,6 +73,12 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 ```
 
 ## Use it
+
+The package also ships the `eu-electricity-cybersecurity` submission profile.
+Use `quoin dossier generate --submission eu-electricity-cybersecurity` to
+select its report sections and show applicability and evidence gaps. It does
+not decide legal applicability, control adequacy or whether a submission is
+complete enough for the competent authority.
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause

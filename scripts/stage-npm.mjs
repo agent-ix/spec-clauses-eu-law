@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const moduleDir = "spec_clauses_eu_law";
-const resources = ["manifest.yaml", "clauses"];
+const resources = ["manifest.yaml", "clauses", "submissions"];
 const backupRoot = join(root, ".npm-stage-backup");
 const ownershipFile = join(backupRoot, "owned.json");
 

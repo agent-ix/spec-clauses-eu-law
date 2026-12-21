@@ -77,6 +77,38 @@ fn each_evaluation_prints_its_expected_binding() {
 }
 
 #[test]
+fn electricity_output_catalog_entries_match_the_pack_catalog() {
+    let path = package().join("clauses/eu-electricity-2024-1366-2025-09-14.json");
+    let set: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display())),
+    )
+    .expect("electricity clause set JSON");
+    let catalog = fs::read_to_string(root().join("spec/spec.md")).expect("pack specification");
+    let outputs = set["outputCatalog"]
+        .as_object()
+        .expect("electricity output catalog");
+    for (name, definition) in outputs {
+        let kind = definition["kind"].as_str().expect("output kind");
+        let description = definition["description"]
+            .as_str()
+            .expect("output description");
+        let row = format!("| {name} | {kind} | {description} |");
+        assert!(catalog.contains(&row), "pack catalog missing `{name}` row");
+        if let Some(producers) = definition["producers"].as_array() {
+            let producers = producers
+                .iter()
+                .map(|producer| producer.as_str().expect("producer kind"))
+                .collect::<Vec<_>>()
+                .join(", ");
+            assert!(
+                catalog.contains(&format!("| {name} | {producers} |")),
+                "pack producer catalog missing `{name}` row"
+            );
+        }
+    }
+}
+
+#[test]
 fn every_clause_set_file_loads_and_has_an_empty_context_case() {
     let sets = clause_set_files();
     assert!(!sets.is_empty(), "no clause sets");
