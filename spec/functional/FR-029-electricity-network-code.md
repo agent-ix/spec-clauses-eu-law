@@ -13,9 +13,9 @@ relationships:
 
 ## Description
 
-The module SHALL declare the selected articles of Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with original summaries and person-supplied applicability. The source profile SHALL distinguish high-impact and critical-impact entities, whether suppliers support the perimeter, whether critical-impact processes exist, and whether a procurement concerns a critical-impact asset, a high-impact perimeter asset, or another asset. The module SHALL NOT infer these classifications or assert compliance.
+The module SHALL declare the selected articles of Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with original summaries and person-supplied applicability. The source profile SHALL distinguish high-impact and critical-impact entities, whether suppliers support the perimeter, whether critical-impact processes exist, whether a provider serves a critical-impact process, and whether a procurement concerns a critical-impact asset, a high-impact perimeter asset, or another asset. The module SHALL NOT infer these classifications or assert compliance.
 
-Article 27(3) SHALL bind only for a critical-impact entity with critical-impact processes. A generic provider-presence value SHALL NOT decide Article 27(3) applicability. Article 33(4) SHALL bind only for procurement for critical-impact assets of a critical-impact entity. This rule SHALL remain distinct from high-impact perimeter procurement. The Article 28 row SHALL NOT name supplier-security-evidence as an expected output.
+Article 27(3) SHALL bind for a critical-impact entity with critical-impact processes or a high-impact entity that identifies a provider serving a critical-impact process. Article 33(4) SHALL bind only for procurement for critical-impact assets of a critical-impact entity. This rule SHALL remain distinct from high-impact perimeter procurement. The Article 28 row SHALL NOT name supplier-security-evidence as an expected output.
 
 The module SHALL ship an `eu-electricity-cybersecurity` `submission-profile-v1` with the electricity clause set. Its sections SHALL map the entity risk report, common control framework, and supply-chain/procurement evidence to registered dossier document kinds and name customer-provided report items. The npm package SHALL contain the profile. The profile and package SHALL expose unresolved applicability and missing client evidence as gaps without deciding legal applicability or control adequacy.
 
@@ -25,13 +25,13 @@ The set SHALL define only its used output-catalog subset. Definitions for output
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-029-AC-1 | A critical entity with critical-impact processes binds Article 27(3); the same entity without critical-impact processes does not, regardless of a generic provider flag. | Test |
+| FR-029-AC-1 | A critical entity with critical-impact processes binds Article 27(3), and the same entity without them does not; a high-impact entity binds only when it identifies a provider serving a critical-impact process. | Test |
 | FR-029-AC-2 | Article 33(4) binds procurement for a critical-impact asset of a critical-impact entity and does not bind high-impact perimeter procurement. | Test |
 | FR-029-AC-3 | Article 28 outputs omit supplier-security-evidence; Articles 33(2) and 33(4) name it. Article 33(2) binds only when `supplier_supports_perimeter=yes`, and Article 33(4) binds only for a critical-impact entity with `procurement_scope=critical-impact-asset`. | Test |
 | FR-029-AC-4 | `submissions/eu-electricity-cybersecurity.yaml` conforms to `submission-profile-v1`, names every selected clause, and selects only registered dossier documents or explicit client-provided items. | Test |
 | FR-029-AC-5 | The staged npm package contains the submission profile and electricity clause set. | Test |
-| FR-029-AC-6 | Selecting the profile generates the DOS-PKG document with applicability and client-evidence gaps; export accepts the generated profile package. | Test |
+| FR-029-AC-6 | Selecting the profile generates a DOS-PKG fixture with applicability and client-evidence gaps; conditional evidence gaps disappear when the corresponding clauses are not binding. | Test |
 
 ## Dependencies
 
-The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Quoin owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout.
+The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Quoin owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout. Quire's `submission-package` export support is tracked separately as PLAT-2489.

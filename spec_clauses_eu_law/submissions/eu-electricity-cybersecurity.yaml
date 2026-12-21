@@ -8,15 +8,21 @@ sections:
     title: Entity-level risk assessment report
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-26(1)-(6)", art-27, "art-27(3)"]
+        ids: ["art-26(1)-(6)", art-27]
     documents: [risk-management, threat-model, verification-report]
     clientProvided:
       - id: selected-control-status
         description: Selected mitigation controls and their current implementation status.
       - id: process-risk-estimates
         description: Confidentiality, integrity, and availability risk estimates for the covered high-impact and critical-impact processes.
+  - id: critical-process-provider-report
+    title: Critical-impact process service-provider report
+    clauses:
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
+        ids: ["art-27(3)"]
+    clientProvided:
       - id: critical-process-service-providers
-        description: Critical ICT service providers for the critical-impact processes.
+        description: Critical ICT service providers serving critical-impact processes where the entity or process relationship makes this reporting applicable.
   - id: common-framework
     title: Common cybersecurity framework
     clauses:
@@ -28,16 +34,39 @@ sections:
         description: Applicable minimum and advanced controls and the entity's control-to-standard mapping matrix.
       - id: asset-inventory
         description: The high-impact and critical-impact asset inventory maintained separately from the risk assessment report.
-  - id: supply-chain
-    title: Supply-chain controls and procurement
+  - id: supplier-perimeter-controls
+    title: Supplier perimeter cybersecurity controls
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-33(2)(a),(b),(d)-(f)", "art-33(4)", "art-35(1),(3)"]
+        ids: ["art-33(2)(a),(b),(d)-(f)"]
     documents: [threat-model, verification-report]
     clientProvided:
       - id: supplier-assessments
         description: Entity-owned supplier competence, risk, access, lifecycle, and assurance assessments.
       - id: supplier-security-evidence
         description: Supplier evidence supporting the entity's review of cybersecurity specifications and procurement verification.
+      - id: security-controls
+        description: Entity and supplier security-control evidence for the relevant perimeter.
+      - id: component-inventory-sbom
+        description: Supplier component inventory or software bill of materials supporting supply-chain assessment.
+      - id: vulnerability-evidence
+        description: Supplier vulnerability disclosure, remediation, and status evidence.
+  - id: critical-impact-procurement
+    title: Procurement for critical-impact assets
+    clauses:
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
+        ids: ["art-33(4)"]
+    documents: [verification-report]
+    clientProvided:
+      - id: supplier-security-evidence
+        description: Supplier evidence supporting procurement verification for critical-impact assets.
       - id: procurement-records
         description: Procurement specifications and verification records for ICT products, services, and processes used as critical-impact assets.
+  - id: supplier-assessment-recommendations
+    title: Supplier assessment recommendations
+    clauses:
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
+        ids: ["art-35(1),(3)"]
+    clientProvided:
+      - id: supplier-assessments
+        description: Entity-owned supplier competence, quality-system, and audit-information assessment.

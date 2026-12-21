@@ -110,6 +110,35 @@ fn electricity_output_catalog_entries_match_the_pack_catalog() {
 }
 
 #[test]
+fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
+    let profile =
+        fs::read_to_string(package().join("submissions/eu-electricity-cybersecurity.yaml"))
+            .expect("electricity submission profile");
+    for (section, clause) in [
+        ("critical-process-provider-report", "art-27(3)"),
+        ("supplier-perimeter-controls", "art-33(2)(a),(b),(d)-(f)"),
+        ("critical-impact-procurement", "art-33(4)"),
+    ] {
+        assert!(profile.contains(section), "profile missing `{section}`");
+        assert!(profile.contains(clause), "profile missing `{clause}`");
+    }
+    let package_fixture = fs::read_to_string(
+        root().join("tests/fixtures/submission/critical-no-supplier/DOS-PKG.md"),
+    )
+    .expect("critical-no-supplier DOS-PKG fixture");
+    for item in [
+        "critical-process-service-providers",
+        "supplier-security-evidence",
+        "procurement-records",
+    ] {
+        assert!(
+            !package_fixture.contains(&format!("client_item_unconfirmed` {item}")),
+            "nonbinding conditional item `{item}` appears as a package gap"
+        );
+    }
+}
+
+#[test]
 fn every_clause_set_file_loads_and_has_an_empty_context_case() {
     let sets = clause_set_files();
     assert!(!sets.is_empty(), "no clause sets");

@@ -75,10 +75,24 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 ## Use it
 
 The package also ships the `eu-electricity-cybersecurity` submission profile.
-Use `quoin dossier generate --submission eu-electricity-cybersecurity` to
-select its report sections and show applicability and evidence gaps. It does
-not decide legal applicability, control adequacy or whether a submission is
-complete enough for the competent authority.
+Install the module and select its electricity clause set in the project's
+`.ix/source-profile.yaml`, including the entity's classifications. The example
+below assumes that profile is named `eu-electricity-cybersecurity` and that
+`MODULE` points to the installed module directory:
+
+```sh
+quoin profile evaluate > electricity-applicability.json
+quoin dossier generate --version 1.0 \
+  --module "$MODULE" \
+  --submission eu-electricity-cybersecurity \
+  --applicability electricity-applicability.json --out dossier
+```
+
+The resulting DOS-PKG reports section applicability and client-evidence gaps.
+It does not decide legal applicability, control adequacy or whether a
+submission is complete enough for the competent authority. Quire 0.57 does
+not yet accept the generated `submission-package` document for export; this
+export limitation is tracked as PLAT-2489.
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause

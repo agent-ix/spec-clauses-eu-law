@@ -20,6 +20,7 @@
     "entity_impact": { "values": ["high", "critical", "other"] },
     "supplier_supports_perimeter": { "values": ["yes", "no"] },
     "critical_impact_processes": { "values": ["yes", "no"] },
+    "provider_serves_critical_impact_process": { "values": ["yes", "no"] },
     "procurement_scope": {
       "values": ["critical-impact-asset", "high-impact-perimeter-asset", "other"]
     }
@@ -84,17 +85,23 @@
       "id": "art-27(3)",
       "force": "mandatory",
       "title": "Critical-impact process service-provider reporting",
-      "text": "A critical-impact entity lists the critical ICT service providers for its critical-impact processes in its report to the competent authority. Tool limit: the entity supplies and confirms the provider information.",
+      "text": "An entity lists critical ICT service providers that serve critical-impact processes in its report to the competent authority. This reporting applies when a critical-impact entity has critical-impact processes or a high-impact entity identifies a provider serving such a process. Tool limit: the entity supplies and confirms the provider and process relationship.",
       "subjects": ["reporting", "suppliers"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["electricity-cybersecurity-report-profile"],
       "applicability": {
-        "op": "all",
+        "op": "any",
         "terms": [
-          { "op": "eq", "dimension": "entity_impact", "value": "critical" },
-          { "op": "eq", "dimension": "critical_impact_processes", "value": "yes" }
+          { "op": "all", "terms": [
+            { "op": "eq", "dimension": "entity_impact", "value": "critical" },
+            { "op": "eq", "dimension": "critical_impact_processes", "value": "yes" }
+          ] },
+          { "op": "all", "terms": [
+            { "op": "eq", "dimension": "entity_impact", "value": "high" },
+            { "op": "eq", "dimension": "provider_serves_critical_impact_process", "value": "yes" }
+          ] }
         ]
       }
     },

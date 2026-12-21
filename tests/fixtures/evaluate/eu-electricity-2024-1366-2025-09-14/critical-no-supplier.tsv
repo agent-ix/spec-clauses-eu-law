@@ -2,6 +2,7 @@
 # context: entity_impact=critical
 # context: supplier_supports_perimeter=no
 # context: critical_impact_processes=no
+# context: provider_serves_critical_impact_process=no
 # context: procurement_scope=other
 clause_id	force	outcome	expected_outputs	reason_codes
 art-26(1)-(6)	mandatory	binding	risk-management-records,security-risk-records,written-procedure	

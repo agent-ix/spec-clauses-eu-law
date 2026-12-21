@@ -2,7 +2,7 @@
 clause_id	force	outcome	expected_outputs	reason_codes
 art-26(1)-(6)	mandatory	unresolved	risk-management-records,security-risk-records,written-procedure	missing_dimension
 art-27	mandatory	unresolved	electricity-cybersecurity-report-profile,risk-management-records	missing_dimension
-art-27(3)	mandatory	unresolved	electricity-cybersecurity-report-profile	missing_dimension,missing_dimension
+art-27(3)	mandatory	unresolved	electricity-cybersecurity-report-profile	missing_dimension,missing_dimension,missing_dimension,missing_dimension
 art-28(2)-(4)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
 art-32	mandatory	unresolved	security-risk-records,written-procedure,verification-records	missing_dimension
 art-33(2)(a),(b),(d)-(f)	mandatory	unresolved	supplier-assessment,supplier-security-evidence,security-risk-records	missing_dimension,missing_dimension
