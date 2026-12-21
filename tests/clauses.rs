@@ -236,7 +236,8 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     assert!(committed.success, "git commit failed:\n{}", committed.text);
 
     let docx = work.join("electricity-dossier.docx");
-    let exported = run(Command::new(quoin())
+    let mut export = Command::new(quoin());
+    export
         .args(["dossier", "export", "--scope"])
         .arg(&scope)
         .args(["--module"])
@@ -260,7 +261,17 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         .arg("--quire")
         .arg(quire())
         .current_dir(&scope)
-        .env("IX_HOME", &ix_home));
+        .env("IX_HOME", &ix_home);
+    for name in [
+        "spec-artifacts-iso",
+        "spec-objects-architecture",
+        "spec-objects-business",
+        "spec-objects-safety",
+        "spec-objects-security",
+    ] {
+        export.arg("--module").arg(module_named(name));
+    }
+    let exported = run(&mut export);
     assert!(
         !exported.success,
         "an incomplete package should preserve the gap exit status\n{}",

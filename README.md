@@ -461,7 +461,9 @@ The electricity profile test also commits an incomplete generated DOS-PKG,
 exports it through Quoin 0.45.1 and Quire 0.57.0 as DOCX, and checks the file
 contains its applicability and DOS-SEC gaps. Its test module pins
 `@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
-`submission-package` and the other Quoin-produced dossier kinds.
+`submission-package` and the other Quoin-produced dossier kinds. The export
+test needs Pandoc 3.14, Engineering Assurance 0.12.1, and `unzip` on `PATH`;
+the test passes the process, ISO and object modules as registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
 it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
