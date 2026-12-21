@@ -17,7 +17,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use support::{
-    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, scratch,
+    Query, clause_set_files, copy_tree, evaluate, files, fixtures, package, publish_check, root,
+    scratch,
 };
 
 struct Case {
