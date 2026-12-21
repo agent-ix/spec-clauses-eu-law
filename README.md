@@ -76,19 +76,43 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 The package also ships the `eu-electricity-cybersecurity` submission profile.
 Install the module and select its electricity clause set in the project's
-`.ix/source-profile.yaml`, including the entity's classifications. The example
-below assumes that profile is named `eu-electricity-cybersecurity` and that
-`MODULE` points to the installed module directory:
+`.ix/source-profile.yaml`, including the entity's classifications. The package
+ships the selected source profile at
+`profiles/eu-electricity-cybersecurity.yaml`. From the consumer repository,
+write this selection file (replace the sample context values with the entity's
+classifications):
 
 ```sh
+mkdir -p .ix
+cat > .ix/source-profile.yaml <<'YAML'
+profile: eu-electricity-cybersecurity
+context:
+  entity_impact: critical
+  supplier_supports_perimeter: no
+  critical_impact_processes: no
+  provider_serves_critical_impact_process: no
+  procurement_scope: other
+YAML
+
+MODULE="$(npm root)/@agent-ix/spec-clauses-eu-law"
+PROCESS_MODULE="$(npm root)/@agent-ix/spec-artifacts-process"
+SCOPE="$(mktemp -d)"
+mkdir -p "$SCOPE/spec"
 quoin profile evaluate > electricity-applicability.json
-quoin dossier generate --version 1.0 \
-  --module "$MODULE" \
+quoin dossier generate --version 1.0 --scope "$SCOPE" \
+  --module "$MODULE" --module "$PROCESS_MODULE" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json --out dossier
 ```
 
-The resulting DOS-PKG reports section applicability and client-evidence gaps.
+The process module supplies the matrix/traceability model used by the selected
+verification-report document. The temporary scope in this standalone example
+contains only an empty `spec/` root; in a consuming project, set `SCOPE` to the
+project root to include its records and requirements. The resulting DOS-PKG
+reports section applicability and client-evidence gaps. The profile maps
+supplier security controls to the registered DOS-RMM document and separately
+lists client-supplied control, component-inventory/SBOM and vulnerability
+evidence. Quoin 0.44 does not register a `security-controls` document kind.
 It does not decide legal applicability, control adequacy or whether a
 submission is complete enough for the competent authority. Quire 0.57 does
 not yet accept the generated `submission-package` document for export; this

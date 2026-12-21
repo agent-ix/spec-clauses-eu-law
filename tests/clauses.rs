@@ -132,10 +132,23 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "procurement-records",
     ] {
         assert!(
-            !package_fixture.contains(&format!("client_item_unconfirmed` {item}")),
+            !package_fixture.lines().any(|line| {
+                line.contains("`client_item_unconfirmed` ")
+                    && line.contains(&format!(": {item} is provided by the client"))
+            }),
             "nonbinding conditional item `{item}` appears as a package gap"
         );
     }
+}
+
+#[test]
+fn electricity_source_profile_selects_its_clause_set() {
+    let profile = fs::read_to_string(package().join("profiles/eu-electricity-cybersecurity.yaml"))
+        .expect("electricity source profile");
+    assert!(profile.contains("schemaVersion: source-profile-v1"));
+    assert!(profile.contains("name: eu-electricity-cybersecurity"));
+    assert!(profile.contains("id: electricity-cybersecurity-2024-1366"));
+    assert!(profile.contains("version: \"2025-09-14\""));
 }
 
 #[test]

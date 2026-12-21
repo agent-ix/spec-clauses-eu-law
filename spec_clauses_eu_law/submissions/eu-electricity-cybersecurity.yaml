@@ -39,7 +39,7 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-33(2)(a),(b),(d)-(f)"]
-    documents: [threat-model, verification-report]
+    documents: [rmm, threat-model, verification-report]
     clientProvided:
       - id: supplier-assessments
         description: Entity-owned supplier competence, risk, access, lifecycle, and assurance assessments.
@@ -56,7 +56,7 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-33(4)"]
-    documents: [verification-report]
+    documents: [rmm, verification-report]
     clientProvided:
       - id: supplier-security-evidence
         description: Supplier evidence supporting procurement verification for critical-impact assets.
@@ -67,6 +67,4 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
         ids: ["art-35(1),(3)"]
-    clientProvided:
-      - id: supplier-assessments
-        description: Entity-owned supplier competence, quality-system, and audit-information assessment.
+    documents: [rmm]

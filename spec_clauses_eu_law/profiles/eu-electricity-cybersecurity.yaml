@@ -1,0 +1,8 @@
+schemaVersion: source-profile-v1
+name: eu-electricity-cybersecurity
+title: EU electricity cybersecurity
+description: Commission Delegated Regulation (EU) 2024/1366 electricity cybersecurity clause set.
+clauseSets:
+  - authority: eu
+    id: electricity-cybersecurity-2024-1366
+    version: "2025-09-14"
