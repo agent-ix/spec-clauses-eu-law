@@ -33,7 +33,8 @@ The set SHALL define only its used output-catalog subset. Definitions for output
 | FR-029-AC-4 | `submissions/eu-electricity-cybersecurity.yaml` conforms to `submission-profile-v1`, names every selected clause, and selects only registered dossier documents or explicit client-provided items. | Test |
 | FR-029-AC-5 | The staged npm package contains the submission profile and electricity clause set. | Test |
 | FR-029-AC-6 | Selecting the profile generates a DOS-PKG fixture with applicability and client-evidence gaps; conditional evidence gaps disappear when the corresponding clauses are not binding. | Test |
+| FR-029-AC-7 | A committed, incomplete package generated from the electricity profile exports through `quoin dossier export --to docx`; the DOCX contains the package's applicability and gap content, and the export exits 1 to report the incomplete package. | Test |
 
 ## Dependencies
 
-The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Quoin owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout. Quire's `submission-package` export support is tracked separately as PLAT-2489.
+The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Quoin owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout. The pinned Quire and process-module versions must accept each document kind this profile exports.

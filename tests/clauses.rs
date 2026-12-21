@@ -223,6 +223,72 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
             && security.matches("`no_audit_event` DOS-SEC").count() == 1,
         "empty scope should report the missing DOS-SEC control and audit inputs\n{security}"
     );
+
+    let committed = run(Command::new("git").arg("init").current_dir(&scope));
+    assert!(committed.success, "git init failed:\n{}", committed.text);
+    let staged = run(Command::new("git")
+        .args(["add", "dossier", ".ix/source-profile.yaml"])
+        .current_dir(&scope));
+    assert!(staged.success, "git add failed:\n{}", staged.text);
+    let committed = run(Command::new("git")
+        .args(["commit", "-m", "Add generated electricity dossier"])
+        .current_dir(&scope));
+    assert!(committed.success, "git commit failed:\n{}", committed.text);
+
+    let docx = work.join("electricity-dossier.docx");
+    let exported = run(Command::new(quoin())
+        .args(["dossier", "export", "--scope"])
+        .arg(&scope)
+        .args(["--module"])
+        .arg(&module_root)
+        .args(["--module"])
+        .arg(&process_root)
+        .args([
+            "--submission",
+            "eu-electricity-cybersecurity",
+            "--version",
+            "1.0",
+            "--as-of",
+            "2026-12-21T00:00:00Z",
+            "--applicability",
+        ])
+        .arg(&applicability)
+        .arg("--clause-binding")
+        .arg(&binding)
+        .args(["--to", "docx", "--output"])
+        .arg(&docx)
+        .arg("--quire")
+        .arg(quire())
+        .current_dir(&scope)
+        .env("IX_HOME", &ix_home));
+    assert!(
+        !exported.success,
+        "an incomplete package should preserve the gap exit status\n{}",
+        exported.text
+    );
+    assert!(
+        docx.is_file(),
+        "Quire did not write the DOCX:\n{}",
+        exported.text
+    );
+    let document = run(Command::new("unzip")
+        .args(["-p"])
+        .arg(&docx)
+        .arg("word/document.xml"));
+    assert!(
+        document.success,
+        "could not read DOCX document.xml:\n{}",
+        document.text
+    );
+    assert!(
+        document
+            .stdout
+            .contains("supplier-assessment-recommendations")
+            && document.stdout.contains("no_security_control")
+            && document.stdout.contains("no_audit_event"),
+        "DOCX omitted applicability or DOS-SEC gap content:\n{}",
+        document.stdout
+    );
 }
 
 #[test]
