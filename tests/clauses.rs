@@ -19,7 +19,7 @@ use std::process::Command;
 
 use support::{
     Query, clause_set_files, copy_tree, evaluate, files, fixtures, module_named, package,
-    publish_check, quoin, root, run, scratch,
+    publish_check, quire, quoin, root, run, scratch,
 };
 
 struct Case {
