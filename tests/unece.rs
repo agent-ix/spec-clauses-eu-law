@@ -321,15 +321,24 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     }
 
     let docx = work.join("unece-vehicle-cybersecurity.docx");
-    assert_status(
-        dossier("export", &fixture, &home)
-            .args(["--to", "docx", "--output"])
-            .arg(&docx)
-            .arg("--quire")
-            .arg(quire()),
-        1,
+    let mut export = dossier("export", &fixture, &home);
+    export
+        .args(["--to", "docx", "--output"])
+        .arg(&docx)
+        .arg("--quire")
+        .arg(quire());
+    let output = export.output().expect("run UNECE DOCX export");
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert_eq!(
+        output.status.code(),
+        Some(1),
+        "incomplete package should export with status 1\nstdout:\n{stdout}\nstderr:\n{stderr}"
     );
-    assert!(docx.metadata().is_ok_and(|metadata| metadata.len() > 0));
+    assert!(
+        docx.metadata().is_ok_and(|metadata| metadata.len() > 0),
+        "exit 1 should still produce the incomplete DOCX\nstdout:\n{stdout}\nstderr:\n{stderr}"
+    );
     let document = run(Command::new("unzip")
         .args(["-p"])
         .arg(&docx)
