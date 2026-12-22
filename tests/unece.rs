@@ -84,7 +84,8 @@ fn dossier(action: &str, scope: &Path, home: &Path) -> Command {
             command.arg("--clause-binding").arg(bindings.join(binding));
         }
     }
-    command.current_dir(scope)
+    command.current_dir(scope);
+    command
 }
 
 fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
