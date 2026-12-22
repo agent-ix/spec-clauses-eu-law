@@ -3,7 +3,17 @@
   "status": "released",
   "tag": "v1.0.0",
   "reasons": [],
-  "approval": { "tag": "v1.0.0" },
+  "approval": {
+    "protocol": "engineering-assurance.approval-verify-result/v1",
+    "status": "approved",
+    "tag": "v1.0.0",
+    "record_id": "UNECE-REL-1",
+    "trust": { "allowed_signers": "/trust/allowed_signers" },
+    "approver": "Ada Example",
+    "meaning": ["release authorization"],
+    "signed_at": "2026-12-01T00:00:00Z",
+    "signature": { "status": "signed_valid", "kind": "tag" }
+  },
   "release": {
     "id": "UNECE-REL-1",
     "name": "UNECE demonstration release",

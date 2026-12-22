@@ -13,8 +13,8 @@
   },
   "source": {
     "title": "UN Regulation No. 156 — Software update and software update management system",
-    "identifier": "UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
-    "officialUrl": "https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf"
+    "identifier": "UN Regulation No. 156, base text ECE/TRANS/WP.29/2020/80 (OJ L 82, 9 March 2021, pp. 60–74 [2021/388]), as amended by the 01 series effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
+    "officialUrl": "https://unece.org/sites/default/files/2021-03/R156e.pdf"
   },
   "classificationDimensions": {
     "r156_vehicle_in_scope": { "values": ["yes", "no"] },
@@ -72,7 +72,7 @@
       "id": "7.1.2.5",
       "force": "mandatory",
       "title": "Document each software update",
-      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, execution conditions, and confirmation that verification and validation procedures passed.",
+      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, execution conditions, confirmation that verification and validation procedures passed, and confirmation that the update was executed safely and securely.",
       "subjects": ["vehicle-software-update", "update-record", "type-approval"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],

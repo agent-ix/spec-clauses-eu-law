@@ -45,7 +45,7 @@ sections:
     documents: [release-record, verification-report]
     clientProvided:
       - id: vehicle-software-update-change-report
-        description: Manufacturer's record for each update, including its purpose, affected systems and functions, type-approval effects, approval sought, execution conditions and verification and validation result.
+        description: Manufacturer's record for each update, including its purpose, affected systems and functions, type-approval effects, approval sought, execution conditions, verification and validation result, and confirmation of safe and secure execution.
       - id: vehicle-update-configuration-records
         description: Manufacturer's before-and-after configurations of affected type-approved systems, unique hardware and software identifiers, software versions and relevant vehicle or system parameters.
       - id: vehicle-rx-swin-auditable-register

@@ -384,6 +384,7 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
     assert!(submission.contains("anomalies"));
     assert!(submission.contains("release-record"));
     assert!(submission.contains("vehicle-software-update-change-report"));
+    assert!(submission.contains("confirmation of safe and secure execution"));
     for item in [
         "vehicle-cybersecurity-monitoring-report",
         "vehicle-annex-5-threat-analysis",
@@ -459,8 +460,8 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
             "clauses/unece-r156-2026-06-04.json",
             "2026-06-04",
             "UN Regulation No. 156 — Software update and software update management system",
-            "UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
-            "https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf",
+            "UN Regulation No. 156, base text ECE/TRANS/WP.29/2020/80 (OJ L 82, 9 March 2021, pp. 60–74 [2021/388]), as amended by the 01 series effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
+            "https://unece.org/sites/default/files/2021-03/R156e.pdf",
             "Source: https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf | 01 series effective 4 June 2026, confirmed by https://treaties.un.org/doc/Publication/CN/2026/CN.237.2026-Eng.pdf. This set contains original summaries and changes made.",
         ),
     ] {
@@ -534,6 +535,12 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
             assert_eq!(
                 clauses[5]["applicability"]["dimension"],
                 "r156_vehicle_in_scope"
+            );
+            assert!(
+                clauses[3]["text"]
+                    .as_str()
+                    .expect("update text")
+                    .contains("safely and securely")
             );
         }
         for (name, definition) in set["outputCatalog"]
