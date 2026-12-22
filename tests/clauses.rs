@@ -232,10 +232,8 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
     let ix_home = work.join("ix-home");
     let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
     let process_root = work.join("modules/spec-artifacts-process");
-    let security_root = work.join("modules/spec-objects-security");
     copy_tree(&package(), &module_root);
     copy_tree(&module_named("spec-artifacts-process"), &process_root);
-    copy_tree(&module_named("spec-objects-security"), &security_root);
 
     let profiles = [
         (
@@ -305,8 +303,6 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
             .arg(&module_root)
             .args(["--module"])
             .arg(&process_root)
-            .args(["--module"])
-            .arg(&security_root)
             .args([
                 "--submission",
                 submission,
