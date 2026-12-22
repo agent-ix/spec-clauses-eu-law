@@ -3,8 +3,6 @@
 
 use std::fs;
 
-use ix_trace_rs::trace;
-
 mod support;
 
 use support::{package, publish_check};
@@ -57,11 +55,35 @@ fn the_module_passes_publish_check() {
     );
 }
 
+/// Trace: FR-031-AC-1, FR-031-AC-3
 #[test]
-#[trace("FR-031-AC-1", "FR-031-AC-3")]
 fn mdr_annex_ii_iii_profile_covers_sections_and_client_supplied_gaps() {
     let path = package().join("submissions/eu-mdr-annex-ii-iii.yaml");
     let profile = fs::read_to_string(path).expect("MDR Annex II and III profile");
+    let section_ids = [
+        "ii-1-device-description",
+        "ii-2-information-supplied",
+        "ii-3-design-manufacturing",
+        "ii-4-gspr",
+        "ii-4-mobile-platform",
+        "ii-5-benefit-risk",
+        "ii-6-verification-validation",
+        "ii-6-clinical-evaluation",
+        "iii-1-1-post-market-plan",
+        "iii-1-2-post-market-report",
+    ];
+    let positions: Vec<_> = section_ids
+        .iter()
+        .map(|id| {
+            profile
+                .find(&format!("  - id: {id}\n"))
+                .unwrap_or_else(|| panic!("missing section {id}"))
+        })
+        .collect();
+    assert!(
+        positions.windows(2).all(|pair| pair[0] < pair[1]),
+        "Annex II/III sections are out of order: {section_ids:?}"
+    );
     assert_section(
         &profile,
         "ii-1-device-description",
