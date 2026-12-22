@@ -227,6 +227,132 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
 }
 
 #[test]
+fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
+    let work = scratch("eu-report-profiles");
+    let ix_home = work.join("ix-home");
+    let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
+    let process_root = work.join("modules/spec-artifacts-process");
+    let security_root = work.join("modules/spec-objects-security");
+    copy_tree(&package(), &module_root);
+    copy_tree(&module_named("spec-artifacts-process"), &process_root);
+    copy_tree(&module_named("spec-objects-security"), &security_root);
+
+    let profiles = [
+        (
+            "eu-mdr-software",
+            "eu-mdr-software",
+            "  mobile_platform: yes\n",
+            "risk-management",
+            "software-environment-prerequisites",
+        ),
+        (
+            "eu-ai-act-annex-iv",
+            "eu-ai-act-annex-iv",
+            "  ai_high_risk: yes\n  ai_role: provider\n  ai_annex_iv_8_applicable: yes\n  ai_annex_iv_9_applicable: yes\n",
+            "conformity-declaration",
+            "eu-conformity-declaration",
+        ),
+        (
+            "eu-gdpr-records-and-dpia",
+            "eu-gdpr-records-and-dpia",
+            "  gdpr_role: controller\n  high_risk_processing: yes\n  article_30_records_applicability: applies\n",
+            "impact-assessment",
+            "necessity-and-proportionality-assessment",
+        ),
+    ];
+
+    for (source_profile, submission, context, section_id, expected_gap) in profiles {
+        let scope = work.join(format!("consumer-{source_profile}"));
+        fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
+        fs::write(
+            scope.join(".ix/source-profile.yaml"),
+            format!("profile: {source_profile}\ncontext:\n{context}"),
+        )
+        .expect("source-profile selection");
+
+        let bindings = work.join(format!("bindings-{source_profile}"));
+        let evaluated = run(Command::new(quoin())
+            .args(["profile", "evaluate", "--out-dir"])
+            .arg(&bindings)
+            .current_dir(&scope)
+            .env("IX_HOME", &ix_home));
+        assert!(
+            evaluated.success,
+            "profile evaluate for {source_profile}:\n{}",
+            evaluated.text
+        );
+        let applicability = work.join(format!("applicability-{source_profile}.json"));
+        fs::write(&applicability, evaluated.stdout).expect("source-profile evaluation");
+        let clause_bindings: Vec<_> = files(&bindings)
+            .into_iter()
+            .filter(|path| {
+                path.extension()
+                    .is_some_and(|extension| extension == "json")
+            })
+            .map(|path| bindings.join(path))
+            .collect();
+        assert!(
+            !clause_bindings.is_empty(),
+            "no clause bindings for {source_profile}"
+        );
+
+        let output = work.join(format!("dossier-{source_profile}"));
+        let mut command = Command::new(quoin());
+        command
+            .args(["dossier", "generate", "--scope"])
+            .arg(&scope)
+            .args(["--module"])
+            .arg(&module_root)
+            .args(["--module"])
+            .arg(&process_root)
+            .args(["--module"])
+            .arg(&security_root)
+            .args([
+                "--submission",
+                submission,
+                "--version",
+                "1.0",
+                "--as-of",
+                "2026-12-21T00:00:00Z",
+                "--applicability",
+            ])
+            .arg(&applicability);
+        for binding in &clause_bindings {
+            command.arg("--clause-binding").arg(binding);
+        }
+        command
+            .arg("--out")
+            .arg(&output)
+            .current_dir(&scope)
+            .env("IX_HOME", &ix_home);
+        let generated = run(&mut command);
+        assert!(
+            generated.text.contains("wrote DOS-PKG "),
+            "Dossier did not produce {submission}:\n{}",
+            generated.text
+        );
+        assert!(
+            !generated.success,
+            "the intentionally incomplete {submission} example should report evidence gaps"
+        );
+        let package_doc = fs::read_to_string(output.join("DOS-PKG.md"))
+            .unwrap_or_else(|error| panic!("{}: {error}", output.join("DOS-PKG.md").display()));
+        assert!(
+            package_doc.contains(section_id),
+            "missing section {section_id}:\n{package_doc}"
+        );
+        assert!(
+            package_doc.contains("client_item_unconfirmed") && package_doc.contains(expected_gap),
+            "missing expected client evidence gap {expected_gap}:\n{package_doc}"
+        );
+        assert!(
+            package_doc.contains("applies") || package_doc.contains("unresolved"),
+            "package does not report clause applicability:\n{package_doc}"
+        );
+    }
+}
+
+#[test]
 fn electricity_source_profile_selects_its_clause_set() {
     let profile = fs::read_to_string(package().join("profiles/eu-electricity-cybersecurity.yaml"))
         .expect("electricity source profile");

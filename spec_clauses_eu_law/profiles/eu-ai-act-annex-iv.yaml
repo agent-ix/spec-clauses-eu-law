@@ -1,0 +1,8 @@
+schemaVersion: source-profile-v1
+name: eu-ai-act-annex-iv
+title: EU AI Act Annex IV technical documentation
+description: Selects the AI Act Annex IV clause set for a high-risk AI system.
+clauseSets:
+  - authority: eu
+    id: ai-act-2024-1689-annex-iv
+    version: "2026-07-27"

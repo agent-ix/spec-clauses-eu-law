@@ -1,0 +1,11 @@
+schemaVersion: source-profile-v1
+name: eu-mdr-software
+title: EU MDR software technical documentation
+description: Selects the MDR and MDCG 2019-16 clause sets for software-device technical documentation.
+clauseSets:
+  - authority: eu
+    id: mdr-2017-745
+    version: "2026-07-19"
+  - authority: eu-mdcg
+    id: mdcg-2019-16
+    version: "rev1"
