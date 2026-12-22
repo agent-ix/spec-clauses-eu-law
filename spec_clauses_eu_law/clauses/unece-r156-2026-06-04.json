@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "unece",
+  "id": "vehicle-software-updates-r156",
+  "title": "Vehicle software updates and software update management system",
+  "version": "2026-06-04",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "The set contains original summaries of UN Regulation No. 156 and cites official UNECE and United Nations amendment records.",
+    "attribution": "Source: https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf | 01 series effective 4 June 2026, confirmed by https://treaties.un.org/doc/Publication/CN/2026/CN.237.2026-Eng.pdf. This set contains original summaries and changes made."
+  },
+  "source": {
+    "title": "UN Regulation No. 156 — Software update and software update management system",
+    "identifier": "UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
+    "officialUrl": "https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf"
+  },
+  "classificationDimensions": {
+    "r156_vehicle_in_scope": { "values": ["yes", "no"] }
+  },
+  "outputCatalog": {
+    "release-record": {
+      "kind": "record",
+      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+    },
+    "signed-record": {
+      "kind": "record",
+      "description": "Signed commits and tags verified by the `signature-verify` capability."
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": ["run"]
+    }
+  },
+  "clauses": [
+    {
+      "id": "7.1.1.3-7.1.4",
+      "force": "mandatory",
+      "title": "Software update management and type-approval software identification",
+      "text": "The manufacturer maintains software update management processes and assigns the required dedicated identifier to type-approval-relevant software affected by an update. For vehicles already registered and approved to the 01 series, the update process checks that the required identifier has been assigned before execution. The manufacturer supplies the vehicle-level identifier register and update change report; repository release and signature records can support software provenance but do not establish vehicle coverage.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "signed-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.1.2",
+      "force": "mandatory",
+      "title": "RXSWIN requirements and update records",
+      "text": "The software update management system maintains the identifiers and records needed to establish which type-approval-relevant software is installed and changed. The manufacturer's change report identifies the affected software and approvals, the update outcome, and relevant safety or approval impact. Release snapshots, signed releases and verification results provide supporting repository evidence; the manufacturer supplies vehicle-specific records and approves their meaning.",
+      "subjects": ["vehicle-software-update", "update-record", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "signed-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    }
+  ]
+}

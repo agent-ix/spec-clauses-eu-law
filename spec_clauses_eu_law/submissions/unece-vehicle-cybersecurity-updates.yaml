@@ -1,0 +1,37 @@
+schemaVersion: submission-profile-v1
+name: unece-vehicle-cybersecurity-updates
+title: UNECE vehicle cybersecurity and software updates
+bundleId: UNECE-VEHICLE-CYBERSECURITY-UPDATES
+description: Manufacturer evidence package for selected vehicle cybersecurity and software-update requirements under UN Regulations No. 155 and 156. The package exposes declared applicability and gaps without determining approval or conformity.
+sections:
+  - id: cybersecurity-management-system
+    title: Cybersecurity management system and vulnerability monitoring
+    clauses:
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
+        ids: ["7.2.2.2", "7.4.1"]
+    documents: [threat-model, security-controls, vulnerability-management-plan, anomalies, verification-report]
+    clientProvided:
+      - id: unece-csms-governance
+        description: Manufacturer evidence for CSMS governance, lifecycle processes, supplier dependencies, continuous monitoring and reports to the approval authority.
+      - id: vehicle-vulnerability-findings
+        description: Manufacturer's vehicle-specific vulnerability and cyber-attack findings, response status and actions for review by the approval authority.
+  - id: vehicle-type-risk-and-controls
+    title: Vehicle-type threat, risk and mitigation evidence
+    clauses:
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
+        ids: ["7.3.3-7.3.4"]
+    documents: [threat-model, security-controls, anomalies, verification-report]
+    clientProvided:
+      - id: vehicle-risk-assessment-context
+        description: Manufacturer-confirmed vehicle-type critical elements, external-system interactions and residual-risk decisions.
+  - id: software-update-and-rx-swin
+    title: Software update management and type-approval software identification
+    clauses:
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04"}
+        ids: ["7.1.1.3-7.1.4", "7.2.1.2"]
+    documents: [release-record, signed-record, verification-report]
+    clientProvided:
+      - id: vehicle-software-update-change-report
+        description: Manufacturer's vehicle-level update change report naming affected software identifiers and approvals, update result, and safety or type-approval impact.
+      - id: vehicle-software-version-register
+        description: Manufacturer-controlled register linking installed software versions or RXSWINs to affected vehicle type approvals.
