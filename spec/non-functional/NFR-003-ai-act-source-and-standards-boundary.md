@@ -16,8 +16,6 @@ relationships:
     type: "constrains"
   - target: "ix://agent-ix/spec-clauses-eu-law/FR-020"
     type: "constrains"
-  - target: "ix://agent-ix/spec-clauses-eu-law/FR-021"
-    type: "constrains"
   - target: "ix://agent-ix/spec-clauses-eu-law/FR-022"
     type: "constrains"
 ---
@@ -29,7 +27,7 @@ The pack SHALL publish only original AI Act summaries with the exact EUR-Lex sou
 
 ## Scope
 
-Applies to the AI Act set metadata, clause summaries, crosswalks, tests, documentation and published package resources.
+Applies to the AI Act set metadata, clause summaries, tests, documentation and published package resources.
 
 ## Rationale
 
@@ -41,7 +39,7 @@ The AI Act requires technical documentation to record information about standard
 |---|---|---|---|
 | Source and rights metadata | Exact source and attribution in `spec.md` | All declared AI Act fields match | Test |
 | Standard references | No protected standard identifiers or text | Zero findings in the publishable archive | Test and analysis |
-| Original expression | AI Act summaries and crosswalk rationales use original wording | Reviewer finds no copied passage | Analysis |
+| Original expression | AI Act summaries use original wording | Reviewer finds no copied passage | Analysis |
 
 ## Verification
 

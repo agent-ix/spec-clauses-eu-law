@@ -37,5 +37,5 @@ and evidence gaps; it does not determine conformity.
 
 ## Dependencies
 
-- **Upstream**: [FR-003](./FR-003-mdr-software-clause-set.md) and [FR-005](./FR-005-mdcg-companion-and-crosswalks.md) define clause output bindings and selected clause-set contracts; [FR-006](./FR-006-pack-wide-output-catalog.md) defines the shared expected-output catalog.
+- **Upstream**: [FR-003](./FR-003-mdr-software-clause-set.md) and [FR-005](./FR-005-mdcg-companion.md) define clause output bindings and selected clause-set contracts; [FR-006](./FR-006-pack-wide-output-catalog.md) defines the shared expected-output catalog.
 - **Downstream**: Quoin's submission export consumes this profile through the `eu-mdr-annex-ii-iii` name.

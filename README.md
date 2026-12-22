@@ -30,11 +30,7 @@ clause as a pointer to the source, not a replacement for it. See
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
-back it. Some clauses crosswalk to MDR clauses, US 21 CFR Part 11, the HIPAA
-Security Rule and NIST SP 800-53. A crosswalk says how far two clauses
-overlap. It never says one satisfies the other. The pack works without the
-crosswalk target packs; install the US health-law pack if you want those
-crosswalks to resolve (NIST comes with the default modules).
+back it. The pack maps no clause to another law or framework.
 
 ## Verification status
 

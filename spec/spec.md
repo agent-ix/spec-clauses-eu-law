@@ -24,11 +24,11 @@ This specification defines a clause-only regulatory module with sets for EU law 
 
 - Repository `agent-ix/spec-clauses-eu-law`, npm package `@agent-ix/spec-clauses-eu-law` (module directory `spec_clauses_eu_law`), module `clause_sets`.
 - MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, and AI Act sets `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`.
-- Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, Part 11 crosswalks to `us-fda/21-cfr-11@2026-11-12`, and output bindings stating which tool command produces each expected output or that the customer supplies it.
+- Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, and output bindings stating which tool command produces each expected output or that the customer supplies it.
 - UNECE sets `unece/vehicle-cybersecurity-r155@2025-01-10` and `unece/vehicle-software-updates-r156@2026-06-04` for selected vehicle cybersecurity and software-update provisions.
-- Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, MDCG-to-MDR and GDPR-to-NIST/HIPAA crosswalks, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
+- Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
 - GDPR Articles 25, 30, 32 and 35; the person-supplied controller/processor, high-risk-processing, and Article 30(5) applicability values; human approval for DPIA residual-risk acceptance; and the security-analysis skill's coverage boundary for GDPR material.
-- AI Act high-risk provider obligations in Articles 9–20, 43, 47, 72 and 73; deployer obligations in Article 26; Annex IV technical-documentation elements; person-supplied high-risk, operator-role and per-point applicability values; and crosswalks to MDR Annex II.
+- AI Act high-risk provider obligations in Articles 9–20, 43, 47, 72 and 73; deployer obligations in Article 26; Annex IV technical-documentation elements; and person-supplied high-risk, operator-role and per-point applicability values.
 
 ### Out of Scope
 
@@ -39,9 +39,9 @@ This specification defines a clause-only regulatory module with sets for EU law 
 
 ## System Overview
 
-The module manifest lists each set with module-relative paths, declares no object types, archetypes or edges, and installs as a clause-only module. The Quire engine owns generic clause-set schema validation, applicability evaluation, publication checks, and the generic crosswalk contract. Quoin owns disposition evaluation and RMM rendering. This pack owns the EU clause identifiers and original summaries, source-specific rights metadata, the EU output catalog, expected results for applicability and crosswalk tests, and the test-only comparison with the PLAT-1422 canonical output catalog.
+The module manifest lists each set with module-relative paths, declares no object types, archetypes or edges, and installs as a clause-only module. The Quire engine owns generic clause-set schema validation, applicability evaluation, publication checks, and the generic crosswalk contract. This pack ships no crosswalks. Quoin owns disposition evaluation and RMM rendering. This pack owns the EU clause identifiers and original summaries, source-specific rights metadata, the EU output catalog, expected results for applicability tests, and the test-only comparison with the PLAT-1422 canonical output catalog.
 
-Verification requires `quire validate` with clause-set and crosswalk support, `quire clauses evaluate`, `quire publish-check`, and `quoin evidence record-discharge` plus `quoin discharge --rmm`. Test preflight checks the executable and required subcommand/capability before running the relevant checks. A missing executable or capability is a failing verification result naming the unavailable tool or capability; it is never a skipped or passing check.
+Verification requires `quire validate` with clause-set support, `quire clauses evaluate`, `quire publish-check`, and `quoin evidence record-discharge` plus `quoin discharge --rmm`. Test preflight checks the executable and required subcommand/capability before running the relevant checks. A missing executable or capability is a failing verification result naming the unavailable tool or capability; it is never a skipped or passing check.
 
 ## Set Design
 
@@ -157,35 +157,35 @@ With `ai_high_risk=no`, every listed clause is `not_binding`; with `yes` and pro
 
 ## AI Act Annex IV Table
 
-This table is normative for every Annex IV point included. Each point has mandatory force when the person records it as applicable. Its applicability expression requires both provider/high-risk context and its own person-supplied point-applicability value. The Annex IV introduction limits the information to what applies to the relevant system; the condition column preserves that rule and each point's specific `where applicable` or `where relevant` qualifier. Each point declares at least one output from the catalog. A point's crosswalk target is an MDR Annex II clause; `none` records that no direct Annex II counterpart is asserted. Crosswalk rationales are original statements of scope, and relations are `partial` or `informative`, never `equivalent`.
+This table is normative for every Annex IV point included. Each point has mandatory force when the person records it as applicable. Its applicability expression requires both provider/high-risk context and its own person-supplied point-applicability value. The Annex IV introduction limits the information to what applies to the relevant system; the condition column preserves that rule and each point's specific `where applicable` or `where relevant` qualifier. Each point declares at least one output from the catalog.
 
-| Clause ID | Documentation element | Applicability condition | Applicability expression | Expected outputs | MDR Annex II target | Relation | Rationale |
-|---|---|---|---|---|---|---|---|
-| `IV-1(a)` | Intended purpose, provider identity and version lineage | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_a_applicable yes]` | `model-description` | `II-1.1` | partial | MDR device description includes intended purpose and identity, but not the complete AI system/version lineage. |
-| `IV-1(b)` | Interactions with hardware, software and other systems | Where such interactions are applicable; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_b_applicable yes]` | `software-architecture` | `II-1.1` | partial | MDR device description can identify the device context and related components, while this point documents AI-system interactions. |
-| `IV-1(c)` | Relevant software or firmware versions and update requirements | Relevant versions and update requirements for the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_c_applicable yes]` | `model-description` | `II-1.1` | partial | MDR device description covers device/software identification but not all AI software version-update information. |
-| `IV-1(d)` | Forms in which the system is placed on the market or put into service | Forms used for the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_d_applicable yes]` | `model-description` | `none` | `none` | The selected MDR software clauses contain no direct counterpart for all AI distribution forms. |
-| `IV-1(e)` | Hardware on which the system is intended to run | Hardware relevant to the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_e_applicable yes]` | `software-architecture` | `II-1.1` | partial | The MDR device description can capture hardware context but does not enumerate all AI deployment hardware. |
-| `IV-1(f)` | Product component illustrations, external features, markings and layout | Only where the AI system is a component of a product | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_f_applicable yes]` | `software-architecture` | `II-1.1` | partial | MDR device description identifies the device and its software components, while this point covers the AI component's visible placement in a product. |
-| `IV-1(g)` | Basic description of the deployer-facing interface | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_g_applicable yes]` | `model-description` | `none` | `none` | The selected MDR software clauses do not directly cover the AI deployer interface description. |
-| `IV-1(h)` | Instructions for use and applicable interface description | Interface description where applicable; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_h_applicable yes]` | `model-description`, `written-procedure` | `none` | `none` | The selected MDR software clauses do not directly cover these AI-specific deployer instructions. |
-| `IV-2(a)` | Development methods and steps | Third-party or pre-trained tools where relevant; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_a_applicable yes]` | `software-architecture`, `verification-records` | `none` | `none` | The selected MDR software clauses do not directly cover the AI development-process record. |
-| `IV-2(b)` | Design specifications, logic, assumptions and classification choices | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_b_applicable yes]` | `model-description`, `software-architecture` | `II-1.1` | informative | MDR device description provides context for the AI design record without covering its internal logic or classification choices. |
-| `IV-2(c)` | Architecture, component integration and computational resources | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_c_applicable yes]` | `software-architecture` | `II-1.1` | partial | The MDR device description informs system architecture while the AI point adds model and computational-resource detail. |
-| `IV-2(d)` | Data requirements, provenance, selection and preparation | Only where relevant to the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_d_applicable yes]` | `data-lineage` | `none` | `none` | No selected MDR Annex II software clause directly specifies AI training-data governance documentation. |
-| `IV-2(e)` | Human-oversight assessment and output-interpretation measures | Measures needed for the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_e_applicable yes]` | `human-oversight-design` | `none` | `none` | The selected MDR software clauses do not directly impose the AI Act human-oversight documentation element. |
-| `IV-2(f)` | Predetermined system changes and continuous-conformity measures | Only where predetermined changes apply | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_f_applicable yes]` | `release-record`, `verification-records` | `none` | `none` | The selected MDR software clauses do not directly cover this AI-specific change-control description. |
-| `IV-2(g)` | Validation and test procedures, data, metrics, logs and reports | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_g_applicable yes]` | `verification-records` | `II-6.1(b)` | partial | MDR software validation evidence overlaps, but does not cover the full AI validation and reporting detail. |
-| `IV-2(h)` | Cybersecurity measures | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_h_applicable yes]` | `security-risk-records`, `verification-records` | `II-4` | partial | The MDR requirements-compliance record shows how the applicable security-related requirements are addressed, while this point describes the AI system's own cybersecurity measures. |
-| `IV-3` | Capabilities, limitations, risks, oversight and input specifications | Specifications and measures applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_3_applicable yes]` | `model-description`, `human-oversight-design`, `security-risk-records` | `II-1.1` | partial | Device description provides context, but does not cover all AI performance, oversight and input details. |
-| `IV-4` | Suitability of performance metrics for the system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_4_applicable yes]` | `verification-records` | `II-6.1(b)` | partial | MDR software validation metrics overlap, but the AI point adds metric suitability for the AI system. |
-| `IV-5` | Risk-management system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_5_applicable yes]` | `risk-management-records` | `II-5` | partial | MDR benefit-risk and risk-management evidence overlaps with the AI risk system without establishing equivalence. |
-| `IV-6` | Relevant lifecycle changes | Changes made by the provider through the system lifecycle | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_6_applicable yes]` | `release-record` | `none` | `none` | The selected MDR software clauses do not directly cover the complete AI lifecycle-change description. |
-| `IV-7` | Applied standards or other solutions used to meet requirements | Applicable solutions; no particular standard is identified by this set | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_7_applicable yes]` | `model-description`, `verification-records` | `II-4` | informative | The MDR requirements-compliance record may contextualize solutions, but no particular standards are named or treated as equivalent. |
-| `IV-8` | EU declaration of conformity | Where the relevant declaration exists | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_8_applicable yes]` | `conformity-declaration` | `none` | `none` | The declaration is a separate AI Act deliverable and has no direct selected MDR Annex II clause. |
-| `IV-9` | Post-market performance evaluation system and monitoring plan | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_9_applicable yes]` | `post-market-monitoring-plan` | `none` | `none` | The selected MDR software clauses contain no post-market monitoring counterpart in Annex II. |
+| Clause ID | Documentation element | Applicability condition | Applicability expression | Expected outputs |
+|---|---|---|---|---|
+| `IV-1(a)` | Intended purpose, provider identity and version lineage | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_a_applicable yes]` | `model-description` |
+| `IV-1(b)` | Interactions with hardware, software and other systems | Where such interactions are applicable; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_b_applicable yes]` | `software-architecture` |
+| `IV-1(c)` | Relevant software or firmware versions and update requirements | Relevant versions and update requirements for the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_c_applicable yes]` | `model-description` |
+| `IV-1(d)` | Forms in which the system is placed on the market or put into service | Forms used for the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_d_applicable yes]` | `model-description` |
+| `IV-1(e)` | Hardware on which the system is intended to run | Hardware relevant to the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_e_applicable yes]` | `software-architecture` |
+| `IV-1(f)` | Product component illustrations, external features, markings and layout | Only where the AI system is a component of a product | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_f_applicable yes]` | `software-architecture` |
+| `IV-1(g)` | Basic description of the deployer-facing interface | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_g_applicable yes]` | `model-description` |
+| `IV-1(h)` | Instructions for use and applicable interface description | Interface description where applicable; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_1_h_applicable yes]` | `model-description`, `written-procedure` |
+| `IV-2(a)` | Development methods and steps | Third-party or pre-trained tools where relevant; as applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_a_applicable yes]` | `software-architecture`, `verification-records` |
+| `IV-2(b)` | Design specifications, logic, assumptions and classification choices | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_b_applicable yes]` | `model-description`, `software-architecture` |
+| `IV-2(c)` | Architecture, component integration and computational resources | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_c_applicable yes]` | `software-architecture` |
+| `IV-2(d)` | Data requirements, provenance, selection and preparation | Only where relevant to the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_d_applicable yes]` | `data-lineage` |
+| `IV-2(e)` | Human-oversight assessment and output-interpretation measures | Measures needed for the system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_e_applicable yes]` | `human-oversight-design` |
+| `IV-2(f)` | Predetermined system changes and continuous-conformity measures | Only where predetermined changes apply | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_f_applicable yes]` | `release-record`, `verification-records` |
+| `IV-2(g)` | Validation and test procedures, data, metrics, logs and reports | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_g_applicable yes]` | `verification-records` |
+| `IV-2(h)` | Cybersecurity measures | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_2_h_applicable yes]` | `security-risk-records`, `verification-records` |
+| `IV-3` | Capabilities, limitations, risks, oversight and input specifications | Specifications and measures applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_3_applicable yes]` | `model-description`, `human-oversight-design`, `security-risk-records` |
+| `IV-4` | Suitability of performance metrics for the system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_4_applicable yes]` | `verification-records` |
+| `IV-5` | Risk-management system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_5_applicable yes]` | `risk-management-records` |
+| `IV-6` | Relevant lifecycle changes | Changes made by the provider through the system lifecycle | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_6_applicable yes]` | `release-record` |
+| `IV-7` | Applied standards or other solutions used to meet requirements | Applicable solutions; no particular standard is identified by this set | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_7_applicable yes]` | `model-description`, `verification-records` |
+| `IV-8` | EU declaration of conformity | Where the relevant declaration exists | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_8_applicable yes]` | `conformity-declaration` |
+| `IV-9` | Post-market performance evaluation system and monitoring plan | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_9_applicable yes]` | `post-market-monitoring-plan` |
 
-The `ai_annex_iv_<point>_applicable` dimensions are person-supplied yes/no values. Each point can therefore resolve independently to binding, not_binding, or unresolved without inferring system features. For `IV-7`, the set records the documentation category without naming, numbering, quoting, or paraphrasing any harmonised standard, standardisation-request deliverable, or other paywalled standard. `IV-8` has no direct Annex II counterpart because the MDR declaration is defined separately from its Annex II technical-documentation contents.
+The `ai_annex_iv_<point>_applicable` dimensions are person-supplied yes/no values. Each point can therefore resolve independently to binding, not_binding, or unresolved without inferring system features. For `IV-7`, the set records the documentation category without naming, numbering, quoting, or paraphrasing any harmonised standard, standardisation-request deliverable, or other paywalled standard.
 
 ## Annex 11 Set Design
 
@@ -335,90 +335,35 @@ Descriptions of names shared with the US Health-Law Output Catalog are canonical
 | `access-control` | Tool limit: no command reads repository permissions; the customer supplies them. |
 | `written-procedure`, `training-record` | Tool limit: the customer owns and supplies this record. |
 
-## Annex 11 Part 11 Crosswalk Policy
-
-Selected Annex 11 clauses crosswalk to `us-fda/21-cfr-11@2026-11-12` in `spec-clauses-us-health`. The target module is a test-time dependency and is never copied into this module. Relations are `partial` or `informative`; they never assert equivalence and never discharge the source clause. Every target resolves in the installed target module. Rationales use original wording that states the limited overlap.
-
-| Source clause | Part 11 targets | Relation |
-|---|---|---|
-| `2` | `11.10(i)` | `partial` |
-| `4.1` | `11.10(a)` | `partial` |
-| `4.7` | `11.10(a)` | `partial` |
-| `5` | `11.10(h)` | `informative` |
-| `7.1` | `11.10(c)` | `partial` |
-| `8.1` | `11.10(b)` | `partial` |
-| `8.2` | `11.10(b)` | `informative` |
-| `9` | `11.10(e)` | `partial` |
-| `10` | `11.10(k)` | `partial` |
-| `12.1` | `11.10(d)` | `partial` |
-| `12.1` | `11.10(g)` | `partial` |
-| `12.3` | `11.10(d)` | `informative` |
-| `12.4` | `11.10(e)` | `partial` |
-| `14(a)` | `11.10(j)` | `partial` |
-| `14(a)` | `11.100(c)` | `informative` |
-| `14(b)` | `11.70` | `partial` |
-| `14(c)` | `11.50(a)` | `partial` |
-| `17` | `11.10(c)` | `informative` |
-
 ## Security-Analysis Skill Disposition
 
 For PLAT-1628, retain `skills/spec-security-analysis/references/gdpr/ChII-Principles.md`, `ChIII-DataSubjectRights.md`, and `ChV-DataTransfers.md` as clearly labeled untyped context until future clause sets cover those chapters. Do not delete their summaries or treat them as evaluated clauses. Modify `skills/spec-security-analysis/references/gdpr/ChIV-ControllerProcessor.md` to replace the covered Article 25, 30, 32, and 35 summaries with links to `eu/gdpr-2016-679@2016-05-04`. Modify `skills/spec-security-analysis/references/gdpr/index.md`, `skills/spec-security-analysis/SKILL.md`, and `skills/spec-security-analysis/references/standards-index.md` to link the set and state the uncovered-topic boundary. These are the complete affected Quoin files; no other GDPR reference files are to be deleted or modified for this set.
 
-## Article 32 Crosswalk Policy
-
-Crosswalks cover every Article 32 clause present in the GDPR Clause Table: `art-32(1)(a)`, `art-32(1)(b)`, `art-32(1)(c)`, `art-32(1)(d)`, `art-32(2)`, and `art-32(4)`. `art-32(3)` is not a clause in this set and has no crosswalk. Each listed source clause has at least one target in both `nist/sp800-53@5.2.0` in `spec-objects-security` and `us-hhs/45-cfr-164-subpart-c@2026-11-12` in `spec-clauses-us-health`. These target modules are test-time dependencies and are never copied into this module. Relations are `partial` or `informative`; they never assert equivalence or automatically discharge the source obligation. Every target set and clause identifier must resolve in the installed target module. Rationales use original wording to explain the limited scope of each mapping, not restate target text.
-
-For `art-32(4)`, the planned mappings are:
-
-| Source clause | Target set | Target clause | Relation | Original rationale |
-|---|---|---|---|---|
-| `art-32(4)` | `nist/sp800-53@5.2.0` | `AC-6` | `partial` | Least-privilege access restrictions can limit a person's or process's access, but they do not establish that processing follows the controller's or processor's instructions. |
-| `art-32(4)` | `us-hhs/45-cfr-164-subpart-c@2026-11-12` | `164.308(a)(4)(i)` | `partial` | Access-authorization policies address the authorization boundary for access, but they do not establish instruction-bound processing or cover personal data beyond the HIPAA scope. |
-
-The mappings are informative evidence of related control scope only. Neither target establishes the full Article 32(4) obligation, and neither mapping discharges it automatically.
-
 ## MDCG Companion Table
 
-The pack includes only the substantive software and cybersecurity sections 2.1–2.6, 3.1–3.8, 4.1–4.3, and 5.1–5.2 from the official table of contents. Section 1 (introduction and abbreviations), section 6 (other Union legislation and guidance), and Annexes I–IV are outside this set; the annex material that identifies standards is excluded. Subsections 2.6.1–2.6.3 are included within section 2.6, not separate clause IDs. Every included section is recommended, not mandatory. The source table of contents contains no section 5.3. Crosswalk relations use `partial` when the MDCG section gives cybersecurity/software detail that addresses only part of the cited MDR clause, and `informative` when it supplies context without asserting equivalent coverage. Targets resolve against the loaded MDR set. The rationale is an original statement of mapping scope and does not restate guidance text.
+The pack includes only the substantive software and cybersecurity sections 2.1–2.6, 3.1–3.8, 4.1–4.3, and 5.1–5.2 from the official table of contents. Section 1 (introduction and abbreviations), section 6 (other Union legislation and guidance), and Annexes I–IV are outside this set; the annex material that identifies standards is excluded. Subsections 2.6.1–2.6.3 are included within section 2.6, not separate clause IDs. Every included section is recommended, not mandatory. The source table of contents contains no section 5.3.
 
-| MDCG ID | MDR target | Relation | Rationale | Expected outputs |
-|---|---|---|---|---|
-| 2.1 | I-1 | informative | The security goals set the context in which device risks are considered; they do not replace the MDR risk-management requirement. | security-risk-records |
-| 2.1 | I-3 | partial | Connects cybersecurity risk consideration to the broader risk process while covering only the cybersecurity aspect. | risk-management-records, security-risk-records |
-| 2.2 | I-17.2 | partial | Describes cybersecurity as part of software risk management, covering only that aspect of the MDR software lifecycle clause. | security-risk-records |
-| 2.3 | I-17.2 | partial | Frames cybersecurity risk management across the software lifecycle, a subset of the clause's lifecycle activities. | security-risk-records |
-| 2.3 | I-17.4 | partial | The described use and operating environment informs the operating prerequisites the manufacturer states, without fixing the hardware and network values. | it-requirements-statement, security-risk-records |
-| 2.4 | I-17.2 | partial | Describes a risk-management approach for cybersecurity threats, not the entire software lifecycle process. | security-risk-records |
-| 2.5 | I-17.2 | partial | Connects threat identification and risk analysis to software lifecycle risk records. | security-risk-records |
-| 2.5 | I-14.2(d) | informative | Network and IT-security considerations can inform the device's stated environmental and infrastructure requirements. | it-requirements-statement |
-| 2.6 | I-17.2 | partial | The section's security risk-control discussion covers a subset of software lifecycle risk management. | security-risk-records |
-| 2.6 | I-17.4 | partial | Stakeholder security responsibilities inform which security measures the manufacturer states as operating prerequisites, not the hardware and network prerequisites. | it-requirements-statement, security-risk-records |
-| 3.1 | I-17.2 | partial | Security-by-design guidance concerns software lifecycle activities, limited to the cybersecurity dimension. | security-risk-records |
-| 3.1 | I-18.8 | partial | Security-by-design informs protection against access that could stop the device operating as intended, one aspect of the lifecycle guidance. | security-risk-records |
-| 3.2 | I-17.2 | partial | Secure design guidance concerns software lifecycle activity only for cybersecurity risks. | security-risk-records |
-| 3.2 | I-18.8 | partial | Design recommendations inform protection against unauthorised access, without establishing that the protection works. | security-risk-records |
-| 3.3 | I-17.1 | partial | Architecture guidance concerns software architecture within the broader software lifecycle. | software-architecture |
-| 3.3 | I-17.2 | partial | Architecture guidance addresses cybersecurity-related software lifecycle risks. | security-risk-records |
-| 3.3 | I-18.8 | partial | Security capabilities in the architecture are how the design provides protection against unauthorised access. | software-architecture, security-risk-records |
-| 3.4 | I-17.1 | partial | Software requirements guidance addresses only the requirements portion of lifecycle processes. | software-requirements |
-| 3.4 | I-17.2 | partial | Security requirements contribute to, but do not exhaust, software risk management. | security-risk-records |
-| 3.5 | I-17.2 | partial | Implementation guidance addresses cybersecurity risk controls within lifecycle risk management. | security-risk-records |
-| 3.5 | I-17.3 | partial | The guidance can inform mobile-platform verification when applicable, without making that MDR clause universally applicable. | verification-records |
-| 3.6 | I-14.2(d) | partial | Minimum IT requirements inform only the device's infrastructure requirement. | it-requirements-statement |
-| 3.6 | I-17.4 | partial | Minimum operating-environment requirements are the content of the operating prerequisites the manufacturer specifies. | it-requirements-statement |
-| 3.6 | I-23.4(ab) | informative | Environment and security information may inform instructions but does not cover the whole instructions requirement. | it-requirements-statement |
-| 3.7 | I-17.2 | partial | Verification and validation guidance addresses the verification part of the software lifecycle clause for cybersecurity. | verification-records |
-| 3.7 | I-18.8 | partial | Security test evidence shows whether protection against unauthorised access behaves as designed, without covering the design of that protection. | verification-records |
-| 3.8 | I-17.2 | partial | Maintenance guidance covers the post-release part of the software lifecycle, including updates and component advisories. | release-record, soup-list |
-| 3.8 | I-18.8 | partial | Fixing vulnerabilities restores protection against unauthorised access, without covering the design of that protection. | security-risk-records, anomaly-list |
-| 4.1 | I-14.2(d) | partial | Security requirements for the operating environment inform only the IT-infrastructure portion of this requirement. | it-requirements-statement |
-| 4.1 | I-23.4(ab) | informative | User information can inform the security-related content considered for instructions, without asserting full equivalence. | it-requirements-statement |
-| 4.2 | I-23.4(ab) | partial | Security information for users contributes to, but does not exhaust, the information required by this clause. | it-requirements-statement |
-| 4.3 | I-17.4 | partial | Information for healthcare providers informs the operating prerequisites the manufacturer states, not the hardware and network values. | it-requirements-statement |
-| 4.3 | I-23.4(ab) | informative | User-facing security considerations may inform instructions but do not establish clause equivalence. | it-requirements-statement |
-| 5.1 | I-3 | partial | Cybersecurity surveillance supplies part of the post-market information that updates the risk process; the manufacturer's own surveillance procedure is customer-supplied. | security-risk-records, written-procedure |
-| 5.1 | I-17.2 | partial | Advisories reported against third-party components inform lifecycle maintenance of the software, covering only that input. | soup-list |
-| 5.2 | I-3 | partial | Incident and vulnerability handling feeds the risk process; investigating and reporting incidents is the manufacturer's own procedure, which is customer-supplied. | written-procedure |
+| MDCG ID | Expected outputs |
+|---|---|
+| 2.1 | risk-management-records, security-risk-records |
+| 2.2 | security-risk-records |
+| 2.3 | it-requirements-statement, security-risk-records |
+| 2.4 | security-risk-records |
+| 2.5 | it-requirements-statement, security-risk-records |
+| 2.6 | it-requirements-statement, security-risk-records |
+| 3.1 | security-risk-records |
+| 3.2 | security-risk-records |
+| 3.3 | security-risk-records, software-architecture |
+| 3.4 | security-risk-records, software-requirements |
+| 3.5 | security-risk-records, verification-records |
+| 3.6 | it-requirements-statement |
+| 3.7 | verification-records |
+| 3.8 | anomaly-list, release-record, security-risk-records, soup-list |
+| 4.1 | it-requirements-statement |
+| 4.2 | it-requirements-statement |
+| 4.3 | it-requirements-statement |
+| 5.1 | security-risk-records, soup-list, written-procedure |
+| 5.2 | written-procedure |
 
 ## EU Pack Output Catalog
 
@@ -504,9 +449,9 @@ A clause whose expected outputs are all procedures is customer-owned and require
 
 ## Requirements Architecture
 
-FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, crosswalks, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence, MDR crosswalks and application date. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, Part 11 crosswalks, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
+FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application date. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
 
-Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-014 → FR-010; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-021 → FR-018, FR-003; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-026 → FR-024; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006. NFR-004 constrains FR-023 through FR-028.
+Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006. NFR-004 constrains FR-023 through FR-028.
 
 ## Upstream Contracts
 
@@ -528,7 +473,7 @@ through the Quire CLI pinned in `tools/package.json`:
   `tests/fixtures/invalid/<case>/` overlays a changed clause-set file on the
   module and must fail `quire clauses evaluate` or `quire publish-check` with
   the named diagnostic: an undeclared output (FR-003-AC-3), a crosswalk with an
-  unknown source clause or no relation (part of FR-021-AC-3), and restricted
+  unknown source clause or no relation (Quire FR-073), and restricted
   (`licensed`) text (FR-002-AC-2).
 - `publish`: `quire publish-check` accepts the module (FR-002-AC-2,
   FR-016-AC-4, FR-023-AC-2).
@@ -537,8 +482,8 @@ through the Quire CLI pinned in `tools/package.json`:
   (FR-031-AC-1, FR-031-AC-3). The Quoin consumer test in the Dossier repository
   checks each clause's expected outputs against the generated section index
   and exports the example package (FR-031-AC-2, FR-031-AC-4).
-- `spec`: `quire validate` accepts `spec/**/*.md` (FR-001-AC-1,
-  FR-014-AC-4), the Markdown of `tests/corpus/` (FR-008-AC-1) and the
+- `spec`: `quire validate` accepts `spec/**/*.md` (FR-001-AC-1),
+  the Markdown of `tests/corpus/` (FR-008-AC-1) and the
   records-of-processing fixture.
 
 The release workflow keeps the publication gate (`CONTENT_RIGHTS.md`,
@@ -563,13 +508,6 @@ or by running the named tool by hand:
   FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
   (FR-007-AC-1). The evaluation cases pin clause ids, force and outputs as
   the engine reads them.
-- Crosswalks: Quire loads crosswalk rows but does not resolve their targets,
-  so target resolution against MDR, NIST SP 800-53 and the US Part 11 and
-  HIPAA sets, the crosswalk tables, relation values and rationales
-  (FR-005-AC-1, FR-005-AC-2, FR-014-AC-1 to AC-3, FR-021-AC-1, FR-021-AC-2,
-  the target, relation-value and rationale cases of FR-021-AC-3, FR-021-AC-4,
-  FR-021-AC-5, FR-026-AC-1 to AC-3) are not checked. The US health pack is not
-  published on npm, so its sets cannot be loaded as an upstream module.
 - Quoin and engineering-assurance runs over the pack: `quoin module install`
   (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
   (FR-008-AC-2, FR-008-AC-3, FR-012-AC-1, FR-013-AC-2, FR-020-AC-1, FR-027,
