@@ -65,7 +65,6 @@ The status date is 2026-12-22.
 | `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-mdr-annex-ii-iii` | MDR Regulation (EU) 2017/745, Annexes II and III; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
@@ -77,6 +76,7 @@ The status date is 2026-12-22.
 | `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdr-annex-ii-iii` | MDR Regulation (EU) 2017/745, Annexes II and III; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
