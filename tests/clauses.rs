@@ -118,6 +118,24 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     let process_root = work.join("modules/spec-artifacts-process");
     copy_tree(&package(), &module_root);
     copy_tree(&module_named("spec-artifacts-process"), &process_root);
+    copy_tree(
+        &module_named("spec-artifacts-process"),
+        &ix_home.join("filament/modules/spec_artifacts_process"),
+    );
+    for name in [
+        "spec-artifacts-iso",
+        "spec-objects-architecture",
+        "spec-objects-business",
+        "spec-objects-safety",
+        "spec-objects-security",
+    ] {
+        copy_tree(
+            &module_named(name),
+            &ix_home
+                .join("filament/modules")
+                .join(name.replace('-', "_")),
+        );
+    }
 
     let scope = work.join("consumer");
     fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
@@ -224,22 +242,28 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "empty scope should report the missing DOS-SEC control and audit inputs\n{security}"
     );
 
-    let committed = run(Command::new("git").arg("init").current_dir(&scope));
-    assert!(committed.success, "git init failed:\n{}", committed.text);
-    let staged = run(Command::new("git")
-        .args(["add", "dossier", ".ix/source-profile.yaml"])
-        .current_dir(&scope));
-    assert!(staged.success, "git add failed:\n{}", staged.text);
-    let committed = run(Command::new("git")
-        .args(["commit", "-m", "Add generated electricity dossier"])
-        .current_dir(&scope));
-    assert!(committed.success, "git commit failed:\n{}", committed.text);
+    let fixture_scope = root().join("tests/fixtures/electricity-export");
+    let fixture_dossier = fixture_scope.join("dossier");
+    for relative in files(&fixture_dossier) {
+        let expected = fs::read_to_string(fixture_dossier.join(&relative))
+            .unwrap_or_else(|error| panic!("{}: {error}", relative.display()));
+        let actual = fs::read_to_string(dossier_dir.join(&relative))
+            .unwrap_or_else(|error| panic!("{}: {error}", relative.display()));
+        assert_eq!(
+            actual,
+            expected,
+            "stale generated export fixture {}",
+            relative.display()
+        );
+    }
 
     let docx = work.join("electricity-dossier.docx");
     let mut export = Command::new(quoin());
     export
         .args(["dossier", "export", "--scope"])
-        .arg(&scope)
+        .arg(&fixture_scope)
+        .arg("--out")
+        .arg(&fixture_dossier)
         .args(["--module"])
         .arg(&module_root)
         .args(["--module"])
@@ -253,9 +277,9 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
             "2026-12-21T00:00:00Z",
             "--applicability",
         ])
-        .arg(&applicability)
+        .arg(fixture_scope.join("applicability.json"))
         .arg("--clause-binding")
-        .arg(&binding)
+        .arg(fixture_scope.join("bindings/01-electricity-cybersecurity-2024-1366.json"))
         .args(["--to", "docx", "--output"])
         .arg(&docx)
         .arg("--quire")
@@ -271,16 +295,21 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     ] {
         export.arg("--module").arg(module_named(name));
     }
-    let exported = run(&mut export);
+    let exported = export
+        .output()
+        .unwrap_or_else(|error| panic!("{}: {error}", quoin().display()));
+    let exported_text = format!(
+        "{}\n{}",
+        String::from_utf8_lossy(&exported.stdout),
+        String::from_utf8_lossy(&exported.stderr)
+    );
     assert!(
-        !exported.success,
-        "an incomplete package should preserve the gap exit status\n{}",
-        exported.text
+        exported.status.code() == Some(1),
+        "an incomplete package should exit 1\n{exported_text}"
     );
     assert!(
         docx.is_file(),
-        "Quire did not write the DOCX:\n{}",
-        exported.text
+        "Quire did not write the DOCX:\n{exported_text}"
     );
     let document = run(Command::new("unzip")
         .args(["-p"])
@@ -291,15 +320,35 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "could not read DOCX document.xml:\n{}",
         document.text
     );
+    let article_35_row = document
+        .stdout
+        .split("<w:tr")
+        .find(|row| row.contains("supplier-assessment-recommendations"))
+        .expect("Article 35 recommendation row in DOCX");
     assert!(
-        document
-            .stdout
-            .contains("supplier-assessment-recommendations")
-            && document.stdout.contains("no_security_control")
-            && document.stdout.contains("no_audit_event"),
-        "DOCX omitted applicability or DOS-SEC gap content:\n{}",
-        document.stdout
+        article_35_row.contains("does not apply"),
+        "DOCX omitted Article 35 non-applicability:\n{article_35_row}"
     );
+    let client_gap = document
+        .stdout
+        .split("<w:p")
+        .find(|paragraph| paragraph.contains("client_item_unconfirmed"))
+        .expect("DOS-PKG client gap paragraph in DOCX");
+    assert!(
+        client_gap.contains("approved-control-mapping")
+            && client_gap.contains("provided by the client"),
+        "DOCX omitted named DOS-PKG client gap:\n{client_gap}"
+    );
+    for gap in ["no_security_control", "no_audit_event"] {
+        assert!(
+            document
+                .stdout
+                .split("<w:p")
+                .any(|paragraph| { paragraph.contains(gap) && paragraph.contains("DOS-SEC") }),
+            "DOCX omitted DOS-SEC gap `{gap}`:\n{}",
+            document.stdout
+        );
+    }
 }
 
 #[test]

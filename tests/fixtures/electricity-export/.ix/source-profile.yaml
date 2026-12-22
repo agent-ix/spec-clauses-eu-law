@@ -1,0 +1,7 @@
+profile: eu-electricity-cybersecurity
+context:
+  entity_impact: critical
+  supplier_supports_perimeter: no
+  critical_impact_processes: no
+  provider_serves_critical_impact_process: no
+  procurement_scope: other
