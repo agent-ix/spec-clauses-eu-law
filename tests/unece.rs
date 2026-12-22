@@ -229,6 +229,11 @@ fn unece_submission_exports_declared_applicability_and_evidence_gaps() {
 /// Trace: FR-031-AC-1, FR-031-AC-3
 #[test]
 fn unece_source_profile_and_package_metadata_match_the_sets() {
+    let manifest = fs::read_to_string(root().join("spec_clauses_eu_law/manifest.yaml"))
+        .expect("module manifest");
+    assert!(manifest.contains("clauses/unece-r155-2025-01-10.json"));
+    assert!(manifest.contains("clauses/unece-r156-2026-06-04.json"));
+
     let profile =
         fs::read_to_string(package().join("profiles/unece-vehicle-cybersecurity-updates.yaml"))
             .expect("UNECE source profile");
