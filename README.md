@@ -97,15 +97,31 @@ YAML
 IX_ROOT="${IX_HOME:-$HOME/.ix}"
 MODULE="$IX_ROOT/filament/modules/spec_clauses_eu_law"
 PROCESS_MODULE="$IX_ROOT/filament/modules/spec-artifacts-process"
-SCOPE="$(mktemp -d)"
+ISO_MODULE="$IX_ROOT/filament/modules/spec-artifacts-iso"
+ARCHITECTURE_MODULE="$IX_ROOT/filament/modules/spec-objects-architecture"
+BUSINESS_MODULE="$IX_ROOT/filament/modules/spec-objects-business"
+SAFETY_MODULE="$IX_ROOT/filament/modules/spec-objects-safety"
+SECURITY_MODULE="$IX_ROOT/filament/modules/spec-objects-security"
+EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MODULE"
+  --module "$ARCHITECTURE_MODULE" --module "$BUSINESS_MODULE"
+  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
+SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
 quoin profile evaluate --out-dir electricity-bindings > electricity-applicability.json
+mkdir -p build
+generate_status=0
 quoin dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
-  --module "$MODULE" --module "$PROCESS_MODULE" \
+  "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --out dossier || { status=$?; [ "$status" -eq 1 ] || exit "$status"; }
+  --out "$SCOPE/dossier" > build/electricity-generate.log 2>&1 || generate_status=$?
+cat build/electricity-generate.log
+grep -q '^wrote DOS-PKG ' build/electricity-generate.log || exit 4
+grep -q '^wrote DOS-RMM ' build/electricity-generate.log || exit 4
+test -s "$SCOPE/dossier/DOS-PKG.md" || exit 4
+test -s "$SCOPE/dossier/DOS-RMM.md" || exit 4
+test "$generate_status" -eq 1 || exit 4
 ```
 
 `quoin module install` stores modules in the managed `${IX_HOME:-$HOME/.ix}/filament/modules`
@@ -114,9 +130,9 @@ The per-set report is produced by `quoin profile evaluate --out-dir` and supplie
 the clause mappings used by DOS-RMM; `--applicability` supplies the separate
 source-profile evaluation used by DOS-PKG. The process module supplies the
 matrix/traceability model used by the selected verification-report document.
-The temporary scope in this standalone example
-contains only an empty `spec/` root; in a consuming project, set `SCOPE` to the
-project root to include its records and requirements. The resulting DOS-PKG
+The example scope contains an empty `spec/` root; in a consuming project,
+keep `SCOPE` set to its root to include its records and requirements. Commit
+the generated dossier documents before exporting them. The resulting DOS-PKG
 reports section applicability and client-evidence gaps. Applicable control
 sections select the registered DOS-SEC (`security-controls`) and DOS-RMM
 documents. DOS-SEC renders available security records and reports missing
@@ -125,9 +141,29 @@ without control mappings, as gaps; DOS-RMM receives the per-set binding
 report. The profile separately lists client-supplied component-inventory/SBOM
 and vulnerability evidence.
 It does not decide legal applicability, control adequacy or whether a
-submission is complete enough for the competent authority. Quire 0.57 does
-not yet accept the generated `submission-package` document for export; this
-export limitation is tracked as PLAT-2489.
+submission is complete enough for the competent authority. Quire 0.57 with
+`spec-artifacts-process` 0.43.0 accepts the generated `submission-package`
+document and exports it as DOCX. The export uses each schema and registry root:
+
+```sh
+OUTPUT_DIR="$(mktemp -d)"
+DOCX="$OUTPUT_DIR/electricity-dossier.docx"
+export_status=0
+quoin dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
+  "${EXPORT_MODULES[@]}" \
+  --submission eu-electricity-cybersecurity --version 1.0 \
+  --as-of 2026-12-21T00:00:00Z \
+  --applicability electricity-applicability.json \
+  --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
+  --to docx --output "$DOCX" > build/electricity-export.log 2>&1 || export_status=$?
+cat build/electricity-export.log
+test -s "$DOCX" || exit 4
+test "$export_status" -eq 1 || exit 4
+```
+
+The example checks that generation wrote DOS-PKG and DOS-RMM and that export
+wrote the DOCX before accepting exit 1 as the expected incomplete-package
+result. Exit codes 2, 3 and 4 indicate command, source or export failure.
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
@@ -456,6 +492,15 @@ runs `quire publish-check` on the module. `spec` validates `spec/`, the
 synthetic corpus in `tests/corpus/` and the records-of-processing fixture. The
 Cargo package is test-only: it is never published and is not in the npm
 package.
+
+The electricity profile test compares generated documents with a committed
+fixture, then exports that incomplete package through Quoin 0.45.1 and Quire
+0.57.0 as DOCX. It checks Article 35 applicability, a named DOS-PKG client gap
+and DOS-SEC gaps in the file. Its test module pins
+`@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
+`submission-package` and the other Quoin-produced dossier kinds. The export
+test needs Pandoc 3.14, Engineering Assurance 0.12.1, and `unzip` on `PATH`;
+the test passes the process, ISO and object modules as registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
 it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
