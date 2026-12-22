@@ -13,24 +13,74 @@ sections:
       - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
         ids: ["IV-1(a)", "IV-1(b)", "IV-1(c)", "IV-1(d)", "IV-1(e)", "IV-1(f)", "IV-1(g)", "IV-1(h)"]
     documents: [software-description, device-description, architecture]
+    clientProvided:
+      - id: ai-use-instructions
+        description: Instructions for use and a written procedure describing intended use and use conditions.
   - id: design-and-development
     title: Design, development and system architecture
     clauses:
       - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
-        ids: ["IV-2(a)", "IV-2(b)", "IV-2(c)", "IV-2(d)", "IV-2(e)", "IV-2(f)", "IV-2(g)", "IV-2(h)"]
-    documents: [srs, architecture, risk-management-plan, risk-management]
+        ids: ["IV-2(a)", "IV-2(b)", "IV-2(c)", "IV-2(e)", "IV-2(f)"]
+    documents: [srs, software-description, architecture, risk-management-plan, risk-management, verification-report, release-record]
+    clientProvided:
+      - id: human-oversight-design
+        description: Provider's design for human oversight and interpretation of AI system output.
+  - id: data-provenance-and-preparation
+    title: Data provenance and preparation
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: ["IV-2(d)"]
+    clientProvided:
+      - id: ai-data-provenance
+        description: Data sources, provenance, collection, preparation, labeling and suitability evidence for the AI system.
+  - id: validation-and-testing
+    title: Validation and testing
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: ["IV-2(g)"]
+    documents: [verification-report]
+  - id: cybersecurity-controls
+    title: Cybersecurity controls
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: ["IV-2(h)"]
+    documents: [security-controls, verification-report]
+    clientProvided:
+      - id: ai-cybersecurity-risk-assessment
+        description: Provider cybersecurity risk assessment, including residual risks and rationale for selected controls.
   - id: monitoring-and-control
     title: Monitoring, operation and control
     clauses:
       - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
         ids: [IV-3, IV-4, IV-5, IV-6]
-    documents: [verification-report, security-controls]
+    documents: [verification-report, security-controls, software-description, risk-management, release-record]
     clientProvided:
+      - id: human-oversight-capabilities-and-limits
+        description: Capabilities, limitations and conditions of use that require human interpretation or oversight.
       - id: human-oversight-instructions
         description: Instructions and procedures for human oversight, operation and interpretation of system outputs.
-  - id: risk-and-change
-    title: Risk management and changes through the lifecycle
+  - id: risk-management
+    title: Risk management
     clauses:
       - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
-        ids: [IV-7, IV-8, IV-9]
-    documents: [risk-management, release-record, anomalies]
+        ids: [IV-7]
+    documents: [risk-management, release-record, anomalies, software-description, verification-report]
+    clientProvided:
+      - id: ai-risk-management-procedure
+        description: Written procedure describing the AI system risk management process.
+  - id: conformity-declaration
+    title: Conformity declaration
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: [IV-8]
+    clientProvided:
+      - id: eu-conformity-declaration
+        description: Provider's EU declaration of conformity for the AI system.
+  - id: post-market-monitoring
+    title: Post-market monitoring
+    clauses:
+      - set: {authority: eu, id: ai-act-2024-1689-annex-iv, version: "2026-07-27"}
+        ids: [IV-9]
+    clientProvided:
+      - id: post-market-monitoring-plan
+        description: Provider's documented post-market monitoring plan for the AI system.
