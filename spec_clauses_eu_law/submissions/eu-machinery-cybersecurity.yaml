@@ -32,4 +32,4 @@ sections:
     documents: [release-record]
     clientProvided:
       - id: post-market-safety-software-log
-        description: Manufacturer field logs of interventions and uploaded safety software versions, with evidence of five-year retention after upload.
+        description: Manufacturer evidence that tracing is enabled before the first upload and covers intervention data and uploaded safety software versions. Once uploads occur, include field logs and evidence of five-year retention from each upload.

@@ -255,7 +255,16 @@ fn machinery_submission_exports_applicability_and_evidence_gaps() {
             "post_market_safety_software_uploads: yes",
         ),
     );
-    assert!(row(&uploads, "\n| ", "post-market-upload-trace").contains("| applies |"));
+    let upload = row(&uploads, "\n| ", "post-market-upload-trace");
+    assert!(upload.contains("| applies |"), "{upload}");
+    for evidence in [
+        "tracing is enabled before the first upload",
+        "intervention data and uploaded safety software versions",
+        "Once uploads occur, include field logs",
+        "five-year retention from each upload",
+    ] {
+        assert!(upload.contains(evidence), "missing {evidence}: {upload}");
+    }
     assert_gap(&uploads, "\n", "client_item_unconfirmed", UPLOAD_GAP);
     let release_record =
         fs::read_to_string(scope.join("dossier/DOS-REL.md")).expect("generated release record");

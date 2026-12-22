@@ -79,7 +79,7 @@
       "id": "annex-iii-1.2.1(f)",
       "force": "mandatory",
       "title": "Post-market safety software upload traceability",
-      "text": "For safety software uploads after placing on the market or putting into service, retain the trace of interventions and uploaded versions for five years from upload. Use those records to demonstrate conformity with Annex III when a competent national authority makes a reasoned request. Release artifacts can identify the software version. The manufacturer supplies the deployment trace and evidence of retention.",
+      "text": "Enable tracing of intervention data and safety software versions before the first safety software upload after placing the machinery on the market or putting it into service. Keep the resulting trace available for five years from each upload, solely to demonstrate Annex III conformity in response to a reasoned request from a competent national authority. Release artifacts can identify the software version. The manufacturer supplies evidence that tracing is enabled and, after uploads, the field logs and retention evidence.",
       "subjects": ["machinery", "software-traceability"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],

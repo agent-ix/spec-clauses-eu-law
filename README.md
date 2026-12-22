@@ -223,7 +223,10 @@ test "$status" -le 1 || exit "$status"
 
 Exit 1 with a fresh DOCX means the package has evidence gaps. The manufacturer
 supplies identification of installed safety software, intervention records
-and, when applicable, post-market software upload traces and retention evidence.
+and, when post-market uploads are in scope, evidence that tracing is enabled for
+intervention data and uploaded safety software versions before the first upload.
+After an upload, include the field logs and evidence of five-year retention
+from that upload.
 A release record can support version identification. The manufacturer decides
 whether the collected evidence demonstrates conformity.
 
