@@ -1,0 +1,8 @@
+# set: unece/vehicle-software-updates-r156@2026-06-04
+clause_id	force	outcome	expected_outputs	reason_codes
+7.1.1.3	mandatory	unresolved	release-record,verification-records	missing_dimension
+7.1.2.2	mandatory	unresolved	release-record,verification-records	missing_dimension
+7.1.2.3	mandatory	unresolved	release-record,verification-records	missing_dimension
+7.1.2.5	mandatory	unresolved	release-record,verification-records	missing_dimension
+7.1.4	mandatory	unresolved	release-record,verification-records	missing_dimension,missing_dimension
+7.2.1.2	mandatory	unresolved	release-record,verification-records	missing_dimension

@@ -1,0 +1,5 @@
+# set: unece/vehicle-cybersecurity-r155@2025-01-10
+clause_id	force	outcome	expected_outputs	reason_codes
+7.2.2.2	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+7.3.3-7.3.4	mandatory	unresolved	security-risk-records,verification-records,anomaly-list	missing_dimension
+7.4.1	mandatory	unresolved	anomaly-list,verification-records	missing_dimension

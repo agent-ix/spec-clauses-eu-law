@@ -20,12 +20,14 @@ The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause
 - `eu/eu-gmp-annex-11@2011-01`
 - `eu/electricity-cybersecurity-2024-1366@2025-09-14`
 - `eu/machinery-2023-1230@2026-07-27`
+- `unece/vehicle-cybersecurity-r155@2025-01-10`
+- `unece/vehicle-software-updates-r156@2026-06-04`
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-001-AC-1 | The manifest lists exactly the eight clause-set keys in the description, and Quire validates the specification with the module and its upstream registries. | Test |
+| FR-001-AC-1 | The manifest lists exactly the ten clause-set keys in the description, and Quire validates the specification with the module and its upstream registries. | Test |
 | FR-001-AC-2 | Module declares no object types, archetypes or edges; install reports `pack: false`. | Test |
 
 ## Dependencies

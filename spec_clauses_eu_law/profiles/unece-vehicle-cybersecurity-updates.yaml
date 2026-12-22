@@ -1,0 +1,11 @@
+schemaVersion: source-profile-v1
+name: unece-vehicle-cybersecurity-updates
+title: UNECE vehicle cybersecurity and software updates
+description: Manufacturer-declared scope for selected UN Regulations No. 155 and 156 vehicle cybersecurity and software-update duties.
+clauseSets:
+  - authority: unece
+    id: vehicle-cybersecurity-r155
+    version: "2025-01-10"
+  - authority: unece
+    id: vehicle-software-updates-r156
+    version: "2026-06-04"

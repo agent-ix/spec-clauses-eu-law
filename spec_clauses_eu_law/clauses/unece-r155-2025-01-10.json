@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "unece",
+  "id": "vehicle-cybersecurity-r155",
+  "title": "Vehicle cybersecurity and cybersecurity management system",
+  "version": "2025-01-10",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "The set contains original summaries of UN Regulation No. 155 and cites the official text published in the Official Journal of the European Union.",
+    "attribution": "Source: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng | UN/ECE Regulation No. 155, OJ L 2025/5, incorporating valid text to 10 January 2025. This set contains original summaries and changes made."
+  },
+  "source": {
+    "title": "UN Regulation No. 155 — Cyber security and cyber security management system",
+    "identifier": "UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng"
+  },
+  "classificationDimensions": {
+    "r155_vehicle_in_scope": { "values": ["yes", "no"] }
+  },
+  "outputCatalog": {
+    "security-risk-records": {
+      "kind": "record",
+      "description": "`spec-objects-security` threat, risk, and control records."
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": ["run"]
+    },
+    "anomaly-list": {
+      "kind": "record",
+      "description": "Unresolved anomalies reported by `quoin anomaly report`."
+    }
+  },
+  "clauses": [
+    {
+      "id": "7.2.2.2",
+      "force": "mandatory",
+      "title": "Cybersecurity management processes",
+      "text": "The manufacturer establishes and maintains processes across vehicle development, production and post-production to identify vehicle cyber risks, assess and treat them, verify mitigations, keep assessments current, and monitor, detect and respond to threats and vulnerabilities. The manufacturer supplies its management-system governance and process evidence; the toolchain can package vehicle threat, control and verification artifacts but cannot attest the management system.",
+      "subjects": ["vehicle-cybersecurity", "management-system"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.3-7.3.4",
+      "force": "mandatory",
+      "title": "Vehicle-type risk assessment and proportionate mitigations",
+      "text": "For the vehicle type under approval, the manufacturer identifies critical elements and assesses risks from vehicle and external-system interactions. The threat baseline includes Annex 5 Part A. Proportionate mitigations include all relevant Annex 5 Parts B and C measures; where a measure is not relevant or not sufficient for an identified risk, another appropriate mitigation is implemented. For approvals of M, N and O vehicles first issued before 1 July 2024, L vehicles first issued before 1 July 2029, and each extension thereof, when an Annex 5 Part B or C measure is technically infeasible, another appropriate mitigation is implemented and the manufacturer provides its feasibility assessment to the approval authority. A person evaluates the evidence and accepts any residual risk; a vulnerability or anomaly record is supporting evidence rather than a legal conclusion.",
+      "subjects": ["vehicle-cybersecurity", "risk-management", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records", "anomaly-list"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.4.1",
+      "force": "mandatory",
+      "title": "Cybersecurity monitoring report",
+      "text": "The manufacturer reports monitoring outcomes to the approval authority or technical service at least once a year, or more frequently when relevant. Reports include relevant information on new cyber-attacks and confirm whether implemented vehicle-type mitigations remain effective and what additional actions were taken. The manufacturer supplies the monitoring and authority-report records.",
+      "subjects": ["vehicle-cybersecurity", "vulnerability-monitoring", "reporting"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["anomaly-list", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    }
+  ]
+}
