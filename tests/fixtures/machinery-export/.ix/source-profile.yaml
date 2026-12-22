@@ -1,0 +1,5 @@
+profile: eu-machinery-cybersecurity
+context:
+  machinery_annex_iii_applies: yes
+  safety_control_system: yes
+  post_market_safety_software_uploads: no

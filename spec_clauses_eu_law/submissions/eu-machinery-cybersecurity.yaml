@@ -1,0 +1,35 @@
+schemaVersion: submission-profile-v1
+name: eu-machinery-cybersecurity
+title: EU machinery cybersecurity submission
+bundleId: EU-MACHINERY-CYBERSECURITY
+description: Manufacturer evidence for cybersecurity and safety software traceability under Annex III of Regulation (EU) 2023/1230.
+sections:
+  - id: corruption-protection
+    title: Protection against corruption
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
+        ids: [annex-iii-1.1.9]
+    documents: [threat-model, security-controls, verification-report, release-record]
+    clientProvided:
+      - id: installed-safety-software-identification
+        description: Accessible identification of installed software needed for safe operation, linked to the actual machinery configuration.
+      - id: machinery-intervention-records
+        description: Evidence collected on the machinery for interventions on the relevant hardware, installed software or configuration.
+  - id: control-system-safety
+    title: Control system resistance and safety limits
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
+        ids: ["annex-iii-1.2.1(a),(d)"]
+    documents: [threat-model, security-controls, verification-report]
+    clientProvided:
+      - id: manufacturer-safety-function-limits
+        description: Manufacturer risk assessment defining the limits of the product's safety functions.
+  - id: post-market-upload-trace
+    title: Post-market safety software upload tracing
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
+        ids: ["annex-iii-1.2.1(f)"]
+    documents: [release-record]
+    clientProvided:
+      - id: post-market-safety-software-log
+        description: Manufacturer field logs of interventions and uploaded safety software versions, with evidence of five-year retention after upload.

@@ -2,7 +2,7 @@
 
 A clause-set module for [Quoin](https://github.com/agent-ix/quoin) and Quire
 for teams building medical-device, health or pharma software and critical
-electricity infrastructure for the EU. It
+electricity infrastructure or machinery for the EU. It
 helps you record, clause by clause, the evidence you hold against EU law
 obligations, and render the result as a requirements mapping matrix (RMM).
 
@@ -11,7 +11,7 @@ The pack records evidence. It does not decide whether you comply. See
 
 ## What is in the pack
 
-Seven clause sets. Every clause is a short summary in our own words with a
+Eight clause sets. Every clause is a short summary in our own words with a
 citation to the public source, following each set's rights metadata (source,
 licence, attribution). No set reproduces paywalled standard text. Read each
 clause as a pointer to the source, not a replacement for it. See
@@ -26,6 +26,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/ai-act-2024-1689-annex-iv` | AI Act Annex IV, technical documentation elements |
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
+| `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -164,6 +165,69 @@ test "$export_status" -eq 1 || exit 4
 The example checks that generation wrote DOS-PKG and DOS-RMM and that export
 wrote the DOCX before accepting exit 1 as the expected incomplete-package
 result. Exit codes 2, 3 and 4 indicate command, source or export failure.
+
+### Machinery cybersecurity submission
+
+Use `eu-machinery-cybersecurity` for the selected cybersecurity and safety
+software traceability provisions of Annex III sections 1.1.9 and 1.2.1
+in the [27 July 2026 consolidation of Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng).
+The [Article 54 corrigendum](https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng)
+sets the general application date at 20 January 2027. The manufacturer
+determines product scope and any transitional treatment under Article 52.
+
+Save a declaration in `.ix/source-profile.yaml` at the consumer repository
+root. Set each value from the manufacturer assessment. Omit an unknown
+value to preserve unresolved applicability.
+
+```yaml
+profile: eu-machinery-cybersecurity
+context:
+  machinery_annex_iii_applies: yes
+  safety_control_system: yes
+  post_market_safety_software_uploads: no
+```
+
+In this example the Annex III cybersecurity provisions and safety control
+system are in scope. Post-market uploads of safety software are outside the
+declared scope. Declare `post_market_safety_software_uploads: yes` if the product
+has in-scope post-market uploads, even if none has occurred yet.
+
+Use the same `EXPORT_MODULES` paths and Quire and process versions as the
+electricity example. Set the report version and date appropriate for the
+release. Run `quoin profile evaluate` from the consumer repository root.
+
+```sh
+quoin profile evaluate --out-dir machinery-bindings > machinery-applicability.json
+MACHINERY_ARGS=(--scope "$PWD" --out "$PWD/dossier"
+  "${EXPORT_MODULES[@]}" --submission eu-machinery-cybersecurity
+  --version 1.0 --as-of 2027-01-20T00:00:00Z
+  --applicability machinery-applicability.json
+  --clause-binding machinery-bindings/01-machinery-2023-1230.json)
+quoin dossier generate "${MACHINERY_ARGS[@]}"
+```
+
+To include release evidence, append `--snapshot PATH` for the committed release
+snapshot and `--release-verify PATH` for the Engineering Assurance release
+verification result to `MACHINERY_ARGS` before both generation and export. DOS-REL
+reports gaps for missing inputs. Review the generated DOS-PKG, DOS-TM, DOS-SEC,
+DOS-VR and DOS-REL. Commit the generated documents before exporting.
+
+```sh
+OUTPUT_DIR="$(mktemp -d)"
+DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
+status=0
+quoin dossier export "${MACHINERY_ARGS[@]}" --to docx --output "$DOCX" || status=$?
+test -s "$DOCX" || exit 4
+test "$status" -le 1 || exit "$status"
+```
+
+Exit 1 with a fresh DOCX means the package has evidence gaps. The manufacturer
+supplies identification of installed safety software, intervention records
+and, when applicable, post-market software upload traces and retention evidence.
+A release record can support version identification. The manufacturer decides
+whether the collected evidence demonstrates conformity.
+
+### Evaluate other clauses
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
