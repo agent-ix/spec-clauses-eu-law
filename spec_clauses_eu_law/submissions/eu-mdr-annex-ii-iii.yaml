@@ -67,7 +67,7 @@ sections:
         ids: [II-5]
       - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
         ids: ["3.2", "3.5"]
-    documents: [risk-management-plan, risk-management, rmm, threat-model, security-controls, verification-report]
+    documents: [srs, risk-management-plan, risk-management, rmm, threat-model, security-controls, verification-report]
   - id: ii-6-verification-validation
     title: Annex II §6 — Product verification and validation
     clauses:

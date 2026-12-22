@@ -114,7 +114,7 @@ fn mdr_annex_ii_iii_profile_covers_sections_and_client_supplied_gaps() {
     assert_section(
         &profile,
         "ii-5-benefit-risk",
-        "documents: [risk-management-plan, risk-management, rmm, threat-model, security-controls, verification-report]",
+        "documents: [srs, risk-management-plan, risk-management, rmm, threat-model, security-controls, verification-report]",
         &["II-5", "3.2", "3.5"],
         &[],
     );
