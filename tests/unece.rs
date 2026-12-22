@@ -322,7 +322,7 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
 
     let docx = work.join("unece-vehicle-cybersecurity.docx");
     assert_status(
-        dossier("export", &scope, &home)
+        dossier("export", &fixture, &home)
             .args(["--to", "docx", "--output"])
             .arg(&docx)
             .arg("--quire")
@@ -492,7 +492,16 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
                 .iter()
                 .find(|clause| clause["id"] == "7.3.3-7.3.4")
                 .expect("R155 risk clause");
-            for term in ["Annex 5 Part A", "Parts B", "Part C", "suitable measure"] {
+            for term in [
+                "Annex 5 Part A",
+                "Parts B and C",
+                "not relevant or not sufficient",
+                "another appropriate mitigation",
+                "before 1 July 2024",
+                "before 1 July 2029",
+                "feasibility assessment",
+                "approval authority",
+            ] {
                 assert!(risk["text"].as_str().expect("risk text").contains(term));
             }
             let reporting = clauses
