@@ -527,7 +527,8 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
   is not a finding that you fail the regulation.
 - People approve. The GDPR Article 35 clauses name the privacy officer as the
   approval role for the DPIA. Annex 11 clauses on risk, supplier competence,
-  validation, system inventory, requirements, trace checks, audit trail,
+  validation, system inventory, requirements, checks on manually entered
+  critical data, audit trail,
   security controls, incident management and continuity name the system owner.
   Quoin checks that an approval reference is present on the fact.
 - Customer-owned clauses, where every expected output is a procedure, need
