@@ -133,7 +133,7 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     fs::read_to_string(scope.join("dossier/DOS-PKG.md")).expect("generated submission")
 }
 
-/// Trace: FR-031-AC-1, FR-031-AC-2
+/// Trace: FR-032-AC-1, FR-032-AC-2
 #[test]
 fn unece_sets_respect_person_declared_scope() {
     assert_eq!(
@@ -225,7 +225,7 @@ fn unece_sets_respect_person_declared_scope() {
     );
 }
 
-/// Trace: FR-031-AC-3, FR-031-AC-4, FR-031-AC-5
+/// Trace: FR-032-AC-3, FR-032-AC-4, FR-032-AC-5
 #[test]
 fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     let fixture = root().join("tests/fixtures/unece-export");
@@ -368,7 +368,7 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     }
 }
 
-/// Trace: FR-031-AC-1, FR-031-AC-3
+/// Trace: FR-032-AC-1, FR-032-AC-3
 #[test]
 fn unece_source_profile_and_package_metadata_match_the_sets() {
     let manifest = fs::read_to_string(root().join("spec_clauses_eu_law/manifest.yaml"))
