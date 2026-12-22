@@ -34,7 +34,7 @@ sections:
       - id: vehicle-annex-5-threat-analysis
         description: Manufacturer's vehicle-type assessment using the Annex 5 Part A threat, vulnerability and attack-method baseline and considering relevant Part B vehicle measures and Part C measures for areas outside vehicles.
       - id: vehicle-mitigation-substitutions
-        description: Manufacturer's record of a suitable alternative measure and rationale where an applicable Annex 5 Part B or C mitigation is technically infeasible.
+        description: Manufacturer's record of the appropriate implemented alternative when an Annex 5 Part B or C mitigation is not relevant or not sufficient; for M, N and O approvals first issued before 1 July 2024, L approvals first issued before 1 July 2029, and each extension, this includes the technical-feasibility assessment for any infeasible measure submitted to the approval authority.
       - id: vehicle-risk-assessment-context
         description: Manufacturer-confirmed vehicle-type critical elements, external-system interactions and residual-risk decisions.
   - id: software-update-management

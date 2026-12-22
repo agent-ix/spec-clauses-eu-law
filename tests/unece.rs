@@ -385,6 +385,7 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
     assert!(submission.contains("release-record"));
     assert!(submission.contains("vehicle-software-update-change-report"));
     assert!(submission.contains("confirmation of safe and secure execution"));
+    assert!(submission.contains("technical-feasibility assessment for any infeasible measure"));
     for item in [
         "vehicle-cybersecurity-monitoring-report",
         "vehicle-annex-5-threat-analysis",
