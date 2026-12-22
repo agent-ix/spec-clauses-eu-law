@@ -28,27 +28,6 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
 
-## Verification status
-
-The sets and profiles below have not been independently checked against their
-sources by a qualified person.
-
-| Clause set or report profile | Source edition and date | Checked by | Date |
-| --- | --- | --- | --- |
-| `eu/mdr-2017-745` | Regulation (EU) 2017/745, consolidated text dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-mdcg/mdcg-2019-16` | MDCG 2019-16 rev. 1, July 2020 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/gdpr-2016-679` | Regulation (EU) 2016/679, source text dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/ai-act-2024-1689` | Regulation (EU) 2024/1689, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/ai-act-2024-1689-annex-iv` | Regulation (EU) 2024/1689, Annex IV, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated text dated 2025-09-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/machinery-2023-1230` | Regulation (EU) 2023/1230, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-mdr-software` profile | Regulation (EU) 2017/745, consolidated text dated 2026-07-19; MDCG 2019-16 rev. 1, July 2020 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-ai-act-annex-iv` profile | Regulation (EU) 2024/1689, Annex IV, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-gdpr-records-and-dpia` profile | Regulation (EU) 2016/679, source text dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-electricity-cybersecurity` profile | Commission Delegated Regulation (EU) 2024/1366, consolidated text dated 2025-09-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-machinery-cybersecurity` profile | Regulation (EU) 2023/1230, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
 back it. Some clauses crosswalk to MDR clauses, US 21 CFR Part 11, the HIPAA
