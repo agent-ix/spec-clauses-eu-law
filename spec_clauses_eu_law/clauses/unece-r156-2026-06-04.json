@@ -23,7 +23,7 @@
   "outputCatalog": {
     "release-record": {
       "kind": "record",
-      "description": "Release snapshot and its Engineering Assurance `--release-verify` result, rendered in DOS-REL."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`."
     },
     "verification-records": {
       "kind": "record",
