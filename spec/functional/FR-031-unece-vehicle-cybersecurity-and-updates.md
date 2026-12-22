@@ -17,17 +17,17 @@ The module SHALL declare original summaries for selected vehicle cybersecurity d
 
 The source profile SHALL record the manufacturer's or approval authority's declarations that each Regulation is in scope. It does not infer vehicle category, approval status or applicability. A missing declaration leaves the affected clauses unresolved.
 
-The `unece-vehicle-cybersecurity-updates` submission profile SHALL map R155 vehicle risk and mitigation evidence to threat-model, security-controls, vulnerability/anomaly and verification documents. CSMS governance, supplier processes, monitoring and authority-report items remain customer-supplied. R156 evidence maps to release records and verified signed releases, with a manufacturer-owned update change report that includes affected software identifiers, update results and safety/approval impact. The package exposes applicability and missing evidence without deciding approval, conformity or evidence adequacy.
+The `unece-vehicle-cybersecurity-updates` submission profile SHALL map R155 vehicle risk and mitigation evidence to threat-model, security-controls, vulnerability/anomaly and verification documents. The R155 7.3.3–7.3.4 summaries include the Annex 5 Part A threat baseline, relevant Part B and C measures, and suitable alternative measures where an applicable measure is technically infeasible. The R155 7.4.1 evidence identifies the minimum annual report cadence and the more-frequently-when-relevant condition. CSMS governance and actual monitoring reports remain manufacturer-supplied. R156 evidence separately maps 01-series RXSWIN assignment, update records, the restriction for already registered 01-series vehicles, and RXSWIN identity, readability and protection. DOS-REL accepts the Engineering Assurance `--release-verify` result; manufacturer-supplied evidence links that repository release identity to the vehicle type, RXSWIN or declared software versions, and update artifacts.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-031-AC-1 | Both R155 and R156 sets are declared in the installed module, use official versioned sources, and contain only original summaries of selected clauses. | Test |
-| FR-031-AC-2 | Person-declared scope selects applicable rows; absent declarations remain unresolved and an explicit out-of-scope declaration produces non-binding rows. | Test |
+| FR-031-AC-2 | Person-declared scope selects applicable rows; absent declarations remain unresolved and an explicit out-of-scope declaration produces non-binding rows. R156 7.1.4 is separately conditional on the vehicle being approved to the 01 series and already registered. | Test |
 | FR-031-AC-3 | The staged package contains both clause sets and the source and submission profiles; each set's output definitions match the EU catalog. | Test |
-| FR-031-AC-4 | The submission profile selects registered threat-model, security-controls, vulnerability/anomaly, verification and release-record documents; it names customer-owned CSMS, signed-release and update-change report items. | Test |
-| FR-031-AC-5 | An in-scope incomplete profile generates and exports a dossier package containing applicability and named evidence gaps; DOCX export writes the document and exits 1 for the incomplete package. | Test |
+| FR-031-AC-4 | The submission profile selects registered threat-model, security-controls, vulnerability/anomaly, verification and release-record documents; it names manufacturer-supplied evidence for the R155 cadence, Annex 5 threat/mitigation assessment, R156 update records and vehicle-specific release identity linkage. | Test |
+| FR-031-AC-5 | An in-scope profile generates documents matching committed fixtures, then exports those committed documents with a supplied release-verification result; the DOCX contains an applicability row and every named evidence gap in its diagnostic paragraph. | Test |
 
 ## Dependencies
 

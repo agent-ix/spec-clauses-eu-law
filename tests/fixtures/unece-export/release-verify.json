@@ -1,0 +1,18 @@
+{
+  "protocol": "engineering-assurance.release-verify-result/v1",
+  "status": "released",
+  "tag": "v1.0.0",
+  "reasons": [],
+  "approval": { "tag": "v1.0.0" },
+  "release": {
+    "id": "UNECE-REL-1",
+    "name": "UNECE demonstration release",
+    "snapshot_path": "current-snapshot.json"
+  },
+  "approver": "Ada Example",
+  "meaning": ["release authorization"],
+  "signed_at": "2026-12-01T00:00:00Z",
+  "signed_at_source": "tagger_date",
+  "accepted_anomalies": [],
+  "baseline_commit": "approved-baseline"
+}

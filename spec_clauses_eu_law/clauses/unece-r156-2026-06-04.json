@@ -17,16 +17,13 @@
     "officialUrl": "https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf"
   },
   "classificationDimensions": {
-    "r156_vehicle_in_scope": { "values": ["yes", "no"] }
+    "r156_vehicle_in_scope": { "values": ["yes", "no"] },
+    "r156_vehicle_approved_to_01_series_and_registered": { "values": ["yes", "no"] }
   },
   "outputCatalog": {
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
-    },
-    "signed-record": {
-      "kind": "record",
-      "description": "Signed commits and tags verified by the `signature-verify` capability."
+      "description": "Release snapshot and its Engineering Assurance `--release-verify` result, rendered in DOS-REL."
     },
     "verification-records": {
       "kind": "record",
@@ -36,27 +33,81 @@
   },
   "clauses": [
     {
-      "id": "7.1.1.3-7.1.4",
+      "id": "7.1.1.3",
       "force": "mandatory",
-      "title": "Software update management and type-approval software identification",
-      "text": "The manufacturer maintains software update management processes and assigns the required dedicated identifier to type-approval-relevant software affected by an update. For vehicles already registered and approved to the 01 series, the update process checks that the required identifier has been assigned before execution. The manufacturer supplies the vehicle-level identifier register and update change report; repository release and signature records can support software provenance but do not establish vehicle coverage.",
+      "title": "Assign RXSWINs for approval-relevant updates",
+      "text": "The manufacturer has a process to assign a dedicated RXSWIN to every Regulation No. X type approval for which it executes updates to type-approval-relevant software of the electronic control system contributing to that approval's relevant vehicle characteristics.",
       "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],
       "styles": {},
-      "expectedOutputs": ["release-record", "signed-record", "verification-records"],
+      "expectedOutputs": ["release-record", "verification-records"],
       "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
     },
     {
-      "id": "7.2.1.2",
+      "id": "7.1.2.2",
       "force": "mandatory",
-      "title": "RXSWIN requirements and update records",
-      "text": "The software update management system maintains the identifiers and records needed to establish which type-approval-relevant software is installed and changed. The manufacturer's change report identifies the affected software and approvals, the update outcome, and relevant safety or approval impact. Release snapshots, signed releases and verification results provide supporting repository evidence; the manufacturer supplies vehicle-specific records and approves their meaning.",
+      "title": "Record system configuration before and after updates",
+      "text": "For each update, the manufacturer records the before-and-after configuration of relevant type-approved systems, including unique hardware and software identifiers, software versions, and relevant vehicle or system parameters.",
       "subjects": ["vehicle-software-update", "update-record", "type-approval"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],
       "styles": {},
-      "expectedOutputs": ["release-record", "signed-record", "verification-records"],
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.3",
+      "force": "mandatory",
+      "title": "Maintain an auditable register for each RXSWIN",
+      "text": "For every RXSWIN, the manufacturer records the software relevant to it before and after an update, including software versions and integrity-validation data for each relevant software item.",
+      "subjects": ["vehicle-software-update", "software-identification", "update-record"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.5",
+      "force": "mandatory",
+      "title": "Document each software update",
+      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, execution conditions, and confirmation that verification and validation procedures passed.",
+      "subjects": ["vehicle-software-update", "update-record", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.4",
+      "force": "mandatory",
+      "title": "Restrict updates to already registered 01-series vehicles",
+      "text": "The manufacturer does not execute software updates to vehicles approved to the R156 01 series and already registered in the market unless an RXSWIN has been assigned to every Regulation No. X type approval assessed by the process in paragraph 7.1.1.9.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_vehicle_approved_to_01_series_and_registered", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.1.2",
+      "force": "mandatory",
+      "title": "RXSWIN identity, readability and protection",
+      "text": "Each RXSWIN is uniquely identifiable and is updated when a software modification leads to a type-approval extension or new approval. An RXSWIN is readable through a standardized electronic interface; if it is not held on the vehicle, the manufacturer declares linked vehicle or ECU software versions to the approval authority and updates that declaration when versions change. The manufacturer protects RXSWINs and vehicle software-version identifiers against unauthorized modification.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
       "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
     }
   ]
