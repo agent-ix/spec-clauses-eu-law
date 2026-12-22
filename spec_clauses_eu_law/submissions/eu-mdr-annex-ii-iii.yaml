@@ -1,0 +1,90 @@
+schemaVersion: submission-profile-v1
+name: eu-mdr-annex-ii-iii
+title: EU MDR Annex II and III technical documentation index
+bundleId: EU-MDR-TECHNICAL-DOCUMENTATION
+description: >-
+  Index for manufacturer-prepared Annex II technical documentation and Annex
+  III post-market surveillance information under Regulation (EU) 2017/745.
+  Existing dossier records are mapped where they provide supporting evidence;
+  clinical evaluation, labelling, and post-market planning/reporting remain
+  client-supplied items. The profile reports applicability and gaps and does
+  not claim conformity.
+sections:
+  - id: ii-1-device-description
+    title: Annex II §1 — Device description and specification
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-1, I-5, II-1.1]
+    documents: [device-description, software-description]
+    clientProvided:
+      - id: device-identification-and-variants
+        description: Device identifiers, variants, configurations, accessories, and interfaces with other devices or products.
+  - id: ii-2-information-supplied
+    title: Annex II §2 — Information supplied by the manufacturer
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-17.4, I-23.4(ab)]
+    documents: [device-description, software-description]
+    clientProvided:
+      - id: labelling
+        description: Device labelling and instructions for use supplied by the manufacturer, including software operating prerequisites.
+  - id: ii-3-design-manufacturing
+    title: Annex II §3 — Design and manufacturing information
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-17.1, I-17.2, I-18.8]
+    documents: [software-design-specification, architecture, development-plan, configuration-management-plan, design-history-file]
+    clientProvided:
+      - id: manufacturing-processes-and-sites
+        description: Manufacturing process information, production sites, and quality controls not represented by the software design records.
+      - id: design-and-manufacturing-suppliers
+        description: Design and manufacturing suppliers, subcontractors, and their responsibilities for the device.
+  - id: ii-4-gspr
+    title: Annex II §4 — General safety and performance requirements
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-2, I-3, I-4, I-8, I-14.2(d), II-4]
+      - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
+        ids: ["2.1", "2.2", "2.3", "2.4", "2.5", "2.6"]
+    documents: [rmm, risk-management-plan, risk-management, threat-model, security-controls, verification-report]
+  - id: ii-4-mobile-platform
+    title: Annex II §4 — Mobile platform conditions
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-17.3]
+    documents: [srs, architecture, verification-report]
+  - id: ii-5-benefit-risk
+    title: Annex II §5 — Benefit-risk analysis and risk management
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [II-5]
+    documents: [risk-management-plan, risk-management]
+  - id: ii-6-verification-validation
+    title: Annex II §6 — Product verification and validation
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [II-6.1(b)]
+    documents: [verification-report, release-record, change-report]
+  - id: ii-6-clinical-evaluation
+    title: Annex II §6 — Clinical evaluation
+    documents: [verification-report]
+    clientProvided:
+      - id: clinical-evaluation
+        description: Clinical evaluation and clinical evidence supporting the device's intended purpose and safety and performance claims.
+  - id: iii-1-1-post-market-plan
+    title: Annex III §1.1 — Post-market surveillance plan
+    clauses:
+      - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
+        ids: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8"]
+      - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
+        ids: ["4.1", "4.2", "4.3", "5.1", "5.2"]
+    documents: [vulnerability-management-plan, anomalies, release-record, change-report]
+    clientProvided:
+      - id: post-market-plan
+        description: Manufacturer's post-market surveillance plan, including collection and assessment methods, indicators, thresholds, complaint and incident processes, and communications.
+  - id: iii-1-2-post-market-report
+    title: Annex III §1.2 — PSUR or post-market surveillance report
+    documents: [anomalies, release-record, change-report, vulnerability-management-plan]
+    clientProvided:
+      - id: post-market-report
+        description: Class I post-market surveillance report or, for class IIa, IIb, or III devices, periodic safety update report, as applicable to the device.
