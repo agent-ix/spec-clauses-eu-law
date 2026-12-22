@@ -1,0 +1,8 @@
+schemaVersion: source-profile-v1
+name: eu-machinery-cybersecurity
+title: EU machinery cybersecurity
+description: Cybersecurity and safety software traceability under Annex III of Regulation (EU) 2023/1230.
+clauseSets:
+  - authority: eu
+    id: machinery-2023-1230
+    version: "2026-07-27"

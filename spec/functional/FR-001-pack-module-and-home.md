@@ -10,13 +10,22 @@ relationships:
 
 ## Description
 
-The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause_sets` module. The module manifest SHALL list exactly the MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, AI Act high-risk set `eu/ai-act-2024-1689@2026-07-27`, AI Act Annex IV set `eu/ai-act-2024-1689-annex-iv@2026-07-27`, and EU GMP Annex 11 set `eu/eu-gmp-annex-11@2011-01`. The module SHALL declare no object types, archetypes or edges.
+The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause_sets` module. The module SHALL declare no object types, archetypes or edges. The module manifest SHALL list exactly these clause-set keys:
+
+- `eu/mdr-2017-745@2026-07-19`
+- `eu-mdcg/mdcg-2019-16@rev1`
+- `eu/gdpr-2016-679@2016-05-04`
+- `eu/ai-act-2024-1689@2026-07-27`
+- `eu/ai-act-2024-1689-annex-iv@2026-07-27`
+- `eu/eu-gmp-annex-11@2011-01`
+- `eu/electricity-cybersecurity-2024-1366@2025-09-14`
+- `eu/machinery-2023-1230@2026-07-27`
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-001-AC-1 | Manifest lists exactly the MDR, MDCG, GDPR, AI Act high-risk, AI Act Annex IV, and Annex 11 keys; `quire validate "spec/**/*.md" --module <spec-artifacts-iso-module-root> --module <spec-artifacts-process-module-root>` exits 0. | Test |
+| FR-001-AC-1 | The manifest lists exactly the eight clause-set keys in the description, and Quire validates the specification with the module and its upstream registries. | Test |
 | FR-001-AC-2 | Module declares no object types, archetypes or edges; install reports `pack: false`. | Test |
 
 ## Dependencies

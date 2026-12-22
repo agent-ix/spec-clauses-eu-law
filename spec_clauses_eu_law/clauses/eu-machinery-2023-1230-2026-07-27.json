@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "eu",
+  "id": "machinery-2023-1230",
+  "title": "Machinery protection against corruption and safety control system evidence",
+  "version": "2026-07-27",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "EUR-Lex consolidated legal texts are available for reuse under the EUR-Lex legal notice; this set contains original summaries, with changes made.",
+    "attribution": "© European Union. Source: https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng | This set contains original summaries and changes made. EUR-Lex legal notice: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+  },
+  "source": {
+    "title": "Regulation (EU) 2023/1230 on machinery",
+    "identifier": "Regulation (EU) 2023/1230, consolidated to 27 July 2026, Annex III sections 1.1.9 and 1.2.1(a), (d) and (f); corrected Article 54 gives 20 January 2027 as the general application date",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng"
+  },
+  "classificationDimensions": {
+    "machinery_annex_iii_applies": { "values": ["yes", "no"] },
+    "safety_control_system": { "values": ["yes", "no"] },
+    "post_market_safety_software_uploads": { "values": ["yes", "no"] }
+  },
+  "outputCatalog": {
+    "security-risk-records": {
+      "kind": "record",
+      "description": "`spec-objects-security` threat, risk, and control records."
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": ["run"]
+    },
+    "release-record": {
+      "kind": "record",
+      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+    },
+    "signed-record": {
+      "kind": "record",
+      "description": "Signed commits and tags verified by the `signature-verify` capability."
+    },
+    "machinery-field-traceability": {
+      "kind": "record",
+      "description": "Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery."
+    }
+  },
+  "clauses": [
+    {
+      "id": "annex-iii-1.1.9",
+      "force": "mandatory",
+      "title": "Protection of safety-related hardware, software and data",
+      "text": "Design connections and access so interactions with local or remote equipment cannot create a hazard. Protect hardware that affords access to compliance-critical software, and identify and protect compliance-critical software and data against accidental or deliberate changes. Keep the identity of installed software needed for safe operation accessible. Preserve evidence of interventions involving relevant hardware and of interventions or changes involving installed software or configuration. Repository release and signature records can support version identification. Inspect the actual installation and field records separately.",
+      "subjects": ["machinery", "cybersecurity", "software-integrity"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records", "release-record", "signed-record", "machinery-field-traceability"],
+      "applicability": { "op": "eq", "dimension": "machinery_annex_iii_applies", "value": "yes" }
+    },
+    {
+      "id": "annex-iii-1.2.1(a),(d)",
+      "force": "mandatory",
+      "title": "Control system resistance and safety limits",
+      "text": "Where the circumstances and risks warrant it, design control systems to tolerate the stresses and external influences they can reasonably face, including foreseeable malicious action that could lead to harm. Derive the safety functions' limits from the manufacturer's risk assessment. Prevent changes to settings or rules, including changes made while a machine learns, wherever those changes could create a hazard.",
+      "subjects": ["machinery", "cybersecurity", "control-system-safety"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "machinery_annex_iii_applies", "value": "yes" },
+          { "op": "eq", "dimension": "safety_control_system", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "annex-iii-1.2.1(f)",
+      "force": "mandatory",
+      "title": "Post-market safety software upload traceability",
+      "text": "Enable tracing of intervention data and safety software versions before the first safety software upload after placing the machinery on the market or putting it into service. Keep the resulting trace available for five years from each upload, solely to demonstrate Annex III conformity in response to a reasoned request from a competent national authority. Release artifacts can identify the software version. The manufacturer supplies evidence that tracing is enabled and, after uploads, the field logs and retention evidence.",
+      "subjects": ["machinery", "software-traceability"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "signed-record", "machinery-field-traceability"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "machinery_annex_iii_applies", "value": "yes" },
+          { "op": "eq", "dimension": "safety_control_system", "value": "yes" },
+          { "op": "eq", "dimension": "post_market_safety_software_uploads", "value": "yes" }
+        ]
+      }
+    }
+  ]
+}

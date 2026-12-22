@@ -1,0 +1,5 @@
+# set: eu/machinery-2023-1230@2026-07-27
+clause_id	force	outcome	expected_outputs	reason_codes
+annex-iii-1.1.9	mandatory	unresolved	security-risk-records,verification-records,release-record,signed-record,machinery-field-traceability	missing_dimension
+annex-iii-1.2.1(a),(d)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension,missing_dimension
+annex-iii-1.2.1(f)	mandatory	unresolved	release-record,signed-record,machinery-field-traceability	missing_dimension,missing_dimension,missing_dimension
