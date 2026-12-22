@@ -28,6 +28,27 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
 
+## Verification status
+
+The sets and profiles below have not been independently checked against their
+sources by a qualified person.
+
+| Clause set or report profile | Source edition and date | Checked by | Date |
+| --- | --- | --- | --- |
+| `eu/mdr-2017-745` | Regulation (EU) 2017/745, consolidated text dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdcg/mdcg-2019-16` | MDCG 2019-16 rev. 1, July 2020 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/gdpr-2016-679` | Regulation (EU) 2016/679, source text dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/ai-act-2024-1689` | Regulation (EU) 2024/1689, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/ai-act-2024-1689-annex-iv` | Regulation (EU) 2024/1689, Annex IV, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated text dated 2025-09-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/machinery-2023-1230` | Regulation (EU) 2023/1230, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdr-software` profile | Regulation (EU) 2017/745, consolidated text dated 2026-07-19; MDCG 2019-16 rev. 1, July 2020 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-ai-act-annex-iv` profile | Regulation (EU) 2024/1689, Annex IV, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-gdpr-records-and-dpia` profile | Regulation (EU) 2016/679, source text dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-electricity-cybersecurity` profile | Commission Delegated Regulation (EU) 2024/1366, consolidated text dated 2025-09-14 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-machinery-cybersecurity` profile | Regulation (EU) 2023/1230, consolidated text dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
 back it. Some clauses crosswalk to MDR clauses, US 21 CFR Part 11, the HIPAA
@@ -141,8 +162,7 @@ controls, roles, permissions, audit events and flows, plus binding clauses
 without control mappings, as gaps; DOS-RMM receives the per-set binding
 report. The profile separately lists client-supplied component-inventory/SBOM
 and vulnerability evidence.
-It does not decide legal applicability, control adequacy or whether a
-submission is complete enough for the competent authority. Quire 0.57 with
+It does not decide legal applicability or control adequacy. Quire 0.57 with
 `spec-artifacts-process` 0.43.0 accepts the generated `submission-package`
 document and exports it as DOCX. The export uses each schema and registry root:
 
@@ -163,8 +183,8 @@ test "$export_status" -eq 1 || exit 4
 ```
 
 The example checks that generation wrote DOS-PKG and DOS-RMM and that export
-wrote the DOCX before accepting exit 1 as the expected incomplete-package
-result. Exit codes 2, 3 and 4 indicate command, source or export failure.
+wrote the DOCX before accepting exit 1 as the expected profile gap result.
+Exit codes 2, 3 and 4 indicate command, source or export failure.
 
 ### Machinery cybersecurity submission
 
@@ -507,7 +527,8 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
   is not a finding that you fail the regulation.
 - People approve. The GDPR Article 35 clauses name the privacy officer as the
   approval role for the DPIA. Annex 11 clauses on risk, supplier competence,
-  validation, system inventory, requirements, accuracy checks, audit trail,
+  validation, system inventory, requirements, checks on manually entered
+  critical data, audit trail,
   security controls, incident management and continuity name the system owner.
   Quoin checks that an approval reference is present on the fact.
 - Customer-owned clauses, where every expected output is a procedure, need
@@ -520,8 +541,8 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
   recorded. A reference to a file that does not exist is accepted the same
-  way. Check that your evidence is real and sufficient; the matrix does not do
-  it for you.
+  way. Check that cited evidence exists and supports the claim; the matrix
+  does not verify the evidence itself.
 - **Approval references are checked for presence, not signature.** Any
   non-blank reference satisfies a required approval role; it is not yet
   verified as a signature by the named person.
@@ -561,7 +582,7 @@ Cargo package is test-only: it is never published and is not in the npm
 package.
 
 The electricity profile test compares generated documents with a committed
-fixture, then exports that incomplete package through Quoin 0.45.1 and Quire
+fixture, then exports that package through Quoin 0.45.1 and Quire
 0.57.0 as DOCX. It checks Article 35 applicability, a named DOS-PKG client gap
 and DOS-SEC gaps in the file. Its test module pins
 `@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
