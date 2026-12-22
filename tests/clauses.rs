@@ -262,6 +262,7 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
     for (source_profile, submission, context, section_id, expected_gap) in profiles {
         let scope = work.join(format!("consumer-{source_profile}"));
         fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
+        fs::create_dir_all(scope.join("spec")).expect("consumer specification directory");
         fs::write(
             scope.join(".ix/source-profile.yaml"),
             format!("profile: {source_profile}\ncontext:\n{context}"),
