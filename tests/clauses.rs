@@ -358,9 +358,14 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
                 .contains("None: every binding clause of the named clause sets is in a section."),
             "profile omitted a binding clause:\n{package_doc}"
         );
+        let expected_gap_line = package_doc.lines().find(|line| {
+            line.contains("client_item_unconfirmed")
+                && line.contains(applicable_section)
+                && line.contains(expected_gap)
+        });
         assert!(
-            package_doc.contains("client_item_unconfirmed") && package_doc.contains(expected_gap),
-            "missing expected client evidence gap {expected_gap}:\n{package_doc}"
+            expected_gap_line.is_some(),
+            "missing client_item_unconfirmed gap for {expected_gap} in {applicable_section}:\n{package_doc}"
         );
     }
 }
