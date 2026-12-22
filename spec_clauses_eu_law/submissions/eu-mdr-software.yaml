@@ -18,13 +18,19 @@ sections:
     title: Risk management and safety
     clauses:
       - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
-        ids: [I-14.2(d), I-17.1, I-17.2, I-17.3, I-17.4]
+        ids: [I-14.2(d), I-17.1, I-17.2, I-17.4]
     documents: [risk-management-plan, risk-management, srs, architecture, verification-report, security-controls]
     clientProvided:
       - id: software-environment-prerequisites
         description: Manufacturer-defined IT environment and operating prerequisites for intended use, including relevant security assumptions.
       - id: software-environment-security-risk-assessment
         description: Manufacturer's security risk assessment for software-environment interaction and operating prerequisites.
+  - id: mobile-platform-conditions
+    title: Software conditions for mobile platforms
+    clauses:
+      - set: {authority: eu, id: mdr-2017-745, version: "2026-07-19"}
+        ids: [I-17.3]
+    documents: [srs, architecture, verification-report]
   - id: software-lifecycle-and-verification
     title: Software lifecycle, verification and release
     clauses:

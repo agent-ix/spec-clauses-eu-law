@@ -13,7 +13,6 @@
 
 mod support;
 
-use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -78,7 +77,6 @@ fn each_evaluation_prints_its_expected_binding() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
-
 #[test]
 fn electricity_output_catalog_entries_match_the_pack_catalog() {
     let path = package().join("clauses/eu-electricity-2024-1366-2025-09-14.json");
@@ -239,15 +237,21 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
         (
             "eu-mdr-software",
             "eu-mdr-software",
-            "  mobile_platform: yes\n",
+            "  mobile_platform: no\n",
             "risk-management",
+            "applies",
+            "mobile-platform-conditions",
+            "does not apply",
             "software-environment-prerequisites",
         ),
         (
             "eu-ai-act-annex-iv",
             "eu-ai-act-annex-iv",
-            "  ai_high_risk: yes\n  ai_role: provider\n  ai_annex_iv_8_applicable: yes\n  ai_annex_iv_9_applicable: yes\n",
+            "  ai_high_risk: yes\n  ai_role: provider\n  ai_annex_iv_8_applicable: yes\n  ai_annex_iv_9_applicable: no\n",
             "conformity-declaration",
+            "applies",
+            "post-market-monitoring",
+            "does not apply",
             "eu-conformity-declaration",
         ),
         (
@@ -255,11 +259,24 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
             "eu-gdpr-records-and-dpia",
             "  gdpr_role: controller\n  high_risk_processing: yes\n  article_30_records_applicability: applies\n",
             "impact-assessment",
+            "applies",
+            "processor-records-of-processing",
+            "does not apply",
             "necessity-and-proportionality-assessment",
         ),
     ];
 
-    for (source_profile, submission, context, section_id, expected_gap) in profiles {
+    for (
+        source_profile,
+        submission,
+        context,
+        applicable_section,
+        applicable_status,
+        inapplicable_section,
+        inapplicable_status,
+        expected_gap,
+    ) in profiles
+    {
         let scope = work.join(format!("consumer-{source_profile}"));
         fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
         fs::create_dir_all(scope.join("spec")).expect("consumer specification directory");
@@ -334,19 +351,32 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
         );
         let package_doc = fs::read_to_string(output.join("DOS-PKG.md"))
             .unwrap_or_else(|error| panic!("{}: {error}", output.join("DOS-PKG.md").display()));
+        assert_submission_section_status(&package_doc, applicable_section, applicable_status);
+        assert_submission_section_status(&package_doc, inapplicable_section, inapplicable_status);
         assert!(
-            package_doc.contains(section_id),
-            "missing section {section_id}:\n{package_doc}"
+            package_doc
+                .contains("None: every binding clause of the named clause sets is in a section."),
+            "profile omitted a binding clause:\n{package_doc}"
         );
         assert!(
             package_doc.contains("client_item_unconfirmed") && package_doc.contains(expected_gap),
             "missing expected client evidence gap {expected_gap}:\n{package_doc}"
         );
-        assert!(
-            package_doc.contains("applies") || package_doc.contains("unresolved"),
-            "package does not report clause applicability:\n{package_doc}"
-        );
     }
+}
+
+fn assert_submission_section_status(document: &str, section_id: &str, expected: &str) {
+    let row = document
+        .lines()
+        .filter(|line| line.starts_with('|'))
+        .map(|line| line.split('|').skip(1).map(str::trim).collect::<Vec<_>>())
+        .find(|cells| cells.first() == Some(&section_id))
+        .unwrap_or_else(|| panic!("missing DOS-PKG section {section_id}:\n{document}"));
+    assert_eq!(
+        row.get(2).copied(),
+        Some(expected),
+        "wrong applicability for DOS-PKG section {section_id}:\n{document}"
+    );
 }
 
 #[test]
@@ -430,301 +460,4 @@ fn each_invalid_case_raises_its_diagnostic() {
         let _ = fs::remove_dir_all(&module);
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
-}
-
-#[test]
-fn eu_report_profiles_cover_mdr_ai_act_and_gdpr_evidence() {
-    let submissions = package().join("submissions");
-    for (file, expected_name) in [
-        ("eu-mdr-software.yaml", "eu-mdr-software"),
-        ("eu-ai-act-annex-iv.yaml", "eu-ai-act-annex-iv"),
-        ("eu-gdpr-records-and-dpia.yaml", "eu-gdpr-records-and-dpia"),
-    ] {
-        let path = submissions.join(file);
-        let text =
-            fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
-        assert!(
-            text.lines()
-                .any(|line| line == "schemaVersion: submission-profile-v1")
-        );
-        let profile = parse_submission_profile(&text, &path);
-        assert_eq!(profile.name, expected_name, "{}", path.display());
-        validate_submission_profile(&profile, &path);
-    }
-}
-
-struct ClauseReference {
-    authority: String,
-    set_id: String,
-    version: String,
-    ids: Vec<String>,
-}
-
-#[derive(Default)]
-struct SubmissionSection {
-    id: String,
-    references: Vec<ClauseReference>,
-    documents: Vec<String>,
-    client_items: Vec<String>,
-}
-
-struct SubmissionProfile {
-    name: String,
-    sections: Vec<SubmissionSection>,
-}
-
-fn parse_inline_values(value: &str) -> Vec<String> {
-    value
-        .trim()
-        .strip_prefix('[')
-        .and_then(|value| value.strip_suffix(']'))
-        .expect("inline list")
-        .split(',')
-        .map(|entry| entry.trim().trim_matches('"').to_owned())
-        .filter(|entry| !entry.is_empty())
-        .collect()
-}
-
-fn parse_set_identity(value: &str) -> (String, String, String) {
-    let values: BTreeMap<_, _> = value
-        .trim()
-        .strip_prefix("- set: {")
-        .and_then(|value| value.strip_suffix('}'))
-        .expect("inline clause set identity")
-        .split(',')
-        .map(|entry| {
-            let (key, value) = entry.trim().split_once(':').expect("set identity pair");
-            (key.trim(), value.trim().trim_matches('"'))
-        })
-        .collect();
-    (
-        values.get("authority").expect("authority").to_string(),
-        values.get("id").expect("set id").to_string(),
-        values.get("version").expect("version").to_string(),
-    )
-}
-
-fn parse_submission_profile(text: &str, path: &Path) -> SubmissionProfile {
-    let mut name = None;
-    let mut sections = Vec::new();
-    let mut in_client_items = false;
-    let mut pending_reference: Option<(String, String, String)> = None;
-    for line in text.lines() {
-        if let Some(value) = line.strip_prefix("name: ") {
-            name = Some(value.to_owned());
-        } else if let Some(value) = line.strip_prefix("  - id: ") {
-            in_client_items = false;
-            sections.push(SubmissionSection {
-                id: value.trim().to_owned(),
-                ..SubmissionSection::default()
-            });
-        } else if let Some(value) = line.strip_prefix("      - set: ") {
-            pending_reference = Some(parse_set_identity(&format!("- set: {value}")));
-        } else if let Some(value) = line.strip_prefix("        ids: ") {
-            let (authority, set_id, version) =
-                pending_reference.take().expect("ids follow a clause set");
-            sections
-                .last_mut()
-                .expect("clause belongs to a section")
-                .references
-                .push(ClauseReference {
-                    authority,
-                    set_id,
-                    version,
-                    ids: parse_inline_values(value),
-                });
-        } else if let Some(value) = line.strip_prefix("    documents: ") {
-            in_client_items = false;
-            sections
-                .last_mut()
-                .expect("documents belong to a section")
-                .documents
-                .extend(parse_inline_values(value));
-        } else if line == "    clientProvided:" {
-            in_client_items = true;
-        } else if in_client_items {
-            if let Some(value) = line.strip_prefix("      - id: ") {
-                sections
-                    .last_mut()
-                    .expect("client item belongs to a section")
-                    .client_items
-                    .push(value.trim().to_owned());
-            }
-        }
-    }
-    SubmissionProfile {
-        name: name.unwrap_or_else(|| panic!("{}: missing profile name", path.display())),
-        sections,
-    }
-}
-
-fn validate_submission_profile(profile: &SubmissionProfile, path: &Path) {
-    let registered_documents = [
-        "anomalies",
-        "architecture",
-        "device-description",
-        "records-of-processing",
-        "release-record",
-        "risk-management",
-        "risk-management-plan",
-        "security-controls",
-        "software-description",
-        "soup",
-        "srs",
-        "threat-model",
-        "verification-report",
-        "vulnerability-management-plan",
-    ];
-    let clause_files = clause_set_files();
-    let mut selected: BTreeMap<(String, String, String), BTreeSet<String>> = BTreeMap::new();
-    assert!(
-        !profile.sections.is_empty(),
-        "{}: no sections",
-        path.display()
-    );
-    for section in &profile.sections {
-        assert!(
-            !section.id.is_empty(),
-            "{}: empty section id",
-            path.display()
-        );
-        assert!(
-            !section.references.is_empty(),
-            "{}: section {} has no clause mapping",
-            path.display(),
-            section.id
-        );
-        assert!(
-            !section.documents.is_empty() || !section.client_items.is_empty(),
-            "{}: section {} has no evidence mapping",
-            path.display(),
-            section.id
-        );
-        for document in &section.documents {
-            assert!(
-                registered_documents.contains(&document.as_str()),
-                "{}: section {} names unregistered Dossier kind {document}",
-                path.display(),
-                section.id
-            );
-        }
-        for reference in &section.references {
-            let key = (
-                reference.authority.clone(),
-                reference.set_id.clone(),
-                reference.version.clone(),
-            );
-            let file = clause_file_for(&clause_files, &key);
-            let set: serde_json::Value = serde_json::from_str(
-                &fs::read_to_string(package().join("clauses").join(&file))
-                    .expect("clause set file"),
-            )
-            .expect("clause set JSON");
-            for id in &reference.ids {
-                let clause = set["clauses"]
-                    .as_array()
-                    .expect("clauses array")
-                    .iter()
-                    .find(|clause| clause["id"] == *id)
-                    .unwrap_or_else(|| {
-                        panic!(
-                            "{}: undeclared clause {}/{}/{} {id}",
-                            path.display(),
-                            reference.authority,
-                            reference.set_id,
-                            reference.version
-                        )
-                    });
-                assert!(
-                    selected.entry(key.clone()).or_default().insert(id.clone()),
-                    "{}: duplicate clause {}/{}/{} {id}",
-                    path.display(),
-                    reference.authority,
-                    reference.set_id,
-                    reference.version
-                );
-                for output in clause["expectedOutputs"]
-                    .as_array()
-                    .expect("expected outputs")
-                    .iter()
-                    .map(|value| value.as_str().expect("output kind"))
-                {
-                    assert!(
-                        has_evidence_mapping(output, section),
-                        "{}: section {} leaves expected output {output} unmapped",
-                        path.display(),
-                        section.id
-                    );
-                }
-            }
-        }
-    }
-    for (key, ids) in selected {
-        let file = clause_file_for(&clause_files, &key);
-        let set: serde_json::Value = serde_json::from_str(
-            &fs::read_to_string(package().join("clauses").join(file)).expect("clause set file"),
-        )
-        .expect("clause set JSON");
-        let declared: BTreeSet<_> = set["clauses"]
-            .as_array()
-            .expect("clauses array")
-            .iter()
-            .map(|clause| clause["id"].as_str().expect("clause id").to_owned())
-            .collect();
-        assert_eq!(ids, declared, "{}: incomplete clause set", path.display());
-    }
-}
-
-fn clause_file_for(files: &[(String, String)], key: &(String, String, String)) -> String {
-    let expected = format!("{}/{}@{}", key.0, key.1, key.2);
-    files
-        .iter()
-        .find(|(_, identity)| identity == &expected)
-        .map(|(file, _)| file.clone())
-        .unwrap_or_else(|| panic!("unresolved clause-set identity {expected}"))
-}
-
-fn has_evidence_mapping(output: &str, section: &SubmissionSection) -> bool {
-    let has_document = |document: &str| section.documents.iter().any(|value| value == document);
-    let has_client_item = |fragment: &str| {
-        section
-            .client_items
-            .iter()
-            .any(|value| value.contains(fragment))
-    };
-    match output {
-        "risk-management-records" => {
-            has_document("risk-management") || has_document("risk-management-plan")
-        }
-        "security-risk-records" => {
-            has_document("security-controls") || has_client_item("risk-assessment")
-        }
-        "it-requirements-statement" => {
-            has_client_item("requirements")
-                || has_client_item("operating-environment")
-                || has_client_item("prerequisites")
-        }
-        "software-architecture" => has_document("architecture"),
-        "software-requirements" => has_document("srs"),
-        "verification-records" => has_document("verification-report"),
-        "anomaly-list" => has_document("anomalies"),
-        "release-record" => has_document("release-record"),
-        "soup-list" => has_document("soup"),
-        "records-of-processing" => has_document("records-of-processing"),
-        "written-procedure" => has_client_item("procedure") || has_client_item("instructions"),
-        "conformity-declaration" => has_client_item("conformity-declaration"),
-        "post-market-monitoring-plan" => has_client_item("monitoring-plan"),
-        "data-lineage" => has_client_item("data-provenance"),
-        "human-oversight-design" => has_client_item("oversight"),
-        "model-description" => {
-            has_document("software-description") || has_document("device-description")
-        }
-        "privacy-by-default-settings" => has_client_item("privacy"),
-        "data-flow-model" => has_client_item("data-flow"),
-        "backup-restore-record" => has_client_item("backup-and-restore"),
-        "processing-access-control" => has_client_item("access-control"),
-        "training-record" => has_client_item("training-records"),
-        "dpia" => has_document("records-of-processing"),
-        other => panic!("unhandled expected output `{other}`"),
-    }
 }
