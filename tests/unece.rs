@@ -327,6 +327,16 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
         .arg(&docx)
         .arg("--quire")
         .arg(quire());
+    if let Some(tool_dir) = std::env::var_os("REG_TOOLS_BIN") {
+        let mut paths = vec![Path::new(&tool_dir).to_path_buf()];
+        paths.extend(std::env::split_paths(
+            &std::env::var_os("PATH").unwrap_or_default(),
+        ));
+        export.env(
+            "PATH",
+            std::env::join_paths(paths).expect("export tool PATH"),
+        );
+    }
     let output = export.output().expect("run UNECE DOCX export");
     let stdout = String::from_utf8_lossy(&output.stdout);
     let stderr = String::from_utf8_lossy(&output.stderr);
