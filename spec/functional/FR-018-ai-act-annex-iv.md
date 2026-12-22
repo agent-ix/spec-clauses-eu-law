@@ -28,4 +28,4 @@ The Annex IV set SHALL contain exactly every clause ID in the AI Act Annex IV Ta
 
 ## Dependencies
 
-Depends on [FR-016](./FR-016-ai-act-sets-declared.md) and [FR-006](./FR-006-pack-wide-output-catalog.md). The Annex IV table in `spec.md` is exhaustive and includes the selected MDR Annex II target or `none` for every point.
+Depends on [FR-016](./FR-016-ai-act-sets-declared.md) and [FR-006](./FR-006-pack-wide-output-catalog.md). The Annex IV table in `spec.md` is exhaustive.
