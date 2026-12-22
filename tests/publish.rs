@@ -3,6 +3,8 @@
 
 use std::fs;
 
+use ix_trace_rs::trace;
+
 mod support;
 
 use support::{package, publish_check};
@@ -55,8 +57,8 @@ fn the_module_passes_publish_check() {
     );
 }
 
-/// Trace: FR-031-AC-1, FR-031-AC-3
 #[test]
+#[trace("FR-031-AC-1", "FR-031-AC-3")]
 fn mdr_annex_ii_iii_profile_covers_sections_and_client_supplied_gaps() {
     let path = package().join("submissions/eu-mdr-annex-ii-iii.yaml");
     let profile = fs::read_to_string(path).expect("MDR Annex II and III profile");
