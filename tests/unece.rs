@@ -188,6 +188,7 @@ fn unece_submission_exports_declared_applicability_and_evidence_gaps() {
     for item in [
         "unece-csms-governance",
         "vehicle-vulnerability-findings",
+        "verified-signed-release",
         "vehicle-software-update-change-report",
         "vehicle-software-version-register",
     ] {
@@ -250,7 +251,7 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
     assert!(submission.contains("vulnerability-management-plan"));
     assert!(submission.contains("anomalies"));
     assert!(submission.contains("release-record"));
-    assert!(submission.contains("signed-record"));
+    assert!(submission.contains("verified-signed-release"));
     assert!(submission.contains("vehicle-software-update-change-report"));
     for path in [
         "clauses/unece-r155-2025-01-10.json",

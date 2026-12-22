@@ -26,7 +26,7 @@ The `unece-vehicle-cybersecurity-updates` submission profile SHALL map R155 vehi
 | FR-031-AC-1 | Both R155 and R156 sets are declared in the installed module, use official versioned sources, and contain only original summaries of selected clauses. | Test |
 | FR-031-AC-2 | Person-declared scope selects applicable rows; absent declarations remain unresolved and an explicit out-of-scope declaration produces non-binding rows. | Test |
 | FR-031-AC-3 | The staged package contains both clause sets and the source and submission profiles; each set's output definitions match the EU catalog. | Test |
-| FR-031-AC-4 | The submission profile selects registered threat-model, security-controls, vulnerability/anomaly, verification, release-record and signed-record documents and names customer-owned CSMS and update-change report items. | Test |
+| FR-031-AC-4 | The submission profile selects registered threat-model, security-controls, vulnerability/anomaly, verification and release-record documents; it names customer-owned CSMS, signed-release and update-change report items. | Test |
 | FR-031-AC-5 | An in-scope incomplete profile generates and exports a dossier package containing applicability and named evidence gaps; DOCX export writes the document and exits 1 for the incomplete package. | Test |
 
 ## Dependencies
