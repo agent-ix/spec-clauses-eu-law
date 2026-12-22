@@ -11,7 +11,7 @@ The pack records evidence. It does not decide whether you comply. See
 
 ## What is in the pack
 
-Eight clause sets. Every clause is a short summary in our own words with a
+Ten clause sets. Every clause is a short summary in our own words with a
 citation to the public source, following each set's rights metadata (source,
 licence, attribution). No set reproduces paywalled standard text. Read each
 clause as a pointer to the source, not a replacement for it. See
@@ -56,6 +56,49 @@ Security Rule and NIST SP 800-53. A crosswalk says how far two clauses
 overlap. It never says one satisfies the other. The pack works without the
 crosswalk target packs; install the US health-law pack if you want those
 crosswalks to resolve (NIST comes with the default modules).
+
+## Verification status
+
+The entries below have not been independently checked against their cited
+sources. Status: `not independently verified; authored and reviewed by AI agents`.
+The status date is 2026-12-22.
+
+### Clause sets
+
+| Clause set | Source edition or date as printed | Status | Date |
+| --- | --- | --- | --- |
+| `eu/mdr-2017-745@2026-07-19` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdcg/mdcg-2019-16@rev1` | MDCG 2019-16 rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/gdpr-2016-679@2016-05-04` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/ai-act-2024-1689@2026-07-27` | Regulation (EU) 2024/1689; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/ai-act-2024-1689-annex-iv@2026-07-27` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/eu-gmp-annex-11@2011-01` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/electricity-cybersecurity-2024-1366@2025-09-14` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025; Commission Delegated Regulation (EU) 2025/1759 corrects specified language versions | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/machinery-2023-1230@2026-07-27` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+
+### Source profiles
+
+| Profile | Source edition or date as printed | Status | Date |
+| --- | --- | --- | --- |
+| `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16 rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+
+### Submission profiles
+
+| Profile | Source edition or date as printed | Status | Date |
+| --- | --- | --- | --- |
+| `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16 rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
 ## Install
 
@@ -162,7 +205,8 @@ controls, roles, permissions, audit events and flows, plus binding clauses
 without control mappings, as gaps; DOS-RMM receives the per-set binding
 report. The profile separately lists client-supplied component-inventory/SBOM
 and vulnerability evidence.
-It does not decide legal applicability or control adequacy. Quire 0.57 with
+It does not decide legal applicability or control adequacy, make approval
+decisions or submit materials to an authority. Quire 0.57 with
 `spec-artifacts-process` 0.43.0 accepts the generated `submission-package`
 document and exports it as DOCX. The export uses each schema and registry root:
 
@@ -471,16 +515,16 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 | 3.2 | Nothing | supplier assessment | Applies when third_party_supplier=yes; Needs approval by the system owner |
 | 3.3 | `quoin soup report` | supplier assessment | Assessing the supplier stays with the customer; Applies when third_party_supplier=yes |
 | 3.4 | Nothing | supplier assessment | Applies when third_party_supplier=yes |
-| 4.1 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | No command produces validation evidence; the customer supplies it; The matrix and evidence report what ran and do not judge whether it is adequate; Needs approval by the system owner |
+| 4.1 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | No command produces validation evidence; the customer supplies it; The matrix and evidence report what ran and do not evaluate validation outcomes; Needs approval by the system owner |
 | 4.2 | `quoin change-assurance write-record`, `quoin anomaly report` | Nothing | An anomaly's content is a person's assessment; a change-assurance record is attribution only and does not establish authorisation |
 | 4.3 | Nothing | architecture records; declared data flows; system inventory | Needs approval by the system owner |
 | 4.4 | Nothing | requirements records | Needs approval by the system owner |
 | 4.5 | Nothing | supplier assessment; written procedure | The customer owns and supplies this record; Applies when third_party_supplier=yes |
-| 4.6 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not judge whether it is adequate; No command produces validation evidence; the customer supplies it; Applies when custom_or_customised=yes |
-| 4.7 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not judge whether it is adequate; No command produces validation evidence; the customer supplies it |
-| 4.8 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not judge whether it is adequate; No command produces validation evidence; the customer supplies it; Applies when data_migration=yes |
-| 5 | `quoin matrix`, `quoin evidence record` | declared data flows; tests tagged to requirements | The matrix and evidence report what ran and do not judge whether it is adequate; Applies when data_exchange=yes |
-| 6 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; written procedure | The customer owns and supplies this record; The matrix and evidence report what ran and do not judge whether it is adequate; Applies when manual_critical_entry=yes; Needs approval by the system owner |
+| 4.6 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not evaluate validation outcomes; No command produces validation evidence; the customer supplies it; Applies when custom_or_customised=yes |
+| 4.7 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not evaluate validation outcomes; No command produces validation evidence; the customer supplies it |
+| 4.8 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | The matrix and evidence report what ran and do not evaluate validation outcomes; No command produces validation evidence; the customer supplies it; Applies when data_migration=yes |
+| 5 | `quoin matrix`, `quoin evidence record` | declared data flows; tests tagged to requirements | The matrix and evidence report what ran and do not evaluate validation outcomes; Applies when data_exchange=yes |
+| 6 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; written procedure | The customer owns and supplies this record; The matrix and evidence report what ran and do not evaluate validation outcomes; Applies when manual_critical_entry=yes; Needs approval by the system owner |
 | 7.1 | `engineering-assurance signature-verify` | repository permission settings; written procedure | No command reads repository permissions; the customer supplies them; The signing time is the signer's own claim, neither attested nor checked; The customer owns and supplies this record |
 | 7.2 | Nothing | backup and restore evidence; written procedure | The customer owns and supplies this record |
 | 8.1 | `quoin matrix`, `quoin evidence audit`, `engineering-assurance approval-trail` | Nothing | The export does not show a record's change history since first entry |
@@ -528,12 +572,12 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - People approve. The GDPR Article 35 clauses name the privacy officer as the
   approval role for the DPIA. Annex 11 clauses on risk, supplier competence,
   validation, system inventory, requirements, checks on manually entered
-  critical data, audit trail,
+  critical data, and audit trail,
   security controls, incident management and continuity name the system owner.
   Quoin checks that an approval reference is present on the fact.
 - Customer-owned clauses, where every expected output is a procedure, need
   your own written procedures. The pack records that you own them, not that
-  they exist or are adequate.
+  they exist or have been reviewed.
 - It gives no legal opinion and does not certify anything.
 
 ## Known limits
@@ -541,8 +585,8 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
   recorded. A reference to a file that does not exist is accepted the same
-  way. Check that cited evidence exists and supports the claim; the matrix
-  does not verify the evidence itself.
+  way. Check that cited evidence exists, is relevant and supports the claim;
+  the matrix does not inspect referenced files.
 - **Approval references are checked for presence, not signature.** Any
   non-blank reference satisfies a required approval role; it is not yet
   verified as a signature by the named person.
