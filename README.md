@@ -540,8 +540,8 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - **Evidence checks are shallow.** `quoin discharge` shows a clause as
   compliant when a direct fact with evidence references and an attestation is
   recorded. A reference to a file that does not exist is accepted the same
-  way. Check that your evidence is real and sufficient; the matrix does not do
-  it for you.
+  way. Check that cited evidence exists and supports the claim; the matrix
+  does not verify the evidence itself.
 - **Approval references are checked for presence, not signature.** Any
   non-blank reference satisfies a required approval role; it is not yet
   verified as a signature by the named person.
