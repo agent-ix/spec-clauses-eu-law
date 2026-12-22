@@ -378,7 +378,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. |
 | security-risk-records | record | `spec-objects-security` threat, risk, and control records. |
 | anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. |
-| release-record | record | Release snapshot and its Engineering Assurance `--release-verify` result, rendered in DOS-REL. |
+| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
 | it-requirements-statement | document | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer. |
 | written-procedure | procedure | Customer-owned written procedure. |
