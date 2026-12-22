@@ -96,21 +96,32 @@ YAML
 
 IX_ROOT="${IX_HOME:-$HOME/.ix}"
 MODULE="$IX_ROOT/filament/modules/spec_clauses_eu_law"
-PROCESS_MODULE="$IX_ROOT/filament/modules/spec_artifacts_process"
-ISO_MODULE="$IX_ROOT/filament/modules/spec_artifacts_iso"
-ARCHITECTURE_MODULE="$IX_ROOT/filament/modules/spec_objects_architecture"
-BUSINESS_MODULE="$IX_ROOT/filament/modules/spec_objects_business"
-SAFETY_MODULE="$IX_ROOT/filament/modules/spec_objects_safety"
-SECURITY_MODULE="$IX_ROOT/filament/modules/spec_objects_security"
+PROCESS_MODULE="$IX_ROOT/filament/modules/spec-artifacts-process"
+ISO_MODULE="$IX_ROOT/filament/modules/spec-artifacts-iso"
+ARCHITECTURE_MODULE="$IX_ROOT/filament/modules/spec-objects-architecture"
+BUSINESS_MODULE="$IX_ROOT/filament/modules/spec-objects-business"
+SAFETY_MODULE="$IX_ROOT/filament/modules/spec-objects-safety"
+SECURITY_MODULE="$IX_ROOT/filament/modules/spec-objects-security"
+EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MODULE"
+  --module "$ARCHITECTURE_MODULE" --module "$BUSINESS_MODULE"
+  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
 quoin profile evaluate --out-dir electricity-bindings > electricity-applicability.json
+mkdir -p build
+generate_status=0
 quoin dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
-  --module "$MODULE" --module "$PROCESS_MODULE" \
+  "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --out "$SCOPE/dossier" || { status=$?; [ "$status" -eq 1 ] || exit "$status"; }
+  --out "$SCOPE/dossier" > build/electricity-generate.log 2>&1 || generate_status=$?
+cat build/electricity-generate.log
+grep -q '^wrote DOS-PKG ' build/electricity-generate.log || exit 4
+grep -q '^wrote DOS-RMM ' build/electricity-generate.log || exit 4
+test -s "$SCOPE/dossier/DOS-PKG.md" || exit 4
+test -s "$SCOPE/dossier/DOS-RMM.md" || exit 4
+test "$generate_status" -eq 1 || exit 4
 ```
 
 `quoin module install` stores modules in the managed `${IX_HOME:-$HOME/.ix}/filament/modules`
@@ -135,23 +146,24 @@ submission is complete enough for the competent authority. Quire 0.57 with
 document and exports it as DOCX. The export uses each schema and registry root:
 
 ```sh
-mkdir -p build
+OUTPUT_DIR="$(mktemp -d)"
+DOCX="$OUTPUT_DIR/electricity-dossier.docx"
+export_status=0
 quoin dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
-  --module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MODULE" \
-  --module "$ARCHITECTURE_MODULE" --module "$BUSINESS_MODULE" \
-  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE" \
+  "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity --version 1.0 \
   --as-of 2026-12-21T00:00:00Z \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --to docx --output build/electricity-dossier.docx || {
-    status=$?
-    [ "$status" -eq 1 ] || exit "$status"
-  }
+  --to docx --output "$DOCX" > build/electricity-export.log 2>&1 || export_status=$?
+cat build/electricity-export.log
+test -s "$DOCX" || exit 4
+test "$export_status" -eq 1 || exit 4
 ```
 
-Exit 1 means Quoin wrote the DOCX and reported evidence gaps in the package.
-Exit codes 2, 3 and 4 indicate command, source or export failure.
+The example checks that generation wrote DOS-PKG and DOS-RMM and that export
+wrote the DOCX before accepting exit 1 as the expected incomplete-package
+result. Exit codes 2, 3 and 4 indicate command, source or export failure.
 
 1. Declare your context, for example `gdpr_role=controller`. Applicability is
    computed from context you supply. The pack never guesses it, and a clause
