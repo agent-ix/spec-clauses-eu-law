@@ -1,0 +1,8 @@
+schemaVersion: source-profile-v1
+name: eu-gdpr-records-and-dpia
+title: GDPR records of processing and impact assessment
+description: Selects GDPR records, privacy-by-design, security and impact-assessment clauses.
+clauseSets:
+  - authority: eu
+    id: gdpr-2016-679
+    version: "2016-05-04"

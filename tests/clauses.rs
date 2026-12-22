@@ -77,7 +77,6 @@ fn each_evaluation_prints_its_expected_binding() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
-
 #[test]
 fn electricity_output_catalog_entries_match_the_pack_catalog() {
     let path = package().join("clauses/eu-electricity-2024-1366-2025-09-14.json");
@@ -349,6 +348,166 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
             document.stdout
         );
     }
+}
+
+#[test]
+fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
+    let work = scratch("eu-report-profiles");
+    let ix_home = work.join("ix-home");
+    let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
+    let process_root = work.join("modules/spec-artifacts-process");
+    copy_tree(&package(), &module_root);
+    copy_tree(&module_named("spec-artifacts-process"), &process_root);
+
+    let profiles = [
+        (
+            "eu-mdr-software",
+            "eu-mdr-software",
+            "  mobile_platform: no\n",
+            "risk-management",
+            "applies",
+            "mobile-platform-conditions",
+            "does not apply",
+            "software-environment-prerequisites",
+        ),
+        (
+            "eu-ai-act-annex-iv",
+            "eu-ai-act-annex-iv",
+            "  ai_high_risk: yes\n  ai_role: provider\n  ai_annex_iv_8_applicable: yes\n  ai_annex_iv_9_applicable: no\n",
+            "conformity-declaration",
+            "applies",
+            "post-market-monitoring",
+            "does not apply",
+            "eu-conformity-declaration",
+        ),
+        (
+            "eu-gdpr-records-and-dpia",
+            "eu-gdpr-records-and-dpia",
+            "  gdpr_role: controller\n  high_risk_processing: yes\n  article_30_records_applicability: applies\n",
+            "impact-assessment",
+            "applies",
+            "processor-records-of-processing",
+            "does not apply",
+            "necessity-and-proportionality-assessment",
+        ),
+    ];
+
+    for (
+        source_profile,
+        submission,
+        context,
+        applicable_section,
+        applicable_status,
+        inapplicable_section,
+        inapplicable_status,
+        expected_gap,
+    ) in profiles
+    {
+        let scope = work.join(format!("consumer-{source_profile}"));
+        fs::create_dir_all(scope.join(".ix")).expect("consumer config directory");
+        fs::create_dir_all(scope.join("spec")).expect("consumer specification directory");
+        fs::write(
+            scope.join(".ix/source-profile.yaml"),
+            format!("profile: {source_profile}\ncontext:\n{context}"),
+        )
+        .expect("source-profile selection");
+
+        let bindings = work.join(format!("bindings-{source_profile}"));
+        let evaluated = run(Command::new(quoin())
+            .args(["profile", "evaluate", "--out-dir"])
+            .arg(&bindings)
+            .current_dir(&scope)
+            .env("IX_HOME", &ix_home));
+        assert!(
+            evaluated.success,
+            "profile evaluate for {source_profile}:\n{}",
+            evaluated.text
+        );
+        let applicability = work.join(format!("applicability-{source_profile}.json"));
+        fs::write(&applicability, evaluated.stdout).expect("source-profile evaluation");
+        let clause_bindings: Vec<_> = files(&bindings)
+            .into_iter()
+            .filter(|path| {
+                path.extension()
+                    .is_some_and(|extension| extension == "json")
+            })
+            .map(|path| bindings.join(path))
+            .collect();
+        assert!(
+            !clause_bindings.is_empty(),
+            "no clause bindings for {source_profile}"
+        );
+
+        let output = work.join(format!("dossier-{source_profile}"));
+        let mut command = Command::new(quoin());
+        command
+            .args(["dossier", "generate", "--scope"])
+            .arg(&scope)
+            .args(["--module"])
+            .arg(&module_root)
+            .args(["--module"])
+            .arg(&process_root)
+            .args([
+                "--submission",
+                submission,
+                "--version",
+                "1.0",
+                "--as-of",
+                "2026-12-21T00:00:00Z",
+                "--applicability",
+            ])
+            .arg(&applicability);
+        for binding in &clause_bindings {
+            command.arg("--clause-binding").arg(binding);
+        }
+        command
+            .arg("--out")
+            .arg(&output)
+            .current_dir(&scope)
+            .env("IX_HOME", &ix_home);
+        let generated = run(&mut command);
+        assert!(
+            generated.text.contains("wrote DOS-PKG "),
+            "Dossier did not produce {submission}:\n{}",
+            generated.text
+        );
+        assert!(
+            !generated.success,
+            "the intentionally incomplete {submission} example should report evidence gaps"
+        );
+        let package_doc = fs::read_to_string(output.join("DOS-PKG.md"))
+            .unwrap_or_else(|error| panic!("{}: {error}", output.join("DOS-PKG.md").display()));
+        assert_submission_section_status(&package_doc, applicable_section, applicable_status);
+        assert_submission_section_status(&package_doc, inapplicable_section, inapplicable_status);
+        assert!(
+            package_doc
+                .contains("None: every binding clause of the named clause sets is in a section."),
+            "profile omitted a binding clause:\n{package_doc}"
+        );
+        let expected_gap_line = package_doc.lines().find(|line| {
+            line.contains("client_item_unconfirmed")
+                && line.contains(applicable_section)
+                && line.contains(expected_gap)
+        });
+        assert!(
+            expected_gap_line.is_some(),
+            "missing client_item_unconfirmed gap for {expected_gap} in {applicable_section}:\n{package_doc}"
+        );
+    }
+}
+
+fn assert_submission_section_status(document: &str, section_id: &str, expected: &str) {
+    let row = document
+        .lines()
+        .filter(|line| line.starts_with('|'))
+        .map(|line| line.split('|').skip(1).map(str::trim).collect::<Vec<_>>())
+        .find(|cells| cells.first() == Some(&section_id))
+        .unwrap_or_else(|| panic!("missing DOS-PKG section {section_id}:\n{document}"));
+    assert_eq!(
+        row.get(2).copied(),
+        Some(expected),
+        "wrong applicability for DOS-PKG section {section_id}:\n{document}"
+    );
 }
 
 #[test]
