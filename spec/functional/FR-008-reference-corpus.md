@@ -32,7 +32,8 @@ Pack discharge tests SHALL use a minimal synthetic project at `tests/corpus/`. A
 | FR-008-AC-2 | Discharge tests write facts to a temporary store and remove it after execution. | Test |
 | FR-008-AC-3 | The test preflight detects `quire` and `quoin` with the required clause-set validation and discharge/RMM capabilities; if either is missing, the gate fails with the executable or capability named and no criterion is reported as passed. | Test |
 | FR-008-AC-4 | No secret material is committed under `tests/corpus/`. | Inspection |
-| FR-008-AC-5 | For each clause set of the manifest, the package consumer's discharge over a copy of the corpus gives a requirements mapping matrix with one covered, one uncovered and one not applicable clause and no other; where the conditions of a set cannot give all three in one context, the matrix has the two that they can. A clause is covered by a record for each of its expected outputs, or by a delegated disposition. | Test |
+| FR-008-AC-5 | For each clause set of the manifest, the package consumer's discharge over a copy of the corpus gives a requirements mapping matrix with one covered, one uncovered and one not applicable clause and no other; where the conditions of a set cannot give all three in one context, the matrix has the two that they can. A clause is covered by a record for each of its expected outputs, named in `evidenceFor`, or by a delegated disposition. A clause covered by customer documents reads `attested`, never `compliant`, and one covered by a delegated disposition reads `tailored`. A record for one of several outputs leaves the clause `undischarged`. | Test |
+| FR-008-AC-6 | In the package consumer's matrix, a run that the current Quoin records covers the output that accepts a run: MDCG 2019-16 `3.7` reads `compliant`, and Annex 11 `4.6`, with a customer document for its other output, reads `attested`. | Test |
 
 ## Dependencies
 

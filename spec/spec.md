@@ -559,9 +559,12 @@ through the Quire CLI pinned in `tools/package.json`:
   the Markdown of `tests/corpus/` (FR-008-AC-1) and the
   records-of-processing fixture.
 - `discharge`: the package consumer's matrix over a copy of `tests/corpus/`,
-  for each clause set of the manifest (FR-007-AC-2, FR-008-AC-2, FR-008-AC-5).
-  `make test-discharge` runs it with the binary that `PACKAGE_CONSUMER` names;
-  `cargo test` alone only checks that each set has a case.
+  for each clause set of the manifest (FR-008-AC-2, FR-008-AC-5), and on a date
+  before and after a duty of the AI Act and of the Machinery Regulation starts
+  (FR-022-AC-7, FR-030-AC-5). `make test-discharge` runs it with the binary
+  that `PACKAGE_CONSUMER` names; `cargo test` alone only checks that each set
+  has a case. Not run: FR-008-AC-6, a recorded run of the current Quoin, which
+  the package consumer refuses until PLAT-2920.
 
 The release workflow keeps the publication gate (`CONTENT_RIGHTS.md`,
 Publication gate): `quire publish-check`, then the engineering-assurance
