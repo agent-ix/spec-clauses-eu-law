@@ -336,8 +336,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         .find(|paragraph| paragraph.contains("client_item_unconfirmed"))
         .expect("DOS-PKG client gap paragraph in DOCX");
     assert!(
-        client_gap.contains("approved-control-mapping")
-            && client_gap.contains("is not confirmed"),
+        client_gap.contains("approved-control-mapping") && client_gap.contains("is not confirmed"),
         "DOCX omitted named DOS-PKG client gap:\n{client_gap}"
     );
     for gap in ["no_security_control", "no_audit_event"] {
