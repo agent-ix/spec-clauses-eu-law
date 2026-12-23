@@ -113,6 +113,8 @@ fn the_records_are_the_rows_of_the_rules_table() {
     .map(|mut row| {
         let deadline: Value = serde_json::from_str(&row[4]).expect("a deadline value");
         row[4] = deadline.to_string();
+        // The first and last backticks of the cell are gone already.
+        row[6] = row[6].replace('`', "");
         row
     })
     .collect();
@@ -128,6 +130,13 @@ fn the_records_are_the_rows_of_the_rules_table() {
                 record.text("stage").to_owned(),
                 record.rule["deadline"].to_string(),
                 record.text("recipient").to_owned(),
+                record.rule["recipientKinds"]
+                    .as_array()
+                    .unwrap_or_else(|| panic!("{}: no kinds of notice", record.name()))
+                    .iter()
+                    .map(|kind| kind.as_str().expect("kind"))
+                    .collect::<Vec<_>>()
+                    .join(", "),
             ]
         })
         .collect();
@@ -247,6 +256,7 @@ fn the_readme_lists_the_coverage_and_its_limits() {
         "Article 123(3), point (d)",
         "Article 5(4)",
         "significant cyber threat",
+        "`recipientKinds`",
     ] {
         assert!(section.contains(left_out), "{left_out}");
     }

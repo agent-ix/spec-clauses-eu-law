@@ -162,14 +162,14 @@ fn mdr_annex_ii_iii_profile_covers_sections_and_client_supplied_gaps() {
     assert_section(
         &profile,
         "iii-1-1-post-market-plan",
-        "documents: [vulnerability-management-plan, anomalies, release-record, change-report, soup, risk-management, security-controls]",
+        "documents: [vulnerability-management-plan, anomalies, incidents, release-record, change-report, soup, risk-management, security-controls]",
         &["3.8", "5.1"],
         &["post-market-plan", "post-market-procedures"],
     );
     assert_section(
         &profile,
         "iii-1-2-post-market-report",
-        "documents: [anomalies, release-record, change-report, vulnerability-management-plan, risk-management]",
+        "documents: [anomalies, incidents, release-record, change-report, vulnerability-management-plan, risk-management]",
         &["5.2"],
         &["post-market-report", "vigilance-procedure"],
     );
