@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "unece",
+  "id": "vehicle-cybersecurity-r155-notices",
+  "title": "Vehicle cybersecurity notices to the approval authority",
+  "version": "2025-01-10",
+  "reportingObligationSchema": "reporting-packs/v1",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "The set contains original summaries of UN Regulation No. 155 and cites the official text published in the Official Journal of the European Union.",
+    "attribution": "Source: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng | UN/ECE Regulation No. 155, OJ L 2025/5, incorporating valid text to 10 January 2025. This set contains original summaries and changes made."
+  },
+  "source": {
+    "title": "UN Regulation No. 155 — Cyber security and cyber security management system",
+    "identifier": "UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng"
+  },
+  "classificationDimensions": {
+    "r155_vehicle_in_scope": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    }
+  },
+  "outputCatalog": {
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "id": "6.9",
+      "force": "mandatory",
+      "title": "Notice of a change that affects the certificate",
+      "text": "The manufacturer informs the approval authority or its technical service of a change that affects the relevance of its certificate of compliance for the cybersecurity management system. The text sets no period.",
+      "subjects": [
+        "vehicle-cybersecurity",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "r155_vehicle_in_scope",
+        "value": "yes"
+      },
+      "reportingObligations": [
+        {
+          "regime": "r155-certificate-change",
+          "stage": "R155 notice of change",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The approval authority or its technical service",
+          "recipientKinds": [
+            "authority",
+            "regulator",
+            "other"
+          ],
+          "contents": [
+            "The change that affects the relevance of the certificate of compliance for the cybersecurity management system"
+          ],
+          "citations": [
+            "Paragraph 6.9"
+          ],
+          "note": "Any change that affects the certificate starts this duty. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "6.10",
+      "force": "mandatory",
+      "title": "Application for a new or extended certificate",
+      "text": "The manufacturer applies for a new or extended certificate early enough for the approval authority to finish its assessment before the certificate expires. The text sets no number of days.",
+      "subjects": [
+        "vehicle-cybersecurity",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "r155_vehicle_in_scope",
+        "value": "yes"
+      },
+      "reportingObligations": [
+        {
+          "regime": "r155-certificate-renewal",
+          "stage": "R155 application for renewal",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The approval authority; paragraph 6.10 does not name the recipient",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The application for a new certificate or for the extension of the existing one"
+          ],
+          "citations": [
+            "Paragraph 6.7",
+            "Paragraph 6.10"
+          ],
+          "note": "Apply in due time, so that the authority can finish its assessment before the certificate expires; a certificate is valid for at most three years. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "8.1",
+      "force": "mandatory",
+      "title": "Notice of a modification of the vehicle type",
+      "text": "A modification of the vehicle type that affects its technical performance with respect to cybersecurity, or its documentation, is notified to the approval authority that approved the type. The text sets no period.",
+      "subjects": [
+        "vehicle-cybersecurity",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "r155_vehicle_in_scope",
+        "value": "yes"
+      },
+      "reportingObligations": [
+        {
+          "regime": "r155-type-modification",
+          "stage": "R155 notice of modification",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The approval authority that approved the vehicle type",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The modification of the vehicle type that affects its technical performance with respect to cybersecurity, or its documentation"
+          ],
+          "citations": [
+            "Paragraph 8.1"
+          ],
+          "note": "The modification starts this duty. The text sets no number of hours, days or months."
+        }
+      ]
+    }
+  ]
+}

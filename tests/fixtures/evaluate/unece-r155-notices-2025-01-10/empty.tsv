@@ -1,0 +1,5 @@
+# set: unece/vehicle-cybersecurity-r155-notices@2025-01-10
+clause_id	force	outcome	expected_outputs	reason_codes
+6.9	mandatory	unresolved	written-procedure	missing_dimension
+6.10	mandatory	unresolved	written-procedure	missing_dimension
+8.1	mandatory	unresolved	written-procedure	missing_dimension

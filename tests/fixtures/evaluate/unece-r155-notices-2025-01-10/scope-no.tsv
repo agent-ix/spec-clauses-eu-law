@@ -1,0 +1,6 @@
+# set: unece/vehicle-cybersecurity-r155-notices@2025-01-10
+# context: r155_vehicle_in_scope=no
+clause_id	force	outcome	expected_outputs	reason_codes
+6.9	mandatory	not_binding	written-procedure	
+6.10	mandatory	not_binding	written-procedure	
+8.1	mandatory	not_binding	written-procedure	

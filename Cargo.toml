@@ -36,6 +36,10 @@ name = "publish"
 path = "tests/publish.rs"
 
 [[test]]
+name = "reporting_deadlines"
+path = "tests/reporting_deadlines.rs"
+
+[[test]]
 name = "spec"
 path = "tests/spec.rs"
 
@@ -46,3 +50,7 @@ path = "tests/machinery.rs"
 [[test]]
 name = "unece"
 path = "tests/unece.rs"
+
+[[test]]
+name = "discharge"
+path = "tests/discharge.rs"
