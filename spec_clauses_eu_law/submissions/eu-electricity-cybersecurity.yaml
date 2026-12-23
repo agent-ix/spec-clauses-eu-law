@@ -77,6 +77,7 @@ sections:
     clauses:
       - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
         ids: ["art-38(1)", "art-38(3)", "art-38(4)", "art-38(6)", "art-38(7)", "art-38(9)"]
+    documents: [incidents]
     clientProvided:
       - id: security-monitoring-capabilities
         description: Log coverage, monitoring and analysis for the assets in the perimeters, with the managed security service providers used and how the entity supervises them.

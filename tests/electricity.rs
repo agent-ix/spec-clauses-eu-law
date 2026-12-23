@@ -363,6 +363,7 @@ fn the_reports_of_article_38_are_data_for_a_reporting_clock() {
                 record["stage"],
                 record["deadline"],
                 record["recipient"],
+                record["recipientKinds"],
                 record["citations"]
             ])
         })
@@ -373,9 +374,19 @@ fn the_reports_of_article_38_are_data_for_a_reporting_clock() {
             json!([
                 "art-38(3)",
                 "eu-electricity-cyber-attack",
-                "EU electricity cyber-attack report",
+                "EU electricity cyber-attack report to the CSIRTs",
                 {"kind": "determination_hours", "hours": 4},
-                "The entity's CSIRTs and its competent authority for Regulation (EU) 2024/1366",
+                "The entity's CSIRTs",
+                ["authority", "regulator"],
+                ["Article 38(3)", "Article 38(4)", "Article 38(7)", "Article 38(8)", "Article 38(9)"]
+            ]),
+            json!([
+                "art-38(3)",
+                "eu-electricity-cyber-attack",
+                "EU electricity cyber-attack report to the competent authority",
+                {"kind": "determination_hours", "hours": 4},
+                "The entity's competent authority for Regulation (EU) 2024/1366",
+                ["authority", "regulator"],
                 ["Article 38(3)", "Article 38(4)", "Article 38(7)", "Article 38(8)", "Article 38(9)"]
             ]),
             json!([
@@ -384,6 +395,7 @@ fn the_reports_of_article_38_are_data_for_a_reporting_clock() {
                 "EU electricity cyber-threat information",
                 {"kind": "no_deadline"},
                 "The entity's CSIRTs",
+                ["authority", "regulator"],
                 ["Article 38(6)", "Article 38(7)", "Article 38(9)"]
             ]),
         ]
@@ -402,6 +414,7 @@ fn the_reports_of_article_38_are_data_for_a_reporting_clock() {
             "deadline",
             "note",
             "recipient",
+            "recipientKinds",
             "regime",
             "stage",
         ];

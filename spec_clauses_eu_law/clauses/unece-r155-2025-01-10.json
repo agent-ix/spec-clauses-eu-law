@@ -4,6 +4,7 @@
   "id": "vehicle-cybersecurity-r155",
   "title": "Vehicle cybersecurity and cybersecurity management system",
   "version": "2025-01-10",
+  "reportingObligationSchema": "reporting-packs/v1",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -69,7 +70,35 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["anomaly-list", "verification-records"],
-      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" },
+      "reportingObligations": [
+        {
+          "regime": "r155-monitoring",
+          "stage": "R155 monitoring report",
+          "deadline": {
+            "kind": "after_report_months",
+            "stage": "R155 monitoring report",
+            "occurrence": "latest",
+            "months": 12
+          },
+          "recipient": "The approval authority or the technical service",
+          "recipientKinds": [
+            "authority",
+            "regulator",
+            "other"
+          ],
+          "contents": [
+            "The outcome of the monitoring activities",
+            "Relevant information on new cyber-attacks",
+            "Confirmation that the mitigations for the vehicle types are still effective",
+            "Additional actions taken"
+          ],
+          "citations": [
+            "Paragraph 7.4.1"
+          ],
+          "note": "At least once a year, or more frequently if relevant. The text does not say from which day the year is counted. This record counts 12 months from the last report sent, so the first report has no date."
+        }
+      ]
     }
   ]
 }

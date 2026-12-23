@@ -23,7 +23,9 @@ documentation and Annex III post-market surveillance sections. It SHALL map
 available dossier documents to the expected outputs of each clause, and name
 manufacturer-supplied evidence where the module has no document producer.
 The profile SHALL preserve the mobile-platform applicability condition and
-identify class-dependent post-market report content. It reports applicability
+identify class-dependent post-market report content. The sections on the
+post-market surveillance plan and report SHALL select `incidents`, because
+the MDCG 2019-16 clauses placed there name incidents. It reports applicability
 and evidence gaps; it does not determine conformity.
 
 ## Acceptance Criteria
@@ -33,6 +35,7 @@ and evidence gaps; it does not determine conformity.
 | FR-031-AC-1 | The profile lists the Annex II and III sections in order and maps every selected MDR and MDCG clause to its applicable section. | Test |
 | FR-031-AC-2 | Each selected clause's expected output is represented by a dossier document in the section or by an explicit manufacturer-supplied item. The MDR mobile-platform clause retains its `mobile_platform=yes` condition. | Test |
 | FR-031-AC-3 | Device identity and variants, labelling and user instructions, clinical evaluation, manufacturing information, post-market plans and procedures, and class-dependent post-market reports are named as manufacturer-supplied items. | Test |
+| FR-031-AC-5 | The sections `iii-1-1-post-market-plan` and `iii-1-2-post-market-report` select `incidents`. | Test |
 | FR-031-AC-4 | An example repository exports the Annex II and III index with section applicability, named evidence gaps, no unresolved clause references or missing output mappings, and undecided mobile applicability when mobile context is absent. | Test |
 
 ## Dependencies

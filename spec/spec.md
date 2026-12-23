@@ -26,6 +26,7 @@ This specification defines a clause-only regulatory module with sets for EU law 
 - MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, and AI Act sets `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`.
 - Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, and output bindings stating which tool command produces each expected output or that the customer supplies it.
 - UNECE sets `unece/vehicle-cybersecurity-r155@2025-01-10` and `unece/vehicle-software-updates-r156@2026-06-04` for selected vehicle cybersecurity and software-update provisions.
+- Reporting deadlines of DORA, the AI Act, the MDR and UN Regulation No. 155 (FR-034), with the sets `eu/dora-2022-2554@2022-12-27`, `eu/mdr-2017-745-vigilance@2026-07-19` and `unece/vehicle-cybersecurity-r155-notices@2025-01-10`.
 - Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
 - GDPR Articles 25, 30, 32 and 35; the person-supplied controller/processor, high-risk-processing, and Article 30(5) applicability values; human approval for DPIA residual-risk acceptance; and the security-analysis skill's coverage boundary for GDPR material.
 - AI Act high-risk provider obligations in Articles 9–20, 43, 47, 72 and 73; deployer obligations in Article 26; Annex IV technical-documentation elements; and person-supplied high-risk, operator-role and per-point applicability values.
@@ -322,6 +323,18 @@ The module declares `unece/vehicle-cybersecurity-r155@2025-01-10`, using UN Regu
 
 R156 separately maps the 01-series RXSWIN assignment process in 7.1.1.3; update configuration, auditable register and update description records in 7.1.2.2, 7.1.2.3 and 7.1.2.5; the restriction in 7.1.4 for already registered vehicles approved to the 01 series; and RXSWIN identity, readability and protection in 7.2.1.2. The 7.1.4 applicability context is separate from the general assignment process. DOS-REL can receive an Engineering Assurance `--release-verify` result; the manufacturer supplies the vehicle-specific link among a verified repository release, vehicle type, RXSWIN or declared software versions, and update artifacts. The versioned source cites the UNECE amendment text and the UN depositary notification confirming its 4 June 2026 entry into force. Both Regulations use separate person-supplied scope declarations; the tool reports unresolved applicability and evidence gaps and does not make approval or conformity decisions.
 
+## Reporting Deadlines
+
+Five sets carry `reportingObligations` for a reporting clock: the AI Act and R155 sets on existing clauses, and three sets that hold only reporting duties. [FR-034](./functional/FR-034-reporting-deadlines.md) has every rule with its start event, period and recipient. The three sets have only the output `written-procedure`:
+
+| Set | Clauses | Applicability | Rights |
+|---|---|---|---|
+| `eu/dora-2022-2554@2022-12-27` | Article 19(3) and 19(4), points (a) to (c) | always | EUR-Lex legal documents may be reused unless otherwise specified |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | Articles 87(3) to (6), 87(8), 89(5) and 89(8) | always | as the MDR set |
+| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | Paragraphs 6.9, 6.10 and 8.1 | `eq r155_vehicle_in_scope yes` | as the R155 set |
+
+A person decides whether the law applies and selects the set. The pack does not compute a date.
+
 ## Annex 11 Tool Limits
 
 Descriptions of names shared with the US Health-Law Output Catalog are canonical and cannot carry Annex 11 limits. For each shared output that has a limit other than `None` in the Annex 11 Output Bindings table, whether or not a command produces it, the limit travels in the `text` of every Annex 11 clause whose expected outputs include that output, as a closing sentence beginning "Tool limit:". A clause binding several such outputs ends with each distinct sentence once. Names used only by Annex 11 carry their limit in their own catalog description.
@@ -485,12 +498,26 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | eu-gmp-annex-11 | 15 | batch-certification-record, written-procedure |
 | eu-gmp-annex-11 | 16 | business-continuity-plan |
 | eu-gmp-annex-11 | 17 | archive-verification-record, written-procedure |
+| dora-2022-2554 | art-19(3) | written-procedure |
+| dora-2022-2554 | art-19(4)(a) | written-procedure |
+| dora-2022-2554 | art-19(4)(b) | written-procedure |
+| dora-2022-2554 | art-19(4)(c) | written-procedure |
+| mdr-2017-745-vigilance | art-87(3) | written-procedure |
+| mdr-2017-745-vigilance | art-87(4) | written-procedure |
+| mdr-2017-745-vigilance | art-87(5) | written-procedure |
+| mdr-2017-745-vigilance | art-87(6) | written-procedure |
+| mdr-2017-745-vigilance | art-87(8) | written-procedure |
+| mdr-2017-745-vigilance | art-89(5) | written-procedure |
+| mdr-2017-745-vigilance | art-89(8) | written-procedure |
+| vehicle-cybersecurity-r155-notices | 6.9 | written-procedure |
+| vehicle-cybersecurity-r155-notices | 6.10 | written-procedure |
+| vehicle-cybersecurity-r155-notices | 8.1 | written-procedure |
 
 ## Requirements Architecture
 
-FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
+FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. FR-034 defines the reporting deadlines of DORA, the AI Act, the MDR and R155. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
 
-Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006. NFR-004 constrains FR-023 through FR-028.
+Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032 and FR-034; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006; FR-034 → FR-001, FR-006, FR-017, FR-032. NFR-004 constrains FR-023 through FR-028.
 
 ## Upstream Contracts
 
@@ -518,6 +545,8 @@ through the Quire CLI pinned in `tools/package.json`:
   known evidence kind or a reason, the sets match the producer table, and only
   the reviewed customer documents list `customer-artifact` (FR-006-AC-4 to
   AC-7).
+- `reporting_deadlines`: the reporting records of the sets are the rows of
+  FR-034, and the README lists their coverage and limits (FR-034-AC-1 to AC-5).
 - `publish`: `quire publish-check` accepts the module (FR-002-AC-2,
   FR-016-AC-4, FR-023-AC-2).
 - `publish`: the structured Annex II/III profile test checks section order,

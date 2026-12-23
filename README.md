@@ -11,7 +11,7 @@ The pack records evidence. It does not decide whether you comply. See
 
 ## What is in the pack
 
-Ten clause sets. Every clause is a short summary in our own words with a
+Thirteen clause sets. Every clause is a short summary in our own words with a
 citation to the public source, following each set's rights metadata (source,
 licence, attribution). No set reproduces paywalled standard text. Read each
 clause as a pointer to the source, not a replacement for it. See
@@ -27,6 +27,11 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38; consolidated 2025-09-14 with the corrigendum of 2026-05-19 |
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
+| `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, selected paragraphs of section 7, vehicle cybersecurity |
+| `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, vehicle software updates |
+| `eu/dora-2022-2554` | DORA, Regulation (EU) 2022/2554: Article 19(3) and (4), with the time limits of Delegated Regulation (EU) 2025/301 |
+| `eu/mdr-2017-745-vigilance` | MDR, Regulation (EU) 2017/745: vigilance reports of the manufacturer in Articles 87 and 89 |
+| `unece/vehicle-cybersecurity-r155-notices` | UN Regulation No. 155, paragraphs 6.9, 6.10 and 8.1, notices to the approval authority |
 
 Each clause carries an identifier, a force (mandatory or recommended), an
 applicability rule over context you declare, and the named outputs that would
@@ -52,6 +57,9 @@ The status date is 2026-12-22.
 | `eu/machinery-2023-1230@2026-07-27` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/dora-2022-2554@2022-12-27` | Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2025/301, Official Journal texts | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | Regulation (EU) 2017/745, Articles 87 and 89; source version dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
 ### Source profiles
 
@@ -731,6 +739,67 @@ covers the clauses of the set only.
 
 The clauses `art-38(3)` and `art-38(6)` also hold their report as data under
 `reportingObligations`, for a tool that computes reporting deadlines.
+
+### Reporting deadlines
+
+The pack carries the rules from which a reporting clock computes when a report
+is due. You supply the written procedure and the incident record. No command
+submits a report, and the pack does not decide whether a law applies.
+
+Status of the deadlines below: `not independently verified; authored and reviewed by AI agents`.
+[FR-034](https://github.com/agent-ix/spec-clauses-eu-law/blob/main/spec/functional/FR-034-reporting-deadlines.md)
+names the texts that were read.
+
+| Regime | Source | Reports and periods |
+|---|---|---|
+| `dora-major-incident` | DORA, Article 19(3) and (4); Delegated Regulation (EU) 2025/301, Article 5 | initial notification: 4 hours after the classification as major and at most 24 hours after awareness; intermediate report: 72 hours after the initial notification; final report: one month after the latest intermediate report; notice to clients: no period |
+| `ai-act-serious-incident` | AI Act, Article 73(2) and (5) | report: 15 days after awareness; complete report: no period |
+| `ai-act-widespread-or-critical-infrastructure` | AI Act, Article 73(3) and (5) | report: 2 days after awareness; complete report: no period |
+| `ai-act-death` | AI Act, Article 73(4) and (5) | report: 10 days after awareness; complete report: no period |
+| `ai-act-deployer-notice` | AI Act, Article 26(5) | notices to the provider, then to the importer or distributor and to the market surveillance authorities: "immediately", no period |
+| `mdr-serious-incident` | MDR, Articles 87(3), 87(6) and 89(5) | report: 15 days after awareness; complete and final report: no period |
+| `mdr-serious-public-health-threat` | MDR, Articles 87(4), 87(6) and 89(5) | report: 2 days after awareness; complete and final report: no period |
+| `mdr-death-or-serious-deterioration` | MDR, Articles 87(5), 87(6) and 89(5) | report: 10 days after awareness; complete and final report: no period |
+| `mdr-field-safety-corrective-action` | MDR, Articles 87(8) and 89(8) | report before the action, notice to users: no period |
+| `r155-monitoring` | UN Regulation No. 155, paragraph 7.4.1 | report: at least once a year; the text names no first day |
+| `r155-certificate-change` | UN Regulation No. 155, paragraph 6.9 | notice: no period |
+| `r155-certificate-renewal` | UN Regulation No. 155, paragraph 6.10 | application before the certificate expires: no period |
+| `r155-type-modification` | UN Regulation No. 155, paragraph 8.1 | notice: no period |
+
+"No period" means that the text sets no number of hours, days or months. A
+clock shows no date for such a report.
+
+**You need an updated reporting clock.** Each rule has a new required member,
+`recipientKinds`: the kinds of incident notice that can answer the report. These
+deadline forms are also new: `aware_days`, `determination_hours_within_awareness`,
+`after_report_hours` and `after_report_months`. An older clock that reads all installed packs refuses
+them together: it then shows no deadline of any law, the NIS2 Directive and the
+Cyber Resilience Act included. Update the clock before you install this pack.
+The new clock refuses a rule without `recipientKinds` in the same way, so update the
+other packs with reporting rules, such as `spec-objects-security`, together with it.
+
+Not covered:
+
+- DORA: the voluntary notice of a significant cyber threat (Article 19(2)), the
+  notice to clients about such a threat, and reports on request. The notice
+  that an entity cannot submit a report in time, with the reasons, due no later
+  than the time limit of that report (Article 5(3) of the Delegated
+  Regulation). Article 5(4) of the Delegated Regulation lets an entity report
+  by noon of the next working day: for the initial notification and the
+  intermediate report not every entity (Article 5(5) and (6)), for the final
+  report every entity. The rules give the earlier date.
+- AI Act: Article 73(9) and (10) limit the duty for some systems to incidents
+  under Article 3, point (49)(c). The rules do not check it, nor the day from
+  which Article 73 takes effect for a system (Article 113). The notice of a
+  deployer to the provider or distributor and the market surveillance
+  authority, without undue delay, when it has reason to consider that a system
+  is presenting a risk (Article 26(5), second sentence).
+- MDR: trend reports (Article 88(1)) and periodic summary reports
+  (Article 87(9)). Article 123(3), point (d), delays Articles 87, 88 and 89(5)
+  until six months after a Commission notice. Whether that notice was published was not checked. Until
+  then the vigilance rules of the earlier Directives apply.
+- UN Regulation No. 155: duties of the approval authority.
+- National rules, and the forms of the authorities.
 
 ## What the tool does not do
 

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "eu",
+  "id": "mdr-2017-745-vigilance",
+  "title": "MDR vigilance reports of the manufacturer",
+  "version": "2026-07-19",
+  "reportingObligationSchema": "reporting-packs/v1",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "EUR-Lex legal documents may be reused for commercial or non-commercial purposes unless otherwise specified. Consolidated texts are CC BY 4.0; acknowledge the source and indicate changes.",
+    "attribution": "© European Union. Source: <https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng>. Changes made."
+  },
+  "source": {
+    "title": "Regulation (EU) 2017/745 on medical devices",
+    "identifier": "Regulation (EU) 2017/745, Articles 87 and 89",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng"
+  },
+  "classificationDimensions": {},
+  "outputCatalog": {
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "id": "art-87(3)",
+      "force": "mandatory",
+      "title": "Report of a serious incident",
+      "text": "The manufacturer reports a serious incident as soon as a causal relationship with the device is established or reasonably possible, and not later than 15 days after awareness.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-serious-incident",
+          "stage": "MDR report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 15
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The serious incident",
+            "The causal relationship with the device, as far as known"
+          ],
+          "citations": [
+            "Article 87(3)"
+          ],
+          "note": "Report immediately after establishing a causal relationship between the incident and the device, or that it is reasonably possible, and not later than 15 days after awareness of the incident. When it is uncertain whether the incident is reportable, the report is still due in that time (Article 87(7))."
+        }
+      ]
+    },
+    {
+      "id": "art-87(4)",
+      "force": "mandatory",
+      "title": "Report of a serious public health threat",
+      "text": "The manufacturer reports a serious public health threat immediately and not later than 2 days after awareness of the threat.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-serious-public-health-threat",
+          "stage": "MDR report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 2
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The serious public health threat",
+            "The causal relationship with the device, as far as known"
+          ],
+          "citations": [
+            "Article 87(4)"
+          ],
+          "note": "Report immediately and not later than 2 days after awareness of the threat. When it is uncertain whether the incident is reportable, the report is still due in that time (Article 87(7))."
+        }
+      ]
+    },
+    {
+      "id": "art-87(5)",
+      "force": "mandatory",
+      "title": "Report of a death or serious deterioration",
+      "text": "The manufacturer reports a death or an unanticipated serious deterioration of health as soon as a causal relationship is established or suspected, and not later than 10 days after the date of awareness.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-death-or-serious-deterioration",
+          "stage": "MDR report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 10
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The serious incident",
+            "The causal relationship with the device, as far as known"
+          ],
+          "citations": [
+            "Article 87(5)"
+          ],
+          "note": "For a death or an unanticipated serious deterioration in a person's state of health. Report immediately after a causal relationship is established or suspected, and not later than 10 days after the date of awareness. This record counts the days from the time of awareness, which is never later than the source. When it is uncertain whether the incident is reportable, the report is still due in that time (Article 87(7))."
+        }
+      ]
+    },
+    {
+      "id": "art-87(6)",
+      "force": "mandatory",
+      "title": "Complete report after an incomplete one",
+      "text": "A manufacturer that sends an incomplete initial report in order to report in time follows it with a complete report. The text sets no period.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-serious-incident",
+          "stage": "MDR complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 87(6)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "mdr-serious-public-health-threat",
+          "stage": "MDR complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 87(6)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "mdr-death-or-serious-deterioration",
+          "stage": "MDR complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 87(6)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "art-87(8)",
+      "force": "mandatory",
+      "title": "Report of a field safety corrective action",
+      "text": "The manufacturer reports a field safety corrective action without undue delay and before it undertakes the action, except when urgency requires the action immediately. The text sets no period.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-field-safety-corrective-action",
+          "stage": "MDR corrective action report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The field safety corrective action"
+          ],
+          "citations": [
+            "Article 87(1), point (b)",
+            "Article 87(8)"
+          ],
+          "note": "Report without undue delay and before the action is undertaken, except when urgency requires the action immediately. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "art-89(5)",
+      "force": "mandatory",
+      "title": "Final report of the investigation",
+      "text": "The manufacturer sends the competent authority a final report with its findings, its conclusions and any corrective actions. The text sets no period.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-serious-incident",
+          "stage": "MDR final report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The findings of the investigation",
+            "Conclusions and, where relevant, the corrective actions to be taken"
+          ],
+          "citations": [
+            "Article 89(5)"
+          ],
+          "note": "The report follows the investigation. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "mdr-serious-public-health-threat",
+          "stage": "MDR final report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The findings of the investigation",
+            "Conclusions and, where relevant, the corrective actions to be taken"
+          ],
+          "citations": [
+            "Article 89(5)"
+          ],
+          "note": "The report follows the investigation. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "mdr-death-or-serious-deterioration",
+          "stage": "MDR final report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The findings of the investigation",
+            "Conclusions and, where relevant, the corrective actions to be taken"
+          ],
+          "citations": [
+            "Article 89(5)"
+          ],
+          "note": "The report follows the investigation. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "art-89(8)",
+      "force": "mandatory",
+      "title": "Field safety notice to users",
+      "text": "The manufacturer informs users without delay of a field safety corrective action by a field safety notice. The text sets no period.",
+      "subjects": [
+        "medical-device",
+        "vigilance",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "mdr-field-safety-corrective-action",
+          "stage": "MDR field safety notice",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The users of the device",
+          "recipientKinds": [
+            "customer"
+          ],
+          "contents": [
+            "The field safety corrective action"
+          ],
+          "citations": [
+            "Article 89(8)"
+          ],
+          "note": "Inform the users without delay. The text sets no number of hours, days or months. Except in urgent cases, the draft goes to the evaluating or coordinating competent authority for comment."
+        }
+      ]
+    }
+  ]
+}
