@@ -50,3 +50,7 @@ path = "tests/machinery.rs"
 [[test]]
 name = "unece"
 path = "tests/unece.rs"
+
+[[test]]
+name = "discharge"
+path = "tests/discharge.rs"
