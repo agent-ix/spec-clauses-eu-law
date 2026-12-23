@@ -140,8 +140,19 @@ const CASES: &[Case] = &[
             "custom_or_customised=yes",
             "third_party_supplier=no",
         ],
-        covered: "2",
-        cover: Cover::Delegated,
+        covered: "12.1",
+        cover: Cover::Evidence(&[
+            (
+                "system-access-control",
+                "customer-artifact",
+                "security/system-access-control.json",
+            ),
+            (
+                "written-procedure",
+                "customer-artifact",
+                "architecture/evidence_store.md",
+            ),
+        ]),
         uncovered: "4.7",
         not_applicable: Some("3.3"),
     },
@@ -151,8 +162,12 @@ const CASES: &[Case] = &[
             "entity_impact=high",
             "procurement_scope=critical-impact-asset",
         ],
-        covered: "art-35(1)",
-        cover: Cover::Delegated,
+        covered: "art-26(7)",
+        cover: Cover::Evidence(&[(
+            "asset-inventory",
+            "customer-artifact",
+            "architecture/evidence_store.md",
+        )]),
         uncovered: "art-26(1)",
         not_applicable: Some("art-33(4)"),
     },
@@ -608,7 +623,6 @@ fn set_named<'a>(sets: &'a [Value], id: &str) -> &'a Value {
 }
 
 #[test]
-#[trace("FR-008-AC-5")]
 fn every_clause_set_of_the_manifest_has_a_discharge_case() {
     let listed: BTreeSet<String> = manifest_sets()
         .iter()
@@ -650,13 +664,14 @@ fn a_set_out_of_scope_shows_no_covered_clause() {
     }
 }
 
-/// The clause expects security risk records, verification records and backup
-/// records, and only the last can be a customer document.
+/// The clause expects three outputs and each takes a customer document; the
+/// main case covers it with one for each. One record alone is refused, and the
+/// refusal names the two outputs that are left.
 #[test]
 #[ignore = "needs the package consumer: make test-discharge"]
 #[trace("FR-008-AC-5")]
 fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
-    let clause = "art-32(1)(c)";
+    let clause = "art-32(4)";
     let sets = manifest_sets();
     let world = World::new("one-output");
     let evaluation = evaluate(set_named(&sets, "gdpr-2016-679"), &["gdpr_role=controller"]);
@@ -664,13 +679,19 @@ fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
     let (fact, _) = world.fact(
         clause,
         Cover::Evidence(&[(
-            "backup-restore-record",
+            "processing-access-control",
             "customer-artifact",
-            "gdpr/backup-restore-record.json",
+            "gdpr/processing-access-control.json",
         )]),
     );
-    // A consumer with the rule may refuse the fact here or keep the row open.
-    world.record(&binding, &fact);
+    let recorded = world.record(&binding, &fact);
+    assert!(!recorded.success, "{}", recorded.text);
+    for said in [
+        "output-without-evidence: written-procedure (",
+        "training-record (",
+    ] {
+        assert!(recorded.text.contains(said), "{said}: {}", recorded.text);
+    }
     let rows = world.matrix(&binding);
     assert_eq!(row(&rows, clause)["compliance"], "undischarged", "{rows:?}");
 }
