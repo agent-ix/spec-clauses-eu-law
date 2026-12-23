@@ -15,7 +15,8 @@ pub struct Provision {
     pub force: String,
     pub deadline: Vec<String>,
     pub reference: Vec<String>,
-    pub other_times: Vec<String>,
+    /// Each with the place that gives it.
+    pub other_times: Vec<(String, String)>,
     pub applies_from: String,
     pub quote: String,
 }
@@ -68,7 +69,14 @@ pub fn read() -> Source {
                 force: force.to_owned(),
                 deadline: list(deadline),
                 reference: list(reference),
-                other_times: list(other),
+                other_times: list(other)
+                    .iter()
+                    .map(|entry| {
+                        let (time, place) = entry.split_once(" (").expect("a place");
+                        let place = place.strip_suffix(')').expect("a closed place");
+                        (time.to_owned(), place.to_owned())
+                    })
+                    .collect(),
                 applies_from: from.to_owned(),
                 quote: quote.to_owned(),
             }
@@ -153,7 +161,8 @@ pub fn resolve<'a, T>(
     Some(found)
 }
 
-/// Lower case, spaces for hyphens, digits for number words.
+/// Lower case, spaces for hyphens, digits for number words. A day is a calendar
+/// day.
 pub fn plain(text: &str) -> String {
     const NUMBERS: [&str; 13] = [
         "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
@@ -163,7 +172,8 @@ pub fn plain(text: &str) -> String {
         .to_lowercase()
         .replace(['-', '\u{2011}'], " ")
         .replace("twenty four", "24")
-        .replace("seventy two", "72");
+        .replace("seventy two", "72")
+        .replace(" calendar day", " day");
     text.split_whitespace()
         .map(|word| {
             let bare = word.trim_matches(|c: char| !c.is_alphanumeric());

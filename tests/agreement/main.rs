@@ -461,7 +461,8 @@ fn electricity_clauses_agree_with_the_source_table() {
                 errors.push(format!("{id}: the source is {}", provision.force));
             }
             allowed.insert(&provision.applies_from);
-            allowed.extend(provision.deadline.iter().chain(&provision.other_times));
+            allowed.extend(&provision.deadline);
+            allowed.extend(provision.other_times.iter().map(|(time, _)| time));
         }
         for time in stated.iter().filter(|time| !allowed.contains(time)) {
             errors.push(format!("{id}: the source does not give {time}"));
@@ -513,6 +514,11 @@ fn the_source_table_shows_each_subject_and_deadline_in_words_of_the_source() {
                     "{}: {subject:?} is no word of the source",
                     provision.id
                 ));
+            }
+        }
+        for (time, place) in &provision.other_times {
+            if !place.starts_with("Article ") {
+                errors.push(format!("{}: {time} without its article", provision.id));
             }
         }
         for deadline in &provision.deadline {
