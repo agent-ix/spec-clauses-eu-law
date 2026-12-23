@@ -569,11 +569,11 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 
 | Clauses | Deadline | Tool produces | You supply | Limits |
 |---|---|---|---|---|
-| art-26(1) to art-26(6) | All phases every three years; the first cycle in time for the report of Article 27, due 12 months after the notification | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
+| art-26(1) to art-26(6) | All phases every three years; in the first cycle, context, assessment and treatment in time for the report of Article 27, due 12 months after the notification; no date for the first decision of art-26(6) | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
 | art-26(7) | None of its own; the perimeters are drawn in the first cycle, in time for the report of Article 27, and again every three years | Nothing | asset inventory | None |
 | art-27 | 12 months after the notification, then every three years | `quoin risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
 | art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
-| art-28(2) | 12 months after the approval of the controls and after each update | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
+| art-28(2) | 12 months after the approval of the controls and after each update, while the entity establishes its mitigation plan | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
 | art-28(3) | As art-28(2) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | Applies when entity_impact=critical; Needs approval by the system owner |
 | art-32(1) | 24 months after the notification, then a review every three years; internal audits and a review of the implementation at planned intervals | `quoin matrix`, `quoin evidence record` | threat, risk and control records; written procedure; tests tagged to requirements | Needs approval by the system owner |
 | art-32(2) | As art-32(1) | Nothing | asset inventory; written procedure | Needs approval by the system owner |
@@ -581,7 +581,7 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 | art-33(3) | As art-33(2) | Nothing | written procedure | Applies to procurement for a perimeter; Needs approval by the system owner |
 | art-33(4) | As art-33(2) | `quoin matrix`, `quoin evidence record` | supplier evidence; supplier assessment; tests tagged to requirements | Applies when entity_impact=critical and procurement_scope=critical-impact-asset; Needs approval by the system owner |
 | art-35(1) | None, use is voluntary | Nothing | supplier assessment | Recommended, not binding; Applies to procurement for a perimeter |
-| art-38(1) | None in the paragraph | Nothing | record of security monitoring; written procedure | None |
+| art-38(1) | None of its own; the monitored perimeters are drawn as for art-26(7); the single point of contact does not depend on them | Nothing | record of security monitoring; written procedure | None |
 | art-38(3), art-38(4) | Without undue delay and at most four hours after the entity knows that the incident is reportable | Nothing | record of shared information; written procedure | A person classifies the attack |
 | art-38(6) | Without undue delay; no number of hours | Nothing | record of shared information; written procedure | The entity decides whether a threat is reportable |
 | art-38(7), art-38(9) | With each submission | Nothing | record of shared information; written procedure | None |
@@ -720,9 +720,9 @@ no binding clause was missing. What to do:
    cross-border effect (`art-38(6)`) to your CSIRTs without undue delay.
 2. Compare your dates with the deadlines that the old texts did not give:
    - all phases of risk management every three years (`art-26(1)` to
-     `art-26(6)`), the first cycle in time for the first report of Article 27:
-     that report holds the controls chosen in the mitigation plan and the risk
-     estimates, so do not take three years for the first cycle;
+     `art-26(6)`); in the first cycle, context, assessment and treatment in time
+     for the first report of Article 27, which holds the risk estimates and the
+     controls chosen in the mitigation plan;
    - the first risk assessment report 12 months after the notification under
      Article 24(6) (`art-27`), then every three years;
    - the management system 24 months after the same notification
