@@ -44,7 +44,7 @@ This specification defines a clause-only regulatory module with sets for EU law 
 
 The module manifest lists each set with module-relative paths, declares no object types, archetypes or edges, and installs as a clause-only module. The Quire engine owns generic clause-set schema validation, applicability evaluation, publication checks, and the generic crosswalk contract. This pack ships no crosswalks. Dossier owns disposition evaluation and RMM rendering. This pack owns the EU clause identifiers and original summaries, source-specific rights metadata, the EU output catalog, expected results for applicability tests, and the test-only comparison with the PLAT-1422 canonical output catalog.
 
-Verification requires `quire validate` with clause-set support, `quire clauses evaluate`, `quire publish-check` and `quoin module install`. The tests of generated submissions also require `dossier`, which is built from a private repository. `make test` requires `DOSSIER_BIN` to name that program, fails without it and runs every test, the ignored ones included. `make test-public`, which CI runs, runs the tests that need no private program and prints by name each test it does not run; its passing result says nothing about those tests. Discharge and RMM criteria need `dossier evidence record-discharge` and `dossier discharge --rmm` and have no automated test (see Verification). A missing executable or capability that a check needs is a failing result naming it, never a passing check.
+Verification requires `quire validate` with clause-set support, `quire clauses evaluate`, `quire publish-check` and `quoin module install`. The tests of generated submissions also require `dossier`, which is built from a private repository. `make test` requires `DOSSIER_BIN` to name that program, fails without it and runs every test, the ignored ones included, except the FR-008-AC-6 test until PLAT-2920, which it names as not run. `make test-public`, which CI runs, runs the tests that need no private program and prints by name each test it does not run; its passing result says nothing about those tests. Discharge and RMM tests need `dossier evidence record-discharge` and `dossier discharge --rmm`. A missing executable or capability that a check needs is a failing result naming it, never a passing check.
 
 ## Set Design
 
@@ -559,6 +559,13 @@ through the Quire CLI pinned in `tools/package.json`:
 - `spec`: `quire validate` accepts `spec/**/*.md` (FR-001-AC-1),
   the Markdown of `tests/corpus/` (FR-008-AC-1) and the
   records-of-processing fixture.
+- `discharge`: the matrix of `dossier` over a copy of `tests/corpus/`,
+  for each clause set of the manifest (FR-008-AC-2, FR-008-AC-5), and on a date
+  before and after a duty of the AI Act and of the Machinery Regulation starts
+  (FR-022-AC-7, FR-030-AC-5). `make test` runs it with the other tests that need
+  `dossier`; `make test-public` only checks that each set has a case. Not run:
+  FR-008-AC-6, a recorded run of the current Quoin, which `dossier` refuses
+  until PLAT-2920.
 
 The release workflow keeps the publication gate (`CONTENT_RIGHTS.md`,
 Publication gate): `quire publish-check`, then the engineering-assurance
@@ -583,7 +590,7 @@ or by running the named tool by hand:
   the engine reads them.
 - Quoin, Dossier and engineering-assurance runs over the pack: `quoin module
   install` (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
-  (FR-008-AC-2, FR-008-AC-3, FR-012-AC-1, FR-013-AC-2, FR-020-AC-1, FR-027,
+  (FR-008-AC-3, FR-012-AC-1, FR-013-AC-2, FR-020-AC-1, FR-027,
   FR-028-AC-1 to AC-3), and content-rights scans of individual clause texts
   outside the release gate. `tests/corpus/` and
   `tests/fixtures/gdpr_records_of_processing/` keep their evidence for those
