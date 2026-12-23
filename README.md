@@ -605,7 +605,7 @@ are the duties of an entity that no clause holds:
 | Article 41(13) to (16) | continuity plans: tests, updates and correction of deficiencies |
 | Article 43(1), (2) and (4) | only critical-impact entities: an exercise at entity level or the national one |
 | Article 44(1) | only critical-impact entities: part in the regional exercise |
-| Article 45(1) | only critical service providers, on request of a critical-impact entity: part in its exercise |
+| Article 45(1) | only critical service providers, on request of a critical-impact entity: part in the exercise at entity, national or regional level |
 | Article 45(2) to (4) | only the organiser of an exercise: report, sharing of the outcome and follow-up |
 | Article 46(1) to (7) | protection of information |
 | Article 47(1), (2), (4) to (6) and (8) | professional secrecy |
