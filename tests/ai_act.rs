@@ -205,6 +205,7 @@ fn readme_and_submission_description_show_the_dates() {
     for phrase in [
         "`art-43`, `art-47`, `art-72` and `art-73` no later date than the general one, 2 August 2026",
         "Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) into Section B",
+        "in the supply of electricity, is in Annex III, point 2. Its date is 2 December 2027",
         "only if its design changes significantly",
         "for use by public authorities must comply by 2 August 2030 in any case",
         "2 August 2027 must comply by 31 December 2030",
@@ -252,18 +253,21 @@ fn the_general_date_is_shown_with_its_limit() {
 
 /// The duties that the sets leave out, as the README names them, with the
 /// words of their date.
-const LEFT_OUT: [(&str, &str); 11] = [
+const LEFT_OUT: [(&str, &str); 14] = [
     ("Article 4", "2 February 2025"),
     ("Article 5", "2 February 2025"),
+    ("Article 52(1)", "2 August 2025"),
     ("Articles 53 to 55", "2 August 2025"),
+    ("Article 4a", "27 July 2026"),
     ("Article 50", "2 August 2026"),
     ("Articles 6(4) and 49(2)", "2 December 2027"),
+    ("Article 8", "as `art-9`"),
     ("Article 21", "as `art-9`"),
     ("Article 22", "as `art-9`"),
     ("Articles 23 to 25", "as `art-9`"),
     ("Article 27", "2 December 2027"),
     ("Article 48", "as `art-47`"),
-    ("Articles 49(1), 49(3) and 86", "2 December 2027"),
+    ("Articles 49(1), 49(3), 71 and 86", "2 December 2027"),
 ];
 
 #[test]
@@ -277,6 +281,17 @@ fn the_duties_that_the_sets_leave_out_are_named_with_their_dates() {
             .find(|line| line.starts_with(&format!("| {articles} |")))
             .unwrap_or_else(|| panic!("no row for {articles}"));
         assert!(row.contains(date), "no {date:?} in {row}");
+    }
+    let section = one_line(&section);
+    for articles in [
+        "Article 41(5)",
+        "Article 44(3)",
+        "Articles 57 to 61",
+        "Articles 74 to 77",
+        "79 to 83",
+        "Articles 91 to 93",
+    ] {
+        assert!(section.contains(articles), "no {articles}");
     }
     let description = description();
     for words in ["selection", "Article 4 ", "Article 5 ", "Article 50 "] {
