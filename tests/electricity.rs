@@ -54,7 +54,7 @@ const DEADLINES: [(&str, &[&str]); 23] = [
     ("art-26(4)", &[CYCLE]),
     ("art-26(5)", &[CYCLE]),
     ("art-26(6)", &[CYCLE]),
-    ("art-26(7)", &[NONE]),
+    ("art-26(7)", &[NONE, CYCLE]),
     ("art-27", &[REPORT, CYCLE]),
     ("art-27(3)", &[REPORT, CYCLE]),
     ("art-28(2)", &["12 months", "Article 29(6)", "each update"]),
@@ -62,7 +62,7 @@ const DEADLINES: [(&str, &[&str]); 23] = [
     ("art-32(1)", &["within 24 months", "Article 24(6)", CYCLE]),
     ("art-32(2)", &["within 24 months", "Article 24(6)", CYCLE]),
     ("art-33(2)", &PROCUREMENT),
-    ("art-33(3)", &[NONE]),
+    ("art-33(3)", &PROCUREMENT),
     ("art-33(4)", &PROCUREMENT),
     ("art-35(1)", &[NONE]),
     ("art-38(1)", &[NONE]),
@@ -661,6 +661,49 @@ fn the_management_system_clause_names_what_happens_at_planned_intervals() {
     }
 }
 
+#[test]
+#[trace("FR-029-AC-8")]
+fn the_supply_chain_clause_keeps_recommendations_as_recommendations() {
+    let (_, set) = set();
+    let supply = clauses(&set)
+        .iter()
+        .find(|clause| clause["id"] == "art-33(2)")
+        .expect("a clause for Article 33(2)");
+    for words in [
+        "A high-impact or critical-impact entity applies",
+        "recommendations for procurement",
+        "The entity takes these recommendations into account when it concludes contracts",
+        "they are not mandatory contract terms",
+    ] {
+        assert!(text(supply, "text").contains(words), "no {words:?}");
+    }
+}
+
+#[test]
+#[trace("FR-029-AC-13")]
+fn the_readme_names_the_clauses_that_stay_open_without_shared_information() {
+    let readme = fs::read_to_string(root().join("README.md")).expect("README");
+    let (_, section) = readme
+        .split_once("### EU electricity cybersecurity")
+        .expect("a section on the set");
+    let section = one_line(section.split("\n## ").next().expect("section text"));
+    let (_, set) = set();
+    let open: Vec<String> = clauses(&set)
+        .iter()
+        .filter(|clause| {
+            strings(clause, "expectedOutputs").contains(&"cyber-attack-information-record")
+        })
+        .map(|clause| format!("`{}`", text(clause, "id")))
+        .collect();
+    assert_eq!(open.len(), 5, "{open:?}");
+    let (last, first) = open.split_last().expect("clauses");
+    let words = format!(
+        "{} and {last} \"Not compliant\" until you record a disposition",
+        first.join(", ")
+    );
+    assert!(section.contains(&words), "no {words:?}");
+}
+
 /// The versions with which `text` names the set, as `<id>@<version>` or in the
 /// members `id` and `version` of a set key.
 fn named_versions(text: &str) -> Vec<&str> {
@@ -735,7 +778,7 @@ fn the_readme_tells_users_of_the_replaced_version_what_was_missing() {
         "12 months after the notification under Article 24(6) (`art-27`",
         "24 months after the same notification (`art-32(1)`",
         "12 months after their approval and after each update (`art-28(2)`",
-        "six months or more after the minimum and advanced controls of Article 29 were adopted or updated (`art-33(2)`",
+        "six months or more after the minimum and advanced controls of Article 29 were adopted or updated (`art-33(2)`, `art-33(3)`, `art-33(4)`)",
     ] {
         assert!(changes.contains(words), "no {words:?}");
     }
