@@ -120,9 +120,9 @@ const CASES: &[Case] = &[
             "entity_impact=high",
             "procurement_scope=critical-impact-asset",
         ],
-        covered: "art-35(1),(3)",
+        covered: "art-35(1)",
         cover: Cover::Delegated,
-        uncovered: "art-26(1)-(6)",
+        uncovered: "art-26(1)",
         not_applicable: Some("art-33(4)"),
     },
     Case {
@@ -379,8 +379,27 @@ fn row<'a>(rows: &'a [Value], clause: &str) -> &'a Value {
         .unwrap_or_else(|| panic!("{clause}: no row"))
 }
 
+/// The id of the set's clause `id`, or of the one row that begins with that
+/// paragraph and holds further ones, such as `art-35(1),(3)` for `art-35(1)`.
+fn clause_id<'a>(set: &'a Value, id: &str) -> &'a str {
+    let all = set["clauses"].as_array().expect("clauses");
+    let grouped = [format!("{id},"), format!("{id}-")];
+    all.iter()
+        .map(|clause| text(clause, "id"))
+        .find(|found| *found == id)
+        .or_else(|| {
+            all.iter()
+                .map(|clause| text(clause, "id"))
+                .find(|found| grouped.iter().any(|start| found.starts_with(start)))
+        })
+        .unwrap_or_else(|| panic!("{id}: no such clause"))
+}
+
 fn check(case: &Case, set: &Value) {
     let world = World::new(case.set);
+    let covered_id = clause_id(set, case.covered);
+    let uncovered_id = clause_id(set, case.uncovered);
+    let not_applicable_id = case.not_applicable.map(|id| clause_id(set, id));
     let evaluation = evaluate(set, case.context);
     let wanted: Vec<&str> = [
         Some(case.covered),
@@ -394,7 +413,7 @@ fn check(case: &Case, set: &Value) {
 
     let before = world.matrix(&binding);
     for clause in &wanted {
-        let expected = if Some(*clause) == case.not_applicable {
+        let expected = if Some(*clause) == not_applicable_id {
             "not_applicable"
         } else {
             "undischarged"
@@ -407,7 +426,7 @@ fn check(case: &Case, set: &Value) {
         );
     }
 
-    let (fact, refs) = world.fact(case.covered, case.cover);
+    let (fact, refs) = world.fact(covered_id, case.cover);
     let binding_file = world.write("binding.json", &binding);
     let facts = world.write("facts.json", &json!([fact]));
     let repo = world.repo().display().to_string();
@@ -427,7 +446,7 @@ fn check(case: &Case, set: &Value) {
     assert_eq!(shown, wanted.iter().copied().collect(), "{}", case.set);
     assert_eq!(rows.len(), wanted.len(), "{}: a clause twice", case.set);
 
-    let covered = row(&rows, case.covered);
+    let covered = row(&rows, covered_id);
     let how = match case.cover {
         Cover::Evidence(_) => "compliant",
         Cover::Delegated => "tailored",
@@ -436,12 +455,12 @@ fn check(case: &Case, set: &Value) {
     assert_eq!(covered["compliance"], how, "{covered}");
     assert_eq!(covered["evidenceRefs"], json!(refs), "{covered}");
 
-    let uncovered = row(&rows, case.uncovered);
+    let uncovered = row(&rows, uncovered_id);
     assert_eq!(uncovered["applicability"], "applicable", "{uncovered}");
     assert_eq!(uncovered["compliance"], "undischarged", "{uncovered}");
     assert_eq!(uncovered["evidenceRefs"], json!([]), "{uncovered}");
 
-    if let Some(clause) = case.not_applicable {
+    if let Some(clause) = not_applicable_id {
         let out = row(&rows, clause);
         assert_eq!(out["applicability"], "not_applicable", "{out}");
         assert_eq!(out["compliance"], "not_applicable", "{out}");
@@ -463,7 +482,7 @@ fn check(case: &Case, set: &Value) {
         .filter(|row| row["compliance"] == "compliant" || row["compliance"] == "tailored")
         .map(|row| text(row, "clauseId"))
         .collect();
-    assert_eq!(held, [case.covered], "{}", case.set);
+    assert_eq!(held, [covered_id], "{}", case.set);
 }
 
 fn set_named<'a>(sets: &'a [Value], id: &str) -> &'a Value {
