@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "eu",
+  "id": "dora-2022-2554",
+  "title": "DORA reporting of major ICT-related incidents",
+  "version": "2022-12-27",
+  "reportingObligationSchema": "reporting-packs/v1",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "EUR-Lex legal documents may be reused for commercial or non-commercial purposes unless otherwise specified.",
+    "attribution": "© European Union. Source: <https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng> and <https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/eng>. Changes made."
+  },
+  "source": {
+    "title": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector",
+    "identifier": "Regulation (EU) 2022/2554, Article 19(3) and (4); time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng"
+  },
+  "classificationDimensions": {},
+  "outputCatalog": {
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "id": "art-19(3)",
+      "force": "mandatory",
+      "title": "Notice to clients of a major incident",
+      "text": "When a major ICT-related incident affects the financial interests of clients, the financial entity informs them without undue delay and tells them what it did to mitigate the effects.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA client notice",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The clients whose financial interests the incident affects",
+          "contents": [
+            "The major ICT-related incident",
+            "The measures taken to mitigate its adverse effects"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(3)"
+          ],
+          "note": "Inform the clients without undue delay as soon as the entity becomes aware of the incident. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(a)",
+      "force": "mandatory",
+      "title": "Initial notification of a major incident",
+      "text": "The financial entity sends the competent authority an initial notification within 4 hours from the classification of the incident as major and no later than 24 hours from awareness. When it classifies the incident as major later than that, 4 hours from the classification remain.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA initial notification",
+          "deadline": {
+            "kind": "determination_hours_within_awareness",
+            "hours": 4,
+            "awareHours": 24
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "contents": [
+            "General information: the type of submission, the financial entity and its identifier, the submitting entity, contact persons, the parent undertaking and the currency",
+            "The incident reference, the times of detection and of classification, and a description of the incident",
+            "The classification criteria that were met, the Member States affected, and how the incident was discovered and where it originated",
+            "Whether the business continuity plan was activated, and whether an incident was reclassified as not major"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (a)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (a), and Article 5(2)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 2"
+          ],
+          "note": "Send it as early as possible, within 4 hours from the classification of the incident as major and no later than 24 hours from awareness of the incident. When the entity classifies the incident as major only after those 24 hours, 4 hours from the classification remain. For a due date on a weekend or a bank holiday, Article 5(4) allows some entities to report by noon of the next working day; this record gives the earlier date."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(b)",
+      "force": "mandatory",
+      "title": "Intermediate report on a major incident",
+      "text": "The financial entity sends an intermediate report within 72 hours from the initial notification, even when nothing has changed, and an updated one when regular activities are recovered or the authority asks for it.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA intermediate report",
+          "deadline": {
+            "kind": "after_report_hours",
+            "stage": "DORA initial notification",
+            "occurrence": "first",
+            "hours": 72
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "contents": [
+            "The reference that the competent authority gave, and the times of occurrence and of recovery",
+            "The classification criteria, the type of incident, and the threats and techniques used",
+            "The affected functions and infrastructure, the effect on clients, and reports made to other authorities",
+            "Temporary measures, and indicators of compromise where applicable"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (b)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (b)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 3"
+          ],
+          "note": "Due within 72 hours from the submission of the initial notification, also when the status has not changed. An updated intermediate report follows without undue delay, and in any case when regular activities are recovered; the text gives no number for it. The authority may also request one. Article 5(4) on weekends and bank holidays applies as for the initial notification; this record gives the earlier date."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(c)",
+      "force": "mandatory",
+      "title": "Final report on a major incident",
+      "text": "The financial entity sends a final report no later than one month after the intermediate report or the latest updated one, with the root causes and the actual effects.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA final report",
+          "deadline": {
+            "kind": "after_report_months",
+            "stage": "DORA intermediate report",
+            "occurrence": "latest",
+            "months": 1
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "contents": [
+            "The root causes, and the times at which the incident was resolved and the root cause addressed",
+            "How the incident was resolved, and information for resolution authorities where relevant",
+            "The direct and indirect costs and losses, and recoveries",
+            "Whether the incident is a recurring one"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (c)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (c)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 4"
+          ],
+          "note": "Due no later than one month after the submission of the intermediate report or, where applicable, of the latest updated intermediate report. Article 5(4) on weekends and bank holidays applies as for the initial notification; this record gives the earlier date."
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "id": "ai-act-2024-1689",
   "title": "AI Act high-risk system obligations",
   "version": "2026-07-27",
+  "reportingObligationSchema": "reporting-packs/v1",
   "rights": {
     "structure": "citation_only",
     "text": "original",
@@ -510,7 +511,39 @@
             "value": "deployer"
           }
         ]
-      }
+      },
+      "reportingObligations": [
+        {
+          "regime": "ai-act-deployer-notice",
+          "stage": "AI Act notice to the provider",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The provider of the AI system",
+          "contents": [
+            "The serious incident"
+          ],
+          "citations": [
+            "Article 26(5)"
+          ],
+          "note": "The provider is informed first. Deployers inform immediately. The text sets no number of hours, days or months. When the deployer cannot reach the provider, Article 73 applies with the necessary changes; the text does not say how."
+        },
+        {
+          "regime": "ai-act-deployer-notice",
+          "stage": "AI Act notice to the other parties",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The importer or distributor and the relevant market surveillance authorities",
+          "contents": [
+            "The serious incident"
+          ],
+          "citations": [
+            "Article 26(5)"
+          ],
+          "note": "Follows the notice to the provider. Deployers inform immediately. The text sets no number of hours, days or months. When the deployer cannot reach the provider, Article 73 applies with the necessary changes; the text does not say how."
+        }
+      ]
     },
     {
       "id": "art-43",
@@ -636,7 +669,105 @@
             "value": "provider"
           }
         ]
-      }
+      },
+      "reportingObligations": [
+        {
+          "regime": "ai-act-serious-incident",
+          "stage": "AI Act report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 15
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "The serious incident",
+            "The causal link between the AI system and the incident, or the reasonable likelihood of one"
+          ],
+          "citations": [
+            "Article 73(2)"
+          ],
+          "note": "Report immediately after establishing a causal link between the AI system and the incident, or the reasonable likelihood of one, and not later than 15 days after awareness. The period takes account of the severity of the incident. Awareness is that of the provider or, where applicable, of the deployer."
+        },
+        {
+          "regime": "ai-act-serious-incident",
+          "stage": "AI Act complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 73(5)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "ai-act-widespread-or-critical-infrastructure",
+          "stage": "AI Act report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 2
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "The serious incident",
+            "The causal link between the AI system and the incident, or the reasonable likelihood of one"
+          ],
+          "citations": [
+            "Article 73(3)"
+          ],
+          "note": "For a widespread infringement, or a serious and irreversible disruption of the management or operation of critical infrastructure (Article 3, point (49)(b)). Report immediately and not later than two days after awareness. Awareness is that of the provider or, where applicable, of the deployer."
+        },
+        {
+          "regime": "ai-act-widespread-or-critical-infrastructure",
+          "stage": "AI Act complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 73(5)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        },
+        {
+          "regime": "ai-act-death",
+          "stage": "AI Act report",
+          "deadline": {
+            "kind": "aware_days",
+            "days": 10
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "The serious incident",
+            "The causal link between the AI system and the incident, or the reasonable likelihood of one"
+          ],
+          "citations": [
+            "Article 73(4)"
+          ],
+          "note": "For the death of a person. Report immediately after a causal relationship is established or suspected, and not later than 10 days after the date of awareness. This record counts the days from the time of awareness, which is never later than the source. Awareness is that of the provider or, where applicable, of the deployer."
+        },
+        {
+          "regime": "ai-act-death",
+          "stage": "AI Act complete report",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "contents": [
+            "What the initial report left out"
+          ],
+          "citations": [
+            "Article 73(5)"
+          ],
+          "note": "Only when an incomplete initial report was sent in order to report in time. The text sets no number of hours, days or months."
+        }
+      ]
     }
   ]
 }

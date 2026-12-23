@@ -12,3 +12,6 @@ clause_sets:
   - clauses/eu-machinery-2023-1230-2026-07-27.json
   - clauses/unece-r155-2025-01-10.json
   - clauses/unece-r156-2026-06-04.json
+  - clauses/eu-dora-2022-2554-2022-12-27.json
+  - clauses/eu-mdr-2017-745-vigilance-2026-07-19.json
+  - clauses/unece-r155-notices-2025-01-10.json
