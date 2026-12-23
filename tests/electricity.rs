@@ -19,6 +19,8 @@ const CHANGES: &str = "## Changes to clause sets";
 const CYCLE: &str = "every three years";
 const REPORT: &str = "within 12 months after the notification under Article 24(6)";
 const NONE: &str = "Deadline: none";
+/// The first cycle follows from the period of the report of Article 27.
+const FIRST_CYCLE: &str = "the report of Article 27, which is due within 12 months after the notification under Article 24(6)";
 const PROCUREMENT: [&str; 2] = [
     "six months or more after the minimum and advanced controls of Article 29 were adopted or updated",
     "Article 33(5)",
@@ -48,13 +50,13 @@ const THREAT_CONTENTS: [&str; 3] = [
 
 /// Each clause of the set with the words its `Deadline:` sentence must hold.
 const DEADLINES: [(&str, &[&str]); 23] = [
-    ("art-26(1)", &[CYCLE]),
-    ("art-26(2)", &[CYCLE]),
-    ("art-26(3)", &[CYCLE]),
-    ("art-26(4)", &[CYCLE]),
-    ("art-26(5)", &[CYCLE]),
-    ("art-26(6)", &[CYCLE]),
-    ("art-26(7)", &[NONE, CYCLE]),
+    ("art-26(1)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(2)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(3)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(4)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(5)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(6)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(7)", &[NONE, CYCLE, FIRST_CYCLE]),
     ("art-27", &[REPORT, CYCLE]),
     ("art-27(3)", &[REPORT, CYCLE]),
     ("art-28(2)", &["12 months", "Article 29(6)", "each update"]),
@@ -775,6 +777,7 @@ fn the_readme_tells_users_of_the_replaced_version_what_was_missing() {
         "a reportable cyber threat that may have a cross-border effect (`art-38(6)`)",
         "your CSIRTs without undue delay",
         "every three years (`art-26(1)`",
+        "the first cycle in time for the first report of Article 27",
         "12 months after the notification under Article 24(6) (`art-27`",
         "24 months after the same notification (`art-32(1)`",
         "12 months after their approval and after each update (`art-28(2)`",
