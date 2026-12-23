@@ -312,7 +312,7 @@ The set `eu/electricity-cybersecurity-2024-1366@2026-05-19` holds selected parag
 
 Article 38 obliges a high-impact or critical-impact entity to report a reportable cyber-attack to its CSIRTs and its competent authority without undue delay and at most four hours after it knows that the incident is reportable. The clauses `art-38(3)` and `art-38(6)` carry the reports as `reportingObligations` for a reporting clock.
 
-The `scope` member of the set names every paragraph of the Regulation that the set leaves out, with the reason. Among them are duties of an entity: verification (Article 31), handling of cyber-attacks (Article 39), crisis management and continuity (Articles 40 and 41), exercises (Articles 43 to 45) and protection of information (Articles 46 and 47).
+The `scope` member of the set names every paragraph of the Regulation that the set leaves out, with the reason. Among them are duties of an entity. The README and the description of the submission profile name each of these (FR-029).
 
 The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a Quoin submission profile that selects registered risk-management, threat-model and verification-report documents and lists information the entity supplies, including security controls, component inventory/SBOM and vulnerability evidence for applicable suppliers. It produces a package with applicability and missing-evidence gaps; it is not a legal or adequacy decision. The profile is included in the staged npm package.
 
