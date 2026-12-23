@@ -28,6 +28,10 @@ name = "publish"
 path = "tests/publish.rs"
 
 [[test]]
+name = "reporting_deadlines"
+path = "tests/reporting_deadlines.rs"
+
+[[test]]
 name = "spec"
 path = "tests/spec.rs"
 
