@@ -29,4 +29,4 @@ The provider set SHALL contain exactly the Article 9–20, 43, 47, 72 and 73 obl
 
 ## Dependencies
 
-Depends on [FR-016](./FR-016-ai-act-sets-declared.md) for the set identities and [FR-006](./FR-006-pack-wide-output-catalog.md) for output definitions. Article 49 is excluded: paragraphs (1) and (3) concern applicable Annex III systems, while paragraph (2) concerns systems determined not high-risk under Article 6(3); neither creates a provider registration duty for this Annex I scope. The complete clause IDs, force, applicability and output mapping are the table in `spec.md`.
+Depends on [FR-016](./FR-016-ai-act-sets-declared.md) for the set identities and [FR-006](./FR-006-pack-wide-output-catalog.md) for output definitions. Article 49 is not in the selection: paragraphs (1) and (3) bind for Annex III systems, and paragraph (2) for a system that its provider finds not high-risk under Article 6(3). The README names it among the duties that the sets leave out (FR-022). The complete clause IDs, force, applicability and output mapping are the table in `spec.md`.

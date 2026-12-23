@@ -6,6 +6,16 @@ description: >-
   Provider-prepared technical documentation for a high-risk AI system, mapped
   to the Annex IV clause set. The profile reports applicability and evidence
   gaps; the provider remains responsible for regulatory decisions and content.
+  A clause that is reported as binding can start to apply later. The Annex IV
+  documentation is due from 2 December 2027 for systems that are high-risk under
+  Article 6(2) and Annex III, and from 2 August 2028 for systems that are
+  high-risk under Article 6(1) and Annex I, Section A (Article 113). The clauses
+  do not apply to a system that is high-risk through a product in Section B of
+  Annex I, for example a machine (Article 2(2)). Article 111 has exceptions for
+  systems already on the market. The clause set is a selection: it holds
+  Annex IV only. Other duties of the Act are not in it, among them Article 4 (AI
+  literacy), Article 5 (prohibited practices) and Article 50 (transparency),
+  which already apply and do not depend on a high-risk system.
 sections:
   - id: system-description
     title: General description and intended purpose
