@@ -43,5 +43,8 @@ None in the selected scope.
 - `no_permission` DOS-SEC: no permission record exists in the selected scope
 - `no_audit_event` DOS-SEC: no audit event record exists in the selected scope
 - `no_data_flow` DOS-SEC: no connection or data-sink record exists in the selected scope
-- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2025-09-14 art-32: the clause is binding in a security-controls section and no control maps to it
-- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2025-09-14 art-28(2)-(4): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(7): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-28(2): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-28(3): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-32(1): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-32(2): the clause is binding in a security-controls section and no control maps to it

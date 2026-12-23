@@ -25,7 +25,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/ai-act-2024-1689` | AI Act, Regulation (EU) 2024/1689: Articles 9 to 20, 26, 43, 47, 72 and 73 |
 | `eu/ai-act-2024-1689-annex-iv` | AI Act Annex IV, technical documentation elements |
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
-| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, consolidated 2025-09-14 |
+| `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38; consolidated 2025-09-14 with the corrigendum of 2026-05-19 |
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
 | `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, selected paragraphs of section 7, vehicle cybersecurity |
 | `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, vehicle software updates |
@@ -53,7 +53,7 @@ The status date is 2026-12-22.
 | `eu/ai-act-2024-1689@2026-07-27` | Regulation (EU) 2024/1689; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/ai-act-2024-1689-annex-iv@2026-07-27` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/eu-gmp-annex-11@2011-01` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/electricity-cybersecurity-2024-1366@2025-09-14` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025; Commission Delegated Regulation (EU) 2025/1759 corrects specified language versions | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/electricity-cybersecurity-2024-1366@2026-05-19` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026; Commission Delegated Regulation (EU) 2025/1759 corrects specified language versions, not the English one | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/machinery-2023-1230@2026-07-27` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -66,7 +66,7 @@ The status date is 2026-12-22.
 | Profile | Source edition and date | Status | Date |
 | --- | --- | --- | --- |
 | `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -77,7 +77,7 @@ The status date is 2026-12-22.
 | Profile | Source edition and date | Status | Date |
 | --- | --- | --- | --- |
 | `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-mdr-annex-ii-iii` | MDR Regulation (EU) 2017/745, Annexes II and III; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -99,11 +99,12 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 34 clauses that must stay open, because another of their outputs accepts
+- 36 clauses that must stay open, because another of their outputs accepts
   no evidence yet, for example `art-16` of the AI Act;
-- 7 clauses that need several customer documents.
+- 14 clauses that need several customer documents, for example
+  `art-38(3)` of the electricity cybersecurity set.
 
-An older version also shows 40 clauses as "Compliant" on a test run alone. That
+An older version also shows 41 clauses as "Compliant" on a test run alone. That
 has nothing to do with the customer documents, and earlier versions of the pack
 have such clauses too.
 
@@ -471,6 +472,96 @@ Annex IV points each have their own applicability setting.
 
 ### AI Act high-risk obligations
 
+**An evaluation does not show from when a clause applies.** It prints `binding`
+from the context that you declare, also when the duty starts later. Read the
+dates here (Article 113, as amended by Regulation (EU) 2026/1744):
+
+- `art-9` to `art-20`, `art-26` and all of Annex IV apply from 2 December 2027
+  for systems that are high-risk under Article 6(2) and Annex III, and from
+  2 August 2028 for systems that are high-risk under Article 6(1) and Annex I,
+  Section A.
+- Article 113 gives `art-43`, `art-47`, `art-72` and `art-73` no later date than
+  the general one, 2 August 2026. But they bind only for a high-risk system, and
+  the rules that make a system high-risk (Article 6) apply only from the two
+  dates above. So these four duties take effect only from 2 December 2027
+  (Annex III) or 2 August 2028 (Annex I, Section A).
+
+Exceptions:
+
+- **Products under Section B of Annex I (Article 2(2)).** The clauses do not
+  apply to a system that is high-risk through a product in Section B of Annex I.
+  Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) into
+  Section B. Example: for an AI safety component of a machine that is high-risk
+  under Article 6(1), the AI Act asks for no Annex IV documentation, conformity
+  assessment or declaration; the Machinery Regulation still applies. Section B
+  also lists rules for vehicles, civil aviation, marine equipment and rail.
+  A system can also be high-risk by its use: a safety component in the
+  management and operation of critical infrastructure, for example in the supply
+  of electricity, is in Annex III, point 2. Its date is 2 December 2027.
+- **Systems already on the market (Article 111(2)).** A high-risk system that is
+  on the market or in service before its date above gets these duties only if its
+  design changes significantly from that date on. Providers and deployers of
+  high-risk systems for use by public authorities must comply by 2 August 2030
+  in any case.
+- **Large-scale IT systems of Annex X (Article 111(1)).** Their AI components
+  that are on the market or in service before 2 August 2027 must comply by
+  31 December 2030.
+
+The clause files hold the dates and the exceptions under
+`source.applicationDates` and `source.applicationExceptions`. You decide which
+Annex and which date apply to your system.
+
+**The two sets are a selection.** They leave out these duties of providers and
+deployers. The first six already apply, also when your system is not high-risk:
+
+| Not in the sets | Duty | Applies from |
+|---|---|---|
+| Article 4 | providers and deployers of any AI system: measures to support the AI literacy of staff and others who operate it for them | 2 February 2025 |
+| Article 5 | everyone: no prohibited AI practice; law enforcement: the conditions for real-time remote biometric identification | 2 February 2025; 2 December 2026 for the prohibitions on intimate images made without consent and on child sexual abuse material |
+| Article 52(1) | providers of a general-purpose AI model that reaches the threshold for systemic risk: notification to the Commission within two weeks | 2 August 2025 |
+| Articles 53 to 55 | providers of general-purpose AI models: documentation, copyright policy, summary of the training content; a representative when outside the Union; more for models with systemic risk | 2 August 2025; for models on the market before that date 2 August 2027 |
+| Article 4a | providers and deployers who choose to process special categories of personal data to find and correct bias: only under the conditions of the article, such as access control, deletion and a recorded reason | 27 July 2026 |
+| Article 50 | providers: tell people that they deal with an AI system, and mark synthetic content; deployers: tell people about emotion recognition, biometric categorisation, deep fakes and some published texts | 2 August 2026; 2 December 2026 for the marking by systems on the market before 2 August 2026 |
+| Articles 6(4) and 49(2) | providers who find that an Annex III system is not high-risk: a documented assessment and registration | 2 December 2027 |
+| Article 8 | providers: the system meets Articles 9 to 15, and a product with it also meets the product rules of Annex I, Section A | as `art-9` |
+| Article 21 | providers: information, documentation and logs for an authority on a reasoned request | as `art-9` |
+| Article 22 | providers outside the Union: an authorised representative before the system is made available | as `art-9` |
+| Articles 23 to 25 | importers, distributors, and others who become the provider or supply parts of the system | as `art-9` |
+| Article 27 | public bodies, private entities with public services, and deployers for credit scoring or life and health insurance: a fundamental rights impact assessment before the first use of an Annex III system, except in critical infrastructure (Annex III, point 2) | 2 December 2027 |
+| Article 48 | providers: CE marking | as `art-47` |
+| Articles 49(1), 49(3), 71 and 86 | Annex III systems: registration in the EU database by the provider and by deployers that are public authorities (for critical infrastructure at national level, Article 49(5)); explanation of a decision to the person affected (not for critical infrastructure) | 2 December 2027 |
+
+The sets also leave out duties that depend on a further event or on who you are:
+
+- a justification when you do not follow common specifications (Article 41(5));
+- correction when a notified body finds a fault (Article 44(3));
+- for a law enforcement or civil protection authority that uses a high-risk
+  system without authorisation in an urgent case: ask for the authorisation
+  without undue delay; if it is refused, stop at once and discard all results
+  (Article 46(2));
+- sandboxes and tests in real world conditions (Articles 57 to 61);
+- requests, inspections and measures of an authority or the AI Office
+  (Articles 74 to 77 and 79 to 83);
+- for providers under the competence of the AI Office: report serious incidents
+  to the AI Office (Article 75(1a)). This replaces the recipient in Article 73,
+  the source of `art-73`; the time limits stay the same. It concerns a high-risk
+  system that is, or is part of, a very large online platform or search engine.
+  It also concerns one based on a general-purpose AI model of the same provider
+  or group, except for Annex I products, critical infrastructure (Annex III,
+  point 2) and the other exceptions in Article 75(1)(a);
+- for a law enforcement, immigration or asylum authority that is itself the
+  provider of a system of Annex III, point 1, 6 or 7: keep the Annex IV
+  documentation on its premises, and give the market surveillance authority
+  access at once on request (Article 78(3));
+- requests of the Commission to a provider of a general-purpose AI model
+  (Articles 91 to 93).
+
+These rules apply from 2 August 2026, Article 78 from 2 August 2025. Where they
+concern only high-risk systems, they take effect with the dates above.
+Articles 41(5), 79 and 91 to 93 also bind without a high-risk system: Article
+41(5) and Articles 91 to 93 for general-purpose AI models, Article 79 for any AI
+system that presents a risk.
+
 Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=provider.
 
 | Clauses | Tool produces | You supply | Limits |
@@ -494,6 +585,8 @@ Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=pro
 | art-73 | Nothing | written procedure | None |
 
 ### AI Act Annex IV
+
+The dates of `art-11` in the section above apply to these clauses too.
 
 Clauses apply when ai_high_risk=yes and ai_role=provider, and when you declare the point's own dimension: `ai_annex_iv_1_a_applicable` for IV-1(a), `ai_annex_iv_2_h_applicable` for IV-2(h), `ai_annex_iv_3_applicable` for IV-3, and so on. A point whose dimension is not declared shows as Undetermined.
 
@@ -561,6 +654,91 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 | 16 | Nothing | continuity plan | Applies when critical_process_support=yes; Needs approval by the system owner |
 | 17 | Nothing | archive check; written procedure | The customer owns and supplies this record; Applies when data_archived=yes |
 
+### EU electricity cybersecurity
+
+Clauses apply when `entity_impact` is `high` or `critical`: a competent
+authority has identified the entity and notified it under Article 24(6). The
+set reports a clause as binding also while its period still runs or while the
+controls or the classification scale are not adopted. Every deadline below is
+in the text of its clause. No quoin command submits a report to an authority.
+
+**A reportable cyber-attack has a four-hour limit.** The entity informs its
+CSIRTs and its competent authority without undue delay and at most four hours
+after it knows that the incident is reportable. It is reportable when the
+entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
+
+| Clauses | Deadline | Tool produces | You supply | Limits |
+|---|---|---|---|---|
+| art-26(1) to art-26(6) | All phases every three years; in the first cycle, context, assessment and treatment in time for the report of Article 27, due 12 months after the notification; no date for the first decision of art-26(6) | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
+| art-26(7) | None of its own; the perimeters are drawn in the first cycle, in time for the report of Article 27, and again every three years | Nothing | asset inventory | None |
+| art-27 | 12 months after the notification, then every three years | `quoin risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
+| art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
+| art-28(2) | 12 months after the approval of the controls and after each update, while the entity establishes its mitigation plan | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
+| art-28(3) | As art-28(2) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | Applies when entity_impact=critical; Needs approval by the system owner |
+| art-32(1) | 24 months after the notification, then a review every three years; internal audits and a review of the implementation at planned intervals | `quoin matrix`, `quoin evidence record` | threat, risk and control records; written procedure; tests tagged to requirements | Needs approval by the system owner |
+| art-32(2) | As art-32(1) | Nothing | asset inventory; written procedure | Needs approval by the system owner |
+| art-33(2) | Procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated | Nothing | supplier assessment; supplier evidence; threat, risk and control records | Applies when supplier_supports_perimeter=yes; Needs approval by the system owner |
+| art-33(3) | As art-33(2) | Nothing | written procedure | Applies to procurement for a perimeter; Needs approval by the system owner |
+| art-33(4) | As art-33(2) | `quoin matrix`, `quoin evidence record` | supplier evidence; supplier assessment; tests tagged to requirements | Applies when entity_impact=critical and procurement_scope=critical-impact-asset; Needs approval by the system owner |
+| art-35(1) | None, use is voluntary | Nothing | supplier assessment | Recommended, not binding; Applies to procurement for a perimeter |
+| art-38(1) | None of its own; the monitored perimeters are drawn as for art-26(7); the single point of contact does not depend on them | Nothing | record of security monitoring; written procedure | None |
+| art-38(3), art-38(4) | Without undue delay and at most four hours after the entity knows that the incident is reportable | Nothing | record of shared information; written procedure | A person classifies the attack |
+| art-38(6) | Without undue delay; no number of hours | Nothing | record of shared information; written procedure | The entity decides whether a threat is reportable |
+| art-38(7), art-38(9) | With each submission | Nothing | record of shared information; written procedure | None |
+
+If you have shared no information on a cyber-attack or cyber threat, you have no
+record of shared information. A program that asks for evidence of every output
+then shows `art-38(3)`, `art-38(4)`, `art-38(6)`, `art-38(7)` and `art-38(9)`
+"Not compliant" until you record a disposition that says so (see
+[Evaluate other clauses](#evaluate-other-clauses)). A record on a cyber threat
+alone is no evidence for `art-38(3)` and `art-38(4)`.
+
+The recommendations of Article 33(2), point (a), are not mandatory contract
+terms: you take them into account when you conclude contracts.
+
+The set is a selection. The member `scope` of its clause file names every
+paragraph of the Regulation that it leaves out, with the reason. A reason that
+starts with `Binds` marks a duty that you must check outside this pack. These
+are the duties of an entity that no clause holds:
+
+| Paragraphs | Duty |
+|---|---|
+| Article 2(6) | protection of the personal data processed under the Regulation |
+| Article 12(6) | submission of the information that ACER needs for its report |
+| Article 15(1) to (3) | only an entity without an establishment in the Union: a representative in the Union, within three months after the notification |
+| Article 24(1) and (2) | information for the identification, on request |
+| Article 31 | only critical-impact entities: proof of compliance |
+| Article 37(1) | point (f), only an entity that reported an attack, on request: passing the information on to other entities |
+| Article 39(1) to (3) | handling of cyber-attacks, with a yearly test |
+| Article 40(4) | preparation for cross-border crises |
+| Article 41(5), (6) and (8) to (10) | crisis management plan, within 12 months after the notification |
+| Article 41(13) to (16) | continuity plans: tests, updates and correction of deficiencies |
+| Article 43(1), (2) and (4) | only critical-impact entities: an exercise at entity level; also other entities that the authority names: part in a national exercise |
+| Article 44(1) | only critical-impact entities: part in the regional exercise; the ENTSO for Electricity with the EU DSO entity: its organisation |
+| Article 45(1) | only critical service providers, on request of a critical-impact entity: part in the exercise at entity, national or regional level |
+| Article 45(2) to (4) | only the organiser of an exercise: report, sharing of the outcome and follow-up |
+| Article 46(1) to (7) | protection of information |
+| Article 47(1), (2), (4) to (6) and (8) | professional secrecy |
+| Article 48(10) | effort to apply the provisional guidance until the controls are adopted |
+
+The set also leaves out these duties. Of transmission system operators, for some
+with the ENTSO for Electricity and the EU DSO entity: Article 6(1) and (4) to
+(6); Article 7(6); Article 8(1), (2), (7) and (9) to (11); Article 9; Article 14
+(only operators of a region next to a third country); Article 18; Article 22;
+Article 23; Article 29(1) to (5); Article 33(1) and (6); Article 34;
+Article 35(2) to (4); Article 36(2); Article 37(8). Of transmission and
+distribution system operators under tariff regulation: Article 11(3). Of the
+ENTSO for Electricity and the EU DSO entity: Article 12(1); Article 16(1) and
+(3); Article 19; Article 21; Article 24(5); Article 30(3); Article 37(9) to
+(11); Article 43(5); Article 44(3) and (6); Article 48(1), (2) and (6) to (9);
+Article 48(4) (also an entity that complies voluntarily: use of the provisional
+list).
+
+When a generated package says that every binding clause is in a section, that
+covers the clauses of the set only.
+
+The clauses `art-38(3)` and `art-38(6)` also hold their report as data under
+`reportingObligations`, for a tool that computes reporting deadlines.
 
 ### Reporting deadlines
 
@@ -672,6 +850,66 @@ Not covered:
   An older program version can show such a clause as "Compliant": see
   [Before you install or update](#before-you-install-or-update).
 
+## Changes to clause sets
+
+A clause set gets a new version when its source edition or its clause ids
+change. Evidence facts are stored under the version, so record them again for
+the new one. An evaluation that names a replaced version stops with an error.
+
+### `eu/electricity-cybersecurity-2024-1366@2026-05-19` replaces `eu/electricity-cybersecurity-2024-1366@2025-09-14`
+
+**If you used the old version, you did not see a four-hour reporting duty.** It
+left out Article 38 without saying so, and a package made from it stated that
+no binding clause was missing. What to do:
+
+1. Check now that you can classify a cyber-attack and inform your CSIRTs and
+   your competent authority at most four hours after you know that it is
+   reportable (`art-38(3)`, `art-38(4)`). Name a single point of contact
+   (`art-38(1)`). If a reportable attack happened while you relied on the old
+   version, check whether it was reported.
+   Also give information on a reportable cyber threat that may have a
+   cross-border effect (`art-38(6)`) to your CSIRTs without undue delay.
+2. Compare your dates with the deadlines that the old texts did not give:
+   - all phases of risk management every three years (`art-26(1)` to
+     `art-26(6)`); in the first cycle, context, assessment and treatment in time
+     for the first report of Article 27, which holds the risk estimates and the
+     controls chosen in the mitigation plan;
+   - the first risk assessment report 12 months after the notification under
+     Article 24(6) (`art-27`), then every three years;
+   - the management system 24 months after the same notification
+     (`art-32(1)`), then a review every three years;
+   - the minimum and advanced controls 12 months after their approval and after
+     each update (`art-28(2)`, `art-28(3)`);
+   - the supply-chain controls for procurement that starts six months or more
+     after the minimum and advanced controls of Article 29 were adopted or
+     updated (`art-33(2)`, `art-33(3)`, `art-33(4)`).
+3. Change the version in your `.ix` files and commands, record your facts
+   again under the new clause ids, and generate your packages again.
+4. Read `scope.omissions` of the clause file for the duties that the set still
+   leaves out.
+
+| Old clause | New clauses |
+|---|---|
+| `art-26(1)-(6)` | `art-26(1)` to `art-26(6)`; new: `art-26(7)`, the asset inventory |
+| `art-28(2)-(4)` | `art-28(2)`; `art-28(3)`, now only for a critical-impact entity |
+| `art-32` | `art-32(1)`, `art-32(2)` |
+| `art-33(2)(a),(b),(d)-(f)` | `art-33(2)`, now with point (c), the coordinated Union assessments of supply chains |
+| none | `art-33(3)`, the basis of procurement specifications |
+| `art-35(1),(3)` | `art-35(1)` |
+| none | `art-38(1)`, `(3)`, `(4)`, `(6)`, `(7)` and `(9)` |
+
+### `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`: dates added
+
+The version stays, because the source edition, the clause ids and the results of
+an evaluation do not change. The old data held one application date, for Annex I
+systems, and no page showed it. **If your system is high-risk under Annex III,
+your date is 2 December 2027, eight months earlier.** If your system is
+high-risk through a machine or another product in Section B of Annex I, the
+clauses do not apply to it. Check your plan against
+[the dates](#ai-act-high-risk-obligations), and read there which duties the sets
+leave out. The member `source.applicationDate`
+is now the list `source.applicationDates`.
+
 ## Development
 
 Specification: [`spec/spec.md`](spec/spec.md). Clause data:
@@ -679,18 +917,18 @@ Specification: [`spec/spec.md`](spec/spec.md). Clause data:
 [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md). See
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Licensed under the AGPL-3.0-or-later.
 
-The tests are Rust and run the Quire CLI pinned in `tools/package.json`.
+The tests are Rust and run the Quire CLI that the `Makefile` pins to a commit.
 There is no Python.
 
 ```bash
-make modules        # npm ci in tools/: the pinned Quire CLI and modules
+make modules        # the pinned Quoin CLI and modules (npm), and Quire CLI (cargo install)
 make test           # cargo test
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
 ```
 
-`cargo test` runs three suites. `clauses` evaluates each case in
+The main suites of `cargo test` are these. `clauses` evaluates each case in
 `tests/fixtures/evaluate/<set file>/<case>.tsv`, whose `# set:` and
 `# context:` lines name the set and context and whose body is the exact
 `quire clauses evaluate --format tsv` output, and requires each
@@ -701,10 +939,15 @@ synthetic corpus in `tests/corpus/` and the records-of-processing fixture. The
 Cargo package is test-only: it is never published and is not in the npm
 package.
 
+`ai_act` checks the application dates of the AI Act sets and that this page and
+the submission profile name them. `electricity` compares the ids of the
+electricity set and of its stated omissions with the ids of the Regulation in
+`tests/data/clause-source-ids/`.
+
 The electricity profile test compares generated documents with a committed
-fixture, then exports that package through Quoin 0.45.1 and Quire
-0.57.0 as DOCX. It checks Article 35 applicability, a named DOS-PKG client gap
-and DOS-SEC gaps in the file. Its test module pins
+fixture, then exports that package through Quoin 0.45.1 and the pinned Quire CLI as
+DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
+DOS-SEC gaps in the file. Its test module pins
 `@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
 `submission-package` and the other Quoin-produced dossier kinds. The export
 test needs Pandoc 3.14, Engineering Assurance 0.12.1, and `unzip` on `PATH`;
