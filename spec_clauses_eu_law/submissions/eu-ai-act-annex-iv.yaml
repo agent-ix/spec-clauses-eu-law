@@ -6,6 +6,11 @@ description: >-
   Provider-prepared technical documentation for a high-risk AI system, mapped
   to the Annex IV clause set. The profile reports applicability and evidence
   gaps; the provider remains responsible for regulatory decisions and content.
+  A clause that is reported as binding can start to apply later. The Annex IV
+  documentation is due from 2 December 2027 for systems that are high-risk under
+  Article 6(2) and Annex III, and from 2 August 2028 for systems that are
+  high-risk under Article 6(1) and Annex I (Article 113). Article 111 has
+  exceptions for systems already on the market.
 sections:
   - id: system-description
     title: General description and intended purpose

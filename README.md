@@ -464,6 +464,23 @@ Annex IV points each have their own applicability setting.
 
 ### AI Act high-risk obligations
 
+**An evaluation does not show from when a clause applies.** It prints `binding`
+from the context that you declare, also when the duty starts later. Read the
+dates here (Article 113, as amended by Regulation (EU) 2026/1744):
+
+- `art-9` to `art-20`, `art-26` and all of Annex IV apply from 2 December 2027
+  for systems that are high-risk under Article 6(2) and Annex III, and from
+  2 August 2028 for systems that are high-risk under Article 6(1) and Annex I.
+- Article 113 gives `art-43`, `art-47`, `art-72` and `art-73` no later date, so the general date applies: 2 August 2026.
+  The rules that make a system high-risk (Article 6) apply only from the two
+  dates above.
+
+Exceptions exist for systems already on the market (Article 111(1) and (2)) and
+for products under Section B of Annex I (Article 2(2)). The clause files hold
+the dates and the exceptions under `source.applicationDates` and
+`source.applicationExceptions`. You decide which Annex and which date apply to
+your system.
+
 Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=provider.
 
 | Clauses | Tool produces | You supply | Limits |
@@ -487,6 +504,8 @@ Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=pro
 | art-73 | Nothing | written procedure | None |
 
 ### AI Act Annex IV
+
+The dates of `art-11` in the section above apply to these clauses too.
 
 Clauses apply when ai_high_risk=yes and ai_role=provider, and when you declare the point's own dimension: `ai_annex_iv_1_a_applicable` for IV-1(a), `ai_annex_iv_2_h_applicable` for IV-2(h), `ai_annex_iv_3_applicable` for IV-3, and so on. A point whose dimension is not declared shows as Undetermined.
 
@@ -747,6 +766,15 @@ no binding clause was missing. What to do:
 | `art-35(1),(3)` | `art-35(1)` |
 | none | `art-38(1)`, `(3)`, `(4)`, `(6)`, `(7)` and `(9)` |
 
+### `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`: dates added
+
+The version stays, because the source edition, the clause ids and the results of
+an evaluation do not change. The old data held one application date, for Annex I
+systems, and no page showed it. **If your system is high-risk under Annex III,
+your date is 2 December 2027, eight months earlier.** Check your plan against
+[the dates](#ai-act-high-risk-obligations). The member `source.applicationDate`
+is now the list `source.applicationDates`.
+
 ## Development
 
 Specification: [`spec/spec.md`](spec/spec.md). Clause data:
@@ -776,8 +804,10 @@ synthetic corpus in `tests/corpus/` and the records-of-processing fixture. The
 Cargo package is test-only: it is never published and is not in the npm
 package.
 
-`electricity` compares the ids of the electricity set and of its stated omissions
-with the ids of the Regulation in `tests/data/clause-source-ids/`.
+`ai_act` checks the application dates of the AI Act sets and that this page and
+the submission profile name them. `electricity` compares the ids of the
+electricity set and of its stated omissions with the ids of the Regulation in
+`tests/data/clause-source-ids/`.
 
 The electricity profile test compares generated documents with a committed
 fixture, then exports that package through Quoin 0.45.1 and the pinned Quire CLI as
