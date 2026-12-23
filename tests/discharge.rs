@@ -720,7 +720,7 @@ fn plat_2920_a_recorded_run_covers_its_output() {
 }
 
 /// The matrix of the case of `id` on a date before the duty starts and on the
-/// date from which it applies: the same rows, its covered and uncovered clause
+/// date from which it applies: the same rows, the binding clauses of the context
 /// applicable, and no application date.
 fn reads_the_same_on_both_dates(id: &str, before: &str, from: &str, dates: &[(&str, &str)]) {
     let sets = manifest_sets();
@@ -731,10 +731,20 @@ fn reads_the_same_on_both_dates(id: &str, before: &str, from: &str, dates: &[(&s
     let early = world.matrix_at(&evaluation, before);
     let late = world.matrix_at(&evaluation, from);
     assert_eq!(early, late, "{id}");
-    for clause in [case.covered, case.uncovered] {
-        let found = row(&early, clause_id(set, clause));
-        assert_eq!(found["applicability"], "applicable", "{found}");
-    }
+    let binding: BTreeSet<&str> = evaluation["clauses"]
+        .as_array()
+        .expect("clauses")
+        .iter()
+        .filter(|clause| clause["outcome"] == "binding")
+        .map(|clause| text(clause, "clauseId"))
+        .collect();
+    assert!(binding.contains(clause_id(set, case.covered)), "{id}");
+    let applicable: BTreeSet<&str> = early
+        .iter()
+        .filter(|row| row["applicability"] == "applicable")
+        .map(|row| text(row, "clauseId"))
+        .collect();
+    assert_eq!(applicable, binding, "{id}");
     let answer = json!(early).to_string();
     for (recorded, written) in dates {
         assert!(!answer.contains(recorded), "{id}: {recorded}");
