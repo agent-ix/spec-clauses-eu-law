@@ -76,6 +76,37 @@ The status date is 2026-12-22.
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
+## Before you install or update
+
+This version of the pack needs a program that applies this rule when it
+evaluates the clause matrix: a clause is met only when every expected output has
+its own evidence.
+
+- **Quoin 0.46.0 and earlier do not apply it.** Their `quoin discharge`, and the
+  matrix in the submission packages they generate, show a clause as "Compliant"
+  when one record fits one of its outputs.
+- **Quoin 0.47.0 and later do not evaluate the matrix.** The program that took
+  this over applies the rule from the first release after 0.2.0.
+
+With an older version, one customer document can show these clauses as
+"Compliant" although evidence is missing:
+
+- 34 clauses that must stay open, because another of their outputs accepts
+  no evidence yet, for example `art-16` of the AI Act;
+- 7 clauses that need several customer documents.
+
+An older version also shows 40 clauses as "Compliant" on a test run alone. That
+has nothing to do with the customer documents, and earlier versions of the pack
+have such clauses too.
+
+Do not update the pack before you use a release with the rule. The git command
+below installs the current default branch. To stay on the last release, name its
+tag:
+
+```sh
+quoin module install github:agent-ix/spec-clauses-eu-law//spec_clauses_eu_law@v0.2.0
+```
+
 ## Install
 
 From npm, once the package is published:
@@ -287,6 +318,9 @@ whether the collected evidence demonstrates conformity.
    attestation's `expiresAt`.
 4. Render the matrix for every set with
    `quoin discharge --rmm --pack spec_clauses_eu_law`.
+   `quoin discharge` exists in Quoin 0.46.0 and earlier only, and those
+   versions do not check every output: see
+   [Before you install or update](#before-you-install-or-update).
 5. For GDPR Article 30, `quoin dossier generate --doc records-of-processing`
    builds the record of processing activities from your declared data flows
    and lists the gaps it finds.
@@ -566,11 +600,18 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - **Approval references are checked for presence, not signature.** Any
   non-blank reference satisfies a required approval role; it is not yet
   verified as a signature by the named person.
-- **Customer-supplied records stay undischarged.** Quoin has no
-  customer-artifact record kind yet, so clauses whose outputs are documents,
-  procedures or records you supply remain undischarged in the matrix unless
-  you record a disposition for them. A direct fact does not turn such an
-  output into tool-produced evidence.
+- **Your documents prove little by themselves.** An output that lists
+  `customer-artifact` under `producers` accepts a document you supply, recorded
+  with `quoin evidence record-customer-artifact`. The record shows who supplied
+  the document, when, and where it is kept. It does not show that the content
+  is adequate or unchanged.
+- **Some outputs accept no evidence yet.** Their description says why after
+  `No accepted evidence:`. A clause that expects such an output stays open
+  unless you record a disposition for it. The most common cause is typed
+  records in the evaluated repository, such as requirements, architecture and
+  risk records: no evidence record kind covers them yet.
+  An older program version can show such a clause as "Compliant": see
+  [Before you install or update](#before-you-install-or-update).
 
 ## Development
 

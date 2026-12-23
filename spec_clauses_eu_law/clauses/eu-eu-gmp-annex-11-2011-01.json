@@ -87,111 +87,123 @@
   "outputCatalog": {
     "access-control": {
       "kind": "record",
-      "description": "Repository permission and branch-rule settings."
+      "description": "Repository permission and branch-rule settings.",
+      "producers": ["customer-artifact"]
     },
     "anomaly-list": {
       "kind": "record",
-      "description": "Unresolved anomalies reported by `quoin anomaly report`."
+      "description": "Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "approval-trail": {
       "kind": "record",
-      "description": "Signed approval history for a record produced by the `approval-trail` capability."
+      "description": "Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "archive-verification-record": {
       "kind": "procedure",
-      "description": "Customer-owned check of archived data for accessibility, readability and integrity; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned check of archived data for accessibility, readability and integrity; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "audit-trail": {
       "kind": "record",
-      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record."
+      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "backup-restore-record": {
       "kind": "procedure",
-      "description": "Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "baseline-record": {
       "kind": "record",
-      "description": "Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents."
+      "description": "Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "batch-certification-record": {
       "kind": "procedure",
-      "description": "Customer-owned record of who certified batch release and their authority; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned record of who certified batch release and their authority; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "business-continuity-plan": {
       "kind": "procedure",
-      "description": "Customer-owned documented and tested continuity arrangements for a critical process; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned documented and tested continuity arrangements for a critical process; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "change-assurance-record": {
       "kind": "record",
-      "description": "Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation."
+      "description": "Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "data-flow-model": {
       "kind": "record",
-      "description": "Architecture connections with their declared data flows and classifications."
+      "description": "Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "periodic-evaluation-record": {
       "kind": "procedure",
-      "description": "Customer-owned periodic evaluation of a system's validated and compliant state; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned periodic evaluation of a system's validated and compliant state; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "record-export": {
       "kind": "record",
-      "description": "Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry."
+      "description": "Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "signature-meaning": {
       "kind": "record",
-      "description": "The `Signed-off-meaning:` trailer verified by the `approval-verify` capability."
+      "description": "The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "signed-record": {
       "kind": "record",
-      "description": "Signed commits and tags verified by the `signature-verify` capability."
+      "description": "Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "signer-registry": {
       "kind": "record",
-      "description": "Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability."
+      "description": "Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "soup-list": {
       "kind": "record",
-      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`."
+      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "supplier-agreement": {
       "kind": "procedure",
-      "description": "Customer-owned formal agreement with a third party that provides or supports a computerised system; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned formal agreement with a third party that provides or supports a computerised system; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "supplier-assessment": {
       "kind": "procedure",
-      "description": "Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "system-access-control": {
       "kind": "record",
-      "description": "`spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it."
+      "description": "`spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "system-inventory": {
       "kind": "procedure",
-      "description": "Customer-owned inventory of GMP-relevant computerised systems and their functionality; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned inventory of GMP-relevant computerised systems and their functionality; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "system-validation": {
       "kind": "record",
-      "description": "Validation evidence for the toolchain's intended use."
+      "description": "Validation evidence for the toolchain's intended use.",
+      "producers": ["customer-artifact"]
     },
     "training-record": {
       "kind": "procedure",
-      "description": "Customer-owned training record."
+      "description": "Customer-owned training record.",
+      "producers": ["customer-artifact"]
     },
     "verification-records": {
       "kind": "record",
@@ -200,7 +212,8 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [
