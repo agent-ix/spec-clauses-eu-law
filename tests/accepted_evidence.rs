@@ -361,3 +361,40 @@ fn a_customer_document_needs_text_that_names_its_supplier() {
     assert_eq!(errors.len(), 1, "{errors:?}");
     assert!(errors[0].starts_with(name), "{errors:?}");
 }
+
+#[test]
+#[trace("FR-007-AC-1")]
+fn the_customer_owned_inventory_lists_every_all_procedure_clause() {
+    let mut owned = BTreeSet::new();
+    for (file, _) in clause_set_files() {
+        let set: Value = serde_json::from_str(&read(
+            package()
+                .join("clauses")
+                .join(&file)
+                .to_str()
+                .expect("clause set path"),
+        ))
+        .expect("clause set JSON");
+        for clause in set["clauses"].as_array().expect("clauses") {
+            let outputs: Vec<&str> = clause["expectedOutputs"]
+                .as_array()
+                .expect("outputs")
+                .iter()
+                .filter_map(Value::as_str)
+                .collect();
+            if outputs
+                .iter()
+                .all(|name| set["outputCatalog"][name]["kind"] == "procedure")
+            {
+                let id = |value: &Value| value["id"].as_str().expect("id").to_owned();
+                owned.insert([id(&set), id(clause), outputs.join(", ")]);
+            }
+        }
+    }
+    let spec = read("spec/spec.md");
+    let listed: BTreeSet<[String; 3]> = table(&spec, "## Customer-Owned Obligations")
+        .into_iter()
+        .map(|row| row.map(str::to_owned))
+        .collect();
+    assert_eq!(listed, owned);
+}

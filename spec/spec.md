@@ -303,12 +303,16 @@ Expected outputs that already exist in the US Health-Law Output Catalog (`audit-
 | `access-control` | none | Customer-supplied | No command reads repository permissions |
 | `system-access-control` | none | Customer-supplied | No command reads or checks who may access the computerised system |
 | `written-procedure`, `training-record` | none | Customer-supplied | The customer owns and supplies the record |
-| `electricity-cybersecurity-report-profile`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Quoin reports available evidence and gaps without judging adequacy |
+| `electricity-cybersecurity-report-profile`, `asset-inventory`, `security-monitoring-record`, `cyber-attack-information-record`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Quoin reports available evidence and gaps without judging adequacy |
 | `supplier-agreement`, `supplier-assessment`, `system-inventory`, `backup-restore-record`, `periodic-evaluation-record`, `business-continuity-plan`, `archive-verification-record`, `batch-certification-record` | none | Customer-supplied | No backup or restore check, periodic evaluation, or archive re-verification after a signer or system change exists |
 
 ## Electricity Cybersecurity Network Code
 
-The set `eu/electricity-cybersecurity-2024-1366@2025-09-14` covers Articles 26, 27, 28, 32, 33 and 35 of Commission Delegated Regulation (EU) 2024/1366 as consolidated to 14 September 2025. It uses person-supplied `entity_impact` (`high`, `critical`, `other`), `supplier_supports_perimeter` (`yes`, `no`), `critical_impact_processes` (`yes`, `no`), `provider_serves_critical_impact_process` (`yes`, `no`), and `procurement_scope` (`critical-impact-asset`, `high-impact-perimeter-asset`, `other`). Article 27(3) applies to critical-impact entities with critical-impact processes and high-impact entities that identify a provider serving a critical-impact process. Article 33(4) applies only to procurement for critical-impact assets of critical-impact entities, distinct from high-impact perimeter purchases. Article 35 recommendations apply to high- or critical-impact entity procurement within one of those perimeters. Supplier security evidence is expected only for applicable supply-chain clauses.
+The set `eu/electricity-cybersecurity-2024-1366@2026-05-19` holds selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38 of Commission Delegated Regulation (EU) 2024/1366, in the EUR-Lex consolidation to 14 September 2025 with the corrigendum of 19 May 2026. [FR-029](./functional/FR-029-electricity-network-code.md) lists the clauses and the deadline of each. Clause IDs are `art-<article>(<paragraph>)`; `art-27(3)` is a point. The set uses person-supplied `entity_impact` (`high`, `critical`, `other`), `supplier_supports_perimeter` (`yes`, `no`), `critical_impact_processes` (`yes`, `no`), `provider_serves_critical_impact_process` (`yes`, `no`), and `procurement_scope` (`critical-impact-asset`, `high-impact-perimeter-asset`, `other`). Article 27(3) applies to critical-impact entities with critical-impact processes and high-impact entities that identify a provider serving a critical-impact process. Article 28(3) applies to critical-impact entities. Article 33(4) applies only to procurement for critical-impact assets of critical-impact entities, distinct from high-impact perimeter purchases. Articles 33(3) and 35(1) apply to high- or critical-impact entity procurement within one of those perimeters. Supplier security evidence is expected only for applicable supply-chain clauses.
+
+Article 38 obliges a high-impact or critical-impact entity to report a reportable cyber-attack to its CSIRTs and its competent authority without undue delay and at most four hours after it knows that the incident is reportable. The clauses `art-38(3)` and `art-38(6)` carry the reports as `reportingObligations` for a reporting clock.
+
+The `scope` member of the set names every paragraph of the Regulation that the set leaves out, with the reason. Among them are duties of an entity. The README and the description of the submission profile name each of these (FR-029).
 
 The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a Quoin submission profile that selects registered risk-management, threat-model and verification-report documents and lists information the entity supplies, including security controls, component inventory/SBOM and vulnerability evidence for applicable suppliers. It produces a package with applicability and missing-evidence gaps; it is not a legal or adequacy decision. The profile is included in the staged npm package.
 
@@ -407,6 +411,9 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | supplier-assessment | procedure | Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it. |
 | electricity-cybersecurity-report-profile | document | Customer-owned report content on electricity cybersecurity applicability, evidence and gaps; Quoin packages declared items but does not decide legal applicability or accept risk. |
 | supplier-security-evidence | record | Supplier-provided evidence for entity assessment of cybersecurity specifications, supplier access, lifecycle security, updates and auditability; it does not itself establish compliance. |
+| asset-inventory | record | Customer-owned inventory of the high-impact and critical-impact assets, kept apart from the risk assessment report; no quoin, quire or engineering-assurance command produces it. |
+| security-monitoring-record | record | Customer-owned record of security logs, monitoring and analysis for the perimeters; it names the managed security service providers used and the single point of contact. |
+| cyber-attack-information-record | record | Customer-owned record of information shared on a cyber-attack or cyber threat; it gives the classification, the time from which a deadline ran, the time of submission, the recipients and the marking. |
 | system-inventory | procedure | Customer-owned inventory of GMP-relevant computerised systems and their functionality; no quoin, quire or engineering-assurance command produces it. |
 | backup-restore-record | procedure | Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it. |
 | periodic-evaluation-record | procedure | Customer-owned periodic evaluation of a system's validated and compliant state; no quoin, quire or engineering-assurance command produces it. |
@@ -447,6 +454,9 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 | supplier-assessment | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | electricity-cybersecurity-report-profile | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | supplier-security-evidence | customer-artifact | Document or record that the supplier gives to the customer; no command makes it. |
+| asset-inventory | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| security-monitoring-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| cyber-attack-information-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | system-inventory | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | backup-restore-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | periodic-evaluation-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
@@ -463,6 +473,8 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | ai-act-2024-1689 | art-20 | written-procedure |
 | ai-act-2024-1689 | art-73 | written-procedure |
 | mdcg-2019-16 | 5.2 | written-procedure |
+| electricity-cybersecurity-2024-1366 | art-33(3) | written-procedure |
+| electricity-cybersecurity-2024-1366 | art-35(1) | supplier-assessment |
 | eu-gmp-annex-11 | 2 | written-procedure, training-record |
 | eu-gmp-annex-11 | 3.1 | supplier-agreement |
 | eu-gmp-annex-11 | 3.2 | supplier-assessment |
@@ -536,8 +548,7 @@ or by running the named tool by hand:
   FR-024-AC-6, FR-025-AC-6, FR-028-AC-1), output catalogs, producers and
   their consistency across sets and with the US pack (FR-003-AC-4,
   FR-005-AC-4, FR-006-AC-1 to AC-3, FR-010, FR-013-AC-1, FR-017-AC-5,
-  FR-017-AC-6, FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
-  (FR-007-AC-1). The evaluation cases pin clause ids, force and outputs as
+  FR-017-AC-6, FR-025-AC-1 to AC-4, FR-025-AC-7). The evaluation cases pin clause ids, force and outputs as
   the engine reads them.
 - Quoin and engineering-assurance runs over the pack: `quoin module install`
   (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
@@ -558,4 +569,5 @@ or by running the named tool by hand:
 - EudraLex Volume 4 Annex 11 (January 2011) official document: `https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf`; Volume 4 listing: `https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en`.
 - European Commission legal notice (reuse, CC BY 4.0): `https://commission.europa.eu/legal-notice_en`.
 - EUR-Lex consolidated AI Act text consulted: `https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng`.
+- EUR-Lex consolidated text of Delegated Regulation (EU) 2024/1366 consulted: `https://eur-lex.europa.eu/eli/reg_del/2024/1366/2025-09-14/eng`.
 - EUR-Lex legal notice on reuse and attribution: `https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en`.

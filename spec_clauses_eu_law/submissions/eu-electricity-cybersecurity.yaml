@@ -2,13 +2,51 @@ schemaVersion: submission-profile-v1
 name: eu-electricity-cybersecurity
 title: EU electricity cybersecurity submission
 bundleId: EU-ELECTRICITY-CYBERSECURITY
-description: Entity-prepared submission package for the electricity cybersecurity network code. The package reports applicability and evidence gaps; the entity remains responsible for legal decisions and submission content.
+description: >-
+  Entity-prepared submission package for the electricity cybersecurity network
+  code. The package reports applicability and evidence gaps; the entity remains
+  responsible for legal decisions and submission content. The clause set is a
+  selection. It does not hold these duties. Of an entity: Article 2(6)
+  (protection of the personal data processed under the Regulation);
+  Article 12(6) (submission of the information that ACER needs for its report);
+  Article 15(1) to (3) (only an entity without an establishment in the Union: a
+  representative in the Union, within three months after the notification);
+  Article 24(1) and (2) (information for the identification, on request);
+  Article 31 (only critical-impact entities: proof of compliance); Article 37(1)
+  (point (f), only an entity that reported an attack, on request: passing the
+  information on to other entities); Article 39(1) to (3) (handling of
+  cyber-attacks, with a yearly test); Article 40(4) (preparation for
+  cross-border crises); Article 41(5), (6) and (8) to (10) (crisis management
+  plan, within 12 months after the notification); Article 41(13) to (16)
+  (continuity plans: tests, updates and correction of deficiencies);
+  Article 43(1), (2) and (4) (only critical-impact entities: an exercise at
+  entity level; also other entities that the authority names: part in a national
+  exercise); Article 44(1) (only critical-impact entities: part in the regional
+  exercise; the ENTSO for Electricity with the EU DSO entity: its organisation);
+  Article 45(1) (only critical service providers, on request of a
+  critical-impact entity: part in the exercise at entity, national or regional
+  level); Article 45(2) to (4) (only the organiser of an exercise: report,
+  sharing of the outcome and follow-up); Article 46(1) to (7) (protection of
+  information); Article 47(1), (2), (4) to (6) and (8) (professional secrecy);
+  Article 48(10) (effort to apply the provisional guidance until the controls
+  are adopted). Of transmission system operators, for some with the ENTSO for
+  Electricity and the EU DSO entity: Article 6(1) and (4) to (6); Article 7(6);
+  Article 8(1), (2), (7) and (9) to (11); Article 9; Article 14 (only operators
+  of a region next to a third country); Article 18; Article 22; Article 23;
+  Article 29(1) to (5); Article 33(1) and (6); Article 34; Article 35(2) to (4);
+  Article 36(2); Article 37(8). Of transmission and distribution system
+  operators under tariff regulation: Article 11(3). Of the ENTSO for Electricity
+  and the EU DSO entity: Article 12(1); Article 16(1) and (3); Article 19;
+  Article 21; Article 24(5); Article 30(3); Article 37(9) to (11);
+  Article 43(5); Article 44(3) and (6); Article 48(1), (2) and (6) to (9);
+  Article 48(4) (also an entity that complies voluntarily: use of the
+  provisional list). The scope of the set gives the reason for each.
 sections:
   - id: entity-risk-report
     title: Entity-level risk assessment report
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-26(1)-(6)", art-27]
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-26(1)", "art-26(2)", "art-26(3)", "art-26(4)", "art-26(5)", "art-26(6)", "art-27"]
     documents: [risk-management, threat-model, verification-report]
     clientProvided:
       - id: selected-control-status
@@ -18,7 +56,7 @@ sections:
   - id: critical-process-provider-report
     title: Critical-impact process service-provider report
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
         ids: ["art-27(3)"]
     clientProvided:
       - id: critical-process-service-providers
@@ -26,19 +64,33 @@ sections:
   - id: common-framework
     title: Common cybersecurity framework
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-28(2)-(4)", art-32]
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-26(7)", "art-28(2)", "art-28(3)", "art-32(1)", "art-32(2)"]
     documents: [risk-management, security-controls, verification-report]
     clientProvided:
       - id: approved-control-mapping
         description: Applicable minimum and advanced controls and the entity's control-to-standard mapping matrix.
       - id: asset-inventory
         description: The high-impact and critical-impact asset inventory maintained separately from the risk assessment report.
+  - id: cyber-attack-information-sharing
+    title: Reports and sharing of information on cyber-attacks
+    clauses:
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-38(1)", "art-38(3)", "art-38(4)", "art-38(6)", "art-38(7)", "art-38(9)"]
+    clientProvided:
+      - id: security-monitoring-capabilities
+        description: Log coverage, monitoring and analysis for the assets in the perimeters, with the managed security service providers used and how the entity supervises them.
+      - id: single-point-of-contact
+        description: The single point of contact at entity level for information sharing.
+      - id: cyber-attack-reporting-procedure
+        description: Procedure to classify a cyber-attack and to report it to the CSIRTs and the competent authority at most four hours after the entity knows that it is reportable.
+      - id: cyber-attack-reports
+        description: For each reported cyber-attack and cyber threat, the classification, the time when it was known to be reportable, the time of submission, the recipients and the marking.
   - id: supplier-perimeter-controls
     title: Supplier perimeter cybersecurity controls
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-33(2)(a),(b),(d)-(f)"]
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-33(2)"]
     documents: [rmm, security-controls, threat-model, verification-report]
     clientProvided:
       - id: supplier-assessments
@@ -49,10 +101,18 @@ sections:
         description: Supplier component inventory or software bill of materials supporting supply-chain assessment.
       - id: vulnerability-evidence
         description: Supplier vulnerability disclosure, remediation, and status evidence.
+  - id: procurement-specifications
+    title: Basis of the procurement specifications
+    clauses:
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-33(3)"]
+    clientProvided:
+      - id: cybersecurity-procurement-specifications
+        description: Cybersecurity specifications for the procurement and whether they follow Directive 2014/24/EU or the entity-level risk assessment.
   - id: critical-impact-procurement
     title: Procurement for critical-impact assets
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
         ids: ["art-33(4)"]
     documents: [rmm, security-controls, verification-report]
     clientProvided:
@@ -63,6 +123,6 @@ sections:
   - id: supplier-assessment-recommendations
     title: Supplier assessment recommendations
     clauses:
-      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2025-09-14"}
-        ids: ["art-35(1),(3)"]
+      - set: {authority: eu, id: electricity-cybersecurity-2024-1366, version: "2026-05-19"}
+        ids: ["art-35(1)"]
     documents: [rmm]

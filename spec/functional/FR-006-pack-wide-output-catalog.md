@@ -34,10 +34,12 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 |---|---|---|
 | access-control | repository permission settings | README, You supply |
 | archive-verification-record | Customer-owned check of archived data for accessibility, readability and integrity | catalog |
+| asset-inventory | Customer-owned inventory of the high-impact and critical-impact assets, kept apart from the risk assessment report | catalog |
 | backup-restore-record | Customer-owned evidence that backups are taken and restoration is checked | catalog |
 | batch-certification-record | Customer-owned record of who certified batch release and their authority | catalog |
 | business-continuity-plan | Customer-owned documented and tested continuity arrangements for a critical process | catalog |
 | conformity-declaration | Customer-supplied EU declaration of conformity and its controlled reference | catalog |
+| cyber-attack-information-record | Customer-owned record of information shared on a cyber-attack or cyber threat | catalog |
 | data-lineage | Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system | catalog |
 | dpia | DPIA (people write it) | README, You supply |
 | electricity-cybersecurity-report-profile | Customer-owned report content on electricity cybersecurity applicability, evidence and gaps | catalog |
@@ -51,6 +53,7 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | post-market-monitoring-plan | Customer-supplied provider plan and evidence for post-market performance monitoring | catalog |
 | privacy-by-default-settings | Customer-supplied record of declared default processing settings and data-minimisation choices | catalog |
 | processing-access-control | customer-supplied evidence of who may process personal data and on whose instructions | catalog |
+| security-monitoring-record | Customer-owned record of security logs, monitoring and analysis for the perimeters | catalog |
 | supplier-agreement | Customer-owned formal agreement with a third party that provides or supports a computerised system | catalog |
 | supplier-assessment | Customer-owned assessment of a supplier's competence, quality system and audit information | catalog |
 | supplier-security-evidence | Supplier-provided evidence for entity assessment of cybersecurity specifications, supplier access, lifecycle security, updates and auditability | catalog |

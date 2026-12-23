@@ -5,4 +5,4 @@ description: Commission Delegated Regulation (EU) 2024/1366 electricity cybersec
 clauseSets:
   - authority: eu
     id: electricity-cybersecurity-2024-1366
-    version: "2025-09-14"
+    version: "2026-05-19"
