@@ -20,6 +20,8 @@ const CYCLE: &str = "every three years";
 const REPORT: &str = "within 12 months after the notification under Article 24(6)";
 const NONE: &str = "Deadline: none";
 /// The first cycle follows from the period of the report of Article 27.
+/// Its phases are those whose results the report holds.
+const FIRST_PHASES: &str = "in the first cycle, context, assessment and treatment are done in time for the report of Article 27";
 const FIRST_CYCLE: &str = "the report of Article 27, which is due within 12 months after the notification under Article 24(6)";
 const PROCUREMENT: [&str; 2] = [
     "six months or more after the minimum and advanced controls of Article 29 were adopted or updated",
@@ -50,24 +52,43 @@ const THREAT_CONTENTS: [&str; 3] = [
 
 /// Each clause of the set with the words its `Deadline:` sentence must hold.
 const DEADLINES: [(&str, &[&str]); 23] = [
-    ("art-26(1)", &[CYCLE, FIRST_CYCLE]),
-    ("art-26(2)", &[CYCLE, FIRST_CYCLE]),
+    ("art-26(1)", &[CYCLE, FIRST_PHASES, FIRST_CYCLE]),
+    ("art-26(2)", &[CYCLE, FIRST_PHASES, FIRST_CYCLE]),
     ("art-26(3)", &[CYCLE, FIRST_CYCLE]),
     ("art-26(4)", &[CYCLE, FIRST_CYCLE]),
     ("art-26(5)", &[CYCLE, FIRST_CYCLE]),
-    ("art-26(6)", &[CYCLE, FIRST_CYCLE]),
+    (
+        "art-26(6)",
+        &[CYCLE, "the Regulation sets no date for the first decision"],
+    ),
     ("art-26(7)", &[NONE, CYCLE, FIRST_CYCLE]),
     ("art-27", &[REPORT, CYCLE]),
     ("art-27(3)", &[REPORT, CYCLE]),
-    ("art-28(2)", &["12 months", "Article 29(6)", "each update"]),
-    ("art-28(3)", &["12 months", "Article 29(6)", "each update"]),
+    (
+        "art-28(2)",
+        &[
+            "12 months",
+            "each update",
+            "mitigation plan of Article 26(5)",
+            "Article 29(6)",
+        ],
+    ),
+    (
+        "art-28(3)",
+        &[
+            "12 months",
+            "each update",
+            "mitigation plan of Article 26(5)",
+            "Article 29(6)",
+        ],
+    ),
     ("art-32(1)", &["within 24 months", "Article 24(6)", CYCLE]),
     ("art-32(2)", &["within 24 months", "Article 24(6)", CYCLE]),
     ("art-33(2)", &PROCUREMENT),
     ("art-33(3)", &PROCUREMENT),
     ("art-33(4)", &PROCUREMENT),
     ("art-35(1)", &[NONE]),
-    ("art-38(1)", &[NONE]),
+    ("art-38(1)", &[NONE, CYCLE, FIRST_CYCLE]),
     ("art-38(3)", &["without undue delay", "four hours"]),
     ("art-38(4)", &[NONE, "four hours"]),
     ("art-38(6)", &["without undue delay", "no number of hours"]),
@@ -777,7 +798,7 @@ fn the_readme_tells_users_of_the_replaced_version_what_was_missing() {
         "a reportable cyber threat that may have a cross-border effect (`art-38(6)`)",
         "your CSIRTs without undue delay",
         "every three years (`art-26(1)`",
-        "the first cycle in time for the first report of Article 27",
+        "in the first cycle, context, assessment and treatment in time for the first report of Article 27",
         "12 months after the notification under Article 24(6) (`art-27`",
         "24 months after the same notification (`art-32(1)`",
         "12 months after their approval and after each update (`art-28(2)`",
