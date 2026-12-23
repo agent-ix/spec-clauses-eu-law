@@ -519,24 +519,64 @@ fn omitted_duties(set: &Value) -> Vec<&str> {
         .collect()
 }
 
-/// Whether `place` names exactly this reference, and not only a longer one:
-/// `Article 4(1)` does not name `Article 4`.
-fn names(place: &str, reference: &str) -> bool {
-    place.match_indices(reference).any(|(at, _)| {
-        let rest = &place[at + reference.len()..];
-        !rest.starts_with(|c: char| c.is_ascii_digit() || c == '(')
-            && !rest.starts_with(" to (")
-            && !rest.starts_with(" and (")
-            && !rest.starts_with(", (")
-    })
+/// What follows each mention of exactly this reference in `place`. A longer
+/// reference is no mention: `Article 4(1)` does not name `Article 4`.
+fn mentions<'a>(place: &'a str, reference: &str) -> Vec<&'a str> {
+    place
+        .match_indices(reference)
+        .map(|(at, _)| &place[at + reference.len()..])
+        .filter(|rest| {
+            !rest.starts_with(|c: char| c.is_ascii_digit() || c == '(')
+                && !rest.starts_with(" to (")
+                && !rest.starts_with(" and (")
+                && !rest.starts_with(", (")
+        })
+        .collect()
 }
 
-#[test]
-#[trace("FR-029-AC-4")]
-fn the_package_and_the_readme_name_every_omitted_duty() {
-    let (_, set) = set();
-    let duties = omitted_duties(&set);
-    assert!(duties.contains(&"Article 15(1) to (3)"), "{duties:?}");
+/// The words that describe a mention: in brackets after it or in the next cell
+/// of its table row. Empty when it has none.
+fn label(rest: &str) -> &str {
+    let (words, ends) = match (rest.strip_prefix(" ("), rest.strip_prefix(" | ")) {
+        (Some(words), _) => (words, [");", ")."]),
+        (_, Some(words)) => (words, [" |", " |"]),
+        _ => return "",
+    };
+    let end = ends.iter().filter_map(|end| words.find(end)).min();
+    &words[..end.unwrap_or(words.len())]
+}
+
+/// The start of a reason that limits a duty, and the words of that limit.
+const LIMITS: [(&str, &str); 7] = [
+    (
+        "Binds every critical-impact entity",
+        "only critical-impact entities",
+    ),
+    (
+        "Binds a high-impact or critical-impact entity without an establishment in the Union",
+        "only an entity without an establishment in the Union",
+    ),
+    ("Binds an entity on request", "on request"),
+    (
+        "Binds a reporting entity on request",
+        "only an entity that reported an attack, on request",
+    ),
+    (
+        "Binds critical service providers on request",
+        "only critical service providers, on request",
+    ),
+    (
+        "Binds the organiser of an exercise",
+        "only the organiser of an exercise",
+    ),
+    (
+        "Binds transmission system operators of a region next to a third country",
+        "only operators of a region next to a third country",
+    ),
+];
+
+/// The two texts that list the omitted duties, each on one line.
+fn duty_lists() -> [(&'static str, String); 2] {
     let submission = fs::read_to_string(package().join("submissions").join(PROFILE))
         .expect("electricity submission profile");
     let description = submission
@@ -550,14 +590,59 @@ fn the_package_and_the_readme_name_every_omitted_duty() {
         .nth(1)
         .and_then(|rest| rest.split("\n## ").next())
         .expect("README section on the set");
+    [
+        ("description", one_line(description)),
+        ("README", one_line(section)),
+    ]
+}
+
+#[test]
+#[trace("FR-029-AC-4")]
+fn the_package_and_the_readme_name_every_omitted_duty() {
+    let (_, set) = set();
+    let duties = omitted_duties(&set);
+    assert!(duties.contains(&"Article 15(1) to (3)"), "{duties:?}");
     let mut missing = Vec::new();
-    for (place, words) in [("description", description), ("README", section)] {
-        let words = one_line(words);
-        for duty in duties.iter().filter(|duty| !names(&words, duty)) {
+    for (place, words) in duty_lists() {
+        for duty in duties
+            .iter()
+            .filter(|duty| mentions(&words, duty).is_empty())
+        {
             missing.push(format!("{place}: no {duty}"));
         }
     }
     assert!(missing.is_empty(), "{}", missing.join("\n"));
+}
+
+#[test]
+#[trace("FR-029-AC-4")]
+fn the_words_for_an_omitted_duty_give_the_limit_of_its_reason() {
+    let (_, set) = set();
+    let mut wrong = Vec::new();
+    for (place, words) in duty_lists() {
+        for omission in omissions(&set) {
+            let (what, reason) = (text(omission, "what"), text(omission, "reason"));
+            let labels: Vec<&str> = mentions(&words, what).into_iter().map(label).collect();
+            for (start, limit) in LIMITS {
+                if reason.starts_with(start) && !labels.iter().any(|label| label.contains(limit)) {
+                    wrong.push(format!("{place}: {what} without {limit:?}: {labels:?}"));
+                }
+            }
+            let on_request = labels.iter().any(|label| label.contains("on request"));
+            if on_request && !reason.contains("on request") {
+                wrong.push(format!("{place}: {what} speaks of a request: {labels:?}"));
+            }
+        }
+    }
+    for (start, _) in LIMITS {
+        assert!(
+            omissions(&set)
+                .iter()
+                .any(|omission| text(omission, "reason").starts_with(start)),
+            "no reason starts with {start:?}"
+        );
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 #[test]
@@ -644,6 +729,8 @@ fn the_readme_tells_users_of_the_replaced_version_what_was_missing() {
         "2026-05-19",
         "Article 38",
         "at most four hours after you know that it is reportable",
+        "a reportable cyber threat that may have a cross-border effect (`art-38(6)`)",
+        "your CSIRTs without undue delay",
         "every three years (`art-26(1)`",
         "12 months after the notification under Article 24(6) (`art-27`",
         "24 months after the same notification (`art-32(1)`",
