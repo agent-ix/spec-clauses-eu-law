@@ -116,6 +116,24 @@ tag:
 quoin module install github:agent-ix/spec-clauses-eu-law//spec_clauses_eu_law@v0.2.0
 ```
 
+### The MDR software profile
+
+`eu-mdr-software` now names the generated cybersecurity risk assessment
+(`DOS-CRA`), which a `dossier` program built after 0.2.0 renders from your
+security `risk` and `control` records. Dossier 0.2.0 and earlier and Quoin
+refuse the profile. If you supplied one of these client items, change it:
+
+| Section | Item you supplied | Now |
+| --- | --- | --- |
+| `risk-management` | `software-environment-security-risk-assessment` | The assessment, from your records; supply `software-environment-security-risks` |
+| `software-lifecycle-and-verification` | `software-security-risk-assessment` | The assessment, from your records; no client item |
+| `cybersecurity-risk-management` | `cybersecurity-risk-assessment` | The assessment, from your records; supply `security-risk-scoring-and-transfer` |
+| `cybersecurity-verification-and-maintenance` | `cybersecurity-lifecycle-risk-assessment` | The assessment, from your records; supply `post-market-security-review-findings` |
+
+Write your risks and controls as records, with the residual risk and the
+decision rationale in each risk. A file that you attached to a removed item no
+longer counts; attach the part that is still asked for to the new item.
+
 ## Install
 
 From npm, once the package is published:
@@ -132,7 +150,7 @@ quoin module install github:agent-ix/spec-clauses-eu-law//spec_clauses_eu_law
 ```
 
 Check it with `quoin module list`. The default modules provide the record
-types behind commands such as `quoin risk-summary`.
+types behind commands such as `dossier risk-summary`.
 
 Several commands in the tables below are `engineering-assurance` commands.
 That CLI is a native binary and is not part of the npm toolchain.
@@ -188,10 +206,10 @@ EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MOD
   --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
-quoin profile evaluate --out-dir electricity-bindings > electricity-applicability.json
+dossier profile evaluate --out-dir electricity-bindings > electricity-applicability.json
 mkdir -p build
 generate_status=0
-quoin dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
+dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
   "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json \
@@ -207,7 +225,7 @@ test "$generate_status" -eq 1 || exit 4
 
 `quoin module install` stores modules in the managed `${IX_HOME:-$HOME/.ix}/filament/modules`
 tree; `MODULE` and `PROCESS_MODULE` point at the pack and process modules there.
-The per-set report is produced by `quoin profile evaluate --out-dir` and supplies
+The per-set report is produced by `dossier profile evaluate --out-dir` and supplies
 the clause mappings used by DOS-RMM; `--applicability` supplies the separate
 source-profile evaluation used by DOS-PKG. The process module supplies the
 matrix/traceability model used by the selected verification-report document.
@@ -230,7 +248,7 @@ document and exports it as DOCX. The export uses each schema and registry root:
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/electricity-dossier.docx"
 export_status=0
-quoin dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
+dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
   "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity --version 1.0 \
   --as-of 2026-12-21T00:00:00Z \
@@ -274,16 +292,16 @@ has in-scope post-market uploads, even if none has occurred yet.
 
 Use the same `EXPORT_MODULES` paths and Quire and process versions as the
 electricity example. Set the report version and date appropriate for the
-release. Run `quoin profile evaluate` from the consumer repository root.
+release. Run `dossier profile evaluate` from the consumer repository root.
 
 ```sh
-quoin profile evaluate --out-dir machinery-bindings > machinery-applicability.json
+dossier profile evaluate --out-dir machinery-bindings > machinery-applicability.json
 MACHINERY_ARGS=(--scope "$PWD" --out "$PWD/dossier"
   "${EXPORT_MODULES[@]}" --submission eu-machinery-cybersecurity
   --version 1.0 --as-of 2027-01-20T00:00:00Z
   --applicability machinery-applicability.json
   --clause-binding machinery-bindings/01-machinery-2023-1230.json)
-quoin dossier generate "${MACHINERY_ARGS[@]}"
+dossier generate "${MACHINERY_ARGS[@]}"
 ```
 
 To include release evidence, append `--snapshot PATH` for the committed release
@@ -296,7 +314,7 @@ DOS-VR and DOS-REL. Commit the generated documents before exporting.
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
 status=0
-quoin dossier export "${MACHINERY_ARGS[@]}" --to docx --output "$DOCX" || status=$?
+dossier export "${MACHINERY_ARGS[@]}" --to docx --output "$DOCX" || status=$?
 test -s "$DOCX" || exit 4
 test "$status" -le 1 || exit "$status"
 ```
@@ -317,7 +335,7 @@ whether the collected evidence demonstrates conformity.
    whose context is missing shows as undetermined.
 2. Evaluate a clause set to get a binding report with
    `quire clauses evaluate --module <installed module path> --authority <a> --set <s> --version <v> --json --context key=value`.
-3. Record your discharge facts with `quoin evidence record-discharge`. A fact is
+3. Record your discharge facts with `dossier evidence record-discharge`. A fact is
    either direct (evidence references plus an attestation) or a disposition.
    A disposition has a `decision` (`delegated`, `accepted_risk` or
    `temporary_exception`), an `owner`, a `rationale` and an `approvalRef`.
@@ -326,11 +344,8 @@ whether the collected evidence demonstrates conformity.
    `temporary_exception` also needs `decisionExpiresAt`, no later than the
    attestation's `expiresAt`.
 4. Render the matrix for every set with
-   `quoin discharge --rmm --pack spec_clauses_eu_law`.
-   `quoin discharge` exists in Quoin 0.46.0 and earlier only, and those
-   versions do not check every output: see
-   [Before you install or update](#before-you-install-or-update).
-5. For GDPR Article 30, `quoin dossier generate --doc records-of-processing`
+   `dossier discharge --rmm --pack spec_clauses_eu_law --as-of <time>`.
+5. For GDPR Article 30, `dossier generate --doc records-of-processing`
    builds the record of processing activities from your declared data flows
    and lists the gaps it finds.
 
@@ -364,9 +379,9 @@ cat > facts.json <<'JSON'
                   "expiresAt": "2027-11-23T00:00:00Z"}}]
 JSON
 
-quoin evidence record-discharge --binding binding.json --facts facts.json
+dossier evidence record-discharge --binding binding.json --facts facts.json
 
-quoin discharge --rmm --pack spec_clauses_eu_law --repo . \
+dossier discharge --rmm --pack spec_clauses_eu_law --repo . \
   --as-of 2026-11-23T00:00:00Z \
   --context gdpr_role=controller --context high_risk_processing=yes \
   --context article_30_records_applicability=applies \
@@ -398,7 +413,7 @@ fills these in.
 Records you author in the shipped record types (requirements, architecture,
 security risk, hazard, data-flow and baseline records) are yours. They are
 checked against their schema with `quire validate`, which does not judge their
-content. Data flows are also read by `quoin dossier generate`, and a Baseline
+content. Data flows are also read by `dossier generate`, and a Baseline
 document by `engineering-assurance release-verify`. "Nothing" under "Tool
 produces" means no command writes a report for that clause. It does not mean
 nothing checks your records.
@@ -412,7 +427,7 @@ Annex IV points each have their own applicability setting.
 
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|
-| I-1 to I-5, I-8 | `quoin risk-summary` | hazard and failure-mode records | None |
+| I-1 to I-5, I-8 | `dossier risk-summary` | hazard and failure-mode records | None |
 | I-14.2(d) | Nothing | threat, risk and control records; IT requirements statement | None |
 | I-17.1 | `quoin matrix`, `quoin evidence record` | requirements records; architecture records; tests tagged to requirements | None |
 | I-17.2 | `quoin matrix`, `quoin evidence record` | requirements records; architecture records; threat, risk and control records; tests tagged to requirements | None |
@@ -422,14 +437,14 @@ Annex IV points each have their own applicability setting.
 | I-23.4(ab) | Nothing | IT requirements statement | None |
 | II-1.1 | Nothing | requirements records; architecture records | None |
 | II-4 | `quoin matrix`, `quoin evidence record` | requirements records; architecture records; tests tagged to requirements | None |
-| II-5 | `quoin risk-summary`, `quoin matrix`, `quoin evidence record` | hazard and failure-mode records; requirements records; tests tagged to requirements; threat, risk and control records | None |
+| II-5 | `dossier risk-summary`, `quoin matrix`, `quoin evidence record` | hazard and failure-mode records; requirements records; tests tagged to requirements; threat, risk and control records | None |
 | II-6.1(b) | `quoin matrix`, `quoin evidence record` | architecture records; tests tagged to requirements | None |
 
 ### MDCG 2019-16 cybersecurity guidance
 
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|
-| 2.1 | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records | None |
+| 2.1 | `dossier risk-summary` | hazard and failure-mode records; threat, risk and control records | None |
 | 2.2 | Nothing | threat, risk and control records | None |
 | 2.3 | Nothing | threat, risk and control records; IT requirements statement | None |
 | 2.4 | Nothing | threat, risk and control records | None |
@@ -440,9 +455,9 @@ Annex IV points each have their own applicability setting.
 | 3.5 | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | None |
 | 3.6 | Nothing | IT requirements statement | None |
 | 3.7 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements | None |
-| 3.8 | `quoin anomaly report`, `quoin release snapshot`, `quoin soup report` | threat, risk and control records | None |
+| 3.8 | `dossier anomaly report`, `dossier release snapshot`, `dossier soup report` | threat, risk and control records | None |
 | 4.1 to 4.3 | Nothing | IT requirements statement | None |
-| 5.1 | `quoin soup report` | threat, risk and control records; written procedure | None |
+| 5.1 | `dossier soup report` | threat, risk and control records; written procedure | None |
 | 5.2 | Nothing | written procedure | None |
 
 ### GDPR
@@ -451,12 +466,12 @@ Annex IV points each have their own applicability setting.
 |---|---|---|---|
 | art-25(1) | Nothing | declared data flows; architecture records; threat, risk and control records; default settings record | Applies when gdpr_role=controller |
 | art-25(2) | Nothing | declared data flows; default settings record | Applies when gdpr_role=controller |
-| art-30(1)(a) to art-30(1)(b) | `quoin dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=controller and article_30_records_applicability=applies |
-| art-30(1)(c) | `quoin dossier generate --doc records-of-processing` | Nothing | Applies when gdpr_role=controller and article_30_records_applicability=applies |
-| art-30(1)(d) to art-30(1)(g) | `quoin dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=controller and article_30_records_applicability=applies |
-| art-30(2)(a) to art-30(2)(d) | `quoin dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=processor and article_30_records_applicability=applies |
-| art-30(3) | `quoin dossier generate --doc records-of-processing` | Nothing | Applies when article_30_records_applicability=applies |
-| art-30(4) | `quoin dossier generate --doc records-of-processing` | written procedure | Applies when article_30_records_applicability=applies |
+| art-30(1)(a) to art-30(1)(b) | `dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=controller and article_30_records_applicability=applies |
+| art-30(1)(c) | `dossier generate --doc records-of-processing` | Nothing | Applies when gdpr_role=controller and article_30_records_applicability=applies |
+| art-30(1)(d) to art-30(1)(g) | `dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=controller and article_30_records_applicability=applies |
+| art-30(2)(a) to art-30(2)(d) | `dossier generate --doc records-of-processing` | declared data flows | Applies when gdpr_role=processor and article_30_records_applicability=applies |
+| art-30(3) | `dossier generate --doc records-of-processing` | Nothing | Applies when article_30_records_applicability=applies |
+| art-30(4) | `dossier generate --doc records-of-processing` | written procedure | Applies when article_30_records_applicability=applies |
 | art-32(1)(a) to art-32(1)(b) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | None |
 | art-32(1)(c) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements; backup and restore evidence | None |
 | art-32(1)(d) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | None |
@@ -566,14 +581,14 @@ Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=pro
 
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|
-| art-9 | `quoin risk-summary` | hazard and failure-mode records | None |
+| art-9 | `dossier risk-summary` | hazard and failure-mode records | None |
 | art-10 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; data lineage record | None |
 | art-11 | `quoin matrix`, `quoin evidence record` | architecture records; tests tagged to requirements; AI system description | None |
 | art-12 | Nothing | event logging design | None |
 | art-13 | Nothing | AI system description; written procedure | None |
 | art-14 | Nothing | human oversight design | None |
 | art-15 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; threat, risk and control records | None |
-| art-16 | `quoin release snapshot` | AI system description; written procedure | None |
+| art-16 | `dossier release snapshot` | AI system description; written procedure | None |
 | art-17 | `engineering-assurance approval-trail` | written procedure | None |
 | art-18 | Nothing | AI system description; event logging design | None |
 | art-19 | Nothing | event logging design | None |
@@ -603,13 +618,13 @@ Clauses apply when ai_high_risk=yes and ai_role=provider, and when you declare t
 | IV-2(c) | Nothing | architecture records | None |
 | IV-2(d) | Nothing | data lineage record | None |
 | IV-2(e) | Nothing | human oversight design | None |
-| IV-2(f) | `quoin release snapshot`, `quoin matrix`, `quoin evidence record` | tests tagged to requirements | None |
+| IV-2(f) | `dossier release snapshot`, `quoin matrix`, `quoin evidence record` | tests tagged to requirements | None |
 | IV-2(g) | `quoin matrix`, `quoin evidence record` | tests tagged to requirements | None |
 | IV-2(h) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | None |
 | IV-3 | Nothing | threat, risk and control records; AI system description; human oversight design | None |
 | IV-4 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements | None |
-| IV-5 | `quoin risk-summary` | hazard and failure-mode records | None |
-| IV-6 | `quoin release snapshot` | Nothing | None |
+| IV-5 | `dossier risk-summary` | hazard and failure-mode records | None |
+| IV-6 | `dossier release snapshot` | Nothing | None |
 | IV-7 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; AI system description | None |
 | IV-8 | Nothing | declaration of conformity | None |
 | IV-9 | Nothing | post-market monitoring plan | None |
@@ -620,14 +635,14 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|
-| 1 | `quoin risk-summary` | hazard and failure-mode records; written procedure | Accepting a risk is a person's decision; The customer owns and supplies this record; Needs approval by the system owner |
+| 1 | `dossier risk-summary` | hazard and failure-mode records; written procedure | Accepting a risk is a person's decision; The customer owns and supplies this record; Needs approval by the system owner |
 | 2 | Nothing | written procedure; training record | The customer owns and supplies this record |
 | 3.1 | Nothing | supplier agreement | Applies when third_party_supplier=yes |
 | 3.2 | Nothing | supplier assessment | Applies when third_party_supplier=yes; Needs approval by the system owner |
-| 3.3 | `quoin soup report` | supplier assessment | Assessing the supplier stays with the customer; Applies when third_party_supplier=yes |
+| 3.3 | `dossier soup report` | supplier assessment | Assessing the supplier stays with the customer; Applies when third_party_supplier=yes |
 | 3.4 | Nothing | supplier assessment | Applies when third_party_supplier=yes |
 | 4.1 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; validation evidence | No command produces validation evidence; the customer supplies it; The matrix and evidence report what ran and do not evaluate validation outcomes; Needs approval by the system owner |
-| 4.2 | `quoin change-assurance write-record`, `quoin anomaly report` | Nothing | An anomaly's content is a person's assessment; a change-assurance record is attribution only and does not establish authorisation |
+| 4.2 | `quoin change-assurance write-record`, `dossier anomaly report` | Nothing | An anomaly's content is a person's assessment; a change-assurance record is attribution only and does not establish authorisation |
 | 4.3 | Nothing | architecture records; declared data flows; system inventory | Needs approval by the system owner |
 | 4.4 | Nothing | requirements records | Needs approval by the system owner |
 | 4.5 | Nothing | supplier assessment; written procedure | The customer owns and supplies this record; Applies when third_party_supplier=yes |
@@ -647,7 +662,7 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 | 12.2 | Nothing | threat, risk and control records; system access records | Accepting a risk is a person's decision; Needs approval by the system owner |
 | 12.3 | `engineering-assurance approval-trail` | allowed-signers file; repository permission settings | No command reads repository permissions; the customer supplies them; The allowed-signers registry has no audit trail beyond git; Deleted tags are invisible, and no reason-for-change field exists for every change |
 | 12.4 | `engineering-assurance approval-trail` | allowed-signers file | Deleted tags are invisible, and no reason-for-change field exists for every change; The allowed-signers registry has no audit trail beyond git |
-| 13 | `quoin anomaly report` | written procedure | An anomaly's content is a person's assessment; The customer owns and supplies this record; Needs approval by the system owner |
+| 13 | `dossier anomaly report` | written procedure | An anomaly's content is a person's assessment; The customer owns and supplies this record; Needs approval by the system owner |
 | 14(a) | `engineering-assurance approval-verify` | allowed-signers file; written procedure | The signing time is the signer's own claim, neither attested nor checked; The allowed-signers registry has no audit trail beyond git; The customer owns and supplies this record; Applies when electronic_signature_use=yes |
 | 14(b) to 14(c) | `engineering-assurance signature-verify`, `engineering-assurance approval-trail` | Nothing | The signing time is the signer's own claim, neither attested nor checked; Deleted tags are invisible, and no reason-for-change field exists for every change; Applies when electronic_signature_use=yes |
 | 15 | Nothing | batch certification record; written procedure | The customer owns and supplies this record; Applies when batch_certification_in_system=yes |
@@ -669,9 +684,9 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 
 | Clauses | Deadline | Tool produces | You supply | Limits |
 |---|---|---|---|---|
-| art-26(1) to art-26(6) | All phases every three years; in the first cycle, context, assessment and treatment in time for the report of Article 27, due 12 months after the notification; no date for the first decision of art-26(6) | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
+| art-26(1) to art-26(6) | All phases every three years; in the first cycle, context, assessment and treatment in time for the report of Article 27, due 12 months after the notification; no date for the first decision of art-26(6) | `dossier risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
 | art-26(7) | None of its own; the perimeters are drawn in the first cycle, in time for the report of Article 27, and again every three years | Nothing | asset inventory | None |
-| art-27 | 12 months after the notification, then every three years | `quoin risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
+| art-27 | 12 months after the notification, then every three years | `dossier risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
 | art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
 | art-28(2) | 12 months after the approval of the controls and after each update, while the entity establishes its mitigation plan | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
 | art-28(3) | As art-28(2) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | Applies when entity_impact=critical; Needs approval by the system owner |
@@ -927,11 +942,11 @@ Specification: [`spec/spec.md`](spec/spec.md). Clause data:
 [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md). See
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Licensed under the AGPL-3.0-or-later.
 
-The tests are Rust and run the Quire CLI that the `Makefile` pins to a commit.
+The tests are Rust and run the Quire and Quoin CLIs that the `Makefile` pins to commits.
 There is no Python.
 
 ```bash
-make modules        # the pinned Quoin CLI and modules (npm), and Quire CLI (cargo install)
+make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
 make test           # cargo test
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
@@ -955,13 +970,15 @@ electricity set and of its stated omissions with the ids of the Regulation in
 `tests/data/clause-source-ids/`.
 
 The electricity profile test compares generated documents with a committed
-fixture, then exports that package through Quoin 0.45.1 and the pinned Quire CLI as
+fixture, then exports that package through Dossier and the pinned Quire CLI as
 DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
-DOS-SEC gaps in the file. Its test module pins
-`@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
-`submission-package` and the other Quoin-produced dossier kinds. The export
-test needs Pandoc 3.14, Engineering Assurance 0.12.1, and `unzip` on `PATH`;
-the test passes the process, ISO and object modules as registries.
+DOS-SEC gaps in the file.
+
+The tests that generate or export submission documents need a `dossier` program
+built after 0.2.0. They are ignored unless you set `DOSSIER_BIN`; then
+`make test` runs them too. They also need Pandoc 3.14, Engineering Assurance
+and `unzip` on `PATH`, and they pass the process, ISO and object modules as
+registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
 it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs

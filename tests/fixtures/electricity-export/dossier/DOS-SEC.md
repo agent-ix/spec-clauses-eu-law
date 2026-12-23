@@ -7,7 +7,7 @@ document_kind: "security-controls"
 generated_by: quoin dossier
 producer_identity:
   name: quoin
-  version: "0.45.1"
+  version: "0.54.0"
 ---
 
 # Security controls, access and data flows
@@ -31,6 +31,11 @@ None in the selected scope.
 ## Data classifications
 
 None in the selected scope.
+
+## Assets
+
+None in the selected scope.
+
 
 ## Data flows
 

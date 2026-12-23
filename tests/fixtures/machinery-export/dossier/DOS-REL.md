@@ -7,7 +7,7 @@ document_kind: "release-record"
 generated_by: quoin dossier
 producer_identity:
   name: quoin
-  version: "0.45.1"
+  version: "0.54.0"
 ---
 
 # Release record
@@ -16,9 +16,13 @@ producer_identity:
 
 not stated
 
+No input states the release tag. A tag on the title page of an export is the release tag as given on the command line, not confirmed by a release record.
+
 ## Baseline commit
 
 Baseline commit: not stated
+
+Snapshot baseline commit: not stated
 
 ## Decision
 

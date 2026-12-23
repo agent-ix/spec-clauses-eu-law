@@ -7,7 +7,8 @@ document_kind: "incidents"
 generated_by: quoin dossier
 producer_identity:
   name: quoin
-  version: "0.45.1"
+  version: "0.54.0"
+as_of: "2026-12-21T00:00:00Z"
 ---
 
 # Incidents, notices and recovery
@@ -19,6 +20,10 @@ None in the selected scope.
 ## Notices
 
 None recorded.
+
+## Reporting deadlines
+
+None in the selected scope.
 
 ## Recovery
 

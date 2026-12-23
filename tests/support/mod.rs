@@ -38,10 +38,13 @@ pub fn quire() -> PathBuf {
 }
 
 pub fn quoin() -> PathBuf {
-    env::var_os("QUOIN").map_or_else(
-        || root().join("tools/node_modules/.bin/quoin"),
-        PathBuf::from,
-    )
+    env::var_os("QUOIN").map_or_else(|| root().join("tools/quoin/bin/quoin"), PathBuf::from)
+}
+
+/// The program that generates and exports submission documents. It is built
+/// from a private repository, so `make modules` does not install it.
+pub fn dossier_bin() -> PathBuf {
+    PathBuf::from(env::var_os("DOSSIER_BIN").expect("set DOSSIER_BIN to a dossier program"))
 }
 
 pub fn module_named(name: &str) -> PathBuf {

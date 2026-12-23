@@ -7,7 +7,9 @@ use std::path::Path;
 use std::process::Command;
 
 use serde_json::Value;
-use support::{Query, evaluate, files, module_args, package, quire, quoin, root, run, scratch};
+use support::{
+    Query, dossier_bin, evaluate, files, module_args, package, quire, quoin, root, run, scratch,
+};
 
 const PROFILE: &str = "unece-vehicle-cybersecurity-updates";
 const R155: &str = "unece/vehicle-cybersecurity-r155@2025-01-10";
@@ -74,9 +76,9 @@ fn add_modules(command: &mut Command) {
 }
 
 fn dossier(action: &str, scope: &Path, home: &Path) -> Command {
-    let mut command = Command::new(quoin());
+    let mut command = Command::new(dossier_bin());
     command
-        .args(["dossier", action, "--scope"])
+        .args([action, "--scope"])
         .arg(scope)
         .arg("--out")
         .arg(scope.join("dossier"))
@@ -117,7 +119,7 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     fs::write(scope.join(".ix/source-profile.yaml"), declaration).expect("declare vehicle scope");
     let bindings = scope.join("bindings");
     let report = assert_status(
-        Command::new(quoin())
+        Command::new(dossier_bin())
             .args(["profile", "evaluate", "--config-root"])
             .arg(home)
             .arg("--out-dir")
@@ -227,6 +229,7 @@ fn unece_sets_respect_person_declared_scope() {
 
 /// Trace: FR-032-AC-3, FR-032-AC-4, FR-032-AC-5
 #[test]
+#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
 fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     let fixture = root().join("tests/fixtures/unece-export");
     let declaration = fs::read_to_string(fixture.join(".ix/source-profile.yaml"))

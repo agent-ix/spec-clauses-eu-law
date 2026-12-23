@@ -8,10 +8,12 @@
     "status": "approved",
     "tag": "v1.0.0",
     "record_id": "UNECE-REL-1",
+    "record_digest": "sha256:unece-demonstration-record",
     "trust": { "allowed_signers": "/trust/allowed_signers" },
     "approver": "Ada Example",
     "meaning": ["release authorization"],
     "signed_at": "2026-12-01T00:00:00Z",
+    "signature_kind": "tag",
     "signature": { "status": "signed_valid", "kind": "tag" }
   },
   "release": {
@@ -24,5 +26,6 @@
   "signed_at": "2026-12-01T00:00:00Z",
   "signed_at_source": "tagger_date",
   "accepted_anomalies": [],
+  "release_commit": "release-commit",
   "baseline_commit": "approved-baseline"
 }
