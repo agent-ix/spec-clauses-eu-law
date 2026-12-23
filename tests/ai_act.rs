@@ -286,12 +286,22 @@ fn the_duties_that_the_sets_leave_out_are_named_with_their_dates() {
     for articles in [
         "Article 41(5)",
         "Article 44(3)",
+        "Article 46(2)",
         "Articles 57 to 61",
         "Articles 74 to 77",
+        "Article 78(3)",
         "79 to 83",
         "Articles 91 to 93",
     ] {
         assert!(section.contains(articles), "no {articles}");
+    }
+    for rule in [
+        "report serious incidents to the AI Office (Article 75(1a))",
+        "These rules apply from 2 August 2026, Article 78 from 2 August 2025.",
+        "Where they concern only high-risk systems, they take effect with the dates above.",
+        "Articles 41(5), 79 and 91 to 93 also bind without a high-risk system",
+    ] {
+        assert!(section.contains(rule), "no {rule:?}");
     }
     let description = description();
     for words in ["selection", "Article 4 ", "Article 5 ", "Article 50 "] {
