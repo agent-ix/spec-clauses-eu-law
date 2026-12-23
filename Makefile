@@ -5,16 +5,21 @@
 # listed by spec_clauses_eu_law/manifest.yaml. The tests are Rust:
 # `cargo test` runs the pinned Quire and Quoin CLIs over the clause sets, the
 # specification and the synthetic corpus. Node is used only to install the
-# pinned CLIs and modules from npm and to stage the npm package.
+# pinned Quoin CLI and modules from npm and to stage the npm package. Cargo
+# builds the pinned Quire CLI from source.
 # =============================================================================
 
 CARGO ?= cargo
-QUIRE ?= tools/node_modules/.bin/quire
+QUIRE ?= tools/quire-cli/bin/quire
+
+# The Quire CLI that the tests run: a commit of its main branch until the next
+# release.
+QUIRE_CLI_REV := d7eb315ecfd19ada14623551002f7b03dad276f2
 
 .PHONY: help
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
-	@echo "make modules        - install the pinned Quire and Quoin CLIs and modules into tools/"
+	@echo "make modules        - install or build the pinned Quire and Quoin CLIs and modules into tools/"
 	@echo "make test           - cargo test: Quire checks clause sets; Quoin evaluates submission profiles"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
@@ -30,6 +35,7 @@ install:
 .PHONY: modules
 modules:
 	npm ci --prefix tools --no-audit --no-fund
+	$(CARGO) install --locked --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli quire-cli
 
 .PHONY: test
 test:
@@ -57,4 +63,4 @@ pack:
 
 .PHONY: clean
 clean:
-	rm -rf node_modules tools/node_modules target
+	rm -rf node_modules tools/node_modules tools/quire-cli target

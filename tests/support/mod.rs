@@ -34,10 +34,7 @@ pub fn package() -> PathBuf {
 }
 
 pub fn quire() -> PathBuf {
-    env::var_os("QUIRE").map_or_else(
-        || root().join("tools/node_modules/.bin/quire"),
-        PathBuf::from,
-    )
+    env::var_os("QUIRE").map_or_else(|| root().join("tools/quire-cli/bin/quire"), PathBuf::from)
 }
 
 pub fn quoin() -> PathBuf {

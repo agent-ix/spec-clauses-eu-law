@@ -620,11 +620,11 @@ Specification: [`spec/spec.md`](spec/spec.md). Clause data:
 [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md). See
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Licensed under the AGPL-3.0-or-later.
 
-The tests are Rust and run the Quire CLI pinned in `tools/package.json`.
+The tests are Rust and run the Quire CLI that the `Makefile` pins to a commit.
 There is no Python.
 
 ```bash
-make modules        # npm ci in tools/: the pinned Quire CLI and modules
+make modules        # the pinned Quoin CLI and modules (npm), and Quire CLI (cargo install)
 make test           # cargo test
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
@@ -643,9 +643,9 @@ Cargo package is test-only: it is never published and is not in the npm
 package.
 
 The electricity profile test compares generated documents with a committed
-fixture, then exports that package through Quoin 0.45.1 and Quire
-0.57.0 as DOCX. It checks Article 35 applicability, a named DOS-PKG client gap
-and DOS-SEC gaps in the file. Its test module pins
+fixture, then exports that package through Quoin 0.45.1 and the pinned Quire CLI as
+DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
+DOS-SEC gaps in the file. Its test module pins
 `@agent-ix/spec-artifacts-process` 0.43.0, whose `DossierKind` schemas accept
 `submission-package` and the other Quoin-produced dossier kinds. The export
 test needs Pandoc 3.14, Engineering Assurance 0.12.1, and `unzip` on `PATH`;
