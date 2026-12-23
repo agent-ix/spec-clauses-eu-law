@@ -74,7 +74,7 @@ A clause binds when one of the provisions that its ID cites binds.
 
 ### Source of the electricity set
 
-Each clause of the electricity set SHALL cite provisions of Commission Delegated Regulation (EU) 2024/1366 that put a duty on, or address a recommendation to, a high-impact or critical-impact entity. Its title SHALL name the subject of those provisions in words of their heading or text and its force SHALL be theirs. Its text SHALL state the deadline that the source gives the entity, and SHALL NOT state another period or date. A source table that is read from the official text, and not from the set, SHALL record the edition, its address, the day of reading and, for each provision, the heading, subject, force, deadline, application date and the words that show them.
+Each clause of the electricity set SHALL cite provisions of Commission Delegated Regulation (EU) 2024/1366 that put a duty on, or address a recommendation to, a high-impact or critical-impact entity. Its title SHALL name the subject of those provisions in words of their heading or text and its force SHALL be theirs. Its text SHALL state the deadline that the source gives the entity, and SHALL NOT state a period or date that the source does not give for them. A source table that is read from the official text, and not from the set, SHALL record the edition, its address, the day of reading and, for each provision, the heading, subject, force, deadline, application date and the words that show them. A period that another article gives for the same duty is recorded with that article.
 
 ### Submission profiles
 
