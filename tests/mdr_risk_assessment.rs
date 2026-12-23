@@ -71,11 +71,18 @@ fn the_sections_name_the_assessment_and_only_the_unwritten_parts() {
             "{id} has no {item}"
         );
     }
+    let findings = section("cybersecurity-verification-and-maintenance")
+        .split("\n      - id: ")
+        .find_map(|item| item.strip_prefix("post-market-security-review-findings\n"))
+        .expect("findings item");
+    for part in ["lifecycle maintenance", "post-market review"] {
+        assert!(findings.contains(part), "no {part}: {findings}");
+    }
 }
 
 #[trace("FR-036-AC-2")]
 #[test]
-#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn the_package_writes_the_risk_and_asks_for_the_unwritten_parts() {
     let work = scratch("mdr-risk-assessment");
     let ix_home = work.join("ix-home");

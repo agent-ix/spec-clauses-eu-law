@@ -59,7 +59,7 @@ sections:
     documents: [srs, architecture, verification-report, vulnerability-management-plan, cybersecurity-risk-assessment, release-record, soup, anomalies, incidents]
     clientProvided:
       - id: post-market-security-review-findings
-        description: Findings of the post-market review of the security risks. The generated assessment has the risk records, not the review findings.
+        description: Findings of lifecycle maintenance and post-market review of the security risks. The generated assessment has the risk records, not these findings.
       - id: minimum-operating-environment-requirements
         description: Manufacturer's minimum supported operating environment requirements.
       - id: cybersecurity-lifecycle-procedures

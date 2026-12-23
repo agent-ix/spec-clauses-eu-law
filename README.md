@@ -128,7 +128,7 @@ refuse the profile. If you supplied one of these client items, change it:
 | `risk-management` | `software-environment-security-risk-assessment` | The assessment, from your records; supply `software-environment-security-risks` |
 | `software-lifecycle-and-verification` | `software-security-risk-assessment` | The assessment, from your records; no client item |
 | `cybersecurity-risk-management` | `cybersecurity-risk-assessment` | The assessment, from your records; supply `security-risk-scoring-and-transfer` |
-| `cybersecurity-verification-and-maintenance` | `cybersecurity-lifecycle-risk-assessment` | The assessment, from your records; supply `post-market-security-review-findings` |
+| `cybersecurity-verification-and-maintenance` | `cybersecurity-lifecycle-risk-assessment` | The assessment, from your records; supply `post-market-security-review-findings`, the findings of lifecycle maintenance and post-market review |
 
 Write your risks and controls as records, with the residual risk and the
 decision rationale in each risk. A file that you attached to a removed item no
@@ -337,12 +337,18 @@ whether the collected evidence demonstrates conformity.
    `quire clauses evaluate --module <installed module path> --authority <a> --set <s> --version <v> --json --context key=value`.
 3. Record your discharge facts with `dossier evidence record-discharge`. A fact is
    either direct (evidence references plus an attestation) or a disposition.
+   An evidence reference is an `evidence://` reference to a record in the
+   repository's evidence store, such as one made by
+   `quoin evidence record-customer-artifact`. Where several expected outputs take
+   the same kind of record, `evidenceFor` names the output of each reference.
    A disposition has a `decision` (`delegated`, `accepted_risk` or
    `temporary_exception`), an `owner`, a `rationale` and an `approvalRef`.
    Every fact, direct or disposition, needs an `attestation` object
    (`attestedBy`, `authority`, `attestedAt`, `expiresAt`). A
    `temporary_exception` also needs `decisionExpiresAt`, no later than the
-   attestation's `expiresAt`.
+   attestation's `expiresAt`. A clause with an approval role also needs a
+   verified approval: an `approvalRef` that names a signed tag, checked by
+   passing `--engineering-assurance` and `--allowed-signers`.
 4. Render the matrix for every set with
    `dossier discharge --rmm --pack spec_clauses_eu_law --as-of <time>`.
 5. For GDPR Article 30, `dossier generate --doc records-of-processing`
@@ -352,9 +358,10 @@ whether the collected evidence demonstrates conformity.
 ### Example
 
 This is a real run in an empty git repository with a throwaway home
-directory. It is a GDPR controller with high-risk processing. It records one
-direct fact for `art-32(1)(a)` and one accepted-risk disposition for
-`art-35(1)`, and leaves the rest open.
+directory. It is a GDPR controller with high-risk processing. It records three
+customer documents, one direct fact for `art-32(4)` that cites them and one
+accepted-risk disposition for `art-32(2)`, and leaves the rest open.
+`art-35(1)` stays open here because it needs a verified approval.
 
 ```sh
 M=$HOME/.ix/filament/modules/spec_clauses_eu_law   # installed module path
@@ -364,16 +371,29 @@ quire clauses evaluate --module $M --authority eu --set gdpr-2016-679 \
   --context gdpr_role=controller --context high_risk_processing=yes \
   --context article_30_records_applicability=applies > binding.json
 
+for id in access-list data-handling training-log; do
+  quoin evidence record-customer-artifact --artifact - <<JSON
+{"artifactId": "$id", "title": "$id", "location": "https://docs.example.com/$id",
+ "suppliedBy": "qa@example.com", "suppliedAt": "2026-11-20T00:00:00Z"}
+JSON
+done
+
 cat > facts.json <<'JSON'
-[{"kind": "direct", "clauseId": "art-32(1)(a)",
-  "evidenceRefs": ["evidence/encryption-tests.md"],
+[{"kind": "direct", "clauseId": "art-32(4)",
+  "evidenceRefs": ["evidence://customer-artifacts/access-list",
+                   "evidence://customer-artifacts/data-handling",
+                   "evidence://customer-artifacts/training-log"],
+  "evidenceFor": {
+    "processing-access-control": ["evidence://customer-artifacts/access-list"],
+    "written-procedure": ["evidence://customer-artifacts/data-handling"],
+    "training-record": ["evidence://customer-artifacts/training-log"]},
   "attestation": {"attestedBy": "qa@example.com", "authority": "quality-lead",
                   "attestedAt": "2026-11-23T00:00:00Z",
                   "expiresAt": "2027-11-23T00:00:00Z"}},
- {"kind": "disposition", "clauseId": "art-35(1)", "decision": "accepted_risk",
+ {"kind": "disposition", "clauseId": "art-32(2)", "decision": "accepted_risk",
   "owner": "privacy-officer@example.com",
-  "rationale": "The privacy officer reviewed the DPIA and accepted the residual risk.",
-  "approvalRef": "evidence/dpia-approval.json",
+  "rationale": "The privacy officer reviewed the risk records and accepted the residual risk.",
+  "approvalRef": "risk-acceptance-2026-11",
   "attestation": {"attestedBy": "privacy-officer@example.com", "authority": "dpo",
                   "attestedAt": "2026-11-23T00:00:00Z",
                   "expiresAt": "2027-11-23T00:00:00Z"}}]
@@ -398,10 +418,15 @@ rest is verbatim, including the Markdown escaping):
 | Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
 | --- | --- | --- | --- | --- | --- |
 | art-30\(1\)\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| art-32\(1\)\(a\) | Applicable | Compliant | evidence/encryption-tests.md | - | - |
-| art-35\(1\) | Applicable | Tailored | - | accepted\_risk \(approval evidence/dpia-approval.json\) | The privacy officer reviewed the DPIA and accepted the residual risk. |
+| art-30\(2\)\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
+| art-32\(2\) | Applicable | Tailored | - | accepted\_risk \(approval risk-acceptance-2026-11\) | The privacy officer reviewed the risk records and accepted the residual risk. |
+| art-32\(4\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-list, evidence://customer-artifacts/data-handling, evidence://customer-artifacts/training-log \(not judged: evidence://customer-artifacts/access-list: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/data-handling: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/training-log: the record exists, and its content is not judged\) | - | - |
+| art-35\(1\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
 | art-35\(11\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
 ```
+
+"Attested, not judged" means a person attested the fact and the cited records
+exist. Their content was not read, so it is not "Compliant".
 
 ## What each clause set needs
 
@@ -823,14 +848,19 @@ Not covered:
   accept risk and approve.
 - It never decides compliance. A clause state is a report of the evidence you
   recorded, as of the `--as-of` time you give. The matrix prints these states:
-  - **Compliant**: a direct fact is recorded and its attestation is current at
-    `--as-of`.
+  - **Compliant**: a direct fact is recorded, the results it cites are judged
+    good and its attestation is current at `--as-of`.
+  - **Attested, not judged**: the cited records exist and a person attests the
+    fact, but their content was not judged, as for every customer document.
   - **Tailored**: a disposition is recorded with an owner, rationale and
     approval reference, and its attestation is current.
   - **Not compliant - undischarged: no discharge fact**: nothing is recorded
     for the clause.
-  - **Not compliant - undischarged: required approval reference is missing**:
-    the clause names an approval role and the fact has no approval reference.
+  - **Not compliant - undischarged: approval-...**: the clause names an
+    approval role, and the fact has no approval reference
+    (`approval-missing`), no verifier was supplied
+    (`approval-verifier-unavailable`) or the tag did not verify for that role
+    (`approval-unverified`).
   - **Not compliant - attestation not current**: a fact exists but its
     attestation has expired at `--as-of` (the matrix says "discharge fact is
     expired"). A `temporary_exception` past its end date prints
@@ -846,7 +876,7 @@ Not covered:
   validation, system inventory, requirements, checks on manually entered
   critical data, and audit trail,
   security controls, incident management and continuity name the system owner.
-  Quoin checks that an approval reference is present on the fact.
+  `dossier` counts such a fact only when the approval verifies.
 - Customer-owned clauses, where every expected output is a procedure, need
   your own written procedures. The pack records that you own them, not that
   they exist or have been reviewed.
@@ -854,14 +884,14 @@ Not covered:
 
 ## Known limits
 
-- **Evidence checks are shallow.** `quoin discharge` shows a clause as
-  compliant when a direct fact with evidence references and an attestation is
-  recorded. A reference to a file that does not exist is accepted the same
-  way. Check that cited evidence exists, is relevant and supports the claim;
-  the matrix does not inspect referenced files.
-- **Approval references are checked for presence, not signature.** Any
-  non-blank reference satisfies a required approval role; it is not yet
-  verified as a signature by the named person.
+- **Evidence checks are shallow.** A reference must name a record in the
+  evidence store. For a customer document, the record is a description and a
+  location: `dossier discharge` does not open the location, so a document that
+  does not exist there is not detected. Check that cited evidence exists, is
+  relevant and supports the claim.
+- **Some approval references are checked for presence only.** A clause with an
+  approval role needs a verified signed tag. On any other disposition the
+  `approvalRef` is only required to be non-blank.
 - **Your documents prove little by themselves.** An output that lists
   `customer-artifact` under `producers` accepts a document you supply, recorded
   with `quoin evidence record-customer-artifact`. The record shows who supplied
@@ -947,7 +977,8 @@ There is no Python.
 
 ```bash
 make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
-make test           # cargo test
+make test           # every test; needs DOSSIER_BIN
+make test-public    # the tests that need no private program
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make pack           # npm pack --dry-run
@@ -974,14 +1005,19 @@ fixture, then exports that package through Dossier and the pinned Quire CLI as
 DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
 DOS-SEC gaps in the file.
 
-The tests that generate or export submission documents need a `dossier` program
-built after 0.2.0. They are ignored unless you set `DOSSIER_BIN`; then
-`make test` runs them too. They also need Pandoc 3.14, Engineering Assurance
+The tests that generate or export submission documents need a `dossier` program,
+which is built from a private repository. `make test` requires `DOSSIER_BIN`,
+runs them with all other tests and fails without it. `make test-public` leaves
+them ignored and prints the name of each test it did not run. The export fixtures
+are the output of the revision `DOSSIER_REV` in the `Makefile`
+(`1c74d175dc77816601ed30cccb7207624c23aaad`) and are compared byte for byte, so
+a later build can fail them without a defect in the pack. Those tests also need Pandoc 3.14, Engineering Assurance
 and `unzip` on `PATH`, and they pass the process, ISO and object modules as
 registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
-it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) runs
-the same targets and is dispatched manually. The release workflow runs the
+it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) is
+dispatched manually and runs `make test-public`, so it does not check the
+generated or exported documents. The release workflow runs the
 publication gate in [`CONTENT_RIGHTS.md`](CONTENT_RIGHTS.md#publication-gate)
 before publishing.

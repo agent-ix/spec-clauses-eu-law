@@ -26,4 +26,4 @@ The pack SHALL require a person-named `approvalRef` for discharge decisions that
 
 ## Dependencies
 
-The pack owns the selected decision obligations; Quoin owns generic disposition validation and RMM rendering. This requirement defines which records require human authorization, not a legal determination.
+The pack owns the selected decision obligations; Dossier owns generic disposition validation and RMM rendering. This requirement defines which records require human authorization, not a legal determination.

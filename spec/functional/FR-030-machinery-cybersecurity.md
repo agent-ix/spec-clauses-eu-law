@@ -30,4 +30,4 @@ The `eu-machinery-cybersecurity` submission profile SHALL select the threat mode
 
 ## Dependencies
 
-The pack supplies the original summaries, applicability predicates and report layout. Quoin and Quire own the evaluation and export mechanics. Installed software and field records belong to the manufacturer. A repository release record cannot substitute for them.
+The pack supplies the original summaries, applicability predicates and report layout. Dossier and Quire own the evaluation and export mechanics. Installed software and field records belong to the manufacturer. A repository release record cannot substitute for them.

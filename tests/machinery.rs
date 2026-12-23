@@ -218,7 +218,7 @@ fn assert_gap(text: &str, delimiter: &str, code: &str, subject: &str) {
 
 /// Trace: FR-030-AC-1, FR-030-AC-3, FR-030-AC-4
 #[test]
-#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn machinery_submission_exports_applicability_and_evidence_gaps() {
     let fixture = fixtures().join("machinery-export");
     let declaration =

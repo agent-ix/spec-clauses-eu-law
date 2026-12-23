@@ -42,9 +42,9 @@ This specification defines a clause-only regulatory module with sets for EU law 
 
 ## System Overview
 
-The module manifest lists each set with module-relative paths, declares no object types, archetypes or edges, and installs as a clause-only module. The Quire engine owns generic clause-set schema validation, applicability evaluation, publication checks, and the generic crosswalk contract. This pack ships no crosswalks. Quoin owns disposition evaluation and RMM rendering. This pack owns the EU clause identifiers and original summaries, source-specific rights metadata, the EU output catalog, expected results for applicability tests, and the test-only comparison with the PLAT-1422 canonical output catalog.
+The module manifest lists each set with module-relative paths, declares no object types, archetypes or edges, and installs as a clause-only module. The Quire engine owns generic clause-set schema validation, applicability evaluation, publication checks, and the generic crosswalk contract. This pack ships no crosswalks. Dossier owns disposition evaluation and RMM rendering. This pack owns the EU clause identifiers and original summaries, source-specific rights metadata, the EU output catalog, expected results for applicability tests, and the test-only comparison with the PLAT-1422 canonical output catalog.
 
-Verification requires `quire validate` with clause-set support, `quire clauses evaluate`, `quire publish-check`, and `quoin evidence record-discharge` plus `quoin discharge --rmm`. Test preflight checks the executable and required subcommand/capability before running the relevant checks. A missing executable or capability is a failing verification result naming the unavailable tool or capability; it is never a skipped or passing check.
+Verification requires `quire validate` with clause-set support, `quire clauses evaluate`, `quire publish-check` and `quoin module install`. The tests of generated submissions also require `dossier`, which is built from a private repository. `make test` requires `DOSSIER_BIN` to name that program, fails without it and runs every test, the ignored ones included. `make test-public`, which CI runs, runs the tests that need no private program and prints by name each test it does not run; its passing result says nothing about those tests. Discharge and RMM criteria need `dossier evidence record-discharge` and `dossier discharge --rmm` and have no automated test (see Verification). A missing executable or capability that a check needs is a failing result naming it, never a passing check.
 
 ## Set Design
 
@@ -122,7 +122,7 @@ The table is normative for clause IDs, force, applicability, and expected output
 
 Articles 25(3) and 32(3) are not clauses because they describe optional ways to demonstrate compliance. Article 30(5)'s exemption decision is represented by the person-supplied `article_30_records_applicability` value; a medical-product context or assumed health-data use is not enough to resolve it. Article 30(3) and (4) explicitly inherit this value because they concern records required under paragraphs 1 and 2. Article 35(3) and (4) are triggers rather than separate clauses; paragraphs (5) and (6) are supervisory-authority duties; paragraph (8) is conditional on a code-of-conduct circumstance not represented by the selected dimensions; paragraph (10) is an exception dependent on external legal-basis and prior-assessment facts. Those Article 35 paragraphs are identified as coverage limits and are not evaluated by this set. Any residual-risk decision associated with a DPIA remains with a named person.
 
-GDPR output bindings state what produces each output. `records-of-processing` is produced by `dossier generate --doc records-of-processing` from the declared data-flow model, with explicit GAP lines where the model lacks a field; making the record available to a supervisory authority on request (Article 30(4)) is the controller's or processor's own procedure, so `art-30(4)` also names `written-procedure`. `privacy-by-default-settings` and `processing-access-control` have no toolchain producer: the customer supplies them, and the pack never marks them as produced. `processing-access-control` describes the product's processing system (who may process personal data, on whose instructions); the repository permission and branch-rule settings in `access-control` describe the development repository, so the GDPR set does not contain `access-control` and no GDPR clause names it. `art-32(1)(c)` also names `backup-restore-record`, the customer-owned evidence that backups are taken and restoration is checked, because the tool's records and test results do not show that restoration works. `dpia` is authored by people. For the Article 35 clauses, quoin decides discharge: a direct fact on an approval-role clause needs a non-blank `approvalRef` (quoin FR-208) that engineering-assurance verifies as an approval by the named role (quoin FR-211). The pack carries `approvalRoles` and does not check approvals itself.
+GDPR output bindings state what produces each output. `records-of-processing` is produced by `dossier generate --doc records-of-processing` from the declared data-flow model, with explicit GAP lines where the model lacks a field; making the record available to a supervisory authority on request (Article 30(4)) is the controller's or processor's own procedure, so `art-30(4)` also names `written-procedure`. `privacy-by-default-settings` and `processing-access-control` have no toolchain producer: the customer supplies them, and the pack never marks them as produced. `processing-access-control` describes the product's processing system (who may process personal data, on whose instructions); the repository permission and branch-rule settings in `access-control` describe the development repository, so the GDPR set does not contain `access-control` and no GDPR clause names it. `art-32(1)(c)` also names `backup-restore-record`, the customer-owned evidence that backups are taken and restoration is checked, because the tool's records and test results do not show that restoration works. `dpia` is authored by people. For the Article 35 clauses, `dossier discharge` decides discharge: a fact on an approval-role clause needs an `approvalRef` that engineering-assurance verifies as an approval by the named role. The pack carries `approvalRoles` and does not check approvals itself.
 
 ## AI Act Set Design
 
@@ -198,7 +198,7 @@ Rights are `structure: citation_only`, `text: original`, and `clearance_ref: nul
 
 Annex 11 is part of the EU GMP guidelines, which interpret the binding GMP requirements; its wording is "should". All clauses are therefore `recommended`. The module does not say whether a system complies with the underlying GMP law.
 
-Clause IDs are the Annex 11 paragraph numbers: `1`, `2`, `3.1`, `4.3`, `12.4`, and `14(a)`. The Principle statement is not a clause. IDs contain no slash. The person supplies every applicability dimension; the tool never infers one from the product, the data, or a risk score. Dimensions each have values `yes` and `no`: `gmp_regulated_use` (the system is used in GMP-regulated activity), `third_party_supplier`, `custom_or_customised`, `data_exchange` (data exchanged electronically with other systems), `data_migration`, `manual_critical_entry`, `batch_release_records`, `electronic_signature_use`, `batch_certification_in_system`, `critical_process_support`, and `data_archived`. Every clause requires `eq gmp_regulated_use yes`; a clause with a second dimension requires `all[eq gmp_regulated_use yes, eq <dimension> yes]`. A `no` value makes the clause not binding; a missing value leaves it unresolved. The risk-scaled paragraphs carry `approvalRoles: [system-owner]`. Annex 11 paragraph 2 names the system owner, with the process owner, as the person responsible for the system, so these decisions are the system owner's. Quoin decides discharge: a fact on an approval-role clause needs a non-blank `approvalRef` (quoin FR-208) that engineering-assurance verifies as a signed tag whose meaning equals an approval role (quoin FR-211). Whether a system, process, entry or datum is critical, and how the risk-scaled paragraphs (1, 3.2, 4.1, 4.3, 4.4, 6, 9, 12.2, 13, 16) are scaled, are human decisions the pack records but never makes.
+Clause IDs are the Annex 11 paragraph numbers: `1`, `2`, `3.1`, `4.3`, `12.4`, and `14(a)`. The Principle statement is not a clause. IDs contain no slash. The person supplies every applicability dimension; the tool never infers one from the product, the data, or a risk score. Dimensions each have values `yes` and `no`: `gmp_regulated_use` (the system is used in GMP-regulated activity), `third_party_supplier`, `custom_or_customised`, `data_exchange` (data exchanged electronically with other systems), `data_migration`, `manual_critical_entry`, `batch_release_records`, `electronic_signature_use`, `batch_certification_in_system`, `critical_process_support`, and `data_archived`. Every clause requires `eq gmp_regulated_use yes`; a clause with a second dimension requires `all[eq gmp_regulated_use yes, eq <dimension> yes]`. A `no` value makes the clause not binding; a missing value leaves it unresolved. The risk-scaled paragraphs carry `approvalRoles: [system-owner]`. Annex 11 paragraph 2 names the system owner, with the process owner, as the person responsible for the system, so these decisions are the system owner's. `dossier discharge` decides discharge: a fact on an approval-role clause needs a non-blank `approvalRef` that engineering-assurance verifies as a signed tag whose meaning equals an approval role. Whether a system, process, entry or datum is critical, and how the risk-scaled paragraphs (1, 3.2, 4.1, 4.3, 4.4, 6, 9, 12.2, 13, 16) are scaled, are human decisions the pack records but never makes.
 
 ## Annex 11 Clause Table
 
@@ -286,7 +286,7 @@ Each clause carries the title and subject tags below. They label the clause for 
 
 ## Annex 11 Output Bindings
 
-Expected outputs that already exist in the US Health-Law Output Catalog (`audit-trail`, `approval-trail`, `signed-record`, `signature-meaning`, `signer-registry`, `access-control`, `system-validation`, `written-procedure`, `training-record`, `verification-records`, `risk-management-records`, `software-requirements`, `software-architecture`, `soup-list`, `security-risk-records`, `anomaly-list`) keep that catalog's kind and description exactly; their tool limits travel in the Annex 11 clause text (see Annex 11 Tool Limits). A binding below states the command that produces the output today; "customer-supplied" means no quoin, quire or engineering-assurance command produces it, and the person supplies it. The pack never marks a customer-supplied output as produced.
+Expected outputs that already exist in the US Health-Law Output Catalog (`audit-trail`, `approval-trail`, `signed-record`, `signature-meaning`, `signer-registry`, `access-control`, `system-validation`, `written-procedure`, `training-record`, `verification-records`, `risk-management-records`, `software-requirements`, `software-architecture`, `soup-list`, `security-risk-records`, `anomaly-list`) keep that catalog's kind and description exactly; their tool limits travel in the Annex 11 clause text (see Annex 11 Tool Limits). A binding below states the command that produces the output today; "customer-supplied" means no quoin, dossier, quire or engineering-assurance command produces it, and the person supplies it. The pack never marks a customer-supplied output as produced.
 
 | Output | Producer command | Source and authoring | Limit stated |
 |---|---|---|---|
@@ -298,15 +298,15 @@ Expected outputs that already exist in the US Health-Law Output Catalog (`audit-
 | `verification-records` | `quoin matrix`, `quoin evidence record` | Suite run results | Reports what ran; does not judge adequacy |
 | `software-requirements`, `software-architecture`, `data-flow-model` | `quire validate` | Spec artifacts authored by people | None |
 | `security-risk-records` | `quire validate` | Security artifacts authored by people | Risk acceptance is a person's decision |
-| `risk-management-records` | `quoin risk-summary` | Safety artifacts authored by people | Risk acceptance is a person's decision |
-| `soup-list` | `quoin soup report` | SBOM components | Supplier assessment stays with the customer |
-| `anomaly-list` | `quoin anomaly check`, `quoin anomaly report` | Anomaly documents authored by people | Anomaly content is a person's assessment |
+| `risk-management-records` | `dossier risk-summary` | Safety artifacts authored by people | Risk acceptance is a person's decision |
+| `soup-list` | `dossier soup report` | SBOM components | Supplier assessment stays with the customer |
+| `anomaly-list` | `dossier anomaly check`, `dossier anomaly report` | Anomaly documents authored by people | Anomaly content is a person's assessment |
 | `record-export` | `quoin matrix`, `engineering-assurance approval-trail`, `quoin evidence audit` | Retained records | No printout shows a record's change history since first entry |
 | `system-validation` | none | Customer-supplied | No command produces validation evidence |
 | `access-control` | none | Customer-supplied | No command reads repository permissions |
 | `system-access-control` | none | Customer-supplied | No command reads or checks who may access the computerised system |
 | `written-procedure`, `training-record` | none | Customer-supplied | The customer owns and supplies the record |
-| `electricity-cybersecurity-report-profile`, `asset-inventory`, `security-monitoring-record`, `cyber-attack-information-record`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Quoin reports available evidence and gaps without judging adequacy |
+| `electricity-cybersecurity-report-profile`, `asset-inventory`, `security-monitoring-record`, `cyber-attack-information-record`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Dossier reports available evidence and gaps without judging adequacy |
 | `supplier-agreement`, `supplier-assessment`, `system-inventory`, `backup-restore-record`, `periodic-evaluation-record`, `business-continuity-plan`, `archive-verification-record`, `batch-certification-record` | none | Customer-supplied | No backup or restore check, periodic evaluation, or archive re-verification after a signer or system change exists |
 
 ## Electricity Cybersecurity Network Code
@@ -317,7 +317,7 @@ Article 38 obliges a high-impact or critical-impact entity to report a reportabl
 
 The `scope` member of the set names every paragraph of the Regulation that the set leaves out, with the reason. Among them are duties of an entity. The README and the description of the submission profile name each of these (FR-029).
 
-The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a Quoin submission profile that selects registered risk-management, threat-model and verification-report documents and lists information the entity supplies, including security controls, component inventory/SBOM and vulnerability evidence for applicable suppliers. It produces a package with applicability and missing-evidence gaps; it is not a legal or adequacy decision. The profile is included in the staged npm package.
+The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a submission profile that selects registered risk-management, threat-model and verification-report documents and lists information the entity supplies, including security controls, component inventory/SBOM and vulnerability evidence for applicable suppliers. It produces a package with applicability and missing-evidence gaps; it is not a legal or adequacy decision. The profile is included in the staged npm package.
 
 ## UNECE Vehicle Cybersecurity and Software Updates
 
@@ -443,7 +443,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 
 ### EU Output Producers
 
-An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds as defined by quoin FR-211. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). Quoin resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
+An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds of the evidence store. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). `dossier discharge` resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
 
 | Name | Producers | Evidence |
 |---|---|---|
@@ -523,7 +523,7 @@ Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-0
 
 ## Upstream Contracts
 
-The module uses existing `clause-set-v1`, `clause_sets`, `quire clauses evaluate`, `quire publish-check`, `quoin evidence record-discharge`, and `quoin discharge --rmm`. No engine change is specified.
+The module uses existing `clause-set-v1`, `clause_sets`, `quire clauses evaluate`, `quire publish-check`, `dossier evidence record-discharge`, and `dossier discharge --rmm`. No engine change is specified.
 
 ## Verification
 
@@ -553,7 +553,7 @@ through the Quire CLI pinned in `tools/package.json`:
   FR-016-AC-4, FR-023-AC-2).
 - `publish`: the structured Annex II/III profile test checks section order,
   clause placement, document associations and client-supplied items
-  (FR-031-AC-1, FR-031-AC-3). The Quoin consumer test in the Dossier repository
+  (FR-031-AC-1, FR-031-AC-3). The consumer test in the Dossier repository
   checks each clause's expected outputs against the generated section index
   and exports the example package (FR-031-AC-2, FR-031-AC-4).
 - `spec`: `quire validate` accepts `spec/**/*.md` (FR-001-AC-1),
@@ -581,8 +581,8 @@ or by running the named tool by hand:
   FR-005-AC-4, FR-006-AC-1 to AC-3, FR-010, FR-013-AC-1, FR-017-AC-5,
   FR-017-AC-6, FR-025-AC-1 to AC-4, FR-025-AC-7). The evaluation cases pin clause ids, force and outputs as
   the engine reads them.
-- Quoin and engineering-assurance runs over the pack: `quoin module install`
-  (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
+- Quoin, Dossier and engineering-assurance runs over the pack: `quoin module
+  install` (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
   (FR-008-AC-2, FR-008-AC-3, FR-012-AC-1, FR-013-AC-2, FR-020-AC-1, FR-027,
   FR-028-AC-1 to AC-3), and content-rights scans of individual clause texts
   outside the release gate. `tests/corpus/` and

@@ -233,7 +233,7 @@ fn unece_sets_respect_person_declared_scope() {
 
 /// Trace: FR-032-AC-3, FR-032-AC-4, FR-032-AC-5
 #[test]
-#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     let fixture = root().join("tests/fixtures/unece-export");
     let declaration = fs::read_to_string(fixture.join(".ix/source-profile.yaml"))

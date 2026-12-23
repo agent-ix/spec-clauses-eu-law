@@ -35,13 +35,13 @@ the parts that the document does not write.
 |---------|-------------|---------------------------------------|
 | `risk-management` | `software-environment-security-risks` | Which of the assessed risks arise from the software environment |
 | `cybersecurity-risk-management` | `security-risk-scoring-and-transfer` | The risk scoring method, the acceptance criteria, and the transfer of security risks into the safety risk assessment |
-| `cybersecurity-verification-and-maintenance` | `post-market-security-review-findings` | The findings of the post-market review |
+| `cybersecurity-verification-and-maintenance` | `post-market-security-review-findings` | The findings of lifecycle maintenance and post-market review |
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-036-AC-1 | The four sections each select `cybersecurity-risk-assessment` once, no section has a client item `software-environment-security-risk-assessment`, `software-security-risk-assessment`, `cybersecurity-risk-assessment` or `cybersecurity-lifecycle-risk-assessment`, and each item of the table is in its section. | Test |
+| FR-036-AC-1 | The four sections each select `cybersecurity-risk-assessment` once, no section has a client item `software-environment-security-risk-assessment`, `software-security-risk-assessment`, `cybersecurity-risk-assessment` or `cybersecurity-lifecycle-risk-assessment`, and each item of the table is in its section. The description of `post-market-security-review-findings` names lifecycle maintenance and post-market review. | Test |
 | FR-036-AC-2 | A package generated from a repository with one security risk writes that risk in `DOS-CRA` and asks, in each section of the table, for that section's item. | Test |
 
 ## Dependencies

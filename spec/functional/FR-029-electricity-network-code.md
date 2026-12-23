@@ -99,7 +99,7 @@ The set SHALL define only its used output-catalog subset. Definitions for output
 
 ## Dependencies
 
-The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Quoin owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout. The pinned Quire and process-module versions must accept each document kind this profile exports.
+The module uses `clause-set-v1` and Quoin's generic `submission-profile-v1`. Dossier owns document generation and export; this module supplies the EU-specific clause identifiers, authored applicability and package layout. The pinned Quire and process-module versions must accept each document kind this profile exports.
 
 `spec-objects-security` owns the formats of the reporting obligations (FR-051) and of the scope (FR-065). FR-065 is on its main branch since commit 54036483. The pinned release ships neither schema, so the tests of this module check the members themselves.
 

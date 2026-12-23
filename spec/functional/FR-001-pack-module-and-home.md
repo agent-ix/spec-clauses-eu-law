@@ -35,4 +35,4 @@ The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause
 
 ## Dependencies
 
-Uses the clause-set, evaluation, publication and discharge contracts already implemented by quire and quoin.
+Uses the clause-set, evaluation and publication contracts already implemented by quire and quoin, and the discharge contract of dossier.

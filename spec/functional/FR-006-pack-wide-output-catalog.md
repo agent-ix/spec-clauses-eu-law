@@ -14,7 +14,7 @@ relationships:
 
 The pack SHALL maintain one EU catalog in `spec.md`. Each EU set declares only its used subset with identical kind and description. For every catalog name also present in the US Health-Law Output Catalog in PLAT-1422's `spec/spec.md`, the EU definition SHALL match the canonical US `kind`, `description` and `producers` exactly. That US catalog is the comparison source; the pack contract test reads it as a test dependency and SHALL NOT copy its table into a fixture or test constant.
 
-Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU Output Producers" table in `spec.md` names, with the retained kinds that table gives. Quoin resolves an `evidenceRefs` entry against this list (quoin FR-211).
+Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU Output Producers" table in `spec.md` names, with the retained kinds that table gives. `dossier discharge` resolves an `evidenceRefs` entry against this list.
 
 ## Behavior
 

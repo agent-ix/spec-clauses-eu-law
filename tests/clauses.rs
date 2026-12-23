@@ -110,7 +110,7 @@ fn electricity_output_catalog_entries_match_the_pack_catalog() {
 }
 
 #[test]
-#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     let work = scratch("electricity-submission");
     let ix_home = work.join("ix-home");
@@ -352,7 +352,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
 }
 
 #[test]
-#[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
     let work = scratch("eu-report-profiles");
     let ix_home = work.join("ix-home");
