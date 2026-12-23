@@ -80,49 +80,41 @@ fn combinations(inputs: &BTreeMap<String, Vec<String>>) -> Vec<Context> {
     contexts
 }
 
-/// The combinations of the inputs that every rule uses, and with each of them
-/// every other yes/no input alike; then each other input alone different from
-/// the rest while the shared ones make the clauses bind.
-fn one_differs(inputs: &BTreeMap<String, Vec<String>>, rules: &[(String, Rule)]) -> Vec<Context> {
-    let (shared, own): (BTreeMap<_, _>, BTreeMap<_, _>) =
-        inputs.clone().into_iter().partition(|(input, _)| {
-            rules
-                .iter()
-                .all(|(_, rule)| rule.inputs().iter().any(|(used, _)| used == input))
-        });
-    let alike = |value: Option<&str>| -> Context {
-        value.map_or_else(Context::new, |value| {
-            own.keys()
-                .map(|input| (input.clone(), value.to_owned()))
-                .collect()
-        })
-    };
-    let mut contexts = Vec::new();
-    for base in combinations(&shared) {
-        for value in [Some("yes"), Some("no"), None] {
-            let mut context = base.clone();
-            context.extend(alike(value));
-            contexts.push(context);
+/// The inputs that the condition of each clause reads, at any depth.
+fn read_by(condition: &Value, inputs: &mut BTreeSet<String>) {
+    match condition {
+        Value::Object(members) => {
+            inputs.extend(
+                members
+                    .get("dimension")
+                    .and_then(Value::as_str)
+                    .map(str::to_owned),
+            );
+            members.values().for_each(|value| read_by(value, inputs));
         }
+        Value::Array(terms) => terms.iter().for_each(|term| read_by(term, inputs)),
+        _ => {}
     }
-    let binding: Context = rules[0]
-        .1
-        .inputs()
-        .into_iter()
-        .filter(|(input, _)| shared.contains_key(*input))
-        .map(|(input, value)| (input.to_owned(), value.to_owned()))
-        .collect();
-    for (input, values) in &own {
-        assert_eq!(values, &["yes", "no"], "{input}");
-        for (rest, value) in [("no", Some("yes")), ("yes", Some("no")), ("yes", None)] {
-            let mut context = binding.clone();
-            context.extend(alike(Some(rest)));
-            context.remove(input);
-            context.extend(value.map(|value| (input.clone(), value.to_owned())));
-            contexts.push(context);
+}
+
+/// For each clause, every combination of the inputs that its condition or its
+/// rule reads. Quire decides a clause from the inputs that the condition reads,
+/// so these give each outcome that any combination of all inputs can give.
+fn combinations_read(set: &Value, rules: &[(String, Rule)]) -> Vec<Context> {
+    let declared = declared(set);
+    let mut contexts = BTreeSet::new();
+    for clause in clauses(set) {
+        let mut read = BTreeSet::new();
+        read_by(&clause["applicability"], &mut read);
+        let id = text(clause, "id");
+        for (_, rule) in rules.iter().filter(|(name, _)| name == id) {
+            read.extend(rule.inputs().iter().map(|(input, _)| (*input).to_owned()));
         }
+        let mut inputs = declared.clone();
+        inputs.retain(|input, _| read.contains(input));
+        contexts.extend(combinations(&inputs));
     }
-    contexts
+    contexts.into_iter().collect()
 }
 
 /// The outcome that Quire gives each clause.
@@ -338,6 +330,17 @@ fn clauses_of_the_small_sets_apply_as_their_tables_say_for_every_combination() {
             TABLES,
             "UNECE R156 Applicability Table",
         ),
+        (
+            "unece/vehicle-cybersecurity-r155-notices",
+            TABLES,
+            "UNECE R155 Notices Applicability Table",
+        ),
+        ("eu/dora-2022-2554", TABLES, "DORA Applicability Table"),
+        (
+            "eu/mdr-2017-745-vigilance",
+            TABLES,
+            "MDR Vigilance Applicability Table",
+        ),
     ] {
         let (key, set) = set(name);
         let rules = rules(file, heading, "Applicability");
@@ -366,7 +369,7 @@ fn clauses_of_the_small_sets_apply_as_their_tables_say_for_every_combination() {
     "FR-019-AC-5",
     "FR-024-AC-3"
 )]
-fn clauses_of_the_large_sets_apply_as_their_tables_say_when_one_input_differs() {
+fn clauses_of_the_large_sets_apply_as_their_tables_say_for_every_combination_they_read() {
     let mut errors = Vec::new();
     for (name, heading, column) in [
         (
@@ -382,7 +385,7 @@ fn clauses_of_the_large_sets_apply_as_their_tables_say_when_one_input_differs() 
     ] {
         let (key, set) = set(name);
         let rules = rules("spec.md", heading, column);
-        let evaluations: Vec<Evaluation> = one_differs(&declared(&set), &rules)
+        let evaluations: Vec<Evaluation> = combinations_read(&set, &rules)
             .into_iter()
             .map(|context| {
                 let outcomes = outcomes(&key, &context);
@@ -405,12 +408,15 @@ fn every_clause_set_has_a_comparison() {
         "eu-mdcg/mdcg-2019-16",
         "eu/ai-act-2024-1689",
         "eu/ai-act-2024-1689-annex-iv",
+        "eu/dora-2022-2554",
         "eu/electricity-cybersecurity-2024-1366",
         "eu/eu-gmp-annex-11",
         "eu/gdpr-2016-679",
         "eu/machinery-2023-1230",
         "eu/mdr-2017-745",
+        "eu/mdr-2017-745-vigilance",
         "unece/vehicle-cybersecurity-r155",
+        "unece/vehicle-cybersecurity-r155-notices",
         "unece/vehicle-software-updates-r156",
     ];
     let keys: Vec<String> = clause_set_files().into_iter().map(|(_, key)| key).collect();

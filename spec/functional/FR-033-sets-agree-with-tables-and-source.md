@@ -13,6 +13,8 @@ relationships:
     type: "depends_on"
   - target: "ix://agent-ix/spec-clauses-eu-law/FR-032"
     type: "depends_on"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-034"
+    type: "depends_on"
 ---
 
 # FR-033: Clause sets agree with their applicability tables, their source and their profiles
@@ -72,6 +74,35 @@ A clause binds when one of the provisions that its ID cites binds.
 | `7.1.4` | `all[eq r156_vehicle_in_scope yes, eq r156_vehicle_approved_to_01_series_and_registered yes]` | Paragraphs 1.1 and 7.1.4: vehicles "approved to the 01 series of amendments of this Regulation already registered in the market" |
 | `7.2.1.2` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.1.2 |
 
+### UNECE R155 Notices Applicability Table
+
+| Clause ID | Applicability | Source of the condition |
+|---|---|---|
+| `6.9` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 6.9 |
+| `6.10` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 6.10 |
+| `8.1` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 8.1 |
+
+### DORA Applicability Table
+
+| Clause ID | Applicability | Source of the condition |
+|---|---|---|
+| `art-19(3)` | `always` | [FR-034](./FR-034-reporting-deadlines.md): a person selects the set for an organization that it binds |
+| `art-19(4)(a)` | `always` | FR-034 |
+| `art-19(4)(b)` | `always` | FR-034 |
+| `art-19(4)(c)` | `always` | FR-034 |
+
+### MDR Vigilance Applicability Table
+
+| Clause ID | Applicability | Source of the condition |
+|---|---|---|
+| `art-87(3)` | `always` | [FR-034](./FR-034-reporting-deadlines.md): a person selects the set for an organization that it binds |
+| `art-87(4)` | `always` | FR-034 |
+| `art-87(5)` | `always` | FR-034 |
+| `art-87(6)` | `always` | FR-034 |
+| `art-87(8)` | `always` | FR-034 |
+| `art-89(5)` | `always` | FR-034 |
+| `art-89(8)` | `always` | FR-034 |
+
 ### Source of the electricity set
 
 Each clause of the electricity set SHALL cite provisions of Commission Delegated Regulation (EU) 2024/1366 that put a duty on, or address a recommendation to, a high-impact or critical-impact entity. Its title SHALL name the subject of those provisions in words of their heading or text and its force SHALL be theirs. Its text SHALL state the deadline that the source gives the entity, and SHALL NOT state a period or date that the source does not give for them. A source table that is read from the official text, and not from the set, SHALL record the edition, its address, the day of reading and, for each provision, the heading, subject, force, deadline, application date and the words that show them. A period that another article gives for the same duty is recorded with that article. A period of another duty, which needs or yields the subject of the clause, SHALL stand in a clause text only in a sentence that names the provision that sets it, followed by the provision from whose event it runs. The source table records each such period for each provision.
@@ -94,7 +125,7 @@ Each submission profile SHALL select the sets of this table and place every clau
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-033-AC-1 | For every set, the outcome of every clause equals its applicability table: over all combinations of the declared inputs and their absence where a set has at most five inputs, and for the Annex IV and Annex 11 sets over the combinations of the inputs that all their clauses share, with each other input differing alone from the rest. The set and its table hold the same clauses and the same inputs. | Test |
+| FR-033-AC-1 | For every set, the outcome of every clause equals its applicability table: over all combinations of the declared inputs and their absence. For the Annex IV and Annex 11 sets, which have too many inputs to evaluate their product, over all combinations of the inputs that the condition or the table row of each clause reads, which are all the inputs that can change its outcome. The set and its table hold the same clauses and the same inputs. | Test |
 | FR-033-AC-2 | No clause binds with `entity_impact=other`, and no clause whose condition uses `procurement_scope` binds with `procurement_scope=other`, whatever the other inputs are. | Test |
 | FR-033-AC-3 | Each clause of the electricity set cites provisions of the source table; its title, force, periods and dates agree with them, a period of another duty stands only with the provisions that set and start it, and the address and edition of the set are those of the table. A difference names the clause. | Test |
 | FR-033-AC-4 | The text of each electricity clause states the deadline that the source gives the entity, and each provision with a deadline has a clause. | Test |
