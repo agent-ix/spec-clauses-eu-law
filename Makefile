@@ -16,11 +16,11 @@ QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
 # release.
-QUIRE_CLI_REV := d7eb315ecfd19ada14623551002f7b03dad276f2
+QUIRE_CLI_REV := d290c34ac30664d1e92421d3b9d102319a774011
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := 86b1001be188fc8b119edb618d9c0bcf2dddfdf3
+QUOIN_REV := 7d91ef32049dae54eb26dfa7d1aeb3bfbe73e082
 
 .PHONY: help
 help:
