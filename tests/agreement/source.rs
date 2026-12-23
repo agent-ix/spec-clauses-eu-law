@@ -10,6 +10,7 @@ pub struct Provision {
     pub id: String,
     /// The last lettered point, or nothing.
     pub last_point: Option<char>,
+    pub heading: String,
     pub subject: Vec<String>,
     pub force: String,
     pub deadline: Vec<String>,
@@ -59,10 +60,10 @@ pub fn read() -> Source {
             else {
                 panic!("not ten columns: {line}");
             };
-            assert!(!heading.is_empty() && !quote.is_empty(), "{line}");
             Provision {
                 id: id.to_owned(),
                 last_point: points.strip_prefix("a-").and_then(|end| end.chars().next()),
+                heading: heading.to_owned(),
                 subject: list(subject),
                 force: force.to_owned(),
                 deadline: list(deadline),

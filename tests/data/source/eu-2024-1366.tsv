@@ -11,7 +11,8 @@
 # Rights: © European Union, https://eur-lex.europa.eu; short quotations, reuse
 # under the EUR-Lex legal notice.
 # points: the lettered points of the paragraph.
-# subject: words that name the subject of the provision; a clause title has them.
+# subject: words of the heading or the quote that name the subject of the
+# provision; a clause title has them.
 # deadline: what the entity must observe; a clause text states it.
 # reference: the provision to which the deadline refers or that sets it.
 # other times: further periods and dates that a clause text may mention.
@@ -38,7 +39,7 @@ art-33(4)	-	Minimum and advanced cybersecurity controls in the supply chain	proc
 art-35(1)	a-b	Cybersecurity procurement recommendations	procurement recommendation	recommended	-	-	-	2024-06-13	sets of non-binding cybersecurity procurement recommendations that high-impact and critical-impact entities may use
 art-35(3)	-	Cybersecurity procurement recommendations	procurement recommendation	recommended	-	-	-	2024-06-13	The sets of cybersecurity procurement recommendations shall cover at least the specifications referred to in Article 33(2), point (a)
 art-38(1)	a-c	Role of high-impact and critical-impact entities as regards information sharing	monitoring	mandatory	-	-	-	2024-06-13	ensure that the relevant network and information systems and applications provide security logs for security monitoring [...] designate a single point of contact at entity level
-art-38(3)	-	Role of high-impact and critical-impact entities as regards information sharing	cyber attack	mandatory	without undue delay; 4 hours	-	-	2024-06-13	without undue delay and no later than four hours of becoming aware that the incident is reportable
+art-38(3)	-	Role of high-impact and critical-impact entities as regards information sharing	cyber attack	mandatory	without undue delay; 4 hours	-	-	2024-06-13	shall share relevant information related to a reportable cyber-attack with its CSIRTs and its competent authority without undue delay and no later than four hours of becoming aware that the incident is reportable
 art-38(4)	-	Role of high-impact and critical-impact entities as regards information sharing	reportable	mandatory	-	-	4 hours	2024-06-13	shall be considered reportable when the cyber-attack is assessed by the affected entity resulting in a criticality ranging from ‘high’ to ‘critical’
 art-38(6)	a-c	Role of high-impact and critical-impact entities as regards information sharing	cyber threat	mandatory	without undue delay	-	-	2024-06-13	shall provide without undue delay to its CSIRTs any information related to a reportable cyber threat
 art-38(7)	a-c	Role of high-impact and critical-impact entities as regards information sharing	information	mandatory	-	-	4 hours	2024-06-13	shall, when sharing information pursuant to this Article, specify the following

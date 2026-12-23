@@ -494,7 +494,7 @@ fn the_electricity_set_names_the_edition_of_the_source_table() {
 
 #[test]
 #[trace("FR-033-AC-3")]
-fn the_source_table_shows_each_deadline_in_words_of_the_source() {
+fn the_source_table_shows_each_subject_and_deadline_in_words_of_the_source() {
     let source = source::read();
     let mut errors = Vec::new();
     let mut ids = BTreeSet::new();
@@ -503,6 +503,18 @@ fn the_source_table_shows_each_deadline_in_words_of_the_source() {
             errors.push(format!("{} is there twice", provision.id));
         }
         let quote = plain(&provision.quote);
+        let heading = plain(&provision.heading);
+        if provision.subject.is_empty() {
+            errors.push(format!("{}: no subject", provision.id));
+        }
+        for subject in &provision.subject {
+            if !quote.contains(subject.as_str()) && !heading.contains(subject.as_str()) {
+                errors.push(format!(
+                    "{}: {subject:?} is no word of the source",
+                    provision.id
+                ));
+            }
+        }
         for deadline in &provision.deadline {
             let shown = quote.contains(deadline.as_str());
             if !shown {
