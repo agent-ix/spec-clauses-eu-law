@@ -30,6 +30,7 @@ The records state what the public text says. They do not decide whether a law ap
 - The AI Act set of [FR-017](./FR-017-ai-act-high-risk-obligations.md) and the R155 set of [FR-032](./FR-032-unece-vehicle-cybersecurity-and-updates.md) SHALL carry their reports on their existing clauses `art-26`, `art-73` and `7.4.1`. The result of evaluating them does not change.
 - The clauses of the DORA set and of the vigilance set SHALL have no applicability expression: a person selects the set for an organization that it binds. All new clauses are mandatory, expect only `written-procedure`, and are customer-owned under [FR-007](./FR-007-customer-owned-obligations.md).
 - Each record SHALL cite the paragraph it comes from.
+- Each record SHALL name in `recipientKinds` the kinds of incident notice that can answer the report, as the Rules table lists them. A report to an authority is `authority` or `regulator`. Where the text also names a technical service, an importer or a distributor, the list holds the kinds that a person can record for them.
 - A record whose source gives no number of hours, days or months SHALL use `no_deadline`, and its note SHALL say that the text sets no number. Words such as "immediately" or "without undue delay" SHALL stay in the note.
 - UN Regulation No. 155, paragraph 7.4.1, asks for a report at least once a year and does not name the day from which the year counts. The record SHALL count twelve months from the last report sent, and its note SHALL say that the text names no day. The first report then has no date.
 - DORA counts the 72 hours from the submission of the initial notification, and the month from the submission of the latest intermediate report. The records SHALL therefore start at the report that was sent.
@@ -40,41 +41,41 @@ The records state what the public text says. They do not decide whether a law ap
 
 `Deadline` is the exact value of the record.
 
-| Clause set | Clause | Regime | Stage | Deadline | Recipient |
-|---|---|---|---|---|---|
-| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(a)` | `dora-major-incident` | DORA initial notification | `{"kind":"determination_hours_within_awareness","hours":4,"awareHours":24}` | The relevant competent authority of the financial entity under Article 46 |
-| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(b)` | `dora-major-incident` | DORA intermediate report | `{"kind":"after_report_hours","stage":"DORA initial notification","occurrence":"first","hours":72}` | The relevant competent authority of the financial entity under Article 46 |
-| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(c)` | `dora-major-incident` | DORA final report | `{"kind":"after_report_months","stage":"DORA intermediate report","occurrence":"latest","months":1}` | The relevant competent authority of the financial entity under Article 46 |
-| `eu/dora-2022-2554@2022-12-27` | `art-19(3)` | `dora-major-incident` | DORA client notice | `{"kind":"no_deadline"}` | The clients whose financial interests the incident affects |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-serious-incident` | AI Act report | `{"kind":"aware_days","days":15}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-serious-incident` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-widespread-or-critical-infrastructure` | AI Act report | `{"kind":"aware_days","days":2}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-widespread-or-critical-infrastructure` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act report | `{"kind":"aware_days","days":10}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the provider | `{"kind":"no_deadline"}` | The provider of the AI system |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the other parties | `{"kind":"no_deadline"}` | The importer or distributor and the relevant market surveillance authorities |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(3)` | `mdr-serious-incident` | MDR report | `{"kind":"aware_days","days":15}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-incident` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-public-health-threat` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-death-or-serious-deterioration` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-serious-incident` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-serious-public-health-threat` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-death-or-serious-deterioration` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(4)` | `mdr-serious-public-health-threat` | MDR report | `{"kind":"aware_days","days":2}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(5)` | `mdr-death-or-serious-deterioration` | MDR report | `{"kind":"aware_days","days":10}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(8)` | `mdr-field-safety-corrective-action` | MDR corrective action report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 |
-| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(8)` | `mdr-field-safety-corrective-action` | MDR field safety notice | `{"kind":"no_deadline"}` | The users of the device |
-| `unece/vehicle-cybersecurity-r155@2025-01-10` | `7.4.1` | `r155-monitoring` | R155 monitoring report | `{"kind":"after_report_months","stage":"R155 monitoring report","occurrence":"latest","months":12}` | The approval authority or the technical service |
-| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `6.9` | `r155-certificate-change` | R155 notice of change | `{"kind":"no_deadline"}` | The approval authority or its technical service |
-| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `6.10` | `r155-certificate-renewal` | R155 application for renewal | `{"kind":"no_deadline"}` | The approval authority; paragraph 6.10 does not name the recipient |
-| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `8.1` | `r155-type-modification` | R155 notice of modification | `{"kind":"no_deadline"}` | The approval authority that approved the vehicle type |
+| Clause set | Clause | Regime | Stage | Deadline | Recipient | Kinds of notice |
+|---|---|---|---|---|---|---|
+| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(a)` | `dora-major-incident` | DORA initial notification | `{"kind":"determination_hours_within_awareness","hours":4,"awareHours":24}` | The relevant competent authority of the financial entity under Article 46 | `authority`, `regulator` |
+| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(b)` | `dora-major-incident` | DORA intermediate report | `{"kind":"after_report_hours","stage":"DORA initial notification","occurrence":"first","hours":72}` | The relevant competent authority of the financial entity under Article 46 | `authority`, `regulator` |
+| `eu/dora-2022-2554@2022-12-27` | `art-19(4)(c)` | `dora-major-incident` | DORA final report | `{"kind":"after_report_months","stage":"DORA intermediate report","occurrence":"latest","months":1}` | The relevant competent authority of the financial entity under Article 46 | `authority`, `regulator` |
+| `eu/dora-2022-2554@2022-12-27` | `art-19(3)` | `dora-major-incident` | DORA client notice | `{"kind":"no_deadline"}` | The clients whose financial interests the incident affects | `customer` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-serious-incident` | AI Act report | `{"kind":"aware_days","days":15}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-serious-incident` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-widespread-or-critical-infrastructure` | AI Act report | `{"kind":"aware_days","days":2}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-widespread-or-critical-infrastructure` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act report | `{"kind":"aware_days","days":10}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the provider | `{"kind":"no_deadline"}` | The provider of the AI system | `supplier` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the other parties | `{"kind":"no_deadline"}` | The importer or distributor and the relevant market surveillance authorities | `authority`, `regulator`, `supplier`, `other` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(3)` | `mdr-serious-incident` | MDR report | `{"kind":"aware_days","days":15}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-incident` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-public-health-threat` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-death-or-serious-deterioration` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-serious-incident` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-serious-public-health-threat` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(5)` | `mdr-death-or-serious-deterioration` | MDR final report | `{"kind":"no_deadline"}` | The competent authority, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(4)` | `mdr-serious-public-health-threat` | MDR report | `{"kind":"aware_days","days":2}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(5)` | `mdr-death-or-serious-deterioration` | MDR report | `{"kind":"aware_days","days":10}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(8)` | `mdr-field-safety-corrective-action` | MDR corrective action report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
+| `eu/mdr-2017-745-vigilance@2026-07-19` | `art-89(8)` | `mdr-field-safety-corrective-action` | MDR field safety notice | `{"kind":"no_deadline"}` | The users of the device | `customer` |
+| `unece/vehicle-cybersecurity-r155@2025-01-10` | `7.4.1` | `r155-monitoring` | R155 monitoring report | `{"kind":"after_report_months","stage":"R155 monitoring report","occurrence":"latest","months":12}` | The approval authority or the technical service | `authority`, `regulator`, `other` |
+| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `6.9` | `r155-certificate-change` | R155 notice of change | `{"kind":"no_deadline"}` | The approval authority or its technical service | `authority`, `regulator`, `other` |
+| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `6.10` | `r155-certificate-renewal` | R155 application for renewal | `{"kind":"no_deadline"}` | The approval authority; paragraph 6.10 does not name the recipient | `authority`, `regulator` |
+| `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | `8.1` | `r155-type-modification` | R155 notice of modification | `{"kind":"no_deadline"}` | The approval authority that approved the vehicle type | `authority`, `regulator` |
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-034-AC-1 | The reporting records of the five clause sets are exactly the rows of the Rules table, each on the clause that the row names. | Test |
+| FR-034-AC-1 | The reporting records of the five clause sets are exactly the rows of the Rules table with their kinds of notice, each on the clause that the row names. | Test |
 | FR-034-AC-2 | Each record names contents and at least one citation; a record without a period says in its note that the text sets no number of hours, days or months, and the note of paragraph 7.4.1 says that the text does not name the day from which the year counts. | Test |
 | FR-034-AC-3 | No two records of the pack share regime and stage, and each deadline that starts at a report names a stage of its own regime. | Test |
 | FR-034-AC-4 | Every clause of the three new sets expects only `written-procedure` and is in the Customer-Owned Obligations inventory of `spec.md`. | Test |
@@ -83,7 +84,7 @@ The records state what the public text says. They do not decide whether a law ap
 
 ## Dependencies
 
-`spec-objects-security` owns the record format (FR-051). The forms `aware_days`, `determination_hours_within_awareness`, `after_report_hours` and `after_report_months` are additions to it; an older reporting clock refuses a record that uses them.
+`spec-objects-security` owns the record format (FR-051). The forms `aware_days`, `determination_hours_within_awareness`, `after_report_hours` and `after_report_months` and the member `recipientKinds` are additions to it; an older reporting clock refuses a record that uses them.
 
 ## Sources
 

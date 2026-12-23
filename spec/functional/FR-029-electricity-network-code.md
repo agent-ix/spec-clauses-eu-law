@@ -48,7 +48,7 @@ Articles 33(3) and 35(1) SHALL apply only when procurement scope is a high-impac
 
 ### Reporting obligations
 
-The set SHALL declare `reportingObligationSchema: "reporting-packs/v1"` and carry the reports of Article 38(3) and 38(6) as `reportingObligations` of their clauses, in the format that FR-051 of `spec-objects-security` defines. A reporting clock reads them from the installed file; Quire ignores them.
+The set SHALL declare `reportingObligationSchema: "reporting-packs/v1"` and carry the reports of Article 38(3) and 38(6) as `reportingObligations` of their clauses, in the format that FR-051 of `spec-objects-security` defines. A reporting clock reads them from the installed file; Quire ignores them. Both name `authority` and `regulator` as the kinds of notice that answer them.
 
 - The report of Article 38(3) SHALL have the deadline `determination_hours` with 4 hours. The period starts when the entity knows that the incident is reportable, not when it first notices the incident.
 - The report of Article 38(6) SHALL have the deadline `no_deadline`, because the source gives no number of hours. Its note SHALL keep `without undue delay`.
@@ -67,7 +67,7 @@ The set SHALL carry one `scope` member in the format `clause-pack-scope/v1` that
 
 ### Submission profile
 
-The module SHALL ship an `eu-electricity-cybersecurity` `submission-profile-v1` with the electricity clause set. Its sections SHALL map the entity risk report, common control framework, information sharing under Article 38, and supply-chain/procurement evidence to registered dossier document kinds and name customer-provided report items. Its `description`, which the generated package prints, SHALL say that the set is a selection and name every omission whose reason starts with `Binds`, with the paragraphs as `what` gives them, unless a clause holds the duty (`heldBy`). The README section on the set SHALL name the same omissions. Where the reason limits a duty to some entities, or to a request, the words next to the paragraphs SHALL give the same limit; they SHALL NOT speak of a request that the reason does not have. The npm package SHALL contain the profile. The profile and package SHALL expose unresolved applicability and missing client evidence as gaps without deciding legal applicability or control adequacy.
+The module SHALL ship an `eu-electricity-cybersecurity` `submission-profile-v1` with the electricity clause set. Its sections SHALL map the entity risk report, common control framework, information sharing under Article 38, and supply-chain/procurement evidence to registered dossier document kinds and name customer-provided report items. Its `description`, which the generated package prints, SHALL say that the set is a selection and name every omission whose reason starts with `Binds`, with the paragraphs as `what` gives them, unless a clause holds the duty (`heldBy`). The README section on the set SHALL name the same omissions. Where the reason limits a duty to some entities, or to a request, the words next to the paragraphs SHALL give the same limit; they SHALL NOT speak of a request that the reason does not have. The section on reports and sharing of information on cyber-attacks SHALL select the document `incidents`, so that the package shows each recorded incident. The npm package SHALL contain the profile. The profile and package SHALL expose unresolved applicability and missing client evidence as gaps without deciding legal applicability or control adequacy.
 
 ### Version
 
@@ -90,10 +90,11 @@ The set SHALL define only its used output-catalog subset. Definitions for output
 | FR-029-AC-7 | A committed, incomplete package generated from the electricity profile exports through `quoin dossier export --to docx`; the DOCX contains the package's applicability and gap content, and the export exits 1 to report the incomplete package. | Test |
 | FR-029-AC-8 | The set holds the clauses of the table above, and the `Deadline:` sentence of each clause gives the deadline of the table. The text of `art-32(1)` names both activities at planned intervals. The text of `art-33(2)` names the bound entities, and says that they take the procurement recommendations into account and that these are not mandatory contract terms. | Test |
 | FR-029-AC-9 | Each clause of Article 38 binds a high-impact and a critical-impact entity, does not bind for `entity_impact=other`, and is unresolved without `entity_impact`. `art-38(3)` names its trigger, both recipients, the four hours and the missing later reports. | Test |
-| FR-029-AC-10 | The reporting obligations of the set are exactly the four-hour report of Article 38(3) and the report of Article 38(6) without a fixed time, each with the recipients, contents and citations of its paragraph. | Test |
+| FR-029-AC-10 | The reporting obligations of the set are exactly the four-hour report of Article 38(3) and the report of Article 38(6) without a fixed time, each with the recipients, kinds of notice, contents and citations of its paragraph. | Test |
 | FR-029-AC-11 | The clause ids and the omitted ids have no id in common and together equal the list in `tests/data/clause-source-ids/`, which names its origin and date; `sourceIds` equals the length of the list; each `heldBy` names clauses of the set. A copy of the set with any one clause removed fails this comparison. | Test |
 | FR-029-AC-12 | The omitted ids whose reason starts with `Binds` are exactly the omitted paragraphs that put a duty on an entity of Article 2(1). | Test and inspection |
 | FR-029-AC-13 | No file of the module, the specification, the README outside `Changes to clause sets`, or the test fixtures names the set with another version than its own. The section `Changes to clause sets` names the replaced version, both reports of Article 38 and each deadline that was missing with its start event. The section on the set names the five clauses of Article 38 that stay open without shared information. | Test |
+| FR-029-AC-14 | The profile section that places the clauses of Article 38 selects `incidents` and keeps its client items. | Test |
 
 ## Dependencies
 
