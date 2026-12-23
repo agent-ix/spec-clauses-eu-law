@@ -23,7 +23,7 @@
   "outputCatalog": {
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "verification-records": {
       "kind": "record",

@@ -38,47 +38,53 @@
   "outputCatalog": {
     "audit-trail": {
       "kind": "record",
-      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record."
+      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "conformity-declaration": {
       "kind": "document",
-      "description": "Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer."
+      "description": "Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "data-lineage": {
       "kind": "record",
-      "description": "Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer."
+      "description": "Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "event-logging-design": {
       "kind": "record",
-      "description": "Customer-supplied record of declared events, retention and access controls for AI system logs; no toolchain producer."
+      "description": "Customer-supplied record of declared events, retention and access controls for AI system logs; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "human-oversight-design": {
       "kind": "record",
-      "description": "Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls; no toolchain producer."
+      "description": "Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "model-description": {
       "kind": "document",
-      "description": "Customer-supplied original description of AI system purpose, version, behavior, limits and use; no toolchain producer."
+      "description": "Customer-supplied original description of AI system purpose, version, behavior, limits and use; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "post-market-monitoring-plan": {
       "kind": "document",
-      "description": "Customer-supplied provider plan and evidence for post-market performance monitoring; no toolchain producer."
+      "description": "Customer-supplied provider plan and evidence for post-market performance monitoring; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "verification-records": {
       "kind": "record",
@@ -87,7 +93,8 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

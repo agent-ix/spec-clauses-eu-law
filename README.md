@@ -566,11 +566,16 @@ Unless a row says otherwise, clauses apply when gmp_regulated_use=yes.
 - **Approval references are checked for presence, not signature.** Any
   non-blank reference satisfies a required approval role; it is not yet
   verified as a signature by the named person.
-- **Customer-supplied records stay undischarged.** Quoin has no
-  customer-artifact record kind yet, so clauses whose outputs are documents,
-  procedures or records you supply remain undischarged in the matrix unless
-  you record a disposition for them. A direct fact does not turn such an
-  output into tool-produced evidence.
+- **Your documents prove little by themselves.** An output that lists
+  `customer-artifact` under `producers` accepts a document you supply, recorded
+  with `quoin evidence record-customer-artifact`. The record shows who supplied
+  the document, when, and where it is kept. It does not show that the content
+  is adequate or unchanged.
+- **Some outputs accept no evidence yet.** Their description says why after
+  `No accepted evidence:`. A clause that expects such an output stays open
+  unless you record a disposition for it. The most common cause is typed
+  records in the evaluated repository, such as requirements, architecture and
+  risk records: no evidence record kind covers them yet.
 
 ## Development
 

@@ -371,30 +371,30 @@ The same artifact has the same name, kind and description in every EU-law set. E
 
 | Name | Kind | Description |
 |---|---|---|
-| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. |
-| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. |
-| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. |
+| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | verification-records | record | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
-| soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. |
-| security-risk-records | record | `spec-objects-security` threat, risk, and control records. |
-| anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. |
-| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. |
+| soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| security-risk-records | record | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
 | it-requirements-statement | document | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer. |
 | written-procedure | procedure | Customer-owned written procedure. |
-| signed-record | record | Signed commits and tags verified by the `signature-verify` capability. |
-| audit-trail | record | Git history and signed-approval history produced by the `approval-trail` capability for the record. |
-| signer-registry | record | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. |
-| signature-meaning | record | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. |
+| signed-record | record | Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| audit-trail | record | Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| signer-registry | record | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| signature-meaning | record | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | fda-certification-record | record | Evidence that the electronic-signature certification was submitted to FDA. |
-| approval-trail | record | Signed approval history for a record produced by the `approval-trail` capability. |
+| approval-trail | record | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | access-control | record | Repository permission and branch-rule settings. |
 | processing-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the personal-data processing system, or customer-supplied evidence of who may process personal data and on whose instructions; the clause set defines no producer. |
 | system-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it. |
 | system-validation | record | Validation evidence for the toolchain's intended use. |
 | training-record | procedure | Customer-owned training record. |
-| data-flow-model | record | Architecture connections with their declared data flows and classifications. |
-| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. |
+| data-flow-model | record | Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | dpia | document | Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver. |
 | privacy-by-default-settings | record | Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer. |
 | data-lineage | record | Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer. |
@@ -413,19 +413,45 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | business-continuity-plan | procedure | Customer-owned documented and tested continuity arrangements for a critical process; no quoin, quire or engineering-assurance command produces it. |
 | archive-verification-record | procedure | Customer-owned check of archived data for accessibility, readability and integrity; no quoin, quire or engineering-assurance command produces it. |
 | batch-certification-record | procedure | Customer-owned record of who certified batch release and their authority; no quoin, quire or engineering-assurance command produces it. |
-| change-assurance-record | record | Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. |
-| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. |
-| record-export | record | Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. |
+| change-assurance-record | record | Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| record-export | record | Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 
 `tests/corpus/` is synthetic; every synthetic ID and evidence reference uses `example.invalid`, and discharge facts are written to a temporary store.
 
 ### EU Output Producers
 
-An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds as defined by quoin FR-211. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report` and `scenario`. Quoin resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
+An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds as defined by quoin FR-211. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). Quoin resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
 
 | Name | Producers | Evidence |
 |---|---|---|
 | verification-records | run | `quoin evidence record` run records of test suites. |
+| machinery-field-traceability | customer-artifact | Record that the manufacturer supplies as the customer; no command makes it. |
+| it-requirements-statement | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| written-procedure | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| processing-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| system-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| system-validation | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| training-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| dpia | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| privacy-by-default-settings | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| data-lineage | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| model-description | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| event-logging-design | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| human-oversight-design | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| post-market-monitoring-plan | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| conformity-declaration | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| supplier-agreement | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| supplier-assessment | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| electricity-cybersecurity-report-profile | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| supplier-security-evidence | customer-artifact | Document or record that the supplier gives to the customer; no command makes it. |
+| system-inventory | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| backup-restore-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| periodic-evaluation-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| business-continuity-plan | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| archive-verification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| batch-certification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 
 ## Customer-Owned Obligations
 
