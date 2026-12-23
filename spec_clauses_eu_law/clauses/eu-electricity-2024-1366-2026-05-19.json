@@ -196,7 +196,7 @@
         "what": "Article 28(1) and (4)",
         "ids": ["art-28(1)", "art-28(4)"],
         "reason": "Say what the common framework consists of and that supply-chain controls are added to it. The duties of an entity to apply its parts are in the clauses named here.",
-        "heldBy": ["art-28(2)", "art-28(3)", "art-32(1)", "art-33(2)"]
+        "heldBy": ["art-28(2)", "art-28(3)", "art-32(1)", "art-33(2)", "art-33(3)", "art-33(4)"]
       },
       {
         "what": "Article 29(1) to (5)",
@@ -238,7 +238,7 @@
         "what": "Article 33(5)",
         "ids": ["art-33(5)"],
         "reason": "Sets from which procurement the supply-chain controls apply. The clauses on these controls state it.",
-        "heldBy": ["art-33(2)", "art-33(4)"]
+        "heldBy": ["art-33(2)", "art-33(3)", "art-33(4)"]
       },
       {
         "what": "Article 34",
@@ -511,7 +511,7 @@
       "id": "art-26(2)",
       "force": "mandatory",
       "title": "Four phases of risk management",
-      "text": "The entity's approach protects its network and information systems and has four phases: context, assessment, treatment and acceptance of risk. Deadline: all four phases every three years, as Article 26(1) requires. Tool limit: the entity supplies the description of its approach.",
+      "text": "The entity bases its risk management on an approach that aims to protect its network and information systems and has four phases: context, assessment, treatment and acceptance of risk. Deadline: all four phases every three years, as Article 26(1) requires. Tool limit: the entity supplies the description of its approach.",
       "subjects": ["risk-management", "cybersecurity"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
@@ -571,7 +571,7 @@
       "id": "art-26(7)",
       "force": "mandatory",
       "title": "Asset inventory",
-      "text": "The entity records the assets of its perimeters in an inventory and keeps the inventory out of the risk assessment report. The competent authority may inspect the listed assets under Article 26(8). Deadline: none in the paragraph. Tool limit: the entity supplies the inventory.",
+      "text": "The entity records the assets of its perimeters in an inventory and keeps the inventory out of the risk assessment report. The competent authority may inspect the listed assets under Article 26(8). Deadline: none of its own; the perimeters are drawn again in each cycle, every three years (Article 26(1) and (4)). Tool limit: the entity supplies the inventory.",
       "subjects": ["asset-management"],
       "obligatedActors": [],
       "approvalRoles": [],
@@ -661,7 +661,7 @@
       "id": "art-32(2)",
       "force": "mandatory",
       "title": "Scope of the management system",
-      "text": "The management system covers every asset in the high-impact and critical-impact perimeters of the entity. Deadline: as for Article 32(1), within 24 months after the notification under Article 24(6), then a review every three years. Tool limit: the entity compares the scope with its asset inventory.",
+      "text": "The entity gives its management system a scope that covers every asset in its high-impact and critical-impact perimeters. Deadline: as for Article 32(1), within 24 months after the notification under Article 24(6), then a review every three years. Tool limit: the entity compares the scope with its asset inventory.",
       "subjects": ["cybersecurity-management"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
@@ -673,7 +673,7 @@
       "id": "art-33(2)",
       "force": "mandatory",
       "title": "Minimum supply-chain controls",
-      "text": "The adopted supply-chain controls cover procurement specifications (among them checks of supplier staff with access, secure development, supplier access, contract terms, subcontractors, traceability, security updates and audit rights), their use in contracts, the coordinated Union assessments of critical supply chains, criteria for selecting suppliers and for diversifying sources, and regular review of suppliers over the whole lifecycle. Map supplier threat-model, security-control, component-inventory, and vulnerability evidence to the operator's assessment; a software bill of materials is supporting evidence, not a separately stated duty in this clause summary. Deadline: procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated (Article 33(5)). Tool limit: the operator assesses supplier evidence and supplies its procurement and monitoring records.",
+      "text": "A high-impact or critical-impact entity applies the adopted minimum supply-chain controls to its procurement of ICT products, services and processes. These controls hold recommendations for procurement: which cybersecurity specifications to consider, among them checks of supplier staff with access, secure development, network design without implicit trust, supplier access, protection of sensitive information, subcontractors, traceability, security updates, audit rights and the risk profile of the supplier. The entity takes these recommendations into account when it concludes contracts with suppliers and other parties in the supply chain; they are not mandatory contract terms. It also takes into account the results of the coordinated Union assessments of critical supply chains. The controls set criteria for selecting suppliers, for diversifying sources and for regular review of suppliers over the whole lifecycle. A supplier's threat model, control records, component inventory or vulnerability data can support the assessment; the paragraph does not ask for a software bill of materials. Deadline: procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated (Article 33(5)). Tool limit: the operator assesses supplier evidence and supplies its procurement and monitoring records.",
       "subjects": ["suppliers", "supply-chain", "cybersecurity"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],
@@ -691,7 +691,7 @@
       "id": "art-33(3)",
       "force": "mandatory",
       "title": "Basis of the procurement specifications",
-      "text": "For the cybersecurity specifications in a procurement, the entity follows the procurement principles of Directive 2014/24/EU or defines its own specifications from its risk assessment at entity level. Deadline: none in the paragraph. Tool limit: the entity supplies its specifications.",
+      "text": "For the cybersecurity specifications of the procurement recommendations in Article 33(2), point (a), a high-impact or critical-impact entity follows the procurement principles of Directive 2014/24/EU, or defines its own specifications from its risk assessment at entity level. Deadline: procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated (Article 33(5)). Tool limit: the entity supplies its specifications.",
       "subjects": ["procurement", "suppliers"],
       "obligatedActors": [],
       "approvalRoles": ["system-owner"],

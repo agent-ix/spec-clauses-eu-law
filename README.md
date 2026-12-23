@@ -570,7 +570,7 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 | Clauses | Deadline | Tool produces | You supply | Limits |
 |---|---|---|---|---|
 | art-26(1) to art-26(6) | All phases every three years | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
-| art-26(7) | None in the paragraph | Nothing | asset inventory | None |
+| art-26(7) | None of its own; the perimeters are drawn again every three years | Nothing | asset inventory | None |
 | art-27 | 12 months after the notification, then every three years | `quoin risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
 | art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
 | art-28(2) | 12 months after the approval of the controls and after each update | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
@@ -578,13 +578,23 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 | art-32(1) | 24 months after the notification, then a review every three years; internal audits and a review of the implementation at planned intervals | `quoin matrix`, `quoin evidence record` | threat, risk and control records; written procedure; tests tagged to requirements | Needs approval by the system owner |
 | art-32(2) | As art-32(1) | Nothing | asset inventory; written procedure | Needs approval by the system owner |
 | art-33(2) | Procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated | Nothing | supplier assessment; supplier evidence; threat, risk and control records | Applies when supplier_supports_perimeter=yes; Needs approval by the system owner |
-| art-33(3) | None in the paragraph | Nothing | written procedure | Applies to procurement for a perimeter; Needs approval by the system owner |
+| art-33(3) | As art-33(2) | Nothing | written procedure | Applies to procurement for a perimeter; Needs approval by the system owner |
 | art-33(4) | As art-33(2) | `quoin matrix`, `quoin evidence record` | supplier evidence; supplier assessment; tests tagged to requirements | Applies when entity_impact=critical and procurement_scope=critical-impact-asset; Needs approval by the system owner |
 | art-35(1) | None, use is voluntary | Nothing | supplier assessment | Recommended, not binding; Applies to procurement for a perimeter |
 | art-38(1) | None in the paragraph | Nothing | record of security monitoring; written procedure | None |
 | art-38(3), art-38(4) | Without undue delay and at most four hours after the entity knows that the incident is reportable | Nothing | record of shared information; written procedure | A person classifies the attack |
 | art-38(6) | Without undue delay; no number of hours | Nothing | record of shared information; written procedure | The entity decides whether a threat is reportable |
 | art-38(7), art-38(9) | With each submission | Nothing | record of shared information; written procedure | None |
+
+If you have shared no information on a cyber-attack or cyber threat, you have no
+record of shared information. A program that asks for evidence of every output
+then shows `art-38(3)`, `art-38(4)`, `art-38(6)`, `art-38(7)` and `art-38(9)`
+"Not compliant" until you record a disposition that says so (see
+[Evaluate other clauses](#evaluate-other-clauses)). A record on a cyber threat
+alone is no evidence for `art-38(3)` and `art-38(4)`.
+
+The recommendations of Article 33(2), point (a), are not mandatory contract
+terms: you take them into account when you conclude contracts.
 
 The set is a selection. The member `scope` of its clause file names every
 paragraph of the Regulation that it leaves out, with the reason. A reason that
@@ -719,7 +729,7 @@ no binding clause was missing. What to do:
      each update (`art-28(2)`, `art-28(3)`);
    - the supply-chain controls for procurement that starts six months or more
      after the minimum and advanced controls of Article 29 were adopted or
-     updated (`art-33(2)`, `art-33(4)`).
+     updated (`art-33(2)`, `art-33(3)`, `art-33(4)`).
 3. Change the version in your `.ix` files and commands, record your facts
    again under the new clause ids, and generate your packages again.
 4. Read `scope.omissions` of the clause file for the duties that the set still
