@@ -775,9 +775,9 @@
       "reportingObligations": [
         {
           "regime": "eu-electricity-cyber-attack",
-          "stage": "EU electricity cyber-attack report",
+          "stage": "EU electricity cyber-attack report to the CSIRTs",
           "deadline": { "kind": "determination_hours", "hours": 4 },
-          "recipient": "The entity's CSIRTs and its competent authority for Regulation (EU) 2024/1366",
+          "recipient": "The entity's CSIRTs",
           "recipientKinds": [
             "authority",
             "regulator"
@@ -789,7 +789,25 @@
             "Where sharing it further could lead to a cyber-attack, which information only the competent authority or the CSIRT may receive"
           ],
           "citations": ["Article 38(3)", "Article 38(4)", "Article 38(7)", "Article 38(8)", "Article 38(9)"],
-          "note": "Report without undue delay and at most four hours after the entity knows that the incident is reportable, which is when its own classification gives high or critical. The time when the entity first noticed the incident does not start this period. Article 38 requires no later report. Reports under Article 23 of Directive (EU) 2022/2555 stay due; a notification under that Article counts as this report when it holds the needed information."
+          "note": "Article 38(3) also asks for the report to the competent authority, which has a stage of its own. Report without undue delay and at most four hours after the entity knows that the incident is reportable, which is when its own classification gives high or critical. The time when the entity first noticed the incident does not start this period. Article 38 requires no later report. Reports under Article 23 of Directive (EU) 2022/2555 stay due; a notification under that Article counts as this report when it holds the needed information."
+        },
+        {
+          "regime": "eu-electricity-cyber-attack",
+          "stage": "EU electricity cyber-attack report to the competent authority",
+          "deadline": { "kind": "determination_hours", "hours": 4 },
+          "recipient": "The entity's competent authority for Regulation (EU) 2024/1366",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The relevant information on the reportable cyber-attack",
+            "A statement that the information is submitted under Regulation (EU) 2024/1366 and concerns a reportable cyber-attack",
+            "The level of the attack on the classification scale and the information behind it, at least the criticality",
+            "Where sharing it further could lead to a cyber-attack, which information only the competent authority or the CSIRT may receive"
+          ],
+          "citations": ["Article 38(3)", "Article 38(4)", "Article 38(7)", "Article 38(8)", "Article 38(9)"],
+          "note": "Article 38(3) also asks for the report to the CSIRTs, which has a stage of its own. Report without undue delay and at most four hours after the entity knows that the incident is reportable, which is when its own classification gives high or critical. The time when the entity first noticed the incident does not start this period. Article 38 requires no later report. Reports under Article 23 of Directive (EU) 2022/2555 stay due; a notification under that Article counts as this report when it holds the needed information."
         }
       ]
     },

@@ -600,14 +600,12 @@
         },
         {
           "regime": "ai-act-deployer-notice",
-          "stage": "AI Act notice to the other parties",
+          "stage": "AI Act notice to the importer or distributor",
           "deadline": {
             "kind": "no_deadline"
           },
-          "recipient": "The importer or distributor and the relevant market surveillance authorities",
+          "recipient": "The importer or distributor of the AI system",
           "recipientKinds": [
-            "authority",
-            "regulator",
             "supplier",
             "other"
           ],
@@ -617,7 +615,26 @@
           "citations": [
             "Article 26(5)"
           ],
-          "note": "Follows the notice to the provider. Deployers inform immediately. The text sets no number of hours, days or months. When the deployer cannot reach the provider, Article 73 applies with the necessary changes; the text does not say how."
+          "note": "Follows the notice to the provider. The market surveillance authorities are owed a notice of their own. Deployers inform immediately. The text sets no number of hours, days or months. When the deployer cannot reach the provider, Article 73 applies with the necessary changes; the text does not say how."
+        },
+        {
+          "regime": "ai-act-deployer-notice",
+          "stage": "AI Act notice to the market surveillance authorities",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The relevant market surveillance authorities",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The serious incident"
+          ],
+          "citations": [
+            "Article 26(5)"
+          ],
+          "note": "Follows the notice to the provider. The importer or distributor is owed a notice of its own. Deployers inform immediately. The text sets no number of hours, days or months. When the deployer cannot reach the provider, Article 73 applies with the necessary changes; the text does not say how."
         }
       ]
     },
