@@ -21,6 +21,7 @@ help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
 	@echo "make modules        - install or build the pinned Quire and Quoin CLIs and modules into tools/"
 	@echo "make test           - cargo test: Quire checks clause sets; Quoin evaluates submission profiles"
+	@echo "make test-discharge - matrix runs with the package consumer named by PACKAGE_CONSUMER"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
 	@echo "make format         - cargo fmt"
@@ -40,6 +41,11 @@ modules:
 .PHONY: test
 test:
 	$(CARGO) test --locked
+
+.PHONY: test-discharge
+test-discharge:
+	$(if $(PACKAGE_CONSUMER),,$(error PACKAGE_CONSUMER is unset: set it to the package consumer's binary))
+	PACKAGE_CONSUMER="$(PACKAGE_CONSUMER)" $(CARGO) test --locked --test discharge -- --include-ignored --skip plat_2549
 
 .PHONY: publish-check
 publish-check:
