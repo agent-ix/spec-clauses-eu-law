@@ -575,9 +575,9 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 | art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
 | art-28(2) | 12 months after the approval of the controls and after each update | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
 | art-28(3) | As art-28(2) | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | Applies when entity_impact=critical; Needs approval by the system owner |
-| art-32(1) | 24 months after the notification, then a review every three years | `quoin matrix`, `quoin evidence record` | threat, risk and control records; written procedure; tests tagged to requirements | Needs approval by the system owner |
+| art-32(1) | 24 months after the notification, then a review every three years; internal audits and a review of the implementation at planned intervals | `quoin matrix`, `quoin evidence record` | threat, risk and control records; written procedure; tests tagged to requirements | Needs approval by the system owner |
 | art-32(2) | As art-32(1) | Nothing | asset inventory; written procedure | Needs approval by the system owner |
-| art-33(2) | Procurement that starts six months or more after the controls were adopted or updated | Nothing | supplier assessment; supplier evidence; threat, risk and control records | Applies when supplier_supports_perimeter=yes; Needs approval by the system owner |
+| art-33(2) | Procurement that starts six months or more after the minimum and advanced controls of Article 29 were adopted or updated | Nothing | supplier assessment; supplier evidence; threat, risk and control records | Applies when supplier_supports_perimeter=yes; Needs approval by the system owner |
 | art-33(3) | None in the paragraph | Nothing | written procedure | Applies to procurement for a perimeter; Needs approval by the system owner |
 | art-33(4) | As art-33(2) | `quoin matrix`, `quoin evidence record` | supplier evidence; supplier assessment; tests tagged to requirements | Applies when entity_impact=critical and procurement_scope=critical-impact-asset; Needs approval by the system owner |
 | art-35(1) | None, use is voluntary | Nothing | supplier assessment | Recommended, not binding; Applies to procurement for a perimeter |
@@ -588,13 +588,40 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 
 The set is a selection. The member `scope` of its clause file names every
 paragraph of the Regulation that it leaves out, with the reason. A reason that
-starts with `Binds` marks a duty that you must check outside this pack. For a
-high-impact or critical-impact entity these are above all verification
-(Article 31, critical-impact entities), handling of cyber-attacks with a yearly
-test (Article 39), crisis management and continuity plans (Articles 40 and 41),
-exercises (Articles 43 to 45, critical-impact entities) and protection of
-information (Articles 46 and 47). When a generated package says that every
-binding clause is in a section, that covers the clauses of the set only.
+starts with `Binds` marks a duty that you must check outside this pack. These
+are the duties of an entity that no clause holds:
+
+| Paragraphs | Duty |
+|---|---|
+| Article 2(6) | personal data |
+| Article 12(6) | information that ACER requests |
+| Article 15(1) to (3) | representative in the Union, within three months after the notification |
+| Article 24(1) and (2) | information for the identification, on request |
+| Article 31 | proof of compliance |
+| Article 37(1) | point (f): information for other entities, on request |
+| Article 39(1) to (3) | handling of cyber-attacks, with a yearly test |
+| Article 40(4) | preparation for cross-border crises |
+| Article 41(5), (6) and (8) to (10) | crisis management plan, within 12 months after the notification |
+| Article 41(13) to (16) | tests and updates of the continuity plans |
+| Article 43(1), (2) and (4) | exercise at entity level |
+| Article 44(1) | regional exercise |
+| Article 45(1) | exercise, for a critical service provider on request |
+| Article 45(2) to (4) | report and follow-up of an exercise |
+| Article 46(1) to (7) | protection of information |
+| Article 47(1), (2), (4) to (6) and (8) | professional secrecy |
+| Article 48(10) | provisional guidance until the controls are adopted |
+
+For transmission and distribution system operators, the ENTSO for Electricity
+and the EU DSO entity the set also leaves out: Article 6(1) and (4) to (6);
+Article 7(6); Article 8(1), (2), (7) and (9) to (11); Article 9; Article 11(3);
+Article 12(1); Article 14; Article 16(1) and (3); Article 18; Article 19;
+Article 21; Article 22; Article 23; Article 24(5); Article 29(1) to (5); Article
+30(3); Article 33(1) and (6); Article 34; Article 35(2) to (4); Article 36(2);
+Article 37(8); Article 37(9) to (11); Article 43(5); Article 44(3) and (6);
+Article 48(1), (2) and (6) to (9); Article 48(4).
+
+When a generated package says that every binding clause is in a section, that
+covers the clauses of the set only.
 
 The clauses `art-38(3)` and `art-38(6)` also hold their report as data under
 `reportingObligations`, for a tool that computes reporting deadlines.
@@ -676,10 +703,17 @@ no binding clause was missing. What to do:
    (`art-38(1)`). If a reportable attack happened while you relied on the old
    version, check whether it was reported.
 2. Compare your dates with the deadlines that the old texts did not give:
-   12 months for the first risk assessment report (`art-27`), 24 months for
-   the management system (`art-32(1)`), 12 months for the controls
-   (`art-28(2)`, `art-28(3)`), and every three years after that for the report
-   and the review.
+   - all phases of risk management every three years (`art-26(1)` to
+     `art-26(6)`);
+   - the first risk assessment report 12 months after the notification under
+     Article 24(6) (`art-27`), then every three years;
+   - the management system 24 months after the same notification
+     (`art-32(1)`), then a review every three years;
+   - the minimum and advanced controls 12 months after their approval and after
+     each update (`art-28(2)`, `art-28(3)`);
+   - the supply-chain controls for procurement that starts six months or more
+     after the minimum and advanced controls of Article 29 were adopted or
+     updated (`art-33(2)`, `art-33(4)`).
 3. Change the version in your `.ix` files and commands, record your facts
    again under the new clause ids, and generate your packages again.
 4. Read `scope.omissions` of the clause file for the duties that the set still
