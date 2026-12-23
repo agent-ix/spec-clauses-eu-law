@@ -523,12 +523,36 @@ deployers. The first six already apply, also when your system is not high-risk:
 | Article 48 | providers: CE marking | as `art-47` |
 | Articles 49(1), 49(3), 71 and 86 | Annex III systems: registration in the EU database by the provider and by deployers that are public authorities (for critical infrastructure at national level, Article 49(5)); explanation of a decision to the person affected (not for critical infrastructure) | 2 December 2027 |
 
-Other articles have duties that depend on a further event: a justification when
-you do not follow common specifications (Article 41(5)); correction when a
-notified body finds a fault (Article 44(3)); sandboxes and tests in real world
-conditions (Articles 57 to 61); requests, inspections and measures of an
-authority or the AI Office (Articles 74 to 77 and 79 to 83); requests of the
-Commission to a provider of a general-purpose AI model (Articles 91 to 93).
+The sets also leave out duties that depend on a further event or on who you are:
+
+- a justification when you do not follow common specifications (Article 41(5));
+- correction when a notified body finds a fault (Article 44(3));
+- for a law enforcement or civil protection authority that uses a high-risk
+  system without authorisation in an urgent case: ask for the authorisation
+  without undue delay; if it is refused, stop at once and discard all results
+  (Article 46(2));
+- sandboxes and tests in real world conditions (Articles 57 to 61);
+- requests, inspections and measures of an authority or the AI Office
+  (Articles 74 to 77 and 79 to 83);
+- for providers under the competence of the AI Office: report serious incidents
+  to the AI Office (Article 75(1a)). This replaces the recipient in Article 73,
+  the source of `art-73`; the time limits stay the same. It concerns a high-risk
+  system that is, or is part of, a very large online platform or search engine.
+  It also concerns one based on a general-purpose AI model of the same provider
+  or group, except for Annex I products, critical infrastructure (Annex III,
+  point 2) and the other exceptions in Article 75(1)(a);
+- for a law enforcement, immigration or asylum authority that is itself the
+  provider of a system of Annex III, point 1, 6 or 7: keep the Annex IV
+  documentation on its premises, and give the market surveillance authority
+  access at once on request (Article 78(3));
+- requests of the Commission to a provider of a general-purpose AI model
+  (Articles 91 to 93).
+
+These rules apply from 2 August 2026, Article 78 from 2 August 2025. Where they
+concern only high-risk systems, they take effect with the dates above.
+Articles 41(5), 79 and 91 to 93 also bind without a high-risk system: Article
+41(5) and Articles 91 to 93 for general-purpose AI models, Article 79 for any AI
+system that presents a risk.
 
 Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=provider.
 
