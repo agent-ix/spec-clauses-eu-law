@@ -55,6 +55,10 @@
             "days": 15
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious incident",
             "The causal relationship with the device, as far as known"
@@ -93,6 +97,10 @@
             "days": 2
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious public health threat",
             "The causal relationship with the device, as far as known"
@@ -131,6 +139,10 @@
             "days": 10
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious incident",
             "The causal relationship with the device, as far as known"
@@ -168,6 +180,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],
@@ -183,6 +199,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],
@@ -198,6 +218,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],
@@ -234,6 +258,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The relevant competent authorities, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The field safety corrective action"
           ],
@@ -271,6 +299,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The findings of the investigation",
             "Conclusions and, where relevant, the corrective actions to be taken"
@@ -287,6 +319,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The findings of the investigation",
             "Conclusions and, where relevant, the corrective actions to be taken"
@@ -303,6 +339,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The competent authority, through the electronic system of Article 92",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The findings of the investigation",
             "Conclusions and, where relevant, the corrective actions to be taken"
@@ -340,6 +380,9 @@
             "kind": "no_deadline"
           },
           "recipient": "The users of the device",
+          "recipientKinds": [
+            "customer"
+          ],
           "contents": [
             "The field safety corrective action"
           ],

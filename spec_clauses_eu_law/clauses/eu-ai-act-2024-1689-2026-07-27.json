@@ -587,6 +587,9 @@
             "kind": "no_deadline"
           },
           "recipient": "The provider of the AI system",
+          "recipientKinds": [
+            "supplier"
+          ],
           "contents": [
             "The serious incident"
           ],
@@ -602,6 +605,12 @@
             "kind": "no_deadline"
           },
           "recipient": "The importer or distributor and the relevant market surveillance authorities",
+          "recipientKinds": [
+            "authority",
+            "regulator",
+            "supplier",
+            "other"
+          ],
           "contents": [
             "The serious incident"
           ],
@@ -746,6 +755,10 @@
             "days": 15
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious incident",
             "The causal link between the AI system and the incident, or the reasonable likelihood of one"
@@ -762,6 +775,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],
@@ -778,6 +795,10 @@
             "days": 2
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious incident",
             "The causal link between the AI system and the incident, or the reasonable likelihood of one"
@@ -794,6 +815,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],
@@ -810,6 +835,10 @@
             "days": 10
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The serious incident",
             "The causal link between the AI system and the incident, or the reasonable likelihood of one"
@@ -826,6 +855,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The market surveillance authorities of the Member States where the incident occurred",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "What the initial report left out"
           ],

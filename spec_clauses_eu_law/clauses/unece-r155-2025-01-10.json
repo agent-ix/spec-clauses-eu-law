@@ -82,6 +82,11 @@
             "months": 12
           },
           "recipient": "The approval authority or the technical service",
+          "recipientKinds": [
+            "authority",
+            "regulator",
+            "other"
+          ],
           "contents": [
             "The outcome of the monitoring activities",
             "Relevant information on new cyber-attacks",

@@ -769,11 +769,14 @@ names the texts that were read.
 "No period" means that the text sets no number of hours, days or months. A
 clock shows no date for such a report.
 
-**You need an updated reporting clock.** These deadline forms are new:
-`aware_days`, `determination_hours_within_awareness`, `after_report_hours` and
-`after_report_months`. An older clock that reads all installed packs refuses
+**You need an updated reporting clock.** Each rule has a new required member,
+`recipientKinds`: the kinds of incident notice that can answer the report. These
+deadline forms are also new: `aware_days`, `determination_hours_within_awareness`,
+`after_report_hours` and `after_report_months`. An older clock that reads all installed packs refuses
 them together: it then shows no deadline of any law, the NIS2 Directive and the
 Cyber Resilience Act included. Update the clock before you install this pack.
+The new clock refuses a rule without `recipientKinds` in the same way, so update the
+other packs with reporting rules, such as `spec-objects-security`, together with it.
 
 Not covered:
 

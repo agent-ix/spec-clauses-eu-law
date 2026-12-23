@@ -87,7 +87,7 @@ sections:
     clauses:
       - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
         ids: ["3.8", "5.1"]
-    documents: [vulnerability-management-plan, anomalies, release-record, change-report, soup, risk-management, security-controls]
+    documents: [vulnerability-management-plan, anomalies, incidents, release-record, change-report, soup, risk-management, security-controls]
     clientProvided:
       - id: post-market-plan
         description: Manufacturer's post-market surveillance plan, including collection and assessment methods, indicators, thresholds, complaint and incident processes, and communications.
@@ -98,7 +98,7 @@ sections:
     clauses:
       - set: {authority: eu-mdcg, id: mdcg-2019-16, version: "rev1"}
         ids: ["5.2"]
-    documents: [anomalies, release-record, change-report, vulnerability-management-plan, risk-management]
+    documents: [anomalies, incidents, release-record, change-report, vulnerability-management-plan, risk-management]
     clientProvided:
       - id: post-market-report
         description: Class I post-market surveillance report or, for class IIa, IIb, or III devices, periodic safety update report, as applicable to the device.

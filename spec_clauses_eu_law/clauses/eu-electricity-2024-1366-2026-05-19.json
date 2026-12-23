@@ -778,6 +778,10 @@
           "stage": "EU electricity cyber-attack report",
           "deadline": { "kind": "determination_hours", "hours": 4 },
           "recipient": "The entity's CSIRTs and its competent authority for Regulation (EU) 2024/1366",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The relevant information on the reportable cyber-attack",
             "A statement that the information is submitted under Regulation (EU) 2024/1366 and concerns a reportable cyber-attack",
@@ -818,6 +822,10 @@
           "stage": "EU electricity cyber-threat information",
           "deadline": { "kind": "no_deadline" },
           "recipient": "The entity's CSIRTs",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "Any information on the reportable cyber threat that may have a cross-border effect",
             "A statement that the information is submitted under Regulation (EU) 2024/1366 and concerns a reportable cyber threat",

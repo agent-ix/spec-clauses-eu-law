@@ -9,7 +9,7 @@ sections:
     clauses:
       - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
         ids: ["7.2.2.2"]
-    documents: [threat-model, security-controls, vulnerability-management-plan, anomalies, verification-report]
+    documents: [threat-model, security-controls, vulnerability-management-plan, anomalies, incidents, verification-report]
     clientProvided:
       - id: unece-csms-governance
         description: Manufacturer evidence for CSMS governance, lifecycle processes, supplier dependencies and continuous monitoring.
@@ -20,7 +20,7 @@ sections:
     clauses:
       - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
         ids: ["7.4.1"]
-    documents: [anomalies, verification-report]
+    documents: [anomalies, incidents, verification-report]
     clientProvided:
       - id: vehicle-cybersecurity-monitoring-report
         description: Manufacturer's report to the approval authority or technical service at least once a year, or more frequently when relevant, covering monitoring outcomes, relevant new cyber-attacks, mitigation effectiveness and additional actions.

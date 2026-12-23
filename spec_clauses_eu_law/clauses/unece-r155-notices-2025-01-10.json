@@ -65,6 +65,11 @@
             "kind": "no_deadline"
           },
           "recipient": "The approval authority or its technical service",
+          "recipientKinds": [
+            "authority",
+            "regulator",
+            "other"
+          ],
           "contents": [
             "The change that affects the relevance of the certificate of compliance for the cybersecurity management system"
           ],
@@ -105,6 +110,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The approval authority; paragraph 6.10 does not name the recipient",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The application for a new certificate or for the extension of the existing one"
           ],
@@ -146,6 +155,10 @@
             "kind": "no_deadline"
           },
           "recipient": "The approval authority that approved the vehicle type",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
           "contents": [
             "The modification of the vehicle type that affects its technical performance with respect to cybersecurity, or its documentation"
           ],
