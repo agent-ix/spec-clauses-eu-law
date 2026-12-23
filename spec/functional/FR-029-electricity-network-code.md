@@ -21,20 +21,20 @@ A clause SHALL be one numbered paragraph of the Regulation, an article that has 
 
 | Clauses | Duty | Deadline that the clause text states |
 |---|---|---|
-| `art-26(1)` to `art-26(6)` | Risk management of the entity | All phases every three years; the first cycle in time for the report of Article 27, which is due 12 months after the notification under Article 24(6) |
+| `art-26(1)` to `art-26(6)` | Risk management of the entity | All phases every three years; in the first cycle, context, assessment and treatment in time for the report of Article 27, which is due 12 months after the notification under Article 24(6); `art-26(6)`: no date for the first decision |
 | `art-26(7)` | Asset inventory | None of its own; the perimeters are drawn in the first cycle, in time for the same report, and again in each cycle of three years |
 | `art-27`, `art-27(3)` | Risk assessment report to the competent authority | 12 months after the notification under Article 24(6), then every three years |
-| `art-28(2)`, `art-28(3)` | Minimum and advanced controls | 12 months after the approval of the controls, and after each update (Article 29(6)) |
+| `art-28(2)`, `art-28(3)` | Minimum and advanced controls | 12 months after the approval of the controls, and after each update, during the establishment of the mitigation plan of Article 26(5) (Article 29(6)) |
 | `art-32(1)`, `art-32(2)` | Cybersecurity management system | 24 months after the authority notified the entity, then a review every three years |
 | `art-33(2)`, `art-33(3)`, `art-33(4)` | Supply-chain controls, basis of the procurement specifications, and verification during procurement | Procurement that starts six months after the adoption or update of the minimum and advanced controls of Article 29 (Article 33(5)) |
 | `art-35(1)` | Use of procurement recommendations (recommended) | None |
-| `art-38(1)` | Security monitoring capabilities and single point of contact | None |
+| `art-38(1)` | Security monitoring capabilities and single point of contact | None of its own; the monitored perimeters are drawn as for `art-26(7)`; the single point of contact does not depend on them |
 | `art-38(3)` | Report of a reportable cyber-attack | Without undue delay and at most four hours after the entity knows that the incident is reportable |
 | `art-38(4)` | Classification that makes an attack reportable | None of its own; the four hours run from its result |
 | `art-38(6)` | Report of a reportable cyber threat | Without undue delay, no number of hours |
 | `art-38(7)`, `art-38(9)` | Marking of shared and of restricted information | With each submission |
 
-The text of each clause SHALL have one sentence that starts with `Deadline:` and gives the deadline of the table, or says that the paragraph sets none. When another paragraph of the Regulation sets the deadline, the sentence SHALL give it and name that paragraph. The clauses of Article 26 SHALL give the 12 months as the period of the report of Article 27, from which the date of the first cycle follows, and not as a period that Article 26 sets. The text of a clause SHALL name who is bound, and SHALL NOT state as a duty what the source only recommends. A clause of Article 38 SHALL bind every high-impact and critical-impact entity.
+The text of each clause SHALL have one sentence that starts with `Deadline:` and gives the deadline of the table, or says that the paragraph sets none. When another paragraph of the Regulation sets the deadline, the sentence SHALL give it and name that paragraph. The clauses of Article 26 SHALL give the 12 months as the period of the report of Article 27, and not as a period that Article 26 sets. From that report follows the date of the first context, assessment and treatment, whose results it holds, and of the first perimeters. No date follows for the first acceptance of risk, which the report does not ask for. The text of a clause SHALL name who is bound, and SHALL NOT state as a duty what the source only recommends. A clause of Article 38 SHALL bind every high-impact and critical-impact entity.
 
 `art-32(1)` SHALL name the internal audits and the review of the implementation, both at planned intervals (points (k) and (l)), besides the review of the system every three years.
 
