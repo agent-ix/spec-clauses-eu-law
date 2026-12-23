@@ -125,9 +125,9 @@ GDPR output bindings state what produces each output. `records-of-processing` is
 
 The AI Act sets use authority `eu`, IDs `ai-act-2024-1689` and `ai-act-2024-1689-annex-iv`, and version `2026-07-27`, the EUR-Lex consolidated-text date consulted. Their official source is `https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng`; a later consolidated text is a new set version. Rights are `structure: citation_only`, `text: original`, and `clearance_ref: null`. Licence metadata states that EUR-Lex legal documents may be reused for commercial or non-commercial purposes unless otherwise specified and that the consolidated text is under CC BY 4.0 with source attribution and indication of changes. Attribution identifies the European Union, cites the exact official source, states that changes were made, and references `https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en`. No Commission reuse terms for standards are inferred from this law-text licence.
 
-AI Act clause IDs use `art-<article>` and Annex IV IDs use `IV-<section>(<letter>)` for lettered points or `IV-<section>` for unlettered points. The person supplies `ai_high_risk` (`yes` or `no`) and `ai_role` (`provider` or `deployer`); the tool never infers classification or role from the product. Provider clauses use `all[eq ai_high_risk yes, eq ai_role provider]`; Article 26 clauses use `all[eq ai_high_risk yes, eq ai_role deployer]`. Missing required values leave dependent clauses unresolved. A known role-incompatible clause is not binding. Each Annex IV point also has its own person-supplied applicability dimension `ai_annex_iv_<point>_applicable` (`yes` or `no`); its clause expression requires `yes` as well as high-risk provider context. A `no` value makes that point not binding, and a missing value leaves it unresolved. The person records whether the documentation item applies to the particular system from the conditions in the Annex IV table; the tool does not infer relevance or applicability. The Article 6(1) high-risk classification is made by a person outside this module; these dimensions record that decision rather than decide it.
+AI Act clause IDs use `art-<article>` and Annex IV IDs use `IV-<section>(<letter>)` for lettered points or `IV-<section>` for unlettered points. The person supplies `ai_high_risk` (`yes` or `no`) and `ai_role` (`provider` or `deployer`); the tool never infers classification or role from the product. Provider clauses use `all[eq ai_high_risk yes, eq ai_role provider]`; Article 26 clauses use `all[eq ai_high_risk yes, eq ai_role deployer]`. Missing required values leave dependent clauses unresolved. A known role-incompatible clause is not binding. Each Annex IV point also has its own person-supplied applicability dimension `ai_annex_iv_<point>_applicable` (`yes` or `no`); its clause expression requires `yes` as well as high-risk provider context. A `no` value makes that point not binding, and a missing value leaves it unresolved. The person records whether the documentation item applies to the particular system from the conditions in the Annex IV table; the tool does not infer relevance or applicability. The high-risk classification under Article 6 is made by a person outside this module; these dimensions record that decision rather than decide it.
 
-For the consolidated text dated 2026-07-27, Article 113 applies Chapter III Sections 1–3 to Article 6(1) high-risk AI systems related to Annex I products from 2 August 2028. The AI Act set records that date for its Annex I scope. It is reference metadata, not an evaluated applicability dimension; a later amendment or consolidation requires a new set version.
+For the consolidated text dated 2026-07-27, as amended by Regulation (EU) 2026/1744, Article 113 applies Chapter III, Sections 1 to 3 from 2 December 2027 to systems that are high-risk under Article 6(2) and Annex III, and from 2 August 2028 to systems that are high-risk under Article 6(1) and Annex I, Section A. Articles 43, 47, 72 and 73 are outside those Sections, so Article 113 gives them no later date than the general one, 2 August 2026. They bind only for a high-risk system, and Article 6 makes no system high-risk before the two dates above; so these four duties take effect only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I, Section A). None of the clauses applies to a system that is high-risk through a product in Section B of Annex I, such as machinery. Both sets record the dates with their systems and clauses, and the exceptions of Articles 2(2) and 111 (FR-022). The dates are reference metadata, not an evaluated applicability dimension; a later amendment or consolidation requires a new set version.
 
 ## AI Act High-Risk Obligations Table
 
@@ -303,12 +303,16 @@ Expected outputs that already exist in the US Health-Law Output Catalog (`audit-
 | `access-control` | none | Customer-supplied | No command reads repository permissions |
 | `system-access-control` | none | Customer-supplied | No command reads or checks who may access the computerised system |
 | `written-procedure`, `training-record` | none | Customer-supplied | The customer owns and supplies the record |
-| `electricity-cybersecurity-report-profile`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Quoin reports available evidence and gaps without judging adequacy |
+| `electricity-cybersecurity-report-profile`, `asset-inventory`, `security-monitoring-record`, `cyber-attack-information-record`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Quoin reports available evidence and gaps without judging adequacy |
 | `supplier-agreement`, `supplier-assessment`, `system-inventory`, `backup-restore-record`, `periodic-evaluation-record`, `business-continuity-plan`, `archive-verification-record`, `batch-certification-record` | none | Customer-supplied | No backup or restore check, periodic evaluation, or archive re-verification after a signer or system change exists |
 
 ## Electricity Cybersecurity Network Code
 
-The set `eu/electricity-cybersecurity-2024-1366@2025-09-14` covers Articles 26, 27, 28, 32, 33 and 35 of Commission Delegated Regulation (EU) 2024/1366 as consolidated to 14 September 2025. It uses person-supplied `entity_impact` (`high`, `critical`, `other`), `supplier_supports_perimeter` (`yes`, `no`), `critical_impact_processes` (`yes`, `no`), `provider_serves_critical_impact_process` (`yes`, `no`), and `procurement_scope` (`critical-impact-asset`, `high-impact-perimeter-asset`, `other`). Article 27(3) applies to critical-impact entities with critical-impact processes and high-impact entities that identify a provider serving a critical-impact process. Article 33(4) applies only to procurement for critical-impact assets of critical-impact entities, distinct from high-impact perimeter purchases. Article 35 recommendations apply to high- or critical-impact entity procurement within one of those perimeters. Supplier security evidence is expected only for applicable supply-chain clauses.
+The set `eu/electricity-cybersecurity-2024-1366@2026-05-19` holds selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38 of Commission Delegated Regulation (EU) 2024/1366, in the EUR-Lex consolidation to 14 September 2025 with the corrigendum of 19 May 2026. [FR-029](./functional/FR-029-electricity-network-code.md) lists the clauses and the deadline of each. Clause IDs are `art-<article>(<paragraph>)`; `art-27(3)` is a point. The set uses person-supplied `entity_impact` (`high`, `critical`, `other`), `supplier_supports_perimeter` (`yes`, `no`), `critical_impact_processes` (`yes`, `no`), `provider_serves_critical_impact_process` (`yes`, `no`), and `procurement_scope` (`critical-impact-asset`, `high-impact-perimeter-asset`, `other`). Article 27(3) applies to critical-impact entities with critical-impact processes and high-impact entities that identify a provider serving a critical-impact process. Article 28(3) applies to critical-impact entities. Article 33(4) applies only to procurement for critical-impact assets of critical-impact entities, distinct from high-impact perimeter purchases. Articles 33(3) and 35(1) apply to high- or critical-impact entity procurement within one of those perimeters. Supplier security evidence is expected only for applicable supply-chain clauses.
+
+Article 38 obliges a high-impact or critical-impact entity to report a reportable cyber-attack to its CSIRTs and its competent authority without undue delay and at most four hours after it knows that the incident is reportable. The clauses `art-38(3)` and `art-38(6)` carry the reports as `reportingObligations` for a reporting clock.
+
+The `scope` member of the set names every paragraph of the Regulation that the set leaves out, with the reason. Among them are duties of an entity. The README and the description of the submission profile name each of these (FR-029).
 
 The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a Quoin submission profile that selects registered risk-management, threat-model and verification-report documents and lists information the entity supplies, including security controls, component inventory/SBOM and vulnerability evidence for applicable suppliers. It produces a package with applicability and missing-evidence gaps; it is not a legal or adequacy decision. The profile is included in the staged npm package.
 
@@ -371,30 +375,30 @@ The same artifact has the same name, kind and description in every EU-law set. E
 
 | Name | Kind | Description |
 |---|---|---|
-| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. |
-| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. |
-| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. |
+| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | verification-records | record | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
-| soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. |
-| security-risk-records | record | `spec-objects-security` threat, risk, and control records. |
-| anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. |
-| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. |
+| soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| security-risk-records | record | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
 | it-requirements-statement | document | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer. |
 | written-procedure | procedure | Customer-owned written procedure. |
-| signed-record | record | Signed commits and tags verified by the `signature-verify` capability. |
-| audit-trail | record | Git history and signed-approval history produced by the `approval-trail` capability for the record. |
-| signer-registry | record | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. |
-| signature-meaning | record | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. |
+| signed-record | record | Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| audit-trail | record | Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| signer-registry | record | Allowed-signers mapping from signing key to named person, read by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
+| signature-meaning | record | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | fda-certification-record | record | Evidence that the electronic-signature certification was submitted to FDA. |
-| approval-trail | record | Signed approval history for a record produced by the `approval-trail` capability. |
+| approval-trail | record | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | access-control | record | Repository permission and branch-rule settings. |
 | processing-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the personal-data processing system, or customer-supplied evidence of who may process personal data and on whose instructions; the clause set defines no producer. |
 | system-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it. |
 | system-validation | record | Validation evidence for the toolchain's intended use. |
 | training-record | procedure | Customer-owned training record. |
-| data-flow-model | record | Architecture connections with their declared data flows and classifications. |
-| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. |
+| data-flow-model | record | Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the record derived from that model proves this, and this set names no evidence record kind for it yet. |
 | dpia | document | Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver. |
 | privacy-by-default-settings | record | Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer. |
 | data-lineage | record | Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer. |
@@ -407,25 +411,58 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | supplier-assessment | procedure | Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it. |
 | electricity-cybersecurity-report-profile | document | Customer-owned report content on electricity cybersecurity applicability, evidence and gaps; Quoin packages declared items but does not decide legal applicability or accept risk. |
 | supplier-security-evidence | record | Supplier-provided evidence for entity assessment of cybersecurity specifications, supplier access, lifecycle security, updates and auditability; it does not itself establish compliance. |
+| asset-inventory | record | Customer-owned inventory of the high-impact and critical-impact assets, kept apart from the risk assessment report; no quoin, quire or engineering-assurance command produces it. |
+| security-monitoring-record | record | Customer-owned record of security logs, monitoring and analysis for the perimeters; it names the managed security service providers used and the single point of contact. |
+| cyber-attack-information-record | record | Customer-owned record of information shared on a cyber-attack or cyber threat; it gives the classification, the time from which a deadline ran, the time of submission, the recipients and the marking. |
 | system-inventory | procedure | Customer-owned inventory of GMP-relevant computerised systems and their functionality; no quoin, quire or engineering-assurance command produces it. |
 | backup-restore-record | procedure | Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it. |
 | periodic-evaluation-record | procedure | Customer-owned periodic evaluation of a system's validated and compliant state; no quoin, quire or engineering-assurance command produces it. |
 | business-continuity-plan | procedure | Customer-owned documented and tested continuity arrangements for a critical process; no quoin, quire or engineering-assurance command produces it. |
 | archive-verification-record | procedure | Customer-owned check of archived data for accessibility, readability and integrity; no quoin, quire or engineering-assurance command produces it. |
 | batch-certification-record | procedure | Customer-owned record of who certified batch release and their authority; no quoin, quire or engineering-assurance command produces it. |
-| change-assurance-record | record | Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. |
-| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. |
-| record-export | record | Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. |
+| change-assurance-record | record | Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| record-export | record | Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 
 `tests/corpus/` is synthetic; every synthetic ID and evidence reference uses `example.invalid`, and discharge facts are written to a temporary store.
 
 ### EU Output Producers
 
-An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds as defined by quoin FR-211. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report` and `scenario`. Quoin resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
+An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds as defined by quoin FR-211. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). Quoin resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
 
 | Name | Producers | Evidence |
 |---|---|---|
 | verification-records | run | `quoin evidence record` run records of test suites. |
+| machinery-field-traceability | customer-artifact | Record that the manufacturer supplies as the customer; no command makes it. |
+| it-requirements-statement | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| written-procedure | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| processing-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| system-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| system-validation | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| fda-certification-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| training-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| dpia | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| privacy-by-default-settings | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| data-lineage | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| model-description | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| event-logging-design | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| human-oversight-design | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| post-market-monitoring-plan | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| conformity-declaration | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| supplier-agreement | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| supplier-assessment | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| electricity-cybersecurity-report-profile | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| supplier-security-evidence | customer-artifact | Document or record that the supplier gives to the customer; no command makes it. |
+| asset-inventory | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| security-monitoring-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| cyber-attack-information-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| system-inventory | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| backup-restore-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| periodic-evaluation-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| business-continuity-plan | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| archive-verification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| batch-certification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 
 ## Customer-Owned Obligations
 
@@ -436,6 +473,8 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | ai-act-2024-1689 | art-20 | written-procedure |
 | ai-act-2024-1689 | art-73 | written-procedure |
 | mdcg-2019-16 | 5.2 | written-procedure |
+| electricity-cybersecurity-2024-1366 | art-33(3) | written-procedure |
+| electricity-cybersecurity-2024-1366 | art-35(1) | supplier-assessment |
 | eu-gmp-annex-11 | 2 | written-procedure, training-record |
 | eu-gmp-annex-11 | 3.1 | supplier-agreement |
 | eu-gmp-annex-11 | 3.2 | supplier-assessment |
@@ -449,7 +488,7 @@ A clause whose expected outputs are all procedures is customer-owned and require
 
 ## Requirements Architecture
 
-FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application date. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
+FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
 
 Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006. NFR-004 constrains FR-023 through FR-028.
 
@@ -475,6 +514,10 @@ through the Quire CLI pinned in `tools/package.json`:
   the named diagnostic: an undeclared output (FR-003-AC-3), a crosswalk with an
   unknown source clause or no relation (Quire FR-073), and restricted
   (`licensed`) text (FR-002-AC-2).
+- `accepted_evidence`: every output of the sets and of the catalog above names a
+  known evidence kind or a reason, the sets match the producer table, and only
+  the reviewed customer documents list `customer-artifact` (FR-006-AC-4 to
+  AC-7).
 - `publish`: `quire publish-check` accepts the module (FR-002-AC-2,
   FR-016-AC-4, FR-023-AC-2).
 - `publish`: the structured Annex II/III profile test checks section order,
@@ -498,15 +541,14 @@ or by running the named tool by hand:
 
 - Comparisons of the clause JSON with this specification's tables: set
   identity, source and rights metadata (FR-002-AC-1, FR-002-AC-3, FR-009,
-  FR-016-AC-1 to AC-3, FR-022, FR-023-AC-3, FR-023-AC-4, NFR-001-AC-1,
+  FR-016-AC-1 to AC-3, FR-023-AC-3, FR-023-AC-4, NFR-001-AC-1,
   NFR-004-AC-1), clause titles, subjects, texts, tool-limit sentences and
   approval roles (FR-003-AC-1, FR-003-AC-2, FR-012-AC-1, FR-018-AC-1,
   FR-018-AC-2, FR-018-AC-4, FR-024-AC-1, FR-024-AC-2, FR-024-AC-5,
   FR-024-AC-6, FR-025-AC-6, FR-028-AC-1), output catalogs, producers and
   their consistency across sets and with the US pack (FR-003-AC-4,
-  FR-005-AC-4, FR-006, FR-010, FR-013-AC-1, FR-017-AC-5, FR-017-AC-6,
-  FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
-  (FR-007-AC-1). The evaluation cases pin clause ids, force and outputs as
+  FR-005-AC-4, FR-006-AC-1 to AC-3, FR-010, FR-013-AC-1, FR-017-AC-5,
+  FR-017-AC-6, FR-025-AC-1 to AC-4, FR-025-AC-7). The evaluation cases pin clause ids, force and outputs as
   the engine reads them.
 - Quoin and engineering-assurance runs over the pack: `quoin module install`
   (the `pack: false` half of FR-001-AC-2), discharge, RMM and dossier rendering
@@ -527,4 +569,5 @@ or by running the named tool by hand:
 - EudraLex Volume 4 Annex 11 (January 2011) official document: `https://health.ec.europa.eu/document/download/8d305550-dd22-4dad-8463-2ddb4a1345f1_en?filename=annex11_01-2011_en.pdf`; Volume 4 listing: `https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en`.
 - European Commission legal notice (reuse, CC BY 4.0): `https://commission.europa.eu/legal-notice_en`.
 - EUR-Lex consolidated AI Act text consulted: `https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng`.
+- EUR-Lex consolidated text of Delegated Regulation (EU) 2024/1366 consulted: `https://eur-lex.europa.eu/eli/reg_del/2024/1366/2025-09-14/eng`.
 - EUR-Lex legal notice on reuse and attribution: `https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en`.

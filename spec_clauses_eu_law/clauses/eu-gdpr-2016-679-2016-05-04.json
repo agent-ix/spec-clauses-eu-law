@@ -39,39 +39,44 @@
   "outputCatalog": {
     "backup-restore-record": {
       "kind": "procedure",
-      "description": "Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it."
+      "description": "Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
     },
     "data-flow-model": {
       "kind": "record",
-      "description": "Architecture connections with their declared data flows and classifications."
+      "description": "Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "dpia": {
       "kind": "document",
-      "description": "Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver."
+      "description": "Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver.",
+      "producers": ["customer-artifact"]
     },
     "privacy-by-default-settings": {
       "kind": "record",
-      "description": "Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer."
+      "description": "Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "processing-access-control": {
       "kind": "record",
-      "description": "`spec-objects-security` `security.role` and `security.permission` records the customer authors for the personal-data processing system, or customer-supplied evidence of who may process personal data and on whose instructions; the clause set defines no producer."
+      "description": "`spec-objects-security` `security.role` and `security.permission` records the customer authors for the personal-data processing system, or customer-supplied evidence of who may process personal data and on whose instructions; the clause set defines no producer.",
+      "producers": ["customer-artifact"]
     },
     "records-of-processing": {
       "kind": "record",
-      "description": "Controller or processor record of processing activities derived from the declared data-flow model."
+      "description": "Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the record derived from that model proves this, and this set names no evidence record kind for it yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "training-record": {
       "kind": "procedure",
-      "description": "Customer-owned training record."
+      "description": "Customer-owned training record.",
+      "producers": ["customer-artifact"]
     },
     "verification-records": {
       "kind": "record",
@@ -80,7 +85,8 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

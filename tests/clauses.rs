@@ -79,7 +79,7 @@ fn each_evaluation_prints_its_expected_binding() {
 }
 #[test]
 fn electricity_output_catalog_entries_match_the_pack_catalog() {
-    let path = package().join("clauses/eu-electricity-2024-1366-2025-09-14.json");
+    let path = package().join("clauses/eu-electricity-2024-1366-2026-05-19.json");
     let set: serde_json::Value = serde_json::from_str(
         &fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display())),
     )
@@ -517,7 +517,7 @@ fn electricity_source_profile_selects_its_clause_set() {
     assert!(profile.contains("schemaVersion: source-profile-v1"));
     assert!(profile.contains("name: eu-electricity-cybersecurity"));
     assert!(profile.contains("id: electricity-cybersecurity-2024-1366"));
-    assert!(profile.contains("version: \"2025-09-14\""));
+    assert!(profile.contains("version: \"2026-05-19\""));
 }
 
 #[test]

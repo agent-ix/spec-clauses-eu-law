@@ -1,0 +1,25 @@
+# set: eu/electricity-cybersecurity-2024-1366@2026-05-19
+clause_id	force	outcome	expected_outputs	reason_codes
+art-26(1)	mandatory	unresolved	risk-management-records,security-risk-records,written-procedure	missing_dimension
+art-26(2)	mandatory	unresolved	risk-management-records,written-procedure	missing_dimension
+art-26(3)	mandatory	unresolved	risk-management-records,written-procedure	missing_dimension
+art-26(4)	mandatory	unresolved	risk-management-records,security-risk-records	missing_dimension
+art-26(5)	mandatory	unresolved	risk-management-records,security-risk-records	missing_dimension
+art-26(6)	mandatory	unresolved	risk-management-records	missing_dimension
+art-26(7)	mandatory	unresolved	asset-inventory	missing_dimension
+art-27	mandatory	unresolved	electricity-cybersecurity-report-profile,risk-management-records	missing_dimension
+art-27(3)	mandatory	unresolved	electricity-cybersecurity-report-profile	missing_dimension,missing_dimension,missing_dimension,missing_dimension
+art-28(2)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+art-28(3)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+art-32(1)	mandatory	unresolved	security-risk-records,written-procedure,verification-records	missing_dimension
+art-32(2)	mandatory	unresolved	asset-inventory,written-procedure	missing_dimension
+art-33(2)	mandatory	unresolved	supplier-assessment,supplier-security-evidence,security-risk-records	missing_dimension,missing_dimension
+art-33(3)	mandatory	unresolved	written-procedure	missing_dimension,missing_dimension
+art-33(4)	mandatory	unresolved	supplier-security-evidence,supplier-assessment,verification-records	missing_dimension,missing_dimension
+art-35(1)	recommended	unresolved	supplier-assessment	missing_dimension,missing_dimension
+art-38(1)	mandatory	unresolved	security-monitoring-record,written-procedure	missing_dimension
+art-38(3)	mandatory	unresolved	cyber-attack-information-record,written-procedure	missing_dimension
+art-38(4)	mandatory	unresolved	cyber-attack-information-record,written-procedure	missing_dimension
+art-38(6)	mandatory	unresolved	cyber-attack-information-record,written-procedure	missing_dimension
+art-38(7)	mandatory	unresolved	cyber-attack-information-record,written-procedure	missing_dimension
+art-38(9)	mandatory	unresolved	cyber-attack-information-record,written-procedure	missing_dimension

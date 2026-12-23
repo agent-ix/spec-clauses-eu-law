@@ -19,35 +19,36 @@
   "outputCatalog": {
     "anomaly-list": {
       "kind": "record",
-      "description": "Unresolved anomalies reported by `quoin anomaly report`."
+      "description": "Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "it-requirements-statement": {
       "kind": "document",
-      "description": "Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer."
+      "description": "Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "soup-list": {
       "kind": "record",
-      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`."
+      "description": "Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "verification-records": {
       "kind": "record",
@@ -56,7 +57,8 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

@@ -15,11 +15,78 @@
     "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
     "identifier": "Regulation (EU) 2024/1689",
     "officialUrl": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
-    "applicationDate": {
-      "date": "2028-08-02",
-      "source": "Article 113",
-      "scope": "Article 6(1) Annex I high-risk AI systems; Chapter III Sections 1–3"
-    }
+    "applicationDates": [
+      {
+        "date": "2027-12-02",
+        "scope": "AI systems that are high-risk under Article 6(2) and Annex III",
+        "provisions": "Chapter III, Sections 1 to 3, except Article 6(5)",
+        "source": "Article 113, third paragraph, point (c)(i)",
+        "amendedBy": "Regulation (EU) 2026/1744",
+        "clauses": [
+          "art-9",
+          "art-10",
+          "art-11",
+          "art-12",
+          "art-13",
+          "art-14",
+          "art-15",
+          "art-16",
+          "art-17",
+          "art-18",
+          "art-19",
+          "art-20",
+          "art-26"
+        ]
+      },
+      {
+        "date": "2028-08-02",
+        "scope": "AI systems that are high-risk under Article 6(1) and Annex I, Section A",
+        "provisions": "Chapter III, Sections 1 to 3, except Article 6(5)",
+        "source": "Article 113, third paragraph, point (c)(ii)",
+        "amendedBy": "Regulation (EU) 2026/1744",
+        "clauses": [
+          "art-9",
+          "art-10",
+          "art-11",
+          "art-12",
+          "art-13",
+          "art-14",
+          "art-15",
+          "art-16",
+          "art-17",
+          "art-18",
+          "art-19",
+          "art-20",
+          "art-26"
+        ]
+      },
+      {
+        "date": "2026-08-02",
+        "scope": "All high-risk AI systems; the duties take effect only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I, Section A), because no system is high-risk before",
+        "provisions": "Chapter III, Section 5, and Chapter IX, for which Article 113 gives no later date. The classification rules of Article 6, which make a system high-risk, apply from the two dates of point (c).",
+        "source": "Article 113, second paragraph",
+        "clauses": [
+          "art-43",
+          "art-47",
+          "art-72",
+          "art-73"
+        ]
+      }
+    ],
+    "applicationExceptions": [
+      {
+        "source": "Article 111(1)",
+        "text": "AI components of the large-scale IT systems in Annex X that are on the market or in service before 2 August 2027 must comply by 31 December 2030."
+      },
+      {
+        "source": "Article 111(2)",
+        "text": "For another high-risk system that is on the market or in service before the date of Chapter III, operators have the duties only if its design has significant changes from that date on. Providers and deployers of high-risk systems for use by public authorities must comply by 2 August 2030 in any case."
+      },
+      {
+        "source": "Article 2(2)",
+        "text": "The articles of this set do not apply to a high-risk system under Article 6(1) that relates to a product under the legislation in Section B of Annex I. The date for Annex I is therefore for products under Section A."
+      }
+    ]
   },
   "classificationDimensions": {
     "ai_high_risk": {
@@ -38,47 +105,53 @@
   "outputCatalog": {
     "audit-trail": {
       "kind": "record",
-      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record."
+      "description": "Git history and signed-approval history produced by the `approval-trail` capability for the record. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
     },
     "conformity-declaration": {
       "kind": "document",
-      "description": "Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer."
+      "description": "Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "data-lineage": {
       "kind": "record",
-      "description": "Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer."
+      "description": "Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "event-logging-design": {
       "kind": "record",
-      "description": "Customer-supplied record of declared events, retention and access controls for AI system logs; no toolchain producer."
+      "description": "Customer-supplied record of declared events, retention and access controls for AI system logs; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "human-oversight-design": {
       "kind": "record",
-      "description": "Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls; no toolchain producer."
+      "description": "Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "model-description": {
       "kind": "document",
-      "description": "Customer-supplied original description of AI system purpose, version, behavior, limits and use; no toolchain producer."
+      "description": "Customer-supplied original description of AI system purpose, version, behavior, limits and use; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "post-market-monitoring-plan": {
       "kind": "document",
-      "description": "Customer-supplied provider plan and evidence for post-market performance monitoring; no toolchain producer."
+      "description": "Customer-supplied provider plan and evidence for post-market performance monitoring; no toolchain producer.",
+      "producers": ["customer-artifact"]
     },
     "release-record": {
       "kind": "record",
-      "description": "Release evidence snapshot produced by `quoin release snapshot`."
+      "description": "Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records."
+      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "verification-records": {
       "kind": "record",
@@ -87,7 +160,8 @@
     },
     "written-procedure": {
       "kind": "procedure",
-      "description": "Customer-owned written procedure."
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [

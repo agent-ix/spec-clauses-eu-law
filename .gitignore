@@ -5,3 +5,4 @@ dist/
 *.tgz
 .deps/
 .npm-stage-backup/
+/tools/quire-cli/
