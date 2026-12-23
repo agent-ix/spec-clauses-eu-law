@@ -24,6 +24,10 @@ name = "accepted_evidence"
 path = "tests/accepted_evidence.rs"
 
 [[test]]
+name = "ai_act"
+path = "tests/ai_act.rs"
+
+[[test]]
 name = "electricity"
 path = "tests/electricity.rs"
 
