@@ -18,8 +18,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use support::{
-    Query, clause_set_files, copy_tree, dossier_bin, evaluate, files, fixtures, module_named,
-    package, publish_check, quire, quoin, root, run, scratch,
+    Query, clause_set_files, commit_all, copy_tree, dossier_bin, evaluate, files, fixtures,
+    module_named, package, publish_check, quire, root, run, scratch,
 };
 
 struct Case {
@@ -166,6 +166,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         binding.display()
     );
 
+    commit_all(&scope);
     let dossier_dir = scope.join("dossier");
     let generated = run(Command::new(dossier_bin())
         .args(["generate", "--scope"])

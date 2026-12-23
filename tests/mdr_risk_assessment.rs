@@ -4,11 +4,10 @@
 mod support;
 
 use std::fs;
-use std::path::Path;
 use std::process::Command;
 
 use ix_trace_rs::trace;
-use support::{dossier_bin, fixtures, module_args, package, root, run, scratch};
+use support::{commit_all, dossier_bin, fixtures, module_args, package, root, run, scratch};
 
 const PROFILE: &str = "eu-mdr-software";
 
@@ -74,20 +73,6 @@ fn the_sections_name_the_assessment_and_only_the_unwritten_parts() {
     }
 }
 
-fn git(dir: &Path, args: &[&str]) {
-    let outcome = run(Command::new("git")
-        .args([
-            "-c",
-            "user.name=test",
-            "-c",
-            "user.email=test@example.invalid",
-        ])
-        .args(["-c", "commit.gpgsign=false"])
-        .args(args)
-        .current_dir(dir));
-    assert!(outcome.success, "git {args:?}: {}", outcome.text);
-}
-
 #[trace("FR-036-AC-2")]
 #[test]
 #[ignore = "needs a Dossier build after 0.2.0; set DOSSIER_BIN"]
@@ -108,9 +93,7 @@ fn the_package_writes_the_risk_and_asks_for_the_unwritten_parts() {
         scope.join("spec").join(risk),
     )
     .unwrap_or_else(|e| panic!("{}: {e}", fixtures().display()));
-    git(&scope, &["init", "-q"]);
-    git(&scope, &["add", "."]);
-    git(&scope, &["commit", "-q", "-m", "records"]);
+    commit_all(&scope);
 
     let installed = run(Command::new(support::quoin())
         .args(["module", "install", "--no-project-config", "--config-root"])

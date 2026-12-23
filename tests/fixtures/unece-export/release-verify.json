@@ -13,6 +13,7 @@
     "approver": "Ada Example",
     "meaning": ["release authorization"],
     "signed_at": "2026-12-01T00:00:00Z",
+    "signed_at_source": "tagger_date",
     "signature_kind": "tag",
     "signature": { "status": "signed_valid", "kind": "tag" }
   },
@@ -27,5 +28,5 @@
   "signed_at_source": "tagger_date",
   "accepted_anomalies": [],
   "release_commit": "release-commit",
-  "baseline_commit": "approved-baseline"
+  "baseline_commit": "61d2c9f6af77310df292109396f11ebdf1d41eac"
 }

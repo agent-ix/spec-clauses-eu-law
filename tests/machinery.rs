@@ -8,8 +8,8 @@ use std::process::Command;
 
 use serde_json::Value;
 use support::{
-    Query, dossier_bin, evaluate, files, fixtures, module_args, package, quire, quoin, root, run,
-    scratch,
+    Query, commit_all, dossier_bin, evaluate, files, fixtures, module_args, package, quire, quoin,
+    root, run, scratch,
 };
 
 const PROFILE: &str = "eu-machinery-cybersecurity";
@@ -197,6 +197,7 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
         "missing per-set clause binding"
     );
     fs::write(scope.join("applicability.json"), report).expect("write applicability");
+    commit_all(scope);
     assert_status(&mut dossier("generate", scope, home), 1);
     fs::read_to_string(scope.join("dossier/DOS-PKG.md")).expect("generated machinery submission")
 }

@@ -8,7 +8,8 @@ use std::process::Command;
 
 use serde_json::Value;
 use support::{
-    Query, dossier_bin, evaluate, files, module_args, package, quire, quoin, root, run, scratch,
+    Query, commit, commit_all, dossier_bin, evaluate, files, module_args, package, quire, quoin,
+    root, run, scratch,
 };
 
 const PROFILE: &str = "unece-vehicle-cybersecurity-updates";
@@ -131,6 +132,9 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     assert_eq!(parsed["profile"], PROFILE);
     assert_eq!(parsed["sets"].as_array().expect("profile sets").len(), 2);
     fs::write(scope.join("applicability.json"), report).expect("write applicability");
+    // The release-verification input names this first commit as its baseline.
+    commit(scope, &[".ix"]);
+    commit_all(scope);
     assert_status(&mut dossier("generate", scope, home), 1);
     fs::read_to_string(scope.join("dossier/DOS-PKG.md")).expect("generated submission")
 }
@@ -324,7 +328,8 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     }
 
     let docx = work.join("unece-vehicle-cybersecurity.docx");
-    let mut export = dossier("export", &fixture, &home);
+    commit_all(&scope);
+    let mut export = dossier("export", &scope, &home);
     export
         .args(["--to", "docx", "--output"])
         .arg(&docx)
