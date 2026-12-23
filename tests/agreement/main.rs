@@ -559,7 +559,6 @@ fn the_source_table_shows_each_subject_and_deadline_in_words_of_the_source() {
 
 #[test]
 #[trace("FR-033-AC-4")]
-#[ignore = "PLAT-2809: the set states no deadline and has no clause for Article 38"]
 fn every_deadline_of_the_source_is_in_the_text_of_its_clause() {
     let source = source::read();
     let (_, set) = set(ELECTRICITY);
