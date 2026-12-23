@@ -569,8 +569,8 @@ entity's own classification gives `high` or `critical` (Article 38(3) and (4)).
 
 | Clauses | Deadline | Tool produces | You supply | Limits |
 |---|---|---|---|---|
-| art-26(1) to art-26(6) | All phases every three years | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
-| art-26(7) | None of its own; the perimeters are drawn again every three years | Nothing | asset inventory | None |
+| art-26(1) to art-26(6) | All phases every three years; the first cycle in time for the report of Article 27, due 12 months after the notification | `quoin risk-summary` | hazard and failure-mode records; threat, risk and control records; written procedure | Accepting a risk is a person's decision; Needs approval by the system owner |
+| art-26(7) | None of its own; the perimeters are drawn in the first cycle, in time for the report of Article 27, and again every three years | Nothing | asset inventory | None |
 | art-27 | 12 months after the notification, then every three years | `quoin risk-summary` | report to the authority; hazard and failure-mode records | Needs approval by the system owner |
 | art-27(3) | In the report of Article 27 | Nothing | report to the authority | Applies when a critical ICT service provider serves a critical-impact process; Needs approval by the system owner |
 | art-28(2) | 12 months after the approval of the controls and after each update | `quoin matrix`, `quoin evidence record` | threat, risk and control records; tests tagged to requirements | A critical-impact entity needs it only for a high-impact perimeter; Needs approval by the system owner |
@@ -720,7 +720,9 @@ no binding clause was missing. What to do:
    cross-border effect (`art-38(6)`) to your CSIRTs without undue delay.
 2. Compare your dates with the deadlines that the old texts did not give:
    - all phases of risk management every three years (`art-26(1)` to
-     `art-26(6)`);
+     `art-26(6)`), the first cycle in time for the first report of Article 27:
+     that report holds the controls chosen in the mitigation plan and the risk
+     estimates, so do not take three years for the first cycle;
    - the first risk assessment report 12 months after the notification under
      Article 24(6) (`art-27`), then every three years;
    - the management system 24 months after the same notification
