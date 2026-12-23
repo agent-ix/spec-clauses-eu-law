@@ -603,8 +603,8 @@ are the duties of an entity that no clause holds:
 | Article 40(4) | preparation for cross-border crises |
 | Article 41(5), (6) and (8) to (10) | crisis management plan, within 12 months after the notification |
 | Article 41(13) to (16) | continuity plans: tests, updates and correction of deficiencies |
-| Article 43(1), (2) and (4) | only critical-impact entities: an exercise at entity level or the national one |
-| Article 44(1) | only critical-impact entities: part in the regional exercise |
+| Article 43(1), (2) and (4) | only critical-impact entities: an exercise at entity level; also other entities that the authority names: part in a national exercise |
+| Article 44(1) | only critical-impact entities: part in the regional exercise; the ENTSO for Electricity with the EU DSO entity: its organisation |
 | Article 45(1) | only critical service providers, on request of a critical-impact entity: part in the exercise at entity, national or regional level |
 | Article 45(2) to (4) | only the organiser of an exercise: report, sharing of the outcome and follow-up |
 | Article 46(1) to (7) | protection of information |
@@ -621,7 +621,8 @@ distribution system operators under tariff regulation: Article 11(3). Of the
 ENTSO for Electricity and the EU DSO entity: Article 12(1); Article 16(1) and
 (3); Article 19; Article 21; Article 24(5); Article 30(3); Article 37(9) to
 (11); Article 43(5); Article 44(3) and (6); Article 48(1), (2) and (6) to (9);
-Article 48(4).
+Article 48(4) (also an entity that complies voluntarily: use of the provisional
+list).
 
 When a generated package says that every binding clause is in a section, that
 covers the clauses of the set only.
