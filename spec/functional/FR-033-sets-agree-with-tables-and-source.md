@@ -1,0 +1,105 @@
+---
+id: FR-033
+title: "Clause sets agree with their applicability tables, their source and their profiles"
+type: FR
+relationships:
+  - target: "ix://agent-ix/spec-clauses-eu-law/US-001"
+    type: "traces_to"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-029"
+    type: "depends_on"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-030"
+    type: "depends_on"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-031"
+    type: "depends_on"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-032"
+    type: "depends_on"
+---
+
+# FR-033: Clause sets agree with their applicability tables, their source and their profiles
+
+## Description
+
+A user relies on three answers of a clause set: whether a clause applies, what the source requires and by when, and that a submission leaves no clause out. The module SHALL give each answer as this requirement states it.
+
+### Applicability
+
+For every combination of declared inputs, each clause of each set SHALL have the outcome that its applicability table gives. An input that nobody declared leaves a condition open: a clause is `unresolved` unless the declared inputs already decide it. The value `other` of an input SHALL NOT make a clause binding.
+
+The Clause Tables in [`spec.md`](../spec.md) give the applicability of the MDR, GDPR, AI Act, Annex IV and Annex 11 sets. The MDCG set has no condition. The tables below give it for the sets whose own requirements state it in prose. They use the notation of `spec.md`; `in` names the values of one input of which any one is enough, and `any[...]` holds when one of its terms holds.
+
+### Electricity Applicability Table
+
+A clause binds when one of the provisions that its ID cites binds.
+
+| Clause ID | Applicability |
+|---|---|
+| `art-26(1)-(7)` | `in entity_impact high critical` |
+| `art-27` | `in entity_impact high critical` |
+| `art-27(3)` | `any[all[eq entity_impact critical, eq critical_impact_processes yes], all[eq entity_impact high, eq provider_serves_critical_impact_process yes]]` |
+| `art-28(2),(4)` | `in entity_impact high critical` |
+| `art-28(3)` | `eq entity_impact critical` |
+| `art-32(1),(2)` | `in entity_impact high critical` |
+| `art-33(2)` | `all[in entity_impact high critical, eq supplier_supports_perimeter yes]` |
+| `art-33(3)` | `all[in entity_impact high critical, in procurement_scope critical-impact-asset high-impact-perimeter-asset]` |
+| `art-33(4)` | `all[eq entity_impact critical, eq procurement_scope critical-impact-asset]` |
+| `art-35(1),(3)` | `all[in entity_impact high critical, in procurement_scope critical-impact-asset high-impact-perimeter-asset]` |
+| `art-38(1),(3),(4),(6),(7),(9)` | `in entity_impact high critical` |
+
+### Machinery Applicability Table
+
+| Clause ID | Applicability |
+|---|---|
+| `annex-iii-1.1.9` | `eq machinery_annex_iii_applies yes` |
+| `annex-iii-1.2.1(a),(d)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` |
+| `annex-iii-1.2.1(f)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes, eq post_market_safety_software_uploads yes]` |
+
+### UNECE R155 Applicability Table
+
+| Clause ID | Applicability |
+|---|---|
+| `7.2.2.2` | `eq r155_vehicle_in_scope yes` |
+| `7.3.3-7.3.4` | `eq r155_vehicle_in_scope yes` |
+| `7.4.1` | `eq r155_vehicle_in_scope yes` |
+
+### UNECE R156 Applicability Table
+
+| Clause ID | Applicability |
+|---|---|
+| `7.1.1.3` | `eq r156_vehicle_in_scope yes` |
+| `7.1.2.2` | `eq r156_vehicle_in_scope yes` |
+| `7.1.2.3` | `eq r156_vehicle_in_scope yes` |
+| `7.1.2.5` | `eq r156_vehicle_in_scope yes` |
+| `7.1.4` | `all[eq r156_vehicle_in_scope yes, eq r156_vehicle_approved_to_01_series_and_registered yes]` |
+| `7.2.1.2` | `eq r156_vehicle_in_scope yes` |
+
+### Source of the electricity set
+
+Each clause of the electricity set SHALL cite provisions of Commission Delegated Regulation (EU) 2024/1366 that put a duty on, or address a recommendation to, a high-impact or critical-impact entity. Its title SHALL name the subject of those provisions and its force SHALL be theirs. Its text SHALL state the deadline that the source gives the entity, and SHALL NOT state another period or date. A source table that is read from the official text, and not from the set, SHALL record the edition, its address, the day of reading and, for each provision, the heading, subject, force, deadline, application date and the words that show them.
+
+### Submission profiles
+
+Each submission profile SHALL select the sets of this table and place every clause of each selected set in exactly one of its sections.
+
+| Profile | Clause sets |
+|---|---|
+| `eu-ai-act-annex-iv` | `eu/ai-act-2024-1689-annex-iv` |
+| `eu-electricity-cybersecurity` | `eu/electricity-cybersecurity-2024-1366` |
+| `eu-gdpr-records-and-dpia` | `eu/gdpr-2016-679` |
+| `eu-machinery-cybersecurity` | `eu/machinery-2023-1230` |
+| `eu-mdr-annex-ii-iii` | `eu/mdr-2017-745`, `eu-mdcg/mdcg-2019-16` |
+| `eu-mdr-software` | `eu/mdr-2017-745`, `eu-mdcg/mdcg-2019-16` |
+| `unece-vehicle-cybersecurity-updates` | `unece/vehicle-cybersecurity-r155`, `unece/vehicle-software-updates-r156` |
+
+## Acceptance Criteria
+
+| ID | Criteria | Verification |
+|----|----------|--------------|
+| FR-033-AC-1 | For every set, the outcome of every clause equals its applicability table: over all combinations of the declared inputs and their absence where a set has at most five inputs, and for the Annex IV and Annex 11 sets over the combinations of the inputs that all their clauses share, with each other input differing alone from the rest. The set and its table hold the same clauses and the same inputs. | Test |
+| FR-033-AC-2 | No clause binds with `entity_impact=other`, and no clause whose condition uses `procurement_scope` binds with `procurement_scope=other`, whatever the other inputs are. | Test |
+| FR-033-AC-3 | Each clause of the electricity set cites provisions of the source table; its title, force, periods and dates agree with them, and the address and edition of the set are those of the table. A difference names the clause. | Test |
+| FR-033-AC-4 | The text of each electricity clause states the deadline that the source gives the entity, and each provision with a deadline has a clause. | Test |
+| FR-033-AC-5 | Each submission profile selects the sets of the table above, and each clause of a selected set is in exactly one section. A difference names the profile and the clause. | Test |
+
+## Dependencies
+
+Quire evaluates the applicability expressions. The set declares the inputs; a person supplies their values.
