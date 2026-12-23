@@ -394,7 +394,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | system-validation | record | Validation evidence for the toolchain's intended use. |
 | training-record | procedure | Customer-owned training record. |
 | data-flow-model | record | Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the record derived from that model proves this, and this set names no evidence record kind for it yet. |
 | dpia | document | Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver. |
 | privacy-by-default-settings | record | Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer. |
 | data-lineage | record | Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system; no toolchain producer. |
@@ -433,6 +433,7 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 | processing-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | system-access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | system-validation | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| fda-certification-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | training-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | dpia | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | privacy-by-default-settings | customer-artifact | Document or record that the customer supplies; no command makes it. |

@@ -63,7 +63,7 @@
     },
     "records-of-processing": {
       "kind": "record",
-      "description": "Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+      "description": "Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the record derived from that model proves this, and this set names no evidence record kind for it yet."
     },
     "security-risk-records": {
       "kind": "record",
