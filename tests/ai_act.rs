@@ -11,8 +11,11 @@ use support::{clause_set_files, package, root};
 
 const SETS: [&str; 2] = ["ai-act-2024-1689", "ai-act-2024-1689-annex-iv"];
 const ANNEX_III: &str = "AI systems that are high-risk under Article 6(2) and Annex III";
-const ANNEX_I: &str = "AI systems that are high-risk under Article 6(1) and Annex I";
-const ALL_SYSTEMS: &str = "All high-risk AI systems";
+const ANNEX_I: &str = "AI systems that are high-risk under Article 6(1) and Annex I, Section A";
+const ALL_SYSTEMS: &str = "All high-risk AI systems; the duties take effect only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I, Section A), because no system is high-risk before";
+/// The limit of the general date: Article 6 applies only from then.
+const LIMIT: &str =
+    "take effect only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I, Section A)";
 
 /// The clauses that Article 113 gives no later date: they are outside
 /// Chapter III, Sections 1 to 3.
@@ -155,6 +158,29 @@ fn no_date_decides_the_applicability_of_a_clause() {
     }
 }
 
+/// The README section on the AI Act sets.
+fn readme_section() -> String {
+    fs::read_to_string(root().join("README.md"))
+        .expect("README")
+        .split("### AI Act high-risk obligations\n")
+        .nth(1)
+        .and_then(|rest| rest.split("\n### ").next())
+        .expect("README section on the AI Act")
+        .to_owned()
+}
+
+/// The description of the submission profile, on one line.
+fn description() -> String {
+    let profile = fs::read_to_string(package().join("submissions/eu-ai-act-annex-iv.yaml"))
+        .expect("AI Act submission profile");
+    let description = profile
+        .split("\ndescription: ")
+        .nth(1)
+        .and_then(|rest| rest.split("\nsections:").next())
+        .expect("description");
+    one_line(description)
+}
+
 /// The text with each run of white space as one space.
 fn one_line(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -163,34 +189,98 @@ fn one_line(text: &str) -> String {
 #[test]
 #[trace("FR-022-AC-3")]
 fn readme_and_submission_description_show_the_dates() {
-    let readme = fs::read_to_string(root().join("README.md")).expect("README");
-    let section = readme
-        .split("### AI Act high-risk obligations\n")
-        .nth(1)
-        .and_then(|rest| rest.split("\n### ").next())
-        .expect("README section on the AI Act");
-    let profile = fs::read_to_string(package().join("submissions/eu-ai-act-annex-iv.yaml"))
-        .expect("AI Act submission profile");
-    let description = profile
-        .split("\ndescription: ")
-        .nth(1)
-        .and_then(|rest| rest.split("\nsections:").next())
-        .expect("description");
-    for (place, text) in [("README", section), ("submission profile", description)] {
-        let text = one_line(text);
+    for (place, text) in [
+        ("README", one_line(&readme_section())),
+        ("submission profile", description()),
+    ] {
         for phrase in [
             "from 2 December 2027 for systems that are high-risk under Article 6(2) and Annex III",
-            "from 2 August 2028 for systems that are high-risk under Article 6(1) and Annex I",
+            "from 2 August 2028 for systems that are high-risk under Article 6(1) and Annex I, Section A",
+            "do not apply to a system that is high-risk through a product in Section B of Annex I",
         ] {
             assert!(text.contains(phrase), "{place}: no {phrase:?}");
         }
     }
-    let general = section
-        .lines()
-        .find(|line| line.contains("2 August 2026"))
-        .expect("README line with the general date");
-    for id in GENERAL_DATE {
-        assert!(general.contains(id), "no {id} in {general}");
+    let section = one_line(&readme_section());
+    for phrase in [
+        "`art-43`, `art-47`, `art-72` and `art-73` no later date than the general one, 2 August 2026",
+        "Regulation (EU) 2026/1744 moved machinery (Regulation (EU) 2023/1230) into Section B",
+        "only if its design changes significantly",
+        "for use by public authorities must comply by 2 August 2030 in any case",
+        "2 August 2027 must comply by 31 December 2030",
+    ] {
+        assert!(section.contains(phrase), "no {phrase:?}");
+    }
+}
+
+/// Whether a record of the general date says from when its duties take effect.
+fn states_the_limit(record: &Value) -> bool {
+    let text = |member: &str| record[member].as_str().unwrap_or_default().to_owned();
+    text("scope").contains(LIMIT)
+        && text("provisions").contains(
+            "The classification rules of Article 6, which make a system high-risk, apply from the two dates of point (c)",
+        )
+}
+
+#[test]
+#[trace("FR-022-AC-5")]
+fn the_general_date_is_shown_with_its_limit() {
+    let set = set(SETS[0]);
+    let record = set["source"]["applicationDates"]
+        .as_array()
+        .expect("dates")
+        .iter()
+        .find(|entry| entry["date"] == "2026-08-02")
+        .expect("record of the general date");
+    assert!(states_the_limit(record), "{record}");
+    for (member, unlimited) in [
+        ("scope", "All high-risk AI systems"),
+        (
+            "provisions",
+            "Chapter III, Section 5, and Chapter IX, for which Article 113 gives no later date.",
+        ),
+    ] {
+        let mut copy = record.clone();
+        copy[member] = json!(unlimited);
+        assert!(!states_the_limit(&copy), "{member}");
+    }
+    let spec = fs::read_to_string(root().join("spec/spec.md")).expect("spec.md");
+    for (place, text) in [("README", readme_section()), ("spec.md", spec)] {
+        assert!(one_line(&text).contains(LIMIT), "{place}");
+    }
+}
+
+/// The duties that the sets leave out, as the README names them, with the
+/// words of their date.
+const LEFT_OUT: [(&str, &str); 11] = [
+    ("Article 4", "2 February 2025"),
+    ("Article 5", "2 February 2025"),
+    ("Articles 53 to 55", "2 August 2025"),
+    ("Article 50", "2 August 2026"),
+    ("Articles 6(4) and 49(2)", "2 December 2027"),
+    ("Article 21", "as `art-9`"),
+    ("Article 22", "as `art-9`"),
+    ("Articles 23 to 25", "as `art-9`"),
+    ("Article 27", "2 December 2027"),
+    ("Article 48", "as `art-47`"),
+    ("Articles 49(1), 49(3) and 86", "2 December 2027"),
+];
+
+#[test]
+#[trace("FR-022-AC-6")]
+fn the_duties_that_the_sets_leave_out_are_named_with_their_dates() {
+    let section = readme_section();
+    assert!(section.contains("The two sets are a selection"));
+    for (articles, date) in LEFT_OUT {
+        let row = section
+            .lines()
+            .find(|line| line.starts_with(&format!("| {articles} |")))
+            .unwrap_or_else(|| panic!("no row for {articles}"));
+        assert!(row.contains(date), "no {date:?} in {row}");
+    }
+    let description = description();
+    for words in ["selection", "Article 4 ", "Article 5 ", "Article 50 "] {
+        assert!(description.contains(words), "no {words:?}");
     }
 }
 
