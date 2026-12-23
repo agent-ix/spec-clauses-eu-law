@@ -1,0 +1,29 @@
+# set: eu/electricity-cybersecurity-2024-1366@2026-05-19
+# context: entity_impact=critical
+# context: supplier_supports_perimeter=yes
+# context: critical_impact_processes=yes
+# context: procurement_scope=critical-impact-asset
+clause_id	force	outcome	expected_outputs	reason_codes
+art-26(1)	mandatory	binding	risk-management-records,security-risk-records,written-procedure	
+art-26(2)	mandatory	binding	risk-management-records,written-procedure	
+art-26(3)	mandatory	binding	risk-management-records,written-procedure	
+art-26(4)	mandatory	binding	risk-management-records,security-risk-records	
+art-26(5)	mandatory	binding	risk-management-records,security-risk-records	
+art-26(6)	mandatory	binding	risk-management-records	
+art-26(7)	mandatory	binding	asset-inventory	
+art-27	mandatory	binding	electricity-cybersecurity-report-profile,risk-management-records	
+art-27(3)	mandatory	binding	electricity-cybersecurity-report-profile	
+art-28(2)	mandatory	binding	security-risk-records,verification-records	
+art-28(3)	mandatory	binding	security-risk-records,verification-records	
+art-32(1)	mandatory	binding	security-risk-records,written-procedure,verification-records	
+art-32(2)	mandatory	binding	asset-inventory,written-procedure	
+art-33(2)	mandatory	binding	supplier-assessment,supplier-security-evidence,security-risk-records	
+art-33(3)	mandatory	binding	written-procedure	
+art-33(4)	mandatory	binding	supplier-security-evidence,supplier-assessment,verification-records	
+art-35(1)	recommended	binding	supplier-assessment	
+art-38(1)	mandatory	binding	security-monitoring-record,written-procedure	
+art-38(3)	mandatory	binding	cyber-attack-information-record,written-procedure	
+art-38(4)	mandatory	binding	cyber-attack-information-record,written-procedure	
+art-38(6)	mandatory	binding	cyber-attack-information-record,written-procedure	
+art-38(7)	mandatory	binding	cyber-attack-information-record,written-procedure	
+art-38(9)	mandatory	binding	cyber-attack-information-record,written-procedure	
