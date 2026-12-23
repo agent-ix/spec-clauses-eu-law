@@ -1,0 +1,222 @@
+//! The provisions of Regulation (EU) 2024/1366 as the source table records them,
+//! and how a clause ID cites them.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+
+use crate::support::root;
+
+pub struct Provision {
+    pub id: String,
+    /// The last lettered point, or nothing.
+    pub last_point: Option<char>,
+    pub subject: Vec<String>,
+    pub force: String,
+    pub deadline: Vec<String>,
+    pub reference: Vec<String>,
+    pub other_times: Vec<String>,
+    pub applies_from: String,
+    pub quote: String,
+}
+
+pub struct Source {
+    pub about: BTreeMap<String, String>,
+    pub provisions: Vec<Provision>,
+}
+
+pub fn read() -> Source {
+    let text = fs::read_to_string(root().join("tests/data/source/eu-2024-1366.tsv"))
+        .expect("source table");
+    let about = text
+        .lines()
+        .filter_map(|line| line.strip_prefix("# ")?.split_once(": "))
+        .map(|(name, value)| (name.to_owned(), value.to_owned()))
+        .collect();
+    let list = |cell: &str| -> Vec<String> {
+        cell.split("; ")
+            .filter(|value| *value != "-")
+            .map(str::to_owned)
+            .collect()
+    };
+    let provisions = text
+        .lines()
+        .filter(|line| !line.starts_with('#'))
+        .skip(1)
+        .map(|line| {
+            let cells: Vec<&str> = line.split('\t').collect();
+            let [
+                id,
+                points,
+                heading,
+                subject,
+                force,
+                deadline,
+                reference,
+                other,
+                from,
+                quote,
+            ] = cells[..]
+            else {
+                panic!("not ten columns: {line}");
+            };
+            assert!(!heading.is_empty() && !quote.is_empty(), "{line}");
+            Provision {
+                id: id.to_owned(),
+                last_point: points.strip_prefix("a-").and_then(|end| end.chars().next()),
+                subject: list(subject),
+                force: force.to_owned(),
+                deadline: list(deadline),
+                reference: list(reference),
+                other_times: list(other),
+                applies_from: from.to_owned(),
+                quote: quote.to_owned(),
+            }
+        })
+        .collect();
+    Source { about, provisions }
+}
+
+/// The paragraphs that an ID such as `art-26(1)-(6)` or `art-33(2)(a),(d)-(f)`
+/// cites, each with the lettered points it names. An ID without a paragraph
+/// cites the article.
+pub fn cited(id: &str) -> Option<Vec<(String, BTreeSet<char>)>> {
+    let (article, rest) = match id.find('(') {
+        Some(at) => id.split_at(at),
+        None => (id, ""),
+    };
+    article.strip_prefix("art-")?.parse::<u8>().ok()?;
+    if rest.is_empty() {
+        return Some(vec![(article.to_owned(), BTreeSet::new())]);
+    }
+    let mut paragraphs: Vec<(u8, BTreeSet<char>)> = Vec::new();
+    let mut last_point = None;
+    let mut range = false;
+    for group in rest.split_terminator('(').skip(1) {
+        let (name, separator) = group.split_once(')')?;
+        if let Ok(number) = name.parse::<u8>() {
+            let from = match paragraphs.last() {
+                Some((last, _)) if range => last + 1,
+                _ => number,
+            };
+            paragraphs.extend((from..=number).map(|paragraph| (paragraph, BTreeSet::new())));
+            last_point = None;
+        } else {
+            let mut letters = name.chars();
+            let (Some(point), None) = (letters.next(), letters.next()) else {
+                return None;
+            };
+            let from = last_point.filter(|_| range).unwrap_or(point);
+            paragraphs.last_mut()?.1.extend(from..=point);
+            last_point = Some(point);
+        }
+        range = match separator {
+            "-" => true,
+            "" | "," => false,
+            _ => return None,
+        };
+    }
+    Some(
+        paragraphs
+            .into_iter()
+            .map(|(paragraph, points)| (format!("{article}({paragraph})"), points))
+            .collect(),
+    )
+}
+
+/// The entries of `known` that a clause ID cites: each named provision, or for
+/// an article that `known` has only by paragraph, all of them. `None` when one
+/// is not known.
+pub fn resolve<'a, T>(
+    id: &str,
+    known: &'a [T],
+    name: impl Fn(&T) -> &str,
+) -> Option<Vec<(&'a T, BTreeSet<char>)>> {
+    let mut found = Vec::new();
+    for (provision, points) in cited(id)? {
+        let exact = known.iter().find(|entry| name(entry) == provision);
+        let before = found.len();
+        match exact {
+            Some(entry) => found.push((entry, points)),
+            None if !provision.contains('(') => found.extend(
+                known
+                    .iter()
+                    .filter(|entry| name(entry).starts_with(&format!("{provision}(")))
+                    .map(|entry| (entry, BTreeSet::new())),
+            ),
+            None => {}
+        }
+        if found.len() == before {
+            return None;
+        }
+    }
+    Some(found)
+}
+
+/// Lower case, spaces for hyphens, digits for number words.
+pub fn plain(text: &str) -> String {
+    const NUMBERS: [&str; 13] = [
+        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "eleven", "twelve",
+    ];
+    let text = text
+        .to_lowercase()
+        .replace(['-', '\u{2011}'], " ")
+        .replace("twenty four", "24")
+        .replace("seventy two", "72");
+    text.split_whitespace()
+        .map(|word| {
+            let bare = word.trim_matches(|c: char| !c.is_alphanumeric());
+            NUMBERS
+                .iter()
+                .position(|number| *number == bare)
+                .map_or_else(
+                    || word.to_owned(),
+                    |number| word.replace(bare, &number.to_string()),
+                )
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// The periods (`12 months`) and dates (`2028-06-13`) that a text states.
+pub fn times(text: &str) -> BTreeSet<String> {
+    const UNITS: [&str; 6] = ["minute", "hour", "day", "week", "month", "year"];
+    const MONTHS: [&str; 12] = [
+        "january",
+        "february",
+        "march",
+        "april",
+        "may",
+        "june",
+        "july",
+        "august",
+        "september",
+        "october",
+        "november",
+        "december",
+    ];
+    let text = plain(text);
+    let words: Vec<&str> = text
+        .split(' ')
+        .map(|word| word.trim_matches(|c: char| !c.is_alphanumeric()))
+        .collect();
+    let mut found = BTreeSet::new();
+    for (at, word) in words.iter().enumerate() {
+        let Ok(number) = word.parse::<u16>() else {
+            continue;
+        };
+        let next = words.get(at + 1).copied().unwrap_or_default();
+        let after = words.get(at + 2).copied().unwrap_or_default();
+        if let Some(unit) = UNITS
+            .iter()
+            .find(|unit| next == **unit || next.strip_suffix('s') == Some(**unit))
+        {
+            found.insert(format!("{number} {unit}s"));
+        } else if let Some(month) = MONTHS.iter().position(|month| *month == next) {
+            found.insert(format!("{after}-{:02}-{number:02}", month + 1));
+        } else if word.len() == 4 && next.len() == 2 && after.len() == 2 {
+            found.insert(format!("{word}-{next}-{after}"));
+        }
+    }
+    found
+}
