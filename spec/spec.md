@@ -501,6 +501,10 @@ through the Quire CLI pinned in `tools/package.json`:
   the named diagnostic: an undeclared output (FR-003-AC-3), a crosswalk with an
   unknown source clause or no relation (Quire FR-073), and restricted
   (`licensed`) text (FR-002-AC-2).
+- `accepted_evidence`: every output of the sets and of the catalog above names a
+  known evidence kind or a reason, the sets match the producer table, and only
+  the reviewed customer documents list `customer-artifact` (FR-006-AC-4 to
+  AC-7).
 - `publish`: `quire publish-check` accepts the module (FR-002-AC-2,
   FR-016-AC-4, FR-023-AC-2).
 - `publish`: the structured Annex II/III profile test checks section order,
@@ -530,8 +534,8 @@ or by running the named tool by hand:
   FR-018-AC-2, FR-018-AC-4, FR-024-AC-1, FR-024-AC-2, FR-024-AC-5,
   FR-024-AC-6, FR-025-AC-6, FR-028-AC-1), output catalogs, producers and
   their consistency across sets and with the US pack (FR-003-AC-4,
-  FR-005-AC-4, FR-006, FR-010, FR-013-AC-1, FR-017-AC-5, FR-017-AC-6,
-  FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
+  FR-005-AC-4, FR-006-AC-1 to AC-3, FR-010, FR-013-AC-1, FR-017-AC-5,
+  FR-017-AC-6, FR-025-AC-1 to AC-4, FR-025-AC-7) and the customer-owned inventory
   (FR-007-AC-1). The evaluation cases pin clause ids, force and outputs as
   the engine reads them.
 - Quoin and engineering-assurance runs over the pack: `quoin module install`
