@@ -254,7 +254,10 @@ fn the_readme_lists_the_coverage_and_its_limits() {
         "Article 88(1)",
         "Article 73(9) and (10)",
         "Article 123(3), point (d)",
+        "delays Articles 87, 88 and 89(5)",
+        "Article 5(3)",
         "Article 5(4)",
+        "presenting a risk",
         "significant cyber threat",
         "`recipientKinds`",
     ] {
@@ -264,4 +267,21 @@ fn the_readme_lists_the_coverage_and_its_limits() {
         section.contains("not independently verified; authored and reviewed by AI agents"),
         "no verification status"
     );
+}
+
+#[trace("FR-034-AC-6")]
+#[test]
+fn the_dora_notes_say_who_may_report_on_the_next_working_day() {
+    for record in records() {
+        if record.text("regime") != "dora-major-incident" || record.clause == "art-19(3)" {
+            continue;
+        }
+        let note = record.text("note");
+        if record.text("stage") == "DORA final report" {
+            assert!(note.contains("every financial entity"), "{note}");
+            assert!(!note.contains("as for the initial notification"), "{note}");
+        } else {
+            assert!(!note.contains("every financial entity"), "{note}");
+        }
+    }
 }
