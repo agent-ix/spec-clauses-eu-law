@@ -18,7 +18,7 @@ The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause
 - `eu/ai-act-2024-1689@2026-07-27`
 - `eu/ai-act-2024-1689-annex-iv@2026-07-27`
 - `eu/eu-gmp-annex-11@2011-01`
-- `eu/electricity-cybersecurity-2024-1366@2025-09-14`
+- `eu/electricity-cybersecurity-2024-1366@2026-05-19`
 - `eu/machinery-2023-1230@2026-07-27`
 - `unece/vehicle-cybersecurity-r155@2025-01-10`
 - `unece/vehicle-software-updates-r156@2026-06-04`
