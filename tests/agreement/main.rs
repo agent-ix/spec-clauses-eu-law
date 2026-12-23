@@ -451,6 +451,7 @@ fn electricity_clauses_agree_with_the_source_table() {
         let title = plain(text(clause, "title"));
         let stated = times(text(clause, "text"));
         let mut allowed = BTreeSet::new();
+        let mut derived = Vec::new();
         for provision in cited {
             for subject in &provision.subject {
                 if !title.contains(subject.as_str()) {
@@ -463,9 +464,17 @@ fn electricity_clauses_agree_with_the_source_table() {
             allowed.insert(&provision.applies_from);
             allowed.extend(&provision.deadline);
             allowed.extend(provision.other_times.iter().map(|(time, _)| time));
+            derived.extend(&provision.follows_from);
         }
         for time in stated.iter().filter(|time| !allowed.contains(time)) {
-            errors.push(format!("{id}: the source does not give {time}"));
+            match derived.iter().find(|derived| derived.period == **time) {
+                Some(derived) => errors.extend(
+                    derived
+                        .lacks(text(clause, "text"))
+                        .map(|lack| format!("{id}: {lack}")),
+                ),
+                None => errors.push(format!("{id}: the source does not give {time}")),
+            }
         }
     }
     assert_none(&errors);
@@ -519,6 +528,23 @@ fn the_source_table_shows_each_subject_and_deadline_in_words_of_the_source() {
         for (time, place) in &provision.other_times {
             if !place.starts_with("Article ") {
                 errors.push(format!("{}: {time} without its article", provision.id));
+            }
+        }
+        for derived in &provision.follows_from {
+            let id = derived.place.replace("Article ", "art-");
+            let given = source.provisions.iter().any(|other| {
+                other.id == id
+                    && other.deadline.contains(&derived.period)
+                    && derived
+                        .start
+                        .as_ref()
+                        .is_none_or(|start| other.reference.contains(start))
+            });
+            if !given {
+                errors.push(format!(
+                    "{}: {} does not give {}",
+                    provision.id, derived.place, derived.period
+                ));
             }
         }
         for deadline in &provision.deadline {

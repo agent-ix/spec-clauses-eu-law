@@ -17,8 +17,65 @@ pub struct Provision {
     pub reference: Vec<String>,
     /// Each with the place that gives it.
     pub other_times: Vec<(String, String)>,
+    pub follows_from: Vec<Derived>,
     pub applies_from: String,
     pub quote: String,
+}
+
+/// A period of another duty that a clause may repeat.
+pub struct Derived {
+    pub period: String,
+    /// The provision that sets it, such as `Article 27`.
+    pub place: String,
+    /// The provision whose event starts it, when it runs once.
+    pub start: Option<String>,
+}
+
+impl Derived {
+    fn read(entry: &str) -> Derived {
+        let (period, rest) = entry.split_once(" = ").expect("a provision");
+        let (place, start) = match rest.split_once(", from ") {
+            Some((place, start)) => (place, Some(start.to_owned())),
+            None => (rest, None),
+        };
+        Derived {
+            period: period.to_owned(),
+            place: place.to_owned(),
+            start,
+        }
+    }
+
+    /// What a text lacks that states the period: each sentence with it names the
+    /// provision, and the next article after the period is that of its start.
+    pub fn lacks(&self, text: &str) -> Option<String> {
+        let place = plain(&self.place);
+        for sentence in text.split(". ").map(plain) {
+            for (at, _) in sentence.match_indices(self.period.as_str()) {
+                if !names(&sentence, &place) {
+                    return Some(format!("{} without {}", self.period, self.place));
+                }
+                let Some(start) = &self.start else { continue };
+                let next = sentence[at..]
+                    .find("article ")
+                    .map(|to| &sentence[at + to..]);
+                if !next.is_some_and(|next| begins(next, &plain(start))) {
+                    return Some(format!("{} does not count from {start}", self.period));
+                }
+            }
+        }
+        None
+    }
+}
+
+/// Whether `text` begins with the article, and not with one of a longer number.
+fn begins(text: &str, article: &str) -> bool {
+    text.strip_prefix(article)
+        .is_some_and(|rest| !rest.starts_with(|c: char| c.is_ascii_digit()))
+}
+
+fn names(text: &str, article: &str) -> bool {
+    text.match_indices(article)
+        .any(|(at, _)| begins(&text[at..], article))
 }
 
 pub struct Source {
@@ -55,11 +112,12 @@ pub fn read() -> Source {
                 deadline,
                 reference,
                 other,
+                follows,
                 from,
                 quote,
             ] = cells[..]
             else {
-                panic!("not ten columns: {line}");
+                panic!("not eleven columns: {line}");
             };
             Provision {
                 id: id.to_owned(),
@@ -76,6 +134,10 @@ pub fn read() -> Source {
                         let place = place.strip_suffix(')').expect("a closed place");
                         (time.to_owned(), place.to_owned())
                     })
+                    .collect(),
+                follows_from: list(follows)
+                    .iter()
+                    .map(|entry| Derived::read(entry))
                     .collect(),
                 applies_from: from.to_owned(),
                 quote: quote.to_owned(),
