@@ -45,7 +45,7 @@ test:
 .PHONY: test-discharge
 test-discharge:
 	$(if $(PACKAGE_CONSUMER),,$(error PACKAGE_CONSUMER is unset: set it to the package consumer's binary))
-	PACKAGE_CONSUMER="$(PACKAGE_CONSUMER)" $(CARGO) test --locked --test discharge -- --include-ignored --skip plat_2549
+	PACKAGE_CONSUMER="$(PACKAGE_CONSUMER)" $(CARGO) test --locked --test discharge -- --include-ignored --skip plat_2920
 
 .PHONY: publish-check
 publish-check:

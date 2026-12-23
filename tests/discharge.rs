@@ -1,11 +1,13 @@
 //! The requirements mapping matrix of each clause set, produced by the package
-//! consumer over a copy of the synthetic corpus: one covered, one uncovered and
-//! one not applicable clause.
+//! consumer over a copy of the synthetic corpus: one covered, one uncovered and,
+//! where the set can have one, one not applicable clause. Also what the matrix
+//! says of a duty that starts later.
 //!
 //! The runs are ignored in `cargo test`, because they need the package consumer.
 //! `make test-discharge` runs them: `PACKAGE_CONSUMER` names its binary.
 //! `QUIRE` and `QUOIN` may name a Quire CLI and a Quoin other than the pinned
-//! ones; Quoin only installs this module into a private home, as the README does.
+//! ones. Quoin installs this module into a private home, as the README does, and
+//! records the run of the recorded-run case.
 
 mod support;
 
@@ -17,17 +19,20 @@ use std::process::Command;
 
 use ix_trace_rs::trace;
 use serde_json::{Value, json};
-use support::{Outcome, copy_tree, package, quire, quoin, root, run, scratch};
+use support::{Outcome, copy_tree, module_named, package, quire, quoin, root, run, scratch};
 
 const AS_OF: &str = "2026-08-15T00:00:00Z";
 const RUN_AT: &str = "2026-08-01T00:00:00Z";
 
+/// (expected output, record kind, corpus file)
+type Records = &'static [(&'static str, &'static str, &'static str)];
+
 /// How the one covered clause of a case gets covered.
 #[derive(Clone, Copy)]
 enum Cover {
-    /// One retained record for each expected output: the record's kind and the
-    /// corpus file it stands for.
-    Evidence(&'static [(&'static str, &'static str)]),
+    /// One retained record for each expected output: the output, the record's
+    /// kind and the corpus file it stands for.
+    Evidence(Records),
     /// A delegated disposition of the customer. For a clause whose outputs are
     /// procedures the customer performs, or with an output that accepts no
     /// evidence.
@@ -43,7 +48,8 @@ struct Case {
     cover: Cover,
     uncovered: &'static str,
     /// `None` when no context can leave one clause of the set not applicable
-    /// while two others bind.
+    /// while two others bind: no clause has a condition, or one condition
+    /// decides them all.
     not_applicable: Option<&'static str>,
 }
 
@@ -52,7 +58,11 @@ const CASES: &[Case] = &[
         set: "mdr-2017-745",
         context: &["mobile_platform=no"],
         covered: "I-23.4(ab)",
-        cover: Cover::Evidence(&[("customer-artifact", "requirements/FR-001.md")]),
+        cover: Cover::Evidence(&[(
+            "it-requirements-statement",
+            "customer-artifact",
+            "requirements/FR-001.md",
+        )]),
         uncovered: "I-1",
         not_applicable: Some("I-17.3"),
     },
@@ -60,8 +70,12 @@ const CASES: &[Case] = &[
     Case {
         set: "mdcg-2019-16",
         context: &[],
-        covered: "3.7",
-        cover: Cover::Evidence(&[("run", "tests/TM-001.md")]),
+        covered: "3.6",
+        cover: Cover::Evidence(&[(
+            "it-requirements-statement",
+            "customer-artifact",
+            "requirements/NFR-001.md",
+        )]),
         uncovered: "3.1",
         not_applicable: None,
     },
@@ -70,9 +84,21 @@ const CASES: &[Case] = &[
         context: &["gdpr_role=controller"],
         covered: "art-32(4)",
         cover: Cover::Evidence(&[
-            ("customer-artifact", "gdpr/processing-access-control.json"),
-            ("customer-artifact", "gdpr/processing-access-control.json"),
-            ("customer-artifact", "gdpr/processing-access-control.json"),
+            (
+                "processing-access-control",
+                "customer-artifact",
+                "gdpr/processing-access-control.json",
+            ),
+            (
+                "written-procedure",
+                "customer-artifact",
+                "gdpr/processing-access-control.json",
+            ),
+            (
+                "training-record",
+                "customer-artifact",
+                "gdpr/processing-access-control.json",
+            ),
         ]),
         uncovered: "art-32(2)",
         not_applicable: Some("art-30(2)(a)"),
@@ -81,7 +107,11 @@ const CASES: &[Case] = &[
         set: "ai-act-2024-1689",
         context: &["ai_high_risk=yes", "ai_role=provider"],
         covered: "art-12",
-        cover: Cover::Evidence(&[("customer-artifact", "ai/logging-design.json")]),
+        cover: Cover::Evidence(&[(
+            "event-logging-design",
+            "customer-artifact",
+            "ai/logging-design.json",
+        )]),
         uncovered: "art-19",
         not_applicable: Some("art-26"),
     },
@@ -95,7 +125,11 @@ const CASES: &[Case] = &[
             "ai_annex_iv_1_d_applicable=no",
         ],
         covered: "IV-1(a)",
-        cover: Cover::Evidence(&[("customer-artifact", "ai/model-description.json")]),
+        cover: Cover::Evidence(&[(
+            "model-description",
+            "customer-artifact",
+            "ai/model-description.json",
+        )]),
         uncovered: "IV-1(c)",
         not_applicable: Some("IV-1(d)"),
     },
@@ -106,11 +140,8 @@ const CASES: &[Case] = &[
             "custom_or_customised=yes",
             "third_party_supplier=no",
         ],
-        covered: "4.6",
-        cover: Cover::Evidence(&[
-            ("run", "tests/TM-001.md"),
-            ("customer-artifact", "architecture/evidence_store.md"),
-        ]),
+        covered: "2",
+        cover: Cover::Delegated,
         uncovered: "4.7",
         not_applicable: Some("3.3"),
     },
@@ -158,10 +189,50 @@ const CASES: &[Case] = &[
         uncovered: "7.1.2.2",
         not_applicable: Some("7.1.4"),
     },
+    // No clause of the next two sets has a condition (FR-034).
+    Case {
+        set: "dora-2022-2554",
+        context: &[],
+        covered: "art-19(3)",
+        cover: Cover::Delegated,
+        uncovered: "art-19(4)(a)",
+        not_applicable: None,
+    },
+    Case {
+        set: "mdr-2017-745-vigilance",
+        context: &[],
+        covered: "art-87(3)",
+        cover: Cover::Delegated,
+        uncovered: "art-87(4)",
+        not_applicable: None,
+    },
+    // One condition decides all three clauses of this set (FR-034).
+    Case {
+        set: "vehicle-cybersecurity-r155-notices",
+        context: &["r155_vehicle_in_scope=yes"],
+        covered: "6.9",
+        cover: Cover::Delegated,
+        uncovered: "6.10",
+        not_applicable: None,
+    },
 ];
 
-/// The context that puts every clause of a set out of scope.
-const OUT_OF_SCOPE: (&str, &str) = ("vehicle-cybersecurity-r155", "r155_vehicle_in_scope=no");
+/// The sets that one condition can put out of scope as a whole, and the context
+/// that does it.
+const OUT_OF_SCOPE: &[(&str, &str)] = &[
+    ("vehicle-cybersecurity-r155", "r155_vehicle_in_scope=no"),
+    (
+        "vehicle-cybersecurity-r155-notices",
+        "r155_vehicle_in_scope=no",
+    ),
+];
+
+/// The application dates of the AI Act sets (FR-022), as the set records them
+/// and as the README writes them.
+const AI_ACT_DATES: &[(&str, &str)] = &[
+    ("2027-12-02", "2 December 2027"),
+    ("2028-08-02", "2 August 2028"),
+];
 
 /// The clause-set documents that the module manifest lists.
 fn manifest_sets() -> Vec<Value> {
@@ -260,19 +331,33 @@ impl World {
             "{corpus}: not in the corpus"
         );
         match kind {
+            // The record that the Quoin in `QUOIN` writes for a run.
             "run" => {
-                let name = RUN_AT.replace(':', "~3A");
-                self.write(
-                    &format!("spec/evidence/runs/SUITE-{number}/{name}.json"),
-                    &json!({
-                        "schemaVersion": 1,
-                        "suite": format!("SUITE-{number}"),
-                        "tool": "example-invalid-runner 1.0.0",
-                        "timestamp": RUN_AT,
-                        "entries": [{"symbol": corpus, "outcome": "pass"}],
-                    }),
+                let results = self.write(
+                    "results.json",
+                    &json!({"entries": [{"symbol": corpus, "outcome": "pass"}]}),
                 );
-                format!("evidence://runs/SUITE-{number}/{name}")
+                fs::create_dir_all(self.repo().join("spec")).expect("spec root");
+                let suite = format!("SUITE-{number}");
+                let recorded = run(Command::new(quoin())
+                    .args(["evidence", "record", "--suite", &suite])
+                    .args(["--tool", "example-invalid-runner 1.0.0"])
+                    .args(["--results", &results, "--timestamp", RUN_AT, "--repo"])
+                    .arg(self.repo())
+                    .arg("--module")
+                    .arg(module_named("spec-artifacts-process"))
+                    .env("IX_HOME", self.dir.join("home")));
+                let name = RUN_AT.replace(':', "~3A");
+                // Quoin exits 1 for a run that binds no requirement and still
+                // writes its record.
+                assert!(
+                    self.repo()
+                        .join(format!("spec/evidence/runs/{suite}/{name}.json"))
+                        .is_file(),
+                    "{}",
+                    recorded.text
+                );
+                format!("evidence://runs/{suite}/{name}")
             }
             "customer-artifact" => {
                 let id = format!("example-invalid-{number}");
@@ -306,11 +391,16 @@ impl World {
                 let refs: Vec<String> = records
                     .iter()
                     .enumerate()
-                    .map(|(index, (kind, corpus))| self.retain(index + 1, kind, corpus))
+                    .map(|(index, (_, kind, corpus))| self.retain(index + 1, kind, corpus))
+                    .collect();
+                let named: serde_json::Map<String, Value> = records
+                    .iter()
+                    .zip(&refs)
+                    .map(|((output, ..), reference)| ((*output).to_owned(), json!([reference])))
                     .collect();
                 let fact = json!({
-                    "kind": "direct", "clauseId": clause,
-                    "evidenceRefs": refs, "attestation": attestation,
+                    "kind": "direct", "clauseId": clause, "evidenceRefs": refs,
+                    "evidenceFor": named, "attestation": attestation,
                 });
                 (fact, refs)
             }
@@ -327,8 +417,29 @@ impl World {
         }
     }
 
+    /// Record the fact that covers `clause` of `binding`.
+    fn record(&self, binding: &Value, fact: &Value) -> Outcome {
+        let binding = self.write("binding.json", binding);
+        let facts = self.write("facts.json", &json!([fact]));
+        let repo = self.repo().display().to_string();
+        self.call(&[
+            "evidence",
+            "record-discharge",
+            "--repo",
+            &repo,
+            "--binding",
+            &binding,
+            "--facts",
+            &facts,
+        ])
+    }
+
     /// The matrix the consumer renders for `binding` from the stored facts.
     fn matrix(&self, binding: &Value) -> Vec<Value> {
+        self.matrix_at(binding, AS_OF)
+    }
+
+    fn matrix_at(&self, binding: &Value, as_of: &str) -> Vec<Value> {
         let binding = self.write("binding.json", binding);
         let repo = self.repo().display().to_string();
         let output = self.consume(&[
@@ -338,7 +449,7 @@ impl World {
             "--repo",
             &repo,
             "--as-of",
-            AS_OF,
+            as_of,
             "--rmm",
             "--json",
         ]);
@@ -427,19 +538,8 @@ fn check(case: &Case, set: &Value) {
     }
 
     let (fact, refs) = world.fact(covered_id, case.cover);
-    let binding_file = world.write("binding.json", &binding);
-    let facts = world.write("facts.json", &json!([fact]));
-    let repo = world.repo().display().to_string();
-    world.consume(&[
-        "evidence",
-        "record-discharge",
-        "--repo",
-        &repo,
-        "--binding",
-        &binding_file,
-        "--facts",
-        &facts,
-    ]);
+    let recorded = world.record(&binding, &fact);
+    assert!(recorded.success, "{}", recorded.text);
 
     let rows = world.matrix(&binding);
     let shown: BTreeSet<&str> = rows.iter().map(|row| text(row, "clauseId")).collect();
@@ -447,8 +547,9 @@ fn check(case: &Case, set: &Value) {
     assert_eq!(rows.len(), wanted.len(), "{}: a clause twice", case.set);
 
     let covered = row(&rows, covered_id);
+    // A customer document is attested by a person; nothing judges its content.
     let how = match case.cover {
-        Cover::Evidence(_) => "compliant",
+        Cover::Evidence(_) => "attested",
         Cover::Delegated => "tailored",
     };
     assert_eq!(covered["applicability"], "applicable", "{covered}");
@@ -479,10 +580,25 @@ fn check(case: &Case, set: &Value) {
     );
     let held: Vec<&str> = all
         .iter()
-        .filter(|row| row["compliance"] == "compliant" || row["compliance"] == "tailored")
+        .filter(|row| {
+            ["compliant", "attested", "tailored"]
+                .iter()
+                .any(|state| row["compliance"] == *state)
+        })
         .map(|row| text(row, "clauseId"))
         .collect();
     assert_eq!(held, [covered_id], "{}", case.set);
+
+    // The store that held the facts goes with the run; the corpus keeps none.
+    let store = world.dir.clone();
+    assert!(world.repo().join("spec/evidence").is_dir(), "{}", case.set);
+    drop(world);
+    assert!(!store.exists(), "{}: the store is left", case.set);
+    assert!(
+        !root().join("tests/corpus/spec/evidence").exists(),
+        "{}: facts in the corpus",
+        case.set
+    );
 }
 
 fn set_named<'a>(sets: &'a [Value], id: &str) -> &'a Value {
@@ -504,8 +620,8 @@ fn every_clause_set_of_the_manifest_has_a_discharge_case() {
 
 #[test]
 #[ignore = "needs the package consumer: make test-discharge"]
-#[trace("FR-008-AC-5", "FR-008-AC-2", "FR-007-AC-2")]
-fn each_set_shows_one_covered_one_uncovered_and_one_not_applicable_clause() {
+#[trace("FR-008-AC-5", "FR-008-AC-2")]
+fn each_set_shows_its_covered_uncovered_and_not_applicable_clauses() {
     let sets = manifest_sets();
     let failures: Vec<&str> = CASES
         .iter()
@@ -522,49 +638,163 @@ fn each_set_shows_one_covered_one_uncovered_and_one_not_applicable_clause() {
 #[ignore = "needs the package consumer: make test-discharge"]
 #[trace("FR-008-AC-5")]
 fn a_set_out_of_scope_shows_no_covered_clause() {
-    let (id, context) = OUT_OF_SCOPE;
     let sets = manifest_sets();
-    let set = set_named(&sets, id);
-    let world = World::new("out-of-scope");
-    let rows = world.matrix(&evaluate(set, &[context]));
-    assert_eq!(rows.len(), ids(&set["clauses"], "id").len());
-    for row in &rows {
-        assert_eq!(row["compliance"], "not_applicable", "{row}");
+    for (id, context) in OUT_OF_SCOPE {
+        let set = set_named(&sets, id);
+        let world = World::new(&format!("out-of-scope-{id}"));
+        let rows = world.matrix(&evaluate(set, &[context]));
+        assert_eq!(rows.len(), ids(&set["clauses"], "id").len(), "{id}");
+        for row in &rows {
+            assert_eq!(row["compliance"], "not_applicable", "{row}");
+        }
     }
 }
 
-/// The clause expects verification records and security risk records, and the
-/// second accepts no evidence, so a run alone leaves it uncovered.
+/// The clause expects security risk records, verification records and backup
+/// records, and only the last can be a customer document.
 #[test]
-#[ignore = "PLAT-2549: the package consumer counts one output's record for the whole clause"]
+#[ignore = "needs the package consumer: make test-discharge"]
 #[trace("FR-008-AC-5")]
-fn plat_2549_a_run_alone_does_not_cover_a_clause_with_two_outputs() {
-    let clause = "annex-iii-1.2.1(a),(d)";
+fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
+    let clause = "art-32(1)(c)";
     let sets = manifest_sets();
-    let world = World::new("run-alone");
-    let evaluation = evaluate(
-        set_named(&sets, "machinery-2023-1230"),
-        &[
-            "machinery_annex_iii_applies=yes",
-            "safety_control_system=yes",
-        ],
-    );
+    let world = World::new("one-output");
+    let evaluation = evaluate(set_named(&sets, "gdpr-2016-679"), &["gdpr_role=controller"]);
     let binding = only(&evaluation, &[clause]);
-    let (fact, _) = world.fact(clause, Cover::Evidence(&[("run", "tests/TM-001.md")]));
-    let binding_file = world.write("binding.json", &binding);
-    let facts = world.write("facts.json", &json!([fact]));
-    let repo = world.repo().display().to_string();
+    let (fact, _) = world.fact(
+        clause,
+        Cover::Evidence(&[(
+            "backup-restore-record",
+            "customer-artifact",
+            "gdpr/backup-restore-record.json",
+        )]),
+    );
     // A consumer with the rule may refuse the fact here or keep the row open.
-    world.call(&[
-        "evidence",
-        "record-discharge",
-        "--repo",
-        &repo,
-        "--binding",
-        &binding_file,
-        "--facts",
-        &facts,
-    ]);
+    world.record(&binding, &fact);
     let rows = world.matrix(&binding);
     assert_eq!(row(&rows, clause)["compliance"], "undischarged", "{rows:?}");
+}
+
+#[test]
+#[ignore = "PLAT-2920: the package consumer refuses the run record of the current Quoin"]
+#[trace("FR-008-AC-6")]
+fn plat_2920_a_recorded_run_covers_its_output() {
+    assert!(
+        env::var_os("QUOIN").is_some(),
+        "QUOIN is unset: set it to the current Quoin, which records the run"
+    );
+    let sets = manifest_sets();
+    for (set, context, clause, records, state) in [
+        (
+            "mdcg-2019-16",
+            &[] as &[&str],
+            "3.7",
+            &[("verification-records", "run", "tests/TM-001.md")] as Records,
+            "compliant",
+        ),
+        (
+            "eu-gmp-annex-11",
+            &["gmp_regulated_use=yes", "custom_or_customised=yes"],
+            "4.6",
+            &[
+                ("verification-records", "run", "tests/TM-001.md"),
+                (
+                    "system-validation",
+                    "customer-artifact",
+                    "architecture/evidence_store.md",
+                ),
+            ],
+            "attested",
+        ),
+    ] {
+        let world = World::new(&format!("recorded-run-{set}"));
+        let binding = only(&evaluate(set_named(&sets, set), context), &[clause]);
+        let (fact, refs) = world.fact(clause, Cover::Evidence(records));
+        let recorded = world.record(&binding, &fact);
+        assert!(recorded.success, "{}", recorded.text);
+        let rows = world.matrix(&binding);
+        let covered = row(&rows, clause);
+        assert_eq!(covered["compliance"], state, "{covered}");
+        assert_eq!(covered["evidenceRefs"], json!(refs), "{covered}");
+    }
+}
+
+/// The matrix of the case of `id` on a date before the duty starts and on the
+/// date from which it applies: the same rows, its covered and uncovered clause
+/// applicable, and no application date.
+fn reads_the_same_on_both_dates(id: &str, before: &str, from: &str, dates: &[(&str, &str)]) {
+    let sets = manifest_sets();
+    let set = set_named(&sets, id);
+    let case = CASES.iter().find(|case| case.set == id).expect("case");
+    let world = World::new(&format!("dates-{id}"));
+    let evaluation = evaluate(set, case.context);
+    let early = world.matrix_at(&evaluation, before);
+    let late = world.matrix_at(&evaluation, from);
+    assert_eq!(early, late, "{id}");
+    for clause in [case.covered, case.uncovered] {
+        let found = row(&early, clause_id(set, clause));
+        assert_eq!(found["applicability"], "applicable", "{found}");
+    }
+    let answer = json!(early).to_string();
+    for (recorded, written) in dates {
+        assert!(!answer.contains(recorded), "{id}: {recorded}");
+        assert!(!answer.contains(written), "{id}: {written}");
+    }
+}
+
+/// The README section under `heading`, as one line.
+fn readme_section(heading: &str) -> String {
+    let readme = fs::read_to_string(root().join("README.md")).expect("README");
+    let section = readme
+        .split_once(&format!("\n### {heading}\n"))
+        .unwrap_or_else(|| panic!("README: no section {heading}"))
+        .1;
+    let end = section.find("\n##").unwrap_or(section.len());
+    section[..end]
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+#[test]
+#[ignore = "needs the package consumer: make test-discharge"]
+#[trace("FR-022-AC-7")]
+fn an_ai_act_duty_reads_the_same_before_and_after_its_date() {
+    let sets = manifest_sets();
+    for id in ["ai-act-2024-1689", "ai-act-2024-1689-annex-iv"] {
+        let recorded = set_named(&sets, id)["source"]["applicationDates"].to_string();
+        for (date, _) in AI_ACT_DATES {
+            assert!(recorded.contains(date), "{id}: {date} is not recorded");
+        }
+        reads_the_same_on_both_dates(
+            id,
+            "2027-12-01T00:00:00Z",
+            "2028-08-02T00:00:00Z",
+            AI_ACT_DATES,
+        );
+    }
+    let guide = readme_section("AI Act high-risk obligations");
+    assert!(guide.contains("An evaluation does not show from when a clause applies."));
+    for (_, date) in AI_ACT_DATES {
+        assert!(guide.contains(date), "README: {date}");
+    }
+}
+
+#[test]
+#[ignore = "needs the package consumer: make test-discharge"]
+#[trace("FR-030-AC-5")]
+fn a_machinery_duty_reads_the_same_before_and_after_its_date() {
+    let id = "machinery-2023-1230";
+    let date = ("2027-01-20", "20 January 2027");
+    let sets = manifest_sets();
+    let identifier = set_named(&sets, id)["source"]["identifier"].to_string();
+    assert!(identifier.contains(date.1), "{identifier}");
+    reads_the_same_on_both_dates(id, "2027-01-19T00:00:00Z", "2027-01-20T00:00:00Z", &[date]);
+    let guide = readme_section("Machinery cybersecurity submission");
+    for said in [
+        "An evaluation and the matrix do not show this date.",
+        "apply from 20 January 2027",
+    ] {
+        assert!(guide.contains(said), "README: {said}");
+    }
 }

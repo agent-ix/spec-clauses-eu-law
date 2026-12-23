@@ -255,6 +255,10 @@ The [Article 54 corrigendum](https://eur-lex.europa.eu/eli/reg/2023/1230/corrige
 sets the general application date at 20 January 2027. The manufacturer
 determines product scope and any transitional treatment under Article 52.
 
+**An evaluation and the matrix do not show this date.** The selected provisions
+apply from 20 January 2027, but they are reported as binding from the context
+that you declare, also before that day. The date is not independently verified.
+
 Save a declaration in `.ix/source-profile.yaml` at the consumer repository
 root. Set each value from the manufacturer assessment. Omit an unknown
 value to preserve unresolved applicability.
