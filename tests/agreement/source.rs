@@ -226,29 +226,90 @@ pub fn resolve<'a, T>(
 /// Lower case, spaces for hyphens, digits for number words. A day is a calendar
 /// day.
 pub fn plain(text: &str) -> String {
-    const NUMBERS: [&str; 13] = [
-        "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-        "eleven", "twelve",
+    let text = text.to_lowercase().replace(['-', '\u{2011}'], " ");
+    digits(&text).replace(" calendar day", " day")
+}
+
+/// The words of `text`, each run of number words up to the hundreds as one
+/// number in digits.
+fn digits(text: &str) -> String {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let bare = |at: usize| {
+        words
+            .get(at)
+            .map_or("", |word| word.trim_matches(|c: char| !c.is_alphanumeric()))
+    };
+    let mut out = Vec::new();
+    let mut at = 0;
+    while at < words.len() {
+        let Some((mut number, mut end)) = below_hundred(&bare, at) else {
+            out.push(words[at].to_owned());
+            at += 1;
+            continue;
+        };
+        // Punctuation after a word ends the number.
+        if bare(end) == "hundred" && words[end - 1].ends_with(char::is_alphanumeric) {
+            number *= 100;
+            end += 1;
+            let and = usize::from(bare(end) == "and");
+            if words[end - 1].ends_with(char::is_alphanumeric)
+                && let Some((rest, after)) = below_hundred(&bare, end + and)
+            {
+                number += rest;
+                end = after;
+            }
+        }
+        let first = words[at];
+        let last = words[end - 1];
+        let before = &first[..first.len()
+            - first
+                .trim_start_matches(|c: char| !c.is_alphanumeric())
+                .len()];
+        let after = &last[last.trim_end_matches(|c: char| !c.is_alphanumeric()).len()..];
+        out.push(format!("{before}{number}{after}"));
+        at = end;
+    }
+    out.join(" ")
+}
+
+/// The number below a hundred that starts at word `at`, and the word after it.
+fn below_hundred<'a>(bare: &impl Fn(usize) -> &'a str, at: usize) -> Option<(usize, usize)> {
+    const ONES: [&str; 20] = [
+        "zero",
+        "one",
+        "two",
+        "three",
+        "four",
+        "five",
+        "six",
+        "seven",
+        "eight",
+        "nine",
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen",
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen",
     ];
-    let text = text
-        .to_lowercase()
-        .replace(['-', '\u{2011}'], " ")
-        .replace("twenty four", "24")
-        .replace("seventy two", "72")
-        .replace(" calendar day", " day");
-    text.split_whitespace()
-        .map(|word| {
-            let bare = word.trim_matches(|c: char| !c.is_alphanumeric());
-            NUMBERS
-                .iter()
-                .position(|number| *number == bare)
-                .map_or_else(
-                    || word.to_owned(),
-                    |number| word.replace(bare, &number.to_string()),
-                )
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
+    const TENS: [&str; 8] = [
+        "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+    ];
+    let one = |word: &str| ONES.iter().position(|number| *number == word);
+    if let Some(tens) = TENS.iter().position(|number| *number == bare(at)) {
+        let tens = (tens + 2) * 10;
+        return Some(
+            match one(bare(at + 1)).filter(|unit| (1..10).contains(unit)) {
+                Some(unit) => (tens + unit, at + 2),
+                None => (tens, at + 1),
+            },
+        );
+    }
+    one(bare(at)).map(|number| (number, at + 1))
 }
 
 /// The periods (`12 months`) and dates (`2028-06-13`) that a text states.

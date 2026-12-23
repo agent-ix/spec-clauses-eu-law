@@ -170,29 +170,16 @@ fn rules(file: &str, heading: &str, column: &str) -> Vec<(String, Rule)> {
         .collect()
 }
 
-/// The rule of each electricity clause: any of the provisions that it cites.
-fn electricity_rules(set: &Value) -> Vec<(String, Rule)> {
-    let provisions: Vec<(String, Rule)> =
-        rules(TABLES, "Electricity Applicability Table", "Applicability")
-            .into_iter()
-            .flat_map(|(id, rule)| {
-                source::cited(&id)
-                    .unwrap_or_else(|| panic!("no provision: {id}"))
-                    .into_iter()
-                    .map(move |(provision, _)| (provision, rule.clone()))
-            })
-            .collect();
-    clauses(set)
-        .iter()
-        .map(|clause| {
-            let id = text(clause, "id");
-            let cited = resolve(id, &provisions, |(provision, _)| provision)
-                .unwrap_or_else(|| panic!("{id}: no row in the applicability table"));
-            let terms = cited
+/// The rule of each provision that the electricity table names. The set holds
+/// one clause for each.
+fn electricity_rules() -> Vec<(String, Rule)> {
+    rules(TABLES, "Electricity Applicability Table", "Applicability")
+        .into_iter()
+        .flat_map(|(id, rule)| {
+            source::cited(&id)
+                .unwrap_or_else(|| panic!("no provision: {id}"))
                 .into_iter()
-                .map(|((_, rule), _)| rule.clone())
-                .collect();
-            (id.to_owned(), Rule::Any(terms))
+                .map(move |(provision, _)| (provision, rule.clone()))
         })
         .collect()
 }
@@ -262,33 +249,30 @@ fn assert_none(errors: &[String]) {
 #[trace("FR-033-AC-1", "FR-029-AC-1", "FR-029-AC-2")]
 fn electricity_clauses_apply_as_the_table_says_for_every_combination() {
     let (_, set) = set(ELECTRICITY);
-    assert_none(&differences(&set, &electricity_rules(&set), electricity()));
+    assert_none(&differences(&set, &electricity_rules(), electricity()));
 }
+
+/// The clauses whose duty depends on what is procured (FR-033-AC-2).
+const PROCUREMENT: [&str; 3] = ["art-33(3)", "art-33(4)", "art-35(1)"];
 
 #[test]
 #[trace("FR-033-AC-2")]
 fn the_value_other_binds_no_electricity_clause() {
-    let (_, set) = set(ELECTRICITY);
-    let rules = electricity_rules(&set);
     let mut errors = Vec::new();
     let mut seen = 0;
-    for (input, contexts) in ["entity_impact", "procurement_scope"].map(|input| {
-        let other = move |(context, _): &&Evaluation| {
-            context.get(input).is_some_and(|value| value == "other")
-        };
-        (input, electricity().iter().filter(other))
-    }) {
-        for (context, outcomes) in contexts {
-            for (id, rule) in &rules {
-                let depends = rule.inputs().iter().any(|(used, _)| *used == input);
-                seen += usize::from(depends);
-                if depends && outcomes[id] == "binding" {
+    for (context, outcomes) in electricity() {
+        let other = |input: &str| context.get(input).is_some_and(|value| value == "other");
+        for (id, outcome) in outcomes {
+            let procured = other("procurement_scope") && PROCUREMENT.contains(&id.as_str());
+            if other("entity_impact") || procured {
+                seen += 1;
+                if outcome == "binding" {
                     errors.push(format!("{id} binds with {context:?}"));
                 }
             }
         }
     }
-    assert!(seen > 1000, "only {seen} outcomes looked at");
+    assert!(seen > 2000, "only {seen} outcomes looked at");
     assert_none(&errors);
 }
 
@@ -445,6 +429,7 @@ fn electricity_clauses_agree_with_the_source_table() {
     let source = source::read();
     let (_, set) = set(ELECTRICITY);
     let mut errors = Vec::new();
+    let mut uncited: BTreeSet<&str> = source.provisions.iter().map(|p| p.id.as_str()).collect();
     for clause in clauses(&set) {
         let id = text(clause, "id");
         let cited = match provisions(id, &source.provisions) {
@@ -459,6 +444,7 @@ fn electricity_clauses_agree_with_the_source_table() {
         let mut allowed = BTreeSet::new();
         let mut derived = Vec::new();
         for provision in cited {
+            uncited.remove(provision.id.as_str());
             for subject in &provision.subject {
                 if !title.contains(subject.as_str()) {
                     errors.push(format!("{id}: the title does not name {subject:?}"));
@@ -483,7 +469,23 @@ fn electricity_clauses_agree_with_the_source_table() {
             }
         }
     }
+    errors.extend(uncited.iter().map(|id| format!("no clause cites {id}")));
     assert_none(&errors);
+}
+
+#[test]
+#[trace("FR-033-AC-3")]
+fn periods_in_number_words_are_read() {
+    for (words, period) in [
+        ("within thirty days", "30 days"),
+        ("every fifteen months", "15 months"),
+        ("seventy-two hours", "72 hours"),
+        ("twenty-one calendar days", "21 days"),
+        ("one hundred and eighty days", "180 days"),
+        ("two years", "2 years"),
+    ] {
+        assert_eq!(times(words), BTreeSet::from([period.to_owned()]), "{words}");
+    }
 }
 
 #[test]

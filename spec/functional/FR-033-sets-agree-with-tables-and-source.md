@@ -31,20 +31,20 @@ The Clause Tables in [`spec.md`](../spec.md) give the applicability of the MDR, 
 
 ### Electricity Applicability Table
 
-A clause binds when one of the provisions that its ID cites binds.
+The IDs name, one by one, the provisions that the set holds as clauses. A paragraph that no clause holds is in the scope record of the set (FR-029).
 
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
 | `art-26(1)-(7)` | `in entity_impact high critical` | Article 26(1) to (7): each paragraph addresses "each high-impact and critical-impact entity" |
 | `art-27` | `in entity_impact high critical` | Article 27, opening words: "Each high-impact and critical-impact entity" |
 | `art-27(3)` | `any[all[eq entity_impact critical, eq critical_impact_processes yes], all[eq entity_impact high, eq provider_serves_critical_impact_process yes]]` | Article 27, point (3): the providers "for their critical-impact processes"; the opening words address both kinds of entity, so a high-impact entity owes the list when it identifies such a provider |
-| `art-28(2),(4)` | `in entity_impact high critical` | Article 28(2) for the high-impact perimeter, which Article 29(6) gives to both kinds of entity; Article 28(4) with Article 33(2) for the supply chain |
+| `art-28(2)` | `in entity_impact high critical` | Article 28(2) for the high-impact perimeter, which Article 29(6) gives to both kinds of entity |
 | `art-28(3)` | `eq entity_impact critical` | Article 28(3): "All critical-impact entities" |
 | `art-32(1),(2)` | `in entity_impact high critical` | Article 32(1) and (2): the high-impact and critical-impact entity |
 | `art-33(2)` | `all[in entity_impact high critical, eq supplier_supports_perimeter yes]` | Article 33(2), opening words, for the entities; Article 33(1), third sentence, for supplies "inside the high-impact or critical-impact perimeters" |
 | `art-33(3)` | `all[in entity_impact high critical, in procurement_scope critical-impact-asset high-impact-perimeter-asset]` | Article 33(3) for the entities; Article 35(1) for procurement "in the high-impact and critical-impact perimeters" |
 | `art-33(4)` | `all[eq entity_impact critical, eq procurement_scope critical-impact-asset]` | Article 33(4): "critical-impact entities to verify, during procurement" what "will be used as critical-impact assets" |
-| `art-35(1),(3)` | `all[in entity_impact high critical, in procurement_scope critical-impact-asset high-impact-perimeter-asset]` | Article 35(1): entities "may use" the recommendations for procurement "in the high-impact and critical-impact perimeters"; Article 35(3) for their content |
+| `art-35(1)` | `all[in entity_impact high critical, in procurement_scope critical-impact-asset high-impact-perimeter-asset]` | Article 35(1): entities "may use" the recommendations for procurement "in the high-impact and critical-impact perimeters" |
 | `art-38(1),(3),(4),(6),(7),(9)` | `in entity_impact high critical` | Article 38(1), (3), (6), (7) and (9): each addresses both kinds of entity; Article 38(4): "the affected entity" |
 
 ### Machinery Applicability Table
@@ -126,8 +126,8 @@ Each submission profile SHALL select the sets of this table and place every clau
 | ID | Criteria | Verification |
 |----|----------|--------------|
 | FR-033-AC-1 | For every set, the outcome of every clause equals its applicability table: over all combinations of the declared inputs and their absence. For the Annex IV and Annex 11 sets, which have too many inputs to evaluate their product, over all combinations of the inputs that the condition or the table row of each clause reads, which are all the inputs that can change its outcome. The set and its table hold the same clauses and the same inputs. | Test |
-| FR-033-AC-2 | No clause binds with `entity_impact=other`, and no clause whose condition uses `procurement_scope` binds with `procurement_scope=other`, whatever the other inputs are. | Test |
-| FR-033-AC-3 | Each clause of the electricity set cites provisions of the source table; its title, force, periods and dates agree with them, a period of another duty stands only with the provisions that set and start it, and the address and edition of the set are those of the table. A difference names the clause. | Test |
+| FR-033-AC-2 | No clause binds with `entity_impact=other`, and none of `art-33(3)`, `art-33(4)` and `art-35(1)`, whose duty depends on what is procured, binds with `procurement_scope=other`, whatever the other inputs are. | Test |
+| FR-033-AC-3 | Each clause of the electricity set cites provisions of the source table and each provision of that table is cited by a clause; the title of a clause, its force, periods and dates agree with them, a period of another duty stands only with the provisions that set and start it, and the address and edition of the set are those of the table. A difference names the clause. | Test |
 | FR-033-AC-4 | The text of each electricity clause states the deadline that the source gives the entity, and each provision with a deadline has a clause. | Test |
 | FR-033-AC-5 | Each submission profile selects the sets of the table above, and each clause of a selected set is in exactly one section. A difference names the profile and the clause. | Test |
 
