@@ -593,32 +593,35 @@ are the duties of an entity that no clause holds:
 
 | Paragraphs | Duty |
 |---|---|
-| Article 2(6) | personal data |
-| Article 12(6) | information that ACER requests |
-| Article 15(1) to (3) | representative in the Union, within three months after the notification |
+| Article 2(6) | protection of the personal data processed under the Regulation |
+| Article 12(6) | submission of the information that ACER needs for its report |
+| Article 15(1) to (3) | only an entity without an establishment in the Union: a representative in the Union, within three months after the notification |
 | Article 24(1) and (2) | information for the identification, on request |
-| Article 31 | proof of compliance |
-| Article 37(1) | point (f): information for other entities, on request |
+| Article 31 | only critical-impact entities: proof of compliance |
+| Article 37(1) | point (f), only an entity that reported an attack, on request: passing the information on to other entities |
 | Article 39(1) to (3) | handling of cyber-attacks, with a yearly test |
 | Article 40(4) | preparation for cross-border crises |
 | Article 41(5), (6) and (8) to (10) | crisis management plan, within 12 months after the notification |
-| Article 41(13) to (16) | tests and updates of the continuity plans |
-| Article 43(1), (2) and (4) | exercise at entity level |
-| Article 44(1) | regional exercise |
-| Article 45(1) | exercise, for a critical service provider on request |
-| Article 45(2) to (4) | report and follow-up of an exercise |
+| Article 41(13) to (16) | continuity plans: tests, updates and correction of deficiencies |
+| Article 43(1), (2) and (4) | only critical-impact entities: an exercise at entity level or the national one |
+| Article 44(1) | only critical-impact entities: part in the regional exercise |
+| Article 45(1) | only critical service providers, on request of a critical-impact entity: part in its exercise |
+| Article 45(2) to (4) | only the organiser of an exercise: report, sharing of the outcome and follow-up |
 | Article 46(1) to (7) | protection of information |
 | Article 47(1), (2), (4) to (6) and (8) | professional secrecy |
-| Article 48(10) | provisional guidance until the controls are adopted |
+| Article 48(10) | effort to apply the provisional guidance until the controls are adopted |
 
-For transmission and distribution system operators, the ENTSO for Electricity
-and the EU DSO entity the set also leaves out: Article 6(1) and (4) to (6);
-Article 7(6); Article 8(1), (2), (7) and (9) to (11); Article 9; Article 11(3);
-Article 12(1); Article 14; Article 16(1) and (3); Article 18; Article 19;
-Article 21; Article 22; Article 23; Article 24(5); Article 29(1) to (5); Article
-30(3); Article 33(1) and (6); Article 34; Article 35(2) to (4); Article 36(2);
-Article 37(8); Article 37(9) to (11); Article 43(5); Article 44(3) and (6);
-Article 48(1), (2) and (6) to (9); Article 48(4).
+The set also leaves out these duties. Of transmission system operators, for some
+with the ENTSO for Electricity and the EU DSO entity: Article 6(1) and (4) to
+(6); Article 7(6); Article 8(1), (2), (7) and (9) to (11); Article 9; Article 14
+(only operators of a region next to a third country); Article 18; Article 22;
+Article 23; Article 29(1) to (5); Article 33(1) and (6); Article 34;
+Article 35(2) to (4); Article 36(2); Article 37(8). Of transmission and
+distribution system operators under tariff regulation: Article 11(3). Of the
+ENTSO for Electricity and the EU DSO entity: Article 12(1); Article 16(1) and
+(3); Article 19; Article 21; Article 24(5); Article 30(3); Article 37(9) to
+(11); Article 43(5); Article 44(3) and (6); Article 48(1), (2) and (6) to (9);
+Article 48(4).
 
 When a generated package says that every binding clause is in a section, that
 covers the clauses of the set only.
@@ -702,6 +705,8 @@ no binding clause was missing. What to do:
    reportable (`art-38(3)`, `art-38(4)`). Name a single point of contact
    (`art-38(1)`). If a reportable attack happened while you relied on the old
    version, check whether it was reported.
+   Also give information on a reportable cyber threat that may have a
+   cross-border effect (`art-38(6)`) to your CSIRTs without undue delay.
 2. Compare your dates with the deadlines that the old texts did not give:
    - all phases of risk management every three years (`art-26(1)` to
      `art-26(6)`);

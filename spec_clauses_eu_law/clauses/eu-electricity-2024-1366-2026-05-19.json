@@ -99,7 +99,7 @@
       {
         "what": "Article 12(6)",
         "ids": ["art-12(6)"],
-        "reason": "Binds every entity in Article 2(1): it gives ACER the information that ACER needs for its report on the Regulation. Outside the selection. Check what ACER asks for."
+        "reason": "Binds every entity in Article 2(1): it gives ACER the information that ACER needs for its report on the Regulation. The duty does not depend on a demand by ACER, which may issue guidance on the information (Article 12(3)). Outside the selection."
       },
       {
         "what": "Article 13",
@@ -380,7 +380,7 @@
       {
         "what": "Article 45(1)",
         "ids": ["art-45(1)"],
-        "reason": "Binds critical service providers to take part in an exercise when a critical-impact entity that they serve asks them. Outside the selection."
+        "reason": "Binds critical service providers on request: they take part in an exercise of a critical-impact entity that they serve. Outside the selection."
       },
       {
         "what": "Article 45(2) to (4)",
