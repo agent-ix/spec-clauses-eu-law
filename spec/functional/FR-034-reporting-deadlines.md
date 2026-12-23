@@ -35,7 +35,8 @@ The records state what the public text says. They do not decide whether a law ap
 - UN Regulation No. 155, paragraph 7.4.1, asks for a report at least once a year and does not name the day from which the year counts. The record SHALL count twelve months from the last report sent, and its note SHALL say that the text names no day. The first report then has no date.
 - DORA counts the 72 hours from the submission of the initial notification, and the month from the submission of the latest intermediate report. The records SHALL therefore start at the report that was sent.
 - Where the source counts days from the date of awareness, the record SHALL count them from the time of awareness. That time is never later than the end of the period in the source.
-- The records SHALL NOT move a date to a working day. Article 5(4) of Delegated Regulation (EU) 2025/301 lets some financial entities report by noon of the next working day; the note SHALL say so, and the record gives the earlier date.
+- The records SHALL NOT move a date to a working day. Article 5(4) of Delegated Regulation (EU) 2025/301 lets a financial entity report by noon of the next working day. Article 5(5) and (6) take this away from some entities for the initial notification and the intermediate report only; every financial entity has it for the final report. The note of each record SHALL say which applies, and the record gives the earlier date.
+- Where the text asks for a report to two recipients, each recipient SHALL have a stage of its own, so that one notice cannot answer both: AI Act Article 26(5) names the importer or distributor and the market surveillance authorities.
 
 ## Rules
 
@@ -54,7 +55,8 @@ The records state what the public text says. They do not decide whether a law ap
 | `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act report | `{"kind":"aware_days","days":10}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
 | `eu/ai-act-2024-1689@2026-07-27` | `art-73` | `ai-act-death` | AI Act complete report | `{"kind":"no_deadline"}` | The market surveillance authorities of the Member States where the incident occurred | `authority`, `regulator` |
 | `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the provider | `{"kind":"no_deadline"}` | The provider of the AI system | `supplier` |
-| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the other parties | `{"kind":"no_deadline"}` | The importer or distributor and the relevant market surveillance authorities | `authority`, `regulator`, `supplier`, `other` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the importer or distributor | `{"kind":"no_deadline"}` | The importer or distributor of the AI system | `supplier`, `other` |
+| `eu/ai-act-2024-1689@2026-07-27` | `art-26` | `ai-act-deployer-notice` | AI Act notice to the market surveillance authorities | `{"kind":"no_deadline"}` | The relevant market surveillance authorities | `authority`, `regulator` |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(3)` | `mdr-serious-incident` | MDR report | `{"kind":"aware_days","days":15}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-incident` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | `art-87(6)` | `mdr-serious-public-health-threat` | MDR complete report | `{"kind":"no_deadline"}` | The relevant competent authorities, through the electronic system of Article 92 | `authority`, `regulator` |
@@ -96,4 +98,4 @@ The texts were read on 2026-12-22 from the repository of the Publications Office
 - Regulation (EU) 2017/745 (MDR), consolidated text of 19 July 2026: <https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng>, read at <http://publications.europa.eu/resource/cellar/e56fc708-95ab-11f1-9262-01aa75ed71a1.0004.02/DOC_1>.
 - UN Regulation No. 155, OJ L 2025/5: <https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng>, read at <http://publications.europa.eu/resource/cellar/4def2764-cef6-11ef-be2a-01aa75ed71a1.0006.03/DOC_1>.
 
-Not checked: whether a later act amends the DORA texts, the corrigendum to Delegated Regulation (EU) 2025/301 in the Official Journal of 2025, and whether the notice of Article 34(3) of the MDR was published, from which the start of Articles 87 and 88 counts (Article 123(3), point (d)).
+Not checked: whether a later act amends the DORA texts, the corrigendum to Delegated Regulation (EU) 2025/301 in the Official Journal of 2025, and whether the notice of Article 34(3) of the MDR was published, from which the start of Articles 87 and 88 counts (Article 123(3), point (d), which delays Articles 87, 88 and 89(5)).

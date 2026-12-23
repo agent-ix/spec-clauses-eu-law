@@ -756,7 +756,7 @@ names the texts that were read.
 | `ai-act-serious-incident` | AI Act, Article 73(2) and (5) | report: 15 days after awareness; complete report: no period |
 | `ai-act-widespread-or-critical-infrastructure` | AI Act, Article 73(3) and (5) | report: 2 days after awareness; complete report: no period |
 | `ai-act-death` | AI Act, Article 73(4) and (5) | report: 10 days after awareness; complete report: no period |
-| `ai-act-deployer-notice` | AI Act, Article 26(5) | notices to the provider and then to the other parties: "immediately", no period |
+| `ai-act-deployer-notice` | AI Act, Article 26(5) | notices to the provider, then to the importer or distributor and to the market surveillance authorities: "immediately", no period |
 | `mdr-serious-incident` | MDR, Articles 87(3), 87(6) and 89(5) | report: 15 days after awareness; complete and final report: no period |
 | `mdr-serious-public-health-threat` | MDR, Articles 87(4), 87(6) and 89(5) | report: 2 days after awareness; complete and final report: no period |
 | `mdr-death-or-serious-deterioration` | MDR, Articles 87(5), 87(6) and 89(5) | report: 10 days after awareness; complete and final report: no period |
@@ -781,15 +781,22 @@ other packs with reporting rules, such as `spec-objects-security`, together with
 Not covered:
 
 - DORA: the voluntary notice of a significant cyber threat (Article 19(2)), the
-  notice to clients about such a threat, and reports on request. Article 5(4)
-  of the Delegated Regulation lets some entities report by noon of the next
-  working day; the rules give the earlier date.
+  notice to clients about such a threat, and reports on request. The notice
+  that an entity cannot submit a report in time, with the reasons, due no later
+  than the time limit of that report (Article 5(3) of the Delegated
+  Regulation). Article 5(4) of the Delegated Regulation lets an entity report
+  by noon of the next working day: for the initial notification and the
+  intermediate report not every entity (Article 5(5) and (6)), for the final
+  report every entity. The rules give the earlier date.
 - AI Act: Article 73(9) and (10) limit the duty for some systems to incidents
   under Article 3, point (49)(c). The rules do not check it, nor the day from
-  which Article 73 takes effect for a system (Article 113).
+  which Article 73 takes effect for a system (Article 113). The notice of a
+  deployer to the provider or distributor and the market surveillance
+  authority, without undue delay, when it has reason to consider that a system
+  is presenting a risk (Article 26(5), second sentence).
 - MDR: trend reports (Article 88(1)) and periodic summary reports
-  (Article 87(9)). Article 123(3), point (d), delays Articles 87 and 88 until six months after a
-  Commission notice. Whether that notice was published was not checked. Until
+  (Article 87(9)). Article 123(3), point (d), delays Articles 87, 88 and 89(5)
+  until six months after a Commission notice. Whether that notice was published was not checked. Until
   then the vigilance rules of the earlier Directives apply.
 - UN Regulation No. 155: duties of the approval authority.
 - National rules, and the forms of the authorities.
