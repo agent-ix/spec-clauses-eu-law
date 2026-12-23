@@ -4,9 +4,9 @@ name: CI
 #
 # Runs the Rust tests with the pinned Quire and Quoin CLIs: Quire evaluates
 # every clause set against expected bindings, refuses invalid cases, checks
-# publication rights and validates the specification and synthetic corpus;
-# Quoin evaluates the electricity source profile and generates its DOS-PKG.
-# Nothing here publishes.
+# publication rights and validates the specification and synthetic corpus.
+# The tests of generated submissions need a private program and are not run
+# here: `make test-public` names them. Nothing here publishes.
 on:
   workflow_dispatch:
 
@@ -24,15 +24,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Install DOCX export tools
-        run: |
-          mkdir -p "$RUNNER_TEMP/export-tools/bin"
-          curl -fsSL https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz -o "$RUNNER_TEMP/pandoc.tar.gz"
-          tar -xzf "$RUNNER_TEMP/pandoc.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/export-tools" pandoc-3.14/bin/pandoc
-          curl -fsSL https://github.com/agent-ix/engineering-assurance/releases/download/v0.12.1/engineering-assurance -o "$RUNNER_TEMP/export-tools/bin/engineering-assurance"
-          chmod +x "$RUNNER_TEMP/export-tools/bin/engineering-assurance"
-          echo "$RUNNER_TEMP/export-tools/bin" >> "$GITHUB_PATH"
       - run: make install
       - run: make modules
       - run: make lint
-      - run: make test
+      - run: make test-public

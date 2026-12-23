@@ -7,7 +7,10 @@ use std::path::Path;
 use std::process::Command;
 
 use serde_json::Value;
-use support::{Query, evaluate, files, module_args, package, quire, quoin, root, run, scratch};
+use support::{
+    Query, commit, commit_all, dossier_bin, evaluate, files, module_args, package, quire, quoin,
+    root, run, scratch,
+};
 
 const PROFILE: &str = "unece-vehicle-cybersecurity-updates";
 const R155: &str = "unece/vehicle-cybersecurity-r155@2025-01-10";
@@ -74,9 +77,9 @@ fn add_modules(command: &mut Command) {
 }
 
 fn dossier(action: &str, scope: &Path, home: &Path) -> Command {
-    let mut command = Command::new(quoin());
+    let mut command = Command::new(dossier_bin());
     command
-        .args(["dossier", action, "--scope"])
+        .args([action, "--scope"])
         .arg(scope)
         .arg("--out")
         .arg(scope.join("dossier"))
@@ -117,7 +120,7 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     fs::write(scope.join(".ix/source-profile.yaml"), declaration).expect("declare vehicle scope");
     let bindings = scope.join("bindings");
     let report = assert_status(
-        Command::new(quoin())
+        Command::new(dossier_bin())
             .args(["profile", "evaluate", "--config-root"])
             .arg(home)
             .arg("--out-dir")
@@ -129,6 +132,9 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     assert_eq!(parsed["profile"], PROFILE);
     assert_eq!(parsed["sets"].as_array().expect("profile sets").len(), 2);
     fs::write(scope.join("applicability.json"), report).expect("write applicability");
+    // The release-verification input names this first commit as its baseline.
+    commit(scope, &[".ix"]);
+    commit_all(scope);
     assert_status(&mut dossier("generate", scope, home), 1);
     fs::read_to_string(scope.join("dossier/DOS-PKG.md")).expect("generated submission")
 }
@@ -227,6 +233,7 @@ fn unece_sets_respect_person_declared_scope() {
 
 /// Trace: FR-032-AC-3, FR-032-AC-4, FR-032-AC-5
 #[test]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     let fixture = root().join("tests/fixtures/unece-export");
     let declaration = fs::read_to_string(fixture.join(".ix/source-profile.yaml"))
@@ -321,7 +328,8 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
     }
 
     let docx = work.join("unece-vehicle-cybersecurity.docx");
-    let mut export = dossier("export", &fixture, &home);
+    commit_all(&scope);
+    let mut export = dossier("export", &scope, &home);
     export
         .args(["--to", "docx", "--output"])
         .arg(&docx)

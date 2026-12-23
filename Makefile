@@ -5,27 +5,39 @@
 # listed by spec_clauses_eu_law/manifest.yaml. The tests are Rust:
 # `cargo test` runs the pinned Quire and Quoin CLIs over the clause sets, the
 # specification and the synthetic corpus. Node is used only to install the
-# pinned Quoin CLI and modules from npm and to stage the npm package. Cargo
-# builds the pinned Quire CLI from source.
+# pinned modules from npm and to stage the npm package. Cargo builds the
+# pinned Quire and Quoin CLIs from source. The tests of generated submissions
+# also need a Dossier build, named by DOSSIER_BIN. Dossier is private, so
+# `make test-public` runs the rest and names the tests it leaves out.
 # =============================================================================
 
 CARGO ?= cargo
 QUIRE ?= tools/quire-cli/bin/quire
+QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
 # release.
-QUIRE_CLI_REV := d7eb315ecfd19ada14623551002f7b03dad276f2
+QUIRE_CLI_REV := 560fe453caf4409cd8e85f0656e94e5f2a4a33d1
+
+# The Quoin CLI that the tests run: a commit of its main branch until the next
+# release.
+QUOIN_REV := df94468496392b11ee0759dcf37df9147c25f4b8
+
+# The Dossier commit whose output is committed under tests/fixtures/*-export/.
+# The export tests compare that output byte for byte, so another build can fail
+# them. Regenerate the fixtures when this changes.
+DOSSIER_REV := d669f1067bd821c6deb18e5be1127e2ee197b5b7
 
 .PHONY: help
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
-	@echo "make modules        - install or build the pinned Quire and Quoin CLIs and modules into tools/"
-	@echo "make test           - cargo test: Quire checks clause sets; Quoin evaluates submission profiles"
-	@echo "make test-discharge - matrix runs with the package consumer named by PACKAGE_CONSUMER"
+	@echo "make modules        - build the pinned Quire and Quoin CLIs and install the modules into tools/"
+	@echo "make test           - every test but the PLAT-2920 one; needs DOSSIER_BIN"
+	@echo "make test-public    - the tests that need no private program; names the ones not run"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
 	@echo "make format         - cargo fmt"
-	@echo "make ci             - everything CI runs"
+	@echo "make ci             - everything CI runs (test-public, not test)"
 	@echo "make pack           - npm pack --dry-run"
 	@echo "make clean          - remove installed tools and build output"
 
@@ -37,15 +49,19 @@ install:
 modules:
 	npm ci --prefix tools --no-audit --no-fund
 	$(CARGO) install --locked --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli quire-cli
+	$(CARGO) install --locked --git https://github.com/agent-ix/quoin --rev $(QUOIN_REV) --root $(QUOIN_ROOT) quoin-cli
 
 .PHONY: test
 test:
-	$(CARGO) test --locked
+	@test -n "$(DOSSIER_BIN)" || { echo "make test needs DOSSIER_BIN: a dossier program built from $(DOSSIER_REV)." >&2; echo "Without that private program, run make test-public." >&2; exit 1; }
+	$(CARGO) test --locked -- --include-ignored --skip plat_2920
+	@echo "NOT RUN, until PLAT-2920: plat_2920_a_recorded_run_covers_its_output (dossier refuses a current Quoin run record)"
 
-.PHONY: test-discharge
-test-discharge:
-	$(if $(PACKAGE_CONSUMER),,$(error PACKAGE_CONSUMER is unset: set it to the package consumer's binary))
-	PACKAGE_CONSUMER="$(PACKAGE_CONSUMER)" $(CARGO) test --locked --test discharge -- --include-ignored --skip plat_2920
+.PHONY: test-public
+test-public:
+	$(CARGO) test --locked
+	@echo "NOT RUN, because they need the private dossier program (DOSSIER_BIN):"
+	@$(CARGO) test --locked -q -- --list --ignored | grep ': test$$'
 
 .PHONY: publish-check
 publish-check:
@@ -61,7 +77,7 @@ format:
 	$(CARGO) fmt --all
 
 .PHONY: ci
-ci: install modules lint test publish-check
+ci: install modules lint test-public publish-check
 
 .PHONY: pack
 pack:
@@ -69,4 +85,4 @@ pack:
 
 .PHONY: clean
 clean:
-	rm -rf node_modules tools/node_modules tools/quire-cli target
+	rm -rf node_modules tools/node_modules tools/quire-cli tools/quoin target

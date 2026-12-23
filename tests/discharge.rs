@@ -1,10 +1,10 @@
-//! The requirements mapping matrix of each clause set, produced by the package
-//! consumer over a copy of the synthetic corpus: one covered, one uncovered and,
+//! The requirements mapping matrix of each clause set, produced by Dossier
+//! over a copy of the synthetic corpus: one covered, one uncovered and,
 //! where the set can have one, one not applicable clause. Also what the matrix
 //! says of a duty that starts later.
 //!
-//! The runs are ignored in `cargo test`, because they need the package consumer.
-//! `make test-discharge` runs them: `PACKAGE_CONSUMER` names its binary.
+//! The runs are ignored in `cargo test`, because they need Dossier.
+//! `make test` runs them: `DOSSIER_BIN` names its binary.
 //! `QUIRE` and `QUOIN` may name a Quire CLI and a Quoin other than the pinned
 //! ones. Quoin installs this module into a private home, as the README does, and
 //! records the run of the recorded-run case.
@@ -12,14 +12,15 @@
 mod support;
 
 use std::collections::BTreeSet;
-use std::env;
 use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
 use ix_trace_rs::trace;
 use serde_json::{Value, json};
-use support::{Outcome, copy_tree, module_named, package, quire, quoin, root, run, scratch};
+use support::{
+    Outcome, copy_tree, dossier_bin, module_named, package, quire, quoin, root, run, scratch,
+};
 
 const AS_OF: &str = "2026-08-15T00:00:00Z";
 const RUN_AT: &str = "2026-08-01T00:00:00Z";
@@ -278,11 +279,11 @@ fn ids(list: &Value, field: &str) -> Vec<String> {
         .collect()
 }
 
-/// The package consumer, its private home with this module and a copy of the corpus as the
+/// Dossier, its private home with this module and a copy of the corpus as the
 /// repository that holds the evidence store. Removed on drop.
 struct World {
     dir: PathBuf,
-    consumer: PathBuf,
+    dossier: PathBuf,
 }
 
 impl Drop for World {
@@ -293,13 +294,10 @@ impl Drop for World {
 
 impl World {
     fn new(name: &str) -> World {
-        let consumer = PathBuf::from(
-            env::var_os("PACKAGE_CONSUMER")
-                .expect("PACKAGE_CONSUMER is unset: set it to the package consumer's binary"),
-        );
+        let dossier = dossier_bin();
         let world = World {
             dir: scratch(name),
-            consumer,
+            dossier,
         };
         copy_tree(&root().join("tests/corpus"), &world.repo());
         let installed = run(Command::new(quoin())
@@ -310,7 +308,7 @@ impl World {
             ])
             .env("IX_HOME", world.dir.join("home")));
         assert!(installed.success, "{}", installed.text);
-        println!("{}", world.consume(&["--version"]).trim());
+        println!("{}", world.dossier_output(&["--version"]).trim());
         world
     }
 
@@ -319,14 +317,14 @@ impl World {
     }
 
     fn call(&self, arguments: &[&str]) -> Outcome {
-        run(Command::new(&self.consumer)
+        run(Command::new(&self.dossier)
             .args(arguments)
             .current_dir(self.repo())
             .env("IX_HOME", self.dir.join("home")))
     }
 
     /// Run a command that has to succeed and return its standard output.
-    fn consume(&self, arguments: &[&str]) -> String {
+    fn dossier_output(&self, arguments: &[&str]) -> String {
         let outcome = self.call(arguments);
         assert!(outcome.success, "{arguments:?}\n{}", outcome.text);
         outcome.stdout
@@ -449,7 +447,7 @@ impl World {
         ])
     }
 
-    /// The matrix the consumer renders for `binding` from the stored facts.
+    /// The matrix Dossier renders for `binding` from the stored facts.
     fn matrix(&self, binding: &Value) -> Vec<Value> {
         self.matrix_at(binding, AS_OF)
     }
@@ -457,7 +455,7 @@ impl World {
     fn matrix_at(&self, binding: &Value, as_of: &str) -> Vec<Value> {
         let binding = self.write("binding.json", binding);
         let repo = self.repo().display().to_string();
-        let output = self.consume(&[
+        let output = self.dossier_output(&[
             "discharge",
             "--binding",
             &binding,
@@ -633,7 +631,7 @@ fn every_clause_set_of_the_manifest_has_a_discharge_case() {
 }
 
 #[test]
-#[ignore = "needs the package consumer: make test-discharge"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-008-AC-5", "FR-008-AC-2")]
 fn each_set_shows_its_covered_uncovered_and_not_applicable_clauses() {
     let sets = manifest_sets();
@@ -649,7 +647,7 @@ fn each_set_shows_its_covered_uncovered_and_not_applicable_clauses() {
 }
 
 #[test]
-#[ignore = "needs the package consumer: make test-discharge"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-008-AC-5")]
 fn a_set_out_of_scope_shows_no_covered_clause() {
     let sets = manifest_sets();
@@ -668,7 +666,7 @@ fn a_set_out_of_scope_shows_no_covered_clause() {
 /// main case covers it with one for each. One record alone is refused, and the
 /// refusal names the two outputs that are left.
 #[test]
-#[ignore = "needs the package consumer: make test-discharge"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-008-AC-5")]
 fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
     let clause = "art-32(4)";
@@ -697,13 +695,9 @@ fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
 }
 
 #[test]
-#[ignore = "PLAT-2920: the package consumer refuses the run record of the current Quoin"]
+#[ignore = "PLAT-2920: Dossier refuses the run record of the current Quoin"]
 #[trace("FR-008-AC-6")]
 fn plat_2920_a_recorded_run_covers_its_output() {
-    assert!(
-        env::var_os("QUOIN").is_some(),
-        "QUOIN is unset: set it to the current Quoin, which records the run"
-    );
     let sets = manifest_sets();
     for (set, context, clause, records, state) in [
         (
@@ -788,7 +782,7 @@ fn readme_section(heading: &str) -> String {
 }
 
 #[test]
-#[ignore = "needs the package consumer: make test-discharge"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-022-AC-7")]
 fn an_ai_act_duty_reads_the_same_before_and_after_its_date() {
     let sets = manifest_sets();
@@ -812,7 +806,7 @@ fn an_ai_act_duty_reads_the_same_before_and_after_its_date() {
 }
 
 #[test]
-#[ignore = "needs the package consumer: make test-discharge"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-030-AC-5")]
 fn a_machinery_duty_reads_the_same_before_and_after_its_date() {
     let id = "machinery-2023-1230";

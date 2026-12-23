@@ -7,7 +7,7 @@ document_kind: "risk-management"
 generated_by: quoin dossier
 producer_identity:
   name: quoin
-  version: "0.45.1"
+  version: "0.54.0"
 ---
 
 # Risk management document

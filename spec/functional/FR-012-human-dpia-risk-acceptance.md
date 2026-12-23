@@ -15,9 +15,9 @@ relationships:
 ## Description
 
 The module SHALL declare the `privacy-officer` approval role on every Article
-35 clause. Quoin verifies the approval when a direct fact claims to discharge
-such a clause: the fact needs a non-blank `approvalRef` (quoin FR-208) that
-engineering-assurance verifies as an approval by the named role (quoin FR-211).
+35 clause. `dossier` verifies the approval when a direct fact claims to discharge
+such a clause: the fact needs a non-blank `approvalRef` (a signed tag) that
+engineering-assurance verifies as an approval by the named role.
 The pack carries the role and does not check approvals itself. No tool SHALL score the DPIA or accept
 its residual risk.
 
@@ -25,7 +25,7 @@ its residual risk.
 
 | ID | Criteria | Verification |
 |----|----------|--------------|
-| FR-012-AC-1 | Every Article 35 clause declares `approvalRoles` equal to `["privacy-officer"]`. An Article 35 direct fact citing a DPIA with a missing or blank `approvalRef` leaves the clause undischarged with the reason that the required approval reference is missing, and the same fact with an `approvalRef` discharges. Verification that the approval names the person who accepted residual risk belongs to quoin FR-211. | Test |
+| FR-012-AC-1 | Every Article 35 clause declares `approvalRoles` equal to `["privacy-officer"]`. An Article 35 direct fact citing a DPIA with a missing or blank `approvalRef` leaves the clause undischarged with the reason that the required approval reference is missing, and the same fact with an `approvalRef` that verifies for the role discharges. Verification that the approval names the person who accepted residual risk belongs to `dossier` and engineering-assurance. | Test |
 | FR-012-AC-3 | The set and module contract contain no risk score, threshold, or automated risk-acceptability field for DPIA decisions. | Inspection |
 
 ## Dependencies

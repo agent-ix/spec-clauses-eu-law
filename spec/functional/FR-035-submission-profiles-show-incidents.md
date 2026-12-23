@@ -26,9 +26,11 @@ record.
   `incidents` once when its title names an incident, or when it cites a clause
   whose title or text names an incident. That document lists every incident in
   the scope, or says that there is none.
-- The client items of such a section SHALL stay. The document does not show the
-  receipt of an authority, and it does not decide whether an incident is serious
-  or whether a report is sufficient.
+- Selecting `incidents` SHALL NOT remove or narrow a client item of such a
+  section. The document does not show the receipt of an authority, and it does
+  not decide whether an incident is serious or whether a report is sufficient.
+  A client item of the section MAY be removed or narrowed only for the part that
+  another selected document writes ([FR-036](./FR-036-mdr-profile-names-the-security-risk-assessment.md)).
 - A section is excepted only for a clause in this table:
 
 | Profile | Section | Clause | Reason |

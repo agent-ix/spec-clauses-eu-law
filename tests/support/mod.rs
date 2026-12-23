@@ -38,10 +38,13 @@ pub fn quire() -> PathBuf {
 }
 
 pub fn quoin() -> PathBuf {
-    env::var_os("QUOIN").map_or_else(
-        || root().join("tools/node_modules/.bin/quoin"),
-        PathBuf::from,
-    )
+    env::var_os("QUOIN").map_or_else(|| root().join("tools/quoin/bin/quoin"), PathBuf::from)
+}
+
+/// The program that generates and exports submission documents. It is built
+/// from a private repository, so `make modules` does not install it.
+pub fn dossier_bin() -> PathBuf {
+    PathBuf::from(env::var_os("DOSSIER_BIN").expect("set DOSSIER_BIN to a dossier program"))
 }
 
 pub fn module_named(name: &str) -> PathBuf {
@@ -210,4 +213,34 @@ pub fn scratch(name: &str) -> PathBuf {
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).expect("scratch dir");
     dir
+}
+
+/// Commit `paths` of `dir`, making it a git repository first. The author, the
+/// dates and the configuration are fixed, so equal files give an equal hash.
+pub fn commit(dir: &Path, paths: &[&str]) {
+    let git = |args: &[&str]| {
+        let outcome = run(Command::new("git")
+            .args([
+                "-c",
+                "user.name=test",
+                "-c",
+                "user.email=test@example.invalid",
+            ])
+            .args(args)
+            .env("GIT_CONFIG_GLOBAL", "/dev/null")
+            .env("GIT_CONFIG_NOSYSTEM", "1")
+            .env("GIT_AUTHOR_DATE", "2026-12-01T00:00:00Z")
+            .env("GIT_COMMITTER_DATE", "2026-12-01T00:00:00Z")
+            .current_dir(dir));
+        assert!(outcome.success, "git {args:?}: {}", outcome.text);
+    };
+    git(&["init", "-q"]);
+    git(&[&["add"], paths].concat());
+    git(&["commit", "-q", "--allow-empty", "-m", "records"]);
+}
+
+/// Commit everything in `dir`. Generated documents report an unconfirmed client
+/// item differently outside a git repository.
+pub fn commit_all(dir: &Path) {
+    commit(dir, &["."]);
 }

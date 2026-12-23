@@ -18,8 +18,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use support::{
-    Query, clause_set_files, copy_tree, evaluate, files, fixtures, module_named, package,
-    publish_check, quire, quoin, root, run, scratch,
+    Query, clause_set_files, commit_all, copy_tree, dossier_bin, evaluate, files, fixtures,
+    module_named, package, publish_check, quire, root, run, scratch,
 };
 
 struct Case {
@@ -110,6 +110,7 @@ fn electricity_output_catalog_entries_match_the_pack_catalog() {
 }
 
 #[test]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     let work = scratch("electricity-submission");
     let ix_home = work.join("ix-home");
@@ -146,14 +147,14 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     .expect("consumer source-profile selection");
 
     let bindings = work.join("bindings");
-    let evaluated = run(Command::new(quoin())
+    let evaluated = run(Command::new(dossier_bin())
         .args(["profile", "evaluate", "--out-dir"])
         .arg(&bindings)
         .current_dir(&scope)
         .env("IX_HOME", &ix_home));
     assert!(
         evaluated.success,
-        "quoin profile evaluate:\n{}",
+        "dossier profile evaluate:\n{}",
         evaluated.text
     );
     let applicability = work.join("applicability.json");
@@ -165,9 +166,10 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         binding.display()
     );
 
+    commit_all(&scope);
     let dossier_dir = scope.join("dossier");
-    let generated = run(Command::new(quoin())
-        .args(["dossier", "generate", "--scope"])
+    let generated = run(Command::new(dossier_bin())
+        .args(["generate", "--scope"])
         .arg(&scope)
         .args(["--module"])
         .arg(&module_root)
@@ -191,7 +193,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         .env("IX_HOME", &ix_home));
     assert!(
         generated.text.contains("wrote DOS-PKG "),
-        "quoin dossier generate did not produce a package:\n{}",
+        "dossier generate did not produce a package:\n{}",
         generated.text
     );
     assert!(
@@ -208,7 +210,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         assert!(
             !package_doc.lines().any(|line| {
                 line.contains("`client_item_unconfirmed` ")
-                    && line.contains(&format!(": {item} is provided by the client"))
+                    && line.contains(&format!(": {item} is not confirmed"))
             }),
             "nonbinding conditional item `{item}` appears as a package gap"
         );
@@ -257,9 +259,9 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     }
 
     let docx = work.join("electricity-dossier.docx");
-    let mut export = Command::new(quoin());
+    let mut export = Command::new(dossier_bin());
     export
-        .args(["dossier", "export", "--scope"])
+        .args(["export", "--scope"])
         .arg(&fixture_scope)
         .arg("--out")
         .arg(&fixture_dossier)
@@ -296,7 +298,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     }
     let exported = export
         .output()
-        .unwrap_or_else(|error| panic!("{}: {error}", quoin().display()));
+        .unwrap_or_else(|error| panic!("{}: {error}", dossier_bin().display()));
     let exported_text = format!(
         "{}\n{}",
         String::from_utf8_lossy(&exported.stdout),
@@ -334,8 +336,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         .find(|paragraph| paragraph.contains("client_item_unconfirmed"))
         .expect("DOS-PKG client gap paragraph in DOCX");
     assert!(
-        client_gap.contains("approved-control-mapping")
-            && client_gap.contains("provided by the client"),
+        client_gap.contains("approved-control-mapping") && client_gap.contains("is not confirmed"),
         "DOCX omitted named DOS-PKG client gap:\n{client_gap}"
     );
     for gap in ["no_security_control", "no_audit_event"] {
@@ -351,6 +352,7 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
 }
 
 #[test]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
     let work = scratch("eu-report-profiles");
     let ix_home = work.join("ix-home");
@@ -413,7 +415,7 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
         .expect("source-profile selection");
 
         let bindings = work.join(format!("bindings-{source_profile}"));
-        let evaluated = run(Command::new(quoin())
+        let evaluated = run(Command::new(dossier_bin())
             .args(["profile", "evaluate", "--out-dir"])
             .arg(&bindings)
             .current_dir(&scope)
@@ -439,9 +441,9 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
         );
 
         let output = work.join(format!("dossier-{source_profile}"));
-        let mut command = Command::new(quoin());
+        let mut command = Command::new(dossier_bin());
         command
-            .args(["dossier", "generate", "--scope"])
+            .args(["generate", "--scope"])
             .arg(&scope)
             .args(["--module"])
             .arg(&module_root)
@@ -479,9 +481,16 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
             .unwrap_or_else(|error| panic!("{}: {error}", output.join("DOS-PKG.md").display()));
         assert_submission_section_status(&package_doc, applicable_section, applicable_status);
         assert_submission_section_status(&package_doc, inapplicable_section, inapplicable_status);
+        let results: Vec<&str> = package_doc
+            .lines()
+            .filter_map(|line| line.strip_prefix("- Result: "))
+            .collect();
         assert!(
-            package_doc
-                .contains("None: every binding clause of the named clause sets is in a section."),
+            !results.is_empty()
+                && results.iter().all(|result| {
+                    let counts: Vec<&str> = result.split_whitespace().collect();
+                    counts.first() == counts.get(3)
+                }),
             "profile omitted a binding clause:\n{package_doc}"
         );
         let expected_gap_line = package_doc.lines().find(|line| {

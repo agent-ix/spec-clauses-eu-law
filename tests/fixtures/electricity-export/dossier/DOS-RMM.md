@@ -7,13 +7,15 @@ document_kind: "rmm"
 generated_by: quoin dossier
 producer_identity:
   name: quoin
-  version: "0.45.1"
+  version: "0.54.0"
 as_of: "2026-12-21T00:00:00Z"
 ---
 
 # Requirements mapping matrix
 
 As of: 2026-12-21T00:00:00Z
+
+The rows are the clauses of the clause sets named here. A clause set can leave out clauses of its source; this matrix does not show which.
 
 ## eu/electricity-cybersecurity-2024-1366@2026-05-19
 

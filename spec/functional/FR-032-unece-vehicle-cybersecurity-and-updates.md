@@ -33,4 +33,4 @@ The `unece-vehicle-cybersecurity-updates` submission profile SHALL map R155 vehi
 
 ## Dependencies
 
-Quire evaluates the clause sets and applicability. Quoin generates and exports the dossier. Vehicle classification, approval scope, CSMS governance, update records and conformity decisions remain with the manufacturer and approval authority.
+Quire evaluates the clause sets and applicability. Dossier generates and exports the submission package. Vehicle classification, approval scope, CSMS governance, update records and conformity decisions remain with the manufacturer and approval authority.

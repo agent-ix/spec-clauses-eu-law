@@ -6,7 +6,6 @@
 make modules        # npm ci in tools/: the pinned Quire CLI and modules
 make test           # cargo test: Quire evaluates the clause sets, refuses each
                     # invalid case, runs publish-check, validates spec/ and tests/corpus/
-make test-discharge # matrix runs; PACKAGE_CONSUMER names the package consumer
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
 make format         # cargo fmt
