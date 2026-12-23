@@ -19,6 +19,32 @@ const CHANGES: &str = "## Changes to clause sets";
 const CYCLE: &str = "every three years";
 const REPORT: &str = "within 12 months after the notification under Article 24(6)";
 const NONE: &str = "Deadline: none";
+const PROCUREMENT: [&str; 2] = [
+    "six months or more after the minimum and advanced controls of Article 29 were adopted or updated",
+    "Article 33(5)",
+];
+
+/// What the report of Article 38(3) holds, one entry for each paragraph named.
+const ATTACK_CONTENTS: [&str; 4] = [
+    // Article 38(3)
+    "The relevant information on the reportable cyber-attack",
+    // Article 38(7), points (a) and (b)(i)
+    "A statement that the information is submitted under Regulation (EU) 2024/1366 and concerns a reportable cyber-attack",
+    // Article 38(7), point (c)
+    "The level of the attack on the classification scale and the information behind it, at least the criticality",
+    // Article 38(9)
+    "Where sharing it further could lead to a cyber-attack, which information only the competent authority or the CSIRT may receive",
+];
+
+/// What the report of Article 38(6) holds.
+const THREAT_CONTENTS: [&str; 3] = [
+    // Article 38(6)
+    "Any information on the reportable cyber threat that may have a cross-border effect",
+    // Article 38(7), points (a) and (b)(iii)
+    "A statement that the information is submitted under Regulation (EU) 2024/1366 and concerns a reportable cyber threat",
+    // Article 38(9)
+    "Where sharing it further could lead to a cyber-attack, which information only the competent authority or the CSIRT may receive",
+];
 
 /// Each clause of the set with the words its `Deadline:` sentence must hold.
 const DEADLINES: [(&str, &[&str]); 23] = [
@@ -35,9 +61,9 @@ const DEADLINES: [(&str, &[&str]); 23] = [
     ("art-28(3)", &["12 months", "Article 29(6)", "each update"]),
     ("art-32(1)", &["within 24 months", "Article 24(6)", CYCLE]),
     ("art-32(2)", &["within 24 months", "Article 24(6)", CYCLE]),
-    ("art-33(2)", &["six months", "Article 33(5)"]),
+    ("art-33(2)", &PROCUREMENT),
     ("art-33(3)", &[NONE]),
-    ("art-33(4)", &["six months", "Article 33(5)"]),
+    ("art-33(4)", &PROCUREMENT),
     ("art-35(1)", &[NONE]),
     ("art-38(1)", &[NONE]),
     ("art-38(3)", &["without undue delay", "four hours"]),
@@ -357,7 +383,12 @@ fn the_reports_of_article_38_are_data_for_a_reporting_clock() {
             "stage",
         ];
         assert_eq!(members, BTreeSet::from(expected), "{id}");
-        assert!(strings(record, "contents").len() >= 3, "{id}: contents");
+        let contents: &[&str] = if id == "art-38(3)" {
+            &ATTACK_CONTENTS
+        } else {
+            &THREAT_CONTENTS
+        };
+        assert_eq!(strings(record, "contents"), contents, "{id}: contents");
         assert!(
             text(record, "note").contains("without undue delay"),
             "{id}: note"
@@ -455,7 +486,7 @@ fn a_reason_says_when_an_omitted_paragraph_binds_an_entity() {
 
 #[test]
 #[trace("FR-029-AC-4")]
-fn the_submission_places_every_clause_once_and_names_the_omitted_duties() {
+fn the_submission_places_every_clause_once() {
     let (_, set) = set();
     let submission = fs::read_to_string(package().join("submissions").join(PROFILE))
         .expect("electricity submission profile");
@@ -470,18 +501,78 @@ fn the_submission_places_every_clause_once_and_names_the_omitted_duties() {
     let mut held = clause_ids(&set);
     held.sort_unstable();
     assert_eq!(placed, held);
+}
+
+/// The text with each run of white space as one space.
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The omissions that put a duty on an entity and that no clause holds, as
+/// `what` names them.
+fn omitted_duties(set: &Value) -> Vec<&str> {
+    omissions(set)
+        .iter()
+        .filter(|omission| text(omission, "reason").starts_with("Binds "))
+        .filter(|omission| strings(omission, "heldBy").is_empty())
+        .map(|omission| text(omission, "what"))
+        .collect()
+}
+
+/// Whether `place` names exactly this reference, and not only a longer one:
+/// `Article 4(1)` does not name `Article 4`.
+fn names(place: &str, reference: &str) -> bool {
+    place.match_indices(reference).any(|(at, _)| {
+        let rest = &place[at + reference.len()..];
+        !rest.starts_with(|c: char| c.is_ascii_digit() || c == '(')
+            && !rest.starts_with(" to (")
+            && !rest.starts_with(" and (")
+            && !rest.starts_with(", (")
+    })
+}
+
+#[test]
+#[trace("FR-029-AC-4")]
+fn the_package_and_the_readme_name_every_omitted_duty() {
+    let (_, set) = set();
+    let duties = omitted_duties(&set);
+    assert!(duties.contains(&"Article 15(1) to (3)"), "{duties:?}");
+    let submission = fs::read_to_string(package().join("submissions").join(PROFILE))
+        .expect("electricity submission profile");
     let description = submission
-        .lines()
-        .find(|line| line.starts_with("description: "))
+        .split("\ndescription: ")
+        .nth(1)
+        .and_then(|rest| rest.split("\nsections:").next())
         .expect("description");
-    for articles in [
-        "Article 31",
-        "Article 39",
-        "Articles 40 and 41",
-        "Articles 43 to 45",
-        "Articles 46 and 47",
+    let readme = fs::read_to_string(root().join("README.md")).expect("README");
+    let section = readme
+        .split("### EU electricity cybersecurity\n")
+        .nth(1)
+        .and_then(|rest| rest.split("\n## ").next())
+        .expect("README section on the set");
+    let mut missing = Vec::new();
+    for (place, words) in [("description", description), ("README", section)] {
+        let words = one_line(words);
+        for duty in duties.iter().filter(|duty| !names(&words, duty)) {
+            missing.push(format!("{place}: no {duty}"));
+        }
+    }
+    assert!(missing.is_empty(), "{}", missing.join("\n"));
+}
+
+#[test]
+#[trace("FR-029-AC-8")]
+fn the_management_system_clause_names_what_happens_at_planned_intervals() {
+    let (_, set) = set();
+    let system = clauses(&set)
+        .iter()
+        .find(|clause| clause["id"] == "art-32(1)")
+        .expect("a clause for Article 32(1)");
+    for words in [
+        "internal audits at planned intervals",
+        "a review of its implementation at planned intervals",
     ] {
-        assert!(description.contains(articles), "no {articles}");
+        assert!(text(system, "text").contains(words), "no {words:?}");
     }
 }
 
@@ -547,12 +638,17 @@ fn nothing_names_the_set_with_another_version() {
 fn the_readme_tells_users_of_the_replaced_version_what_was_missing() {
     let readme = fs::read_to_string(root().join("README.md")).expect("README");
     let (_, changes) = readme.split_once(CHANGES).expect("a section on changes");
-    let changes = changes.split("\n## ").next().expect("section text");
+    let changes = one_line(changes.split("\n## ").next().expect("section text"));
     for words in [
         "electricity-cybersecurity-2024-1366@2025-09-14",
-        "Article 38",
-        "four hours",
         "2026-05-19",
+        "Article 38",
+        "at most four hours after you know that it is reportable",
+        "every three years (`art-26(1)`",
+        "12 months after the notification under Article 24(6) (`art-27`",
+        "24 months after the same notification (`art-32(1)`",
+        "12 months after their approval and after each update (`art-28(2)`",
+        "six months or more after the minimum and advanced controls of Article 29 were adopted or updated (`art-33(2)`",
     ] {
         assert!(changes.contains(words), "no {words:?}");
     }
