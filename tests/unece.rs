@@ -8,8 +8,8 @@ use std::process::Command;
 
 use serde_json::Value;
 use support::{
-    Query, commit, commit_all, dossier_bin, evaluate, files, module_args, package, quire, quoin,
-    root, run, scratch,
+    Query, commit, commit_all, dossier_bin, dossier_module_args, evaluate, files, package, quire,
+    quoin, root, run, scratch,
 };
 
 const PROFILE: &str = "unece-vehicle-cybersecurity-updates";

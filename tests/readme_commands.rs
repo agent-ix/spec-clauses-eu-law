@@ -21,7 +21,9 @@ use std::path::Path;
 use std::process::Command;
 
 use ix_trace_rs::trace;
-use support::{dossier_bin, module_named, package, process_module, quire, quoin, root, run, scratch};
+use support::{
+    dossier_bin, module_named, package, process_module, quire, quoin, root, run, scratch,
+};
 
 /// The modules that the page's commands name, besides this pack and the
 /// process module.
@@ -32,7 +34,6 @@ const MODULES: [&str; 5] = [
     "spec-objects-safety",
     "spec-objects-security",
 ];
-
 
 /// The command of the page that installs that module from its default branch.
 const PROCESS_INSTALL: &str =
@@ -135,11 +136,6 @@ fn shell(name: &str, commands: &[String]) -> String {
     .expect("PATH");
 
     let mut modules = vec![package(), process_module()];
-    assert!(
-        process.is_dir(),
-        "{}: run `make modules`",
-        process.display()
-    );
     modules.extend(MODULES.map(module_named));
     for module in &modules {
         let installed = run(Command::new(quoin())

@@ -8,8 +8,8 @@ use std::process::Command;
 
 use serde_json::Value;
 use support::{
-    Query, commit_all, dossier_bin, evaluate, files, fixtures, module_args, package, quire, quoin,
-    root, run, scratch,
+    Query, commit_all, dossier_bin, dossier_module_args, evaluate, files, fixtures, package, quire,
+    quoin, root, run, scratch,
 };
 
 const PROFILE: &str = "eu-machinery-cybersecurity";
