@@ -114,7 +114,7 @@
     },
     "baseline-record": {
       "kind": "record",
-      "description": "Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: no record type holds a Baseline document, so none can be checked yet."
     },
     "batch-certification-record": {
       "kind": "procedure",
@@ -132,7 +132,8 @@
     },
     "data-flow-model": {
       "kind": "record",
-      "description": "Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "Architecture connections with their declared data flows and classifications.",
+      "producers": ["repository-record:connection"]
     },
     "periodic-evaluation-record": {
       "kind": "procedure",
@@ -145,11 +146,13 @@
     },
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`.",
+      "producers": ["repository-record:hazard", "repository-record:failure_mode"]
     },
     "security-risk-records": {
       "kind": "record",
-      "description": "`spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": ["repository-record:threat", "repository-record:risk", "repository-record:control"]
     },
     "signature-meaning": {
       "kind": "record",
@@ -165,11 +168,13 @@
     },
     "software-architecture": {
       "kind": "record",
-      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`.",
+      "producers": ["repository-record:part", "repository-record:port", "repository-record:connection", "repository-record:allocation", "repository-record:ADR"]
     },
     "software-requirements": {
       "kind": "record",
-      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes.",
+      "producers": ["repository-record:FR", "repository-record:NFR", "repository-record:StR"]
     },
     "soup-list": {
       "kind": "record",

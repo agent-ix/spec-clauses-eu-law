@@ -392,12 +392,12 @@ The same artifact has the same name, kind and description in every EU-law set. E
 
 | Name | Kind | Description |
 |---|---|---|
-| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. |
+| software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. |
+| software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. |
 | verification-records | record | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
 | soup-list | record | Software of unknown provenance (SOUP) report produced by the package consumer's `soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| security-risk-records | record | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| security-risk-records | record | `spec-objects-security` threat, risk, and control records. |
 | anomaly-list | record | Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | release-record | record | Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
@@ -414,7 +414,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | system-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it. |
 | system-validation | record | Validation evidence for the toolchain's intended use. |
 | training-record | procedure | Customer-owned training record. |
-| data-flow-model | record | Architecture connections with their declared data flows and classifications. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| data-flow-model | record | Architecture connections with their declared data flows and classifications. |
 | records-of-processing | record | Controller or processor record of processing activities derived from the declared data-flow model. No accepted evidence: only the record derived from that model proves this, and this set names no evidence record kind for it yet. |
 | dpia | document | Product-specific data protection impact assessment authored by people, with any residual-risk acceptance recorded by a named approver. |
 | privacy-by-default-settings | record | Customer-supplied record of declared default processing settings and data-minimisation choices; no toolchain producer. |
@@ -438,14 +438,14 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | archive-verification-record | procedure | Customer-owned check of archived data for accessibility, readability and integrity; no quoin, quire or engineering-assurance command produces it. |
 | batch-certification-record | procedure | Customer-owned record of who certified batch release and their authority; no quoin, quire or engineering-assurance command produces it. |
 | change-assurance-record | record | Change-assurance record written by `quoin change-assurance write-record`, addressed by record id and revision; attribution only, it does not establish authorisation. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| baseline-record | record | Engineering-assurance Baseline document naming configuration items by repository path at one git commit; a person decides its contents. No accepted evidence: no record type holds a Baseline document, so none can be checked yet. |
 | record-export | record | Human-readable rendering of retained records from `quoin matrix`, `engineering-assurance approval-trail` and `quoin evidence audit`; it does not show a record's change history since first entry. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 
 `tests/corpus/` is synthetic; every synthetic ID and evidence reference uses `example.invalid`, and discharge facts are written to a temporary store.
 
 ### EU Output Producers
 
-An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds of the evidence store. This pack uses only the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). `dossier discharge` resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
+An output whose evidence is a retained record in the quoin evidence store carries `producers` in the catalog entry of every set that declares it: a non-empty list of retained kinds of the evidence store. This pack uses the family kinds `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario` and `customer-artifact`, and `repository-record:<type>` for a typed record of the repository, with the `type` that the record states. An output without `producers` states the reason in its description after `No accepted evidence:` (FR-006). `dossier discharge` resolves an `evidenceRefs` entry against this list. A shared name carries the same kind, description and `producers` as in the US Health-Law Output Catalog.
 
 | Name | Producers | Evidence |
 |---|---|---|
@@ -480,6 +480,11 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 | business-continuity-plan | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | archive-verification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | batch-certification-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| risk-management-records | repository-record:hazard, repository-record:failure_mode | A typed record of the repository, cited at its commit; its content is not judged. |
+| software-requirements | repository-record:FR, repository-record:NFR, repository-record:StR | A typed record of the repository, cited at its commit; its content is not judged. |
+| software-architecture | repository-record:part, repository-record:port, repository-record:connection, repository-record:allocation, repository-record:ADR | A typed record of the repository, cited at its commit; its content is not judged. |
+| security-risk-records | repository-record:threat, repository-record:risk, repository-record:control | A typed record of the repository, cited at its commit; its content is not judged. |
+| data-flow-model | repository-record:connection | A typed record of the repository, cited at its commit; its content is not judged. |
 
 ## Customer-Owned Obligations
 
