@@ -6,6 +6,13 @@ type: DossierDocument
 document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
+  name: dossier
+  version: "0.2.0-93-g59a77637"
+produced_by:
+  name: dossier
+  version: "0.2.0-93-g59a77637"
+  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+engine:
   name: quoin
   version: "0.54.0"
 ---
@@ -13,6 +20,28 @@ producer_identity:
 # UNECE vehicle cybersecurity and software updates
 
 Manufacturer evidence package for selected vehicle cybersecurity and software-update requirements under UN Regulations No. 155 and 156. The package exposes declared applicability and evidence gaps without determining approval or conformity.
+
+## Scope and period
+
+This scope is the client's own statement in `.ix/package-scope.yaml`. Dossier compares it with the asset records and the inputs of the run, and does not confirm it.
+
+Entity: not stated
+
+Sites: not stated
+
+Equipment: not stated
+
+Products: not stated
+
+Period: not stated
+
+### Left out
+
+Not stated.
+
+### Equipment and sites on record and not covered
+
+None.
 
 ## Sections
 
@@ -60,6 +89,11 @@ The release tag v1.0.0 is confirmed by a released result of Engineering Assuranc
 
 ## Gaps
 
+- `package_scope_not_stated` DOS-PKG entity: .ix/package-scope.yaml states no legal entity
+- `package_scope_not_stated` DOS-PKG sites: .ix/package-scope.yaml states no site
+- `package_scope_not_stated` DOS-PKG equipment or product: .ix/package-scope.yaml states no equipment and no product
+- `package_scope_not_stated` DOS-PKG period: .ix/package-scope.yaml states no period of the evidence
+- `package_scope_not_stated` DOS-PKG exclusions: .ix/package-scope.yaml states no list of what is left out
 - `section_document_incomplete` annual-monitoring-report: DOS-VR carries 1 gap(s)
 - `client_item_unconfirmed` annual-monitoring-report: vehicle-cybersecurity-monitoring-report is not confirmed: no client confirmation was recorded
 - `section_document_incomplete` cybersecurity-management-system: DOS-SEC carries 8 gap(s)

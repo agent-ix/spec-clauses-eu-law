@@ -8,7 +8,21 @@ description: >-
   Existing dossier records are mapped where they provide supporting evidence;
   clinical evaluation, labelling, and post-market planning/reporting remain
   client-supplied items. The profile reports applicability and gaps and does
-  not claim conformity.
+  not claim conformity. A clause that is reported as binding can be one that a
+  device does not yet have to meet. Under the transition of Article 120, a
+  device with a certificate of Directive 90/385/EEC or 93/42/EEC that Article
+  120(2) keeps valid may stay under that Directive until 31 December 2027 (class
+  III, and class IIb implantable devices with the exceptions of Article 120(3a))
+  or 31 December 2028 (other class IIb, class IIa, and class I devices that are
+  sterile or have a measuring function). So may, until 31 December 2028, a
+  device that needed no notified body under Directive 93/42/EEC and needs one
+  now. Such a device does not yet have to meet the clauses of the set. The
+  conditions: it still complies with the Directive, has no significant change in
+  design or intended purpose and presents no unacceptable risk; a quality
+  management system was in place by 26 May 2024; and an application to a
+  notified body was lodged by 26 May 2024 with a written agreement signed by 26
+  September 2024. The MDR duties on post-market surveillance, market
+  surveillance, vigilance and registration apply to it anyway.
 sections:
   - id: ii-1-device-description
     title: Annex II §1 — Device description and specification

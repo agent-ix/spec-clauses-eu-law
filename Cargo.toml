@@ -54,3 +54,11 @@ path = "tests/unece.rs"
 [[test]]
 name = "discharge"
 path = "tests/discharge.rs"
+
+[[test]]
+name = "mdr_transition"
+path = "tests/mdr_transition.rs"
+
+[[test]]
+name = "readme_commands"
+path = "tests/readme_commands.rs"

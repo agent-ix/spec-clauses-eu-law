@@ -173,6 +173,13 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
+The commands in this section, except the two `dossier export` commands, which
+need Linux, were run with Dossier 0.2.0 built from commit
+`59a77637`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
+Quire 0.58.0. Use a Dossier build that is later than the 0.2.0 release (see
+[Before you install or update](#before-you-install-or-update)). The first
+commands need the modules of [Install](#install), Pandoc and Git.
+
 The package also ships the `eu-electricity-cybersecurity` submission profile.
 Install the module and select its electricity clause set in the project's
 `.ix/source-profile.yaml`, including the entity's classifications. The package
@@ -206,6 +213,8 @@ EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MOD
   --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
+git add .ix
+git commit -qm "Select the electricity profile"
 dossier profile evaluate --out-dir electricity-bindings > electricity-applicability.json
 mkdir -p build
 generate_status=0
@@ -240,11 +249,22 @@ without control mappings, as gaps; DOS-RMM receives the per-set binding
 report. The profile separately lists client-supplied component-inventory/SBOM
 and vulnerability evidence.
 It does not decide legal applicability or control adequacy, make approval
-decisions or submit materials to an authority. Quire 0.57 with
-`spec-artifacts-process` 0.43.0 accepts the generated `submission-package`
-document and exports it as DOCX. The export uses each schema and registry root:
+decisions or submit materials to an authority.
+
+The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
+and earlier refuse that name, so an export fails with them. Install the current
+module:
 
 ```sh
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process
+```
+
+The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
+schema and registry root:
+
+```sh
+git add dossier
+git commit -qm "Add the electricity dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/electricity-dossier.docx"
 export_status=0
@@ -281,12 +301,14 @@ Save a declaration in `.ix/source-profile.yaml` at the consumer repository
 root. Set each value from the manufacturer assessment. Omit an unknown
 value to preserve unresolved applicability.
 
-```yaml
+```sh
+cat > .ix/source-profile.yaml <<'YAML'
 profile: eu-machinery-cybersecurity
 context:
   machinery_annex_iii_applies: yes
   safety_control_system: yes
   post_market_safety_software_uploads: no
+YAML
 ```
 
 In this example the Annex III cybersecurity provisions and safety control
@@ -294,7 +316,7 @@ system are in scope. Post-market uploads of safety software are outside the
 declared scope. Declare `post_market_safety_software_uploads: yes` if the product
 has in-scope post-market uploads, even if none has occurred yet.
 
-Use the same `EXPORT_MODULES` paths and Quire and process versions as the
+Use the same `EXPORT_MODULES` paths and process module as the
 electricity example. Set the report version and date appropriate for the
 release. Run `dossier profile evaluate` from the consumer repository root.
 
@@ -305,7 +327,7 @@ MACHINERY_ARGS=(--scope "$PWD" --out "$PWD/dossier"
   --version 1.0 --as-of 2027-01-20T00:00:00Z
   --applicability machinery-applicability.json
   --clause-binding machinery-bindings/01-machinery-2023-1230.json)
-dossier generate "${MACHINERY_ARGS[@]}"
+dossier generate "${MACHINERY_ARGS[@]}" || test $? -eq 1
 ```
 
 To include release evidence, append `--snapshot PATH` for the committed release
@@ -315,6 +337,8 @@ reports gaps for missing inputs. Review the generated DOS-PKG, DOS-TM, DOS-SEC,
 DOS-VR and DOS-REL. Commit the generated documents before exporting.
 
 ```sh
+git add dossier
+git commit -qm "Add the machinery dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
 status=0
@@ -453,6 +477,55 @@ GDPR table, art-30 rows also depend on `article_30_records_applicability`.
 Annex IV points each have their own applicability setting.
 
 ### MDR (Regulation 2017/745)
+
+**An evaluation does not show the transition of Article 120.** It prints
+`binding` from the context that you declare, also for a device that does not yet
+have to meet the clauses. Read the transition here (Article 120 of the
+consolidated text of 19 July 2026).
+
+A device with a certificate of Directive 90/385/EEC or 93/42/EEC that Article
+120(2) keeps valid may stay under that Directive, and may be placed on the market
+or put into service:
+
+- until **31 December 2027**: class III devices, and class IIb implantable
+  devices except sutures, staples, dental fillings, dental braces, tooth crowns,
+  screws, wedges, plates, wires, pins, clips and connectors;
+- until **31 December 2028**: the other class IIb devices, class IIa devices,
+  and class I devices placed on the market sterile or with a measuring function.
+
+Until **31 December 2028** this also holds for a device that needed no notified
+body under Directive 93/42/EEC, needs one under the MDR, and had its declaration
+of conformity drawn up before 26 May 2021.
+
+Such a device does not yet have to meet the clauses of `eu/mdr-2017-745` (Annex I
+and Annex II), if all of this holds (Article 120(3c)):
+
+- it still complies with the Directive;
+- it has no significant change in design or intended purpose;
+- it presents no unacceptable risk to patients, users, other persons or public
+  health;
+- a quality management system under Article 10(9) was in place by 26 May 2024;
+- a formal application to a notified body was lodged by 26 May 2024, and a
+  written agreement with it was signed by 26 September 2024, for the device or
+  the device that replaces it.
+
+A certificate counts if it was issued from 25 May 2017, was valid on 26 May 2021
+and has not been withdrawn. If it expired before 20 March 2023, it counts only if
+a written agreement with a notified body was signed before it expired, or a
+competent authority granted a derogation (Article 59(1)) or required the
+assessment (Article 97(1)).
+
+**These MDR duties apply to such a device anyway**: post-market surveillance,
+market surveillance, vigilance, and registration of economic operators and of
+devices (Article 120(3d)), and Article 10a on interruption of supply (Article
+120(13)). The set `eu/mdr-2017-745-vigilance` holds the vigilance reports.
+Devices that were lawfully placed on the market under these rules may continue to
+be made available or put into service (Article 120(4)). The route for class III
+custom-made implantable devices without a certificate (Article 120(3f)) ended on
+26 May 2026.
+
+The set holds these records under `source.applicationExceptions`. You decide
+whether your device meets them.
 
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|

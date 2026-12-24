@@ -19,7 +19,7 @@ use std::process::Command;
 
 use support::{
     Query, clause_set_files, commit_all, copy_tree, dossier_bin, evaluate, files, fixtures,
-    module_named, package, publish_check, quire, root, run, scratch,
+    module_named, package, process_module, publish_check, quire, root, run, scratch,
 };
 
 struct Case {
@@ -117,9 +117,9 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
     let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
     let process_root = work.join("modules/spec-artifacts-process");
     copy_tree(&package(), &module_root);
-    copy_tree(&module_named("spec-artifacts-process"), &process_root);
+    copy_tree(&process_module(), &process_root);
     copy_tree(
-        &module_named("spec-artifacts-process"),
+        &process_module(),
         &ix_home.join("filament/modules/spec_artifacts_process"),
     );
     for name in [
@@ -359,7 +359,7 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
     let module_root = ix_home.join("filament/modules/spec-clauses-eu-law");
     let process_root = work.join("modules/spec-artifacts-process");
     copy_tree(&package(), &module_root);
-    copy_tree(&module_named("spec-artifacts-process"), &process_root);
+    copy_tree(&process_module(), &process_root);
 
     let profiles = [
         (
