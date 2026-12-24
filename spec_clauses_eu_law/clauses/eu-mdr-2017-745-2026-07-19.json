@@ -14,7 +14,45 @@
   "source": {
     "title": "Regulation (EU) 2017/745 on medical devices",
     "identifier": "Regulation (EU) 2017/745, Annexes I and II",
-    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng"
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng",
+    "applicationExceptions": [
+      {
+        "source": "Article 120(2)",
+        "text": "A certificate of Directive 90/385/EEC or 93/42/EEC that was issued from 25 May 2017, was valid on 26 May 2021 and has not been withdrawn since stays valid until the date of Article 120(3a). One that expired before 20 March 2023 counts only if, before it expired, the manufacturer and a notified body had signed a written agreement for the conformity assessment, or a competent authority had granted a derogation under Article 59(1) or required the assessment under Article 97(1)."
+      },
+      {
+        "source": "Article 120(3a)(a)",
+        "date": "2027-12-31",
+        "text": "Class III devices, and class IIb implantable devices except sutures, staples, dental fillings, dental braces, tooth crowns, screws, wedges, plates, wires, pins, clips and connectors, with such a certificate may be placed on the market or put into service until this date."
+      },
+      {
+        "source": "Article 120(3a)(b)",
+        "date": "2028-12-31",
+        "text": "The other class IIb devices, class IIa devices, and class I devices placed on the market in sterile condition or with a measuring function, with such a certificate may be placed on the market or put into service until this date."
+      },
+      {
+        "source": "Article 120(3b)",
+        "date": "2028-12-31",
+        "text": "Devices that needed no notified body under Directive 93/42/EEC, need one under the Regulation, and whose declaration of conformity was drawn up before 26 May 2021 may be placed on the market or put into service until this date."
+      },
+      {
+        "source": "Article 120(3c)",
+        "text": "Article 120(3a) and (3b) apply only if the device still complies with the Directive, has no significant change in design or intended purpose and presents no unacceptable risk; if a quality management system under Article 10(9) was in place by 26 May 2024; and if a formal application to a notified body was lodged by 26 May 2024 and a written agreement with it was signed by 26 September 2024, for the device or the device that replaces it."
+      },
+      {
+        "source": "Article 120(3d)",
+        "text": "The requirements of the Regulation on post-market surveillance, market surveillance, vigilance and registration of economic operators and of devices apply to the devices of Article 120(3a) and (3b) in place of those of the Directives."
+      },
+      {
+        "source": "Article 120(3f)",
+        "date": "2026-05-26",
+        "text": "Class III custom-made implantable devices may be placed on the market or put into service until this date without a notified body certificate, if an application was lodged by 26 May 2024 and a written agreement was signed by 26 September 2024."
+      },
+      {
+        "source": "Article 120(13)",
+        "text": "Article 10a, on interruption or discontinuation of supply, also applies to the devices of Article 120(3a) and (3b)."
+      }
+    ]
   },
   "classificationDimensions": {
     "mobile_platform": {

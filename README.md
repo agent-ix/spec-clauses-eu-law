@@ -454,6 +454,55 @@ Annex IV points each have their own applicability setting.
 
 ### MDR (Regulation 2017/745)
 
+**An evaluation does not show the transition of Article 120.** It prints
+`binding` from the context that you declare, also for a device that does not yet
+have to meet the clauses. Read the transition here (Article 120 of the
+consolidated text of 19 July 2026).
+
+A device with a certificate of Directive 90/385/EEC or 93/42/EEC that Article
+120(2) keeps valid may stay under that Directive, and may be placed on the market
+or put into service:
+
+- until **31 December 2027**: class III devices, and class IIb implantable
+  devices except sutures, staples, dental fillings, dental braces, tooth crowns,
+  screws, wedges, plates, wires, pins, clips and connectors;
+- until **31 December 2028**: the other class IIb devices, class IIa devices,
+  and class I devices placed on the market sterile or with a measuring function.
+
+Until **31 December 2028** this also holds for a device that needed no notified
+body under Directive 93/42/EEC, needs one under the MDR, and had its declaration
+of conformity drawn up before 26 May 2021.
+
+Such a device does not yet have to meet the clauses of `eu/mdr-2017-745` (Annex I
+and Annex II), if all of this holds (Article 120(3c)):
+
+- it still complies with the Directive;
+- it has no significant change in design or intended purpose;
+- it presents no unacceptable risk to patients, users, other persons or public
+  health;
+- a quality management system under Article 10(9) was in place by 26 May 2024;
+- a formal application to a notified body was lodged by 26 May 2024, and a
+  written agreement with it was signed by 26 September 2024, for the device or
+  the device that replaces it.
+
+A certificate counts if it was issued from 25 May 2017, was valid on 26 May 2021
+and has not been withdrawn. If it expired before 20 March 2023, it counts only if
+a written agreement with a notified body was signed before it expired, or a
+competent authority granted a derogation (Article 59(1)) or required the
+assessment (Article 97(1)).
+
+**These MDR duties apply to such a device anyway**: post-market surveillance,
+market surveillance, vigilance, and registration of economic operators and of
+devices (Article 120(3d)), and Article 10a on interruption of supply (Article
+120(13)). The set `eu/mdr-2017-745-vigilance` holds the vigilance reports.
+Devices that were lawfully placed on the market under these rules may continue to
+be made available or put into service (Article 120(4)). The route for class III
+custom-made implantable devices without a certificate (Article 120(3f)) ended on
+26 May 2026.
+
+The set holds these records under `source.applicationExceptions`. You decide
+whether your device meets them.
+
 | Clauses | Tool produces | You supply | Limits |
 |---|---|---|---|
 | I-1 to I-5, I-8 | `dossier risk-summary` | hazard and failure-mode records | None |
