@@ -99,10 +99,11 @@ its own evidence.
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
 
-- 36 clauses that must stay open, because another of their outputs accepts
+- 12 clauses that must stay open, because another of their outputs accepts
   no evidence yet, for example `art-16` of the AI Act;
-- 14 clauses that need several customer documents, for example
-  `art-38(3)` of the electricity cybersecurity set.
+- 38 clauses that need more than that one record, such as a second customer
+  document or a typed record of your repository, for example `art-38(3)` of the
+  electricity cybersecurity set.
 
 An older version also shows 41 clauses as "Compliant" on a test run alone. That
 has nothing to do with the customer documents, and earlier versions of the pack
@@ -976,9 +977,17 @@ Not covered:
   is adequate or unchanged.
 - **Some outputs accept no evidence yet.** Their description says why after
   `No accepted evidence:`. A clause that expects such an output stays open
-  unless you record a disposition for it. The most common cause is typed
-  records in the evaluated repository, such as requirements, architecture and
-  risk records: no evidence record kind covers them yet.
+  unless you record a disposition for it. The most common causes are the output
+  of a command and the check of a signature or approval.
+- **Typed records of your repository need a newer program.** An output that
+  lists `repository-record:<type>` under `producers` accepts a record of that
+  type, such as a requirement or a risk, cited in `evidenceRefs` as
+  `repository-record://<commit>/<path>#sha256:<digest>`: the full commit id, the
+  path from the root of the repository and the SHA-256 of the file. The record
+  states `type: <type>`, and `object: <type>` too when its type has a data
+  schema. A clause that rests on it prints as `Attested, not judged`: nothing
+  judges what the record says. No release of the program that records discharge
+  facts reads such a record yet, and an earlier one leaves the clause open.
   An older program version can show such a clause as "Compliant": see
   [Before you install or update](#before-you-install-or-update).
 

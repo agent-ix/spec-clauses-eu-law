@@ -23,7 +23,8 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 - Typed records in the evaluated repository, the output of a command, and signature or approval evidence SHALL NOT list `customer-artifact`. A pointer to a document would bypass the check that proves them.
 - `customer-artifact` shows that a named person supplied a described document and said where it is kept. It does not show that the content is adequate or unchanged.
 - A `procedure` output MAY list `customer-artifact`. The entry matters only for a clause that also expects a record or a document; a clause whose outputs are all procedures stays customer-owned under [FR-007](./FR-007-customer-owned-obligations.md).
-- An output whose text accepts typed records or customer-supplied evidence, as `processing-access-control` and `system-access-control` do, SHALL list `customer-artifact` for the customer-supplied form only; its typed records close no clause until an evidence record kind covers them.
+- An output whose text accepts typed records or customer-supplied evidence, as `processing-access-control` and `system-access-control` do, SHALL list `customer-artifact` for the customer-supplied form only; its typed records close no clause, because the catalog lists no record type for it.
+- An output whose proof is a typed record of the repository SHALL list `repository-record:<type>` for each record type that the "EU Output Producers" table gives. A record of one type does not stand for another. An output whose record no validator checks lists no producer and states that reason.
 - An output SHALL list `customer-artifact` exactly when the Customer Documents table names it. A change to that table is a decision that a reviewer checks against the quoted text.
 
 ### Customer Documents
@@ -70,7 +71,7 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | FR-006-AC-1 | Catalog contains exactly the names and definitions in `spec.md`; set subsets match them. | Test |
 | FR-006-AC-2 | A mismatch fixture differing in kind or description fails and names the output. | Test |
 | FR-006-AC-3 | For every output name shared with the PLAT-1422 US catalog, the EU `kind`, `description` and `producers` equal the canonical definition; a mismatch fixture fails and names the output. | Test |
-| FR-006-AC-4 | Every kind in the EU Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`; a misspelled kind fails even when the table and the sets agree on it. | Test |
+| FR-006-AC-4 | Every kind in the EU Output Producers table and in the `producers` of every set is one of `run`, `scan`, `mock-inspection`, `analysis-report`, `scenario`, `customer-artifact`, or `repository-record:<type>` with `<type>` one of `FR`, `NFR`, `StR`, `part`, `port`, `connection`, `allocation`, `ADR`, `hazard`, `failure_mode`, `threat`, `risk`, `control`; a misspelled kind or type fails even when the table and the sets agree on it. | Test |
 | FR-006-AC-5 | Each set's catalog entry for an output in the "EU Output Producers" table carries the `producers` that table lists. | Test |
 | FR-006-AC-6 | Every expected output of every clause, and every catalog entry in `spec.md` whether or not a set uses it, lists at least one producer or states a reason after `No accepted evidence:`; no entry does both. | Test |
 | FR-006-AC-7 | The outputs that list `customer-artifact` in the sets or in `spec.md` are exactly those of the Customer Documents table, and each quoted text stands where the row says; a copy of the data that adds the kind to any other output fails. | Test |

@@ -22,6 +22,23 @@ const KINDS: [&str; 6] = [
     "customer-artifact",
 ];
 
+/// The record types that an output may ask a typed record of the repository for.
+const RECORD_TYPES: [&str; 13] = [
+    "FR",
+    "NFR",
+    "StR",
+    "part",
+    "port",
+    "connection",
+    "allocation",
+    "ADR",
+    "hazard",
+    "failure_mode",
+    "threat",
+    "risk",
+    "control",
+];
+
 /// The kind of a document that the customer supplies.
 const CUSTOMER_ARTIFACT: &str = "customer-artifact";
 
@@ -231,12 +248,19 @@ fn customer_document_errors(
     errors
 }
 
+fn known_kind(kind: &str) -> bool {
+    KINDS.contains(&kind)
+        || kind
+            .strip_prefix("repository-record:")
+            .is_some_and(|record_type| RECORD_TYPES.contains(&record_type))
+}
+
 /// The kinds that no evidence record can have.
 fn unknown_kinds(entries: &[Entry]) -> Vec<String> {
     entries
         .iter()
         .flat_map(|entry| entry.producers.iter().map(move |kind| (entry, kind)))
-        .filter(|(_, kind)| !KINDS.contains(&kind.as_str()))
+        .filter(|(_, kind)| !known_kind(kind))
         .map(|(entry, kind)| format!("{}: {}: {kind}", entry.place, entry.name))
         .collect()
 }
@@ -397,4 +421,12 @@ fn the_customer_owned_inventory_lists_every_all_procedure_clause() {
         .map(|row| row.map(str::to_owned))
         .collect();
     assert_eq!(listed, owned);
+}
+
+#[test]
+#[trace("FR-006-AC-4")]
+fn a_misspelled_record_type_is_refused() {
+    assert!(known_kind("repository-record:hazard"));
+    assert!(!known_kind("repository-record:hazards"));
+    assert!(!known_kind("repository-record:"));
 }
