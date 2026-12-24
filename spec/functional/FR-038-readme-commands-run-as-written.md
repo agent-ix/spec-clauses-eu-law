@@ -1,0 +1,37 @@
+---
+id: FR-038
+title: "README usage commands run as written"
+type: FR
+relationships:
+  - target: "ix://agent-ix/spec-clauses-eu-law/US-001"
+    type: "traces_to"
+  - target: "ix://agent-ix/spec-clauses-eu-law/FR-027"
+    type: "depends_on"
+---
+# FR-038: README usage commands run as written
+
+## Description
+
+A user follows the README by copying its commands. The section `Use it` SHALL
+name Dossier and the build that its commands were run with. Each `sh` block of
+that section SHALL run as written, in the order of the page, in a new git
+repository with an empty home directory in which the pack and the modules that
+it needs are installed. A `text` block that follows a `sh` block SHALL hold what
+those commands print: every line of the block is a line of their output, in the
+same order. Lines that the page leaves out are marked by the words
+`Trimmed output` before the block.
+
+The install commands, which fetch from the network, and the commands of the
+development section are not part of this requirement.
+
+## Acceptance Criteria
+
+| ID | Criteria | Verification |
+|---|---|---|
+| FR-038-AC-1 | A test takes every `sh` block of the section `Use it` from the README, runs it unchanged in the order of the page, and fails when one exits with a status other than 0 or when a line of a following `text` block is not in the output in order. | Test |
+| FR-038-AC-2 | The section `Use it` names Dossier with its version and the commit of the build. | Test |
+
+## Dependencies
+
+The test needs the private `dossier` program, Pandoc and Engineering Assurance,
+as the other tests of generated submissions do.
