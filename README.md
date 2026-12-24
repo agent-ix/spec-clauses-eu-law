@@ -173,6 +173,13 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
+The commands in this section, except the two `dossier export` commands, which
+need Linux, were run with Dossier 0.2.0 built from commit
+`59a77637`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
+Quire 0.58.0. Use a Dossier build that is later than the 0.2.0 release (see
+[Before you install or update](#before-you-install-or-update)). The first
+commands need the modules of [Install](#install), Pandoc and Git.
+
 The package also ships the `eu-electricity-cybersecurity` submission profile.
 Install the module and select its electricity clause set in the project's
 `.ix/source-profile.yaml`, including the entity's classifications. The package
@@ -206,6 +213,8 @@ EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MOD
   --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
+git add .ix
+git commit -qm "Select the electricity profile"
 dossier profile evaluate --out-dir electricity-bindings > electricity-applicability.json
 mkdir -p build
 generate_status=0
@@ -240,11 +249,22 @@ without control mappings, as gaps; DOS-RMM receives the per-set binding
 report. The profile separately lists client-supplied component-inventory/SBOM
 and vulnerability evidence.
 It does not decide legal applicability or control adequacy, make approval
-decisions or submit materials to an authority. Quire 0.57 with
-`spec-artifacts-process` 0.43.0 accepts the generated `submission-package`
-document and exports it as DOCX. The export uses each schema and registry root:
+decisions or submit materials to an authority.
+
+The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
+and earlier refuse that name, so an export fails with them. Install the current
+module:
 
 ```sh
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process
+```
+
+The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
+schema and registry root:
+
+```sh
+git add dossier
+git commit -qm "Add the electricity dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/electricity-dossier.docx"
 export_status=0
@@ -281,12 +301,14 @@ Save a declaration in `.ix/source-profile.yaml` at the consumer repository
 root. Set each value from the manufacturer assessment. Omit an unknown
 value to preserve unresolved applicability.
 
-```yaml
+```sh
+cat > .ix/source-profile.yaml <<'YAML'
 profile: eu-machinery-cybersecurity
 context:
   machinery_annex_iii_applies: yes
   safety_control_system: yes
   post_market_safety_software_uploads: no
+YAML
 ```
 
 In this example the Annex III cybersecurity provisions and safety control
@@ -294,7 +316,7 @@ system are in scope. Post-market uploads of safety software are outside the
 declared scope. Declare `post_market_safety_software_uploads: yes` if the product
 has in-scope post-market uploads, even if none has occurred yet.
 
-Use the same `EXPORT_MODULES` paths and Quire and process versions as the
+Use the same `EXPORT_MODULES` paths and process module as the
 electricity example. Set the report version and date appropriate for the
 release. Run `dossier profile evaluate` from the consumer repository root.
 
@@ -305,7 +327,7 @@ MACHINERY_ARGS=(--scope "$PWD" --out "$PWD/dossier"
   --version 1.0 --as-of 2027-01-20T00:00:00Z
   --applicability machinery-applicability.json
   --clause-binding machinery-bindings/01-machinery-2023-1230.json)
-dossier generate "${MACHINERY_ARGS[@]}"
+dossier generate "${MACHINERY_ARGS[@]}" || test $? -eq 1
 ```
 
 To include release evidence, append `--snapshot PATH` for the committed release
@@ -315,6 +337,8 @@ reports gaps for missing inputs. Review the generated DOS-PKG, DOS-TM, DOS-SEC,
 DOS-VR and DOS-REL. Commit the generated documents before exporting.
 
 ```sh
+git add dossier
+git commit -qm "Add the machinery dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
 status=0

@@ -25,7 +25,12 @@ const ARTICLE_120: [(&str, Option<&str>, &[&str]); 8] = [
     (
         "Article 120(3a)(a)",
         Some("2027-12-31"),
-        &["Class III", "class IIb implantable", "sutures", "connectors"],
+        &[
+            "Class III",
+            "class IIb implantable",
+            "sutures",
+            "connectors",
+        ],
     ),
     (
         "Article 120(3a)(b)",

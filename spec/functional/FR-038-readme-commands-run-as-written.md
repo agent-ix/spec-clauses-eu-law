@@ -14,21 +14,24 @@ relationships:
 
 A user follows the README by copying its commands. The section `Use it` SHALL
 name Dossier and the build that its commands were run with. Each `sh` block of
-that section SHALL run as written, in the order of the page, in a new git
+that section SHALL run as written, in the order of the page, in one shell in a new git
 repository with an empty home directory in which the pack and the modules that
-it needs are installed. A `text` block that follows a `sh` block SHALL hold what
+it needs are installed; the commands under `Example` start in a repository of
+their own, as that text says. A `text` block that follows a `sh` block SHALL hold what
 those commands print: every line of the block is a line of their output, in the
 same order. Lines that the page leaves out are marked by the words
 `Trimmed output` before the block.
 
-The install commands, which fetch from the network, and the commands of the
+`dossier export` to DOCX runs on Linux only, so the test runs the blocks that
+export on Linux and prints that it left them out on other systems. The commands
+of the `Install` section, which fetch from the network, and those of the
 development section are not part of this requirement.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |---|---|---|
-| FR-038-AC-1 | A test takes every `sh` block of the section `Use it` from the README, runs it unchanged in the order of the page, and fails when one exits with a status other than 0 or when a line of a following `text` block is not in the output in order. | Test |
+| FR-038-AC-1 | A test takes every `sh` block of the section `Use it` from the README, except on a system other than Linux those that run `dossier export`, runs it unchanged in the order of the page, and fails when one exits with a status other than 0 or when a line of a following `text` block is not in the output in order. | Test |
 | FR-038-AC-2 | The section `Use it` names Dossier with its version and the commit of the build. | Test |
 
 ## Dependencies
