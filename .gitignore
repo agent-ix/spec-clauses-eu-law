@@ -7,3 +7,4 @@ dist/
 .npm-stage-backup/
 /tools/quire-cli/
 /tools/quoin/
+/tools/process-module/

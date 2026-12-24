@@ -71,7 +71,7 @@ fn assert_docx_gap(xml: &str, id: &str) {
 }
 
 fn add_modules(command: &mut Command) {
-    for arg in module_args() {
+    for arg in dossier_module_args() {
         command.arg(arg);
     }
 }

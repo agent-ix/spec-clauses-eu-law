@@ -23,10 +23,15 @@ QUIRE_CLI_REV := 560fe453caf4409cd8e85f0656e94e5f2a4a33d1
 # release.
 QUOIN_REV := df94468496392b11ee0759dcf37df9147c25f4b8
 
+# The spec-artifacts-process commit that the README test installs, in place of
+# the README's install from the default branch: no release accepts the producer
+# name that Dossier writes.
+PROCESS_MODULE_REV := 73565ca659bc7f74c7316bdd8822ed9eb23629d8
+
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
-DOSSIER_REV := d669f1067bd821c6deb18e5be1127e2ee197b5b7
+DOSSIER_REV := 59a77637b0aa415d230ff232633d4397efdbbb30
 
 .PHONY: help
 help:
@@ -50,6 +55,7 @@ modules:
 	npm ci --prefix tools --no-audit --no-fund
 	$(CARGO) install --locked --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli quire-cli
 	$(CARGO) install --locked --git https://github.com/agent-ix/quoin --rev $(QUOIN_REV) --root $(QUOIN_ROOT) quoin-cli
+	$(QUOIN_ROOT)/bin/quoin module install --no-project-config --config-root tools/process-module github:agent-ix/spec-artifacts-process//spec_artifacts_process@$(PROCESS_MODULE_REV)
 
 .PHONY: test
 test:
@@ -85,4 +91,4 @@ pack:
 
 .PHONY: clean
 clean:
-	rm -rf node_modules tools/node_modules tools/quire-cli tools/quoin target
+	rm -rf node_modules tools/node_modules tools/process-module tools/quire-cli tools/quoin target

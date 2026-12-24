@@ -4,9 +4,13 @@
 //! The run is ignored in `cargo test`, because it needs Dossier. `make test`
 //! runs it: `DOSSIER_BIN` names its binary, and `pandoc`,
 //! `engineering-assurance`, `git` and `bash` must be on `PATH`. `QUIRE` and
-//! `QUOIN` may name a Quire CLI and a Quoin other than the pinned ones. The
-//! page's install commands fetch from the network, so the modules are installed
-//! from this checkout and from `tools/` instead.
+//! `QUOIN` may name a Quire CLI and a Quoin other than the pinned ones.
+//!
+//! The test fetches nothing. It installs the pack from this checkout and the
+//! other modules from `tools/`, where `make modules` puts them. The page's
+//! block that installs the current `spec-artifacts-process` module from its
+//! default branch is not run: the commit that the Makefile pins as
+//! `PROCESS_MODULE_REV` is installed in its place.
 
 mod support;
 
@@ -17,17 +21,22 @@ use std::path::Path;
 use std::process::Command;
 
 use ix_trace_rs::trace;
-use support::{dossier_bin, module_named, package, quire, quoin, root, run, scratch};
+use support::{dossier_bin, module_named, package, process_module, quire, quoin, root, run, scratch};
 
-/// The modules that the page's commands name, besides this pack.
-const MODULES: [&str; 6] = [
-    "spec-artifacts-process",
+/// The modules that the page's commands name, besides this pack and the
+/// process module.
+const MODULES: [&str; 5] = [
     "spec-artifacts-iso",
     "spec-objects-architecture",
     "spec-objects-business",
     "spec-objects-safety",
     "spec-objects-security",
 ];
+
+
+/// The command of the page that installs that module from its default branch.
+const PROCESS_INSTALL: &str =
+    "quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process\n";
 
 /// The heading whose commands start in a repository of their own, as its text
 /// says.
@@ -125,7 +134,12 @@ fn shell(name: &str, commands: &[String]) -> String {
     )
     .expect("PATH");
 
-    let mut modules = vec![package()];
+    let mut modules = vec![package(), process_module()];
+    assert!(
+        process.is_dir(),
+        "{}: run `make modules`",
+        process.display()
+    );
     modules.extend(MODULES.map(module_named));
     for module in &modules {
         let installed = run(Command::new(quoin())
@@ -167,7 +181,14 @@ fn shell(name: &str, commands: &[String]) -> String {
 #[trace("FR-038-AC-1")]
 fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
     let readme = readme();
-    let sessions = sessions(use_it(&readme));
+    let mut sessions = sessions(use_it(&readme));
+    let mut replaced = 0;
+    for session in &mut sessions {
+        let count = session.commands.len();
+        session.commands.retain(|block| block != PROCESS_INSTALL);
+        replaced += count - session.commands.len();
+    }
+    assert_eq!(replaced, 1, "the block that installs the process module");
     assert!(sessions.len() >= 2, "no {OWN_REPOSITORY} in Use it");
     let mut compared = 0;
     for (index, session) in sessions.iter().enumerate() {
@@ -207,8 +228,13 @@ fn use_it_names_dossier_with_its_version_and_build() {
         .and_then(|(_, rest)| rest.split_once('`'))
         .map(|(commit, _)| commit)
         .expect("no Dossier version and commit");
+    let makefile = fs::read_to_string(root().join("Makefile")).expect("Makefile");
+    let revision = makefile
+        .lines()
+        .find_map(|line| line.strip_prefix("DOSSIER_REV := "))
+        .expect("DOSSIER_REV");
     assert!(
-        commit.len() >= 7 && commit.chars().all(|c| c.is_ascii_hexdigit()),
-        "not a commit: {commit:?}"
+        commit.len() >= 7 && revision.starts_with(commit),
+        "the page names {commit:?}, `make test` runs {revision:?}"
     );
 }

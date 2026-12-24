@@ -392,14 +392,14 @@ The same artifact has the same name, kind and description in every EU-law set. E
 
 | Name | Kind | Description |
 |---|---|---|
-| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
+| risk-management-records | record | `spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | software-requirements | record | Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | software-architecture | record | `spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
 | verification-records | record | `quire matrix` / `quoin matrix` results and `quoin evidence record`. |
-| soup-list | record | Software of unknown provenance (SOUP) report produced by `quoin soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| soup-list | record | Software of unknown provenance (SOUP) report produced by the package consumer's `soup report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | security-risk-records | record | `spec-objects-security` threat, risk, and control records. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet. |
-| anomaly-list | record | Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
-| release-record | record | Release evidence snapshot produced by `quoin release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| anomaly-list | record | Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
+| release-record | record | Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
 | it-requirements-statement | document | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer. |
 | written-procedure | procedure | Customer-owned written procedure. |
@@ -409,7 +409,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | signature-meaning | record | The `Signed-off-meaning:` trailer verified by the `approval-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
 | fda-certification-record | record | Evidence that the electronic-signature certification was submitted to FDA. |
 | approval-trail | record | Signed approval history for a record produced by the `approval-trail` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
-| access-control | record | Repository permission and branch-rule settings. |
+| access-control | record | Repository permission and branch-rule settings, in a file that a person at the customer exported or wrote down. |
 | processing-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the personal-data processing system, or customer-supplied evidence of who may process personal data and on whose instructions; the clause set defines no producer. |
 | system-access-control | record | `spec-objects-security` `security.role` and `security.permission` records the customer authors for the computerised system, or customer-supplied evidence of who may access it; no quoin, quire or engineering-assurance command produces it. |
 | system-validation | record | Validation evidence for the toolchain's intended use. |

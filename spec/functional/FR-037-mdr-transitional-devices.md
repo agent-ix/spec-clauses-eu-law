@@ -24,7 +24,7 @@ in `source`, the rule in `text` and, where the row has one, the date in `date`.
 
 | Source | Date | Rule |
 |---|---|---|
-| Article 120(2) | none | A certificate issued from 25 May 2017, valid on 26 May 2021 and not withdrawn since, stays valid until the date of Article 120(3a). One that expired before 20 March 2023 counts only if, before it expired, the manufacturer and a notified body had signed a written agreement for the conformity assessment, or a competent authority had granted a derogation (Article 59(1)) or required the assessment (Article 97(1)). |
+| Article 120(2) | none | A certificate issued from 25 May 2017, valid on 26 May 2021 and not withdrawn since, stays valid until the date of Article 120(3a). One that expired before 20 March 2023 counts only if the manufacturer and a notified body had signed, before it expired, a written agreement for the conformity assessment, or if a competent authority had granted a derogation (Article 59(1)) or required the assessment (Article 97(1)). |
 | Article 120(3a)(a) | 2027-12-31 | Class III devices, and class IIb implantable devices except sutures, staples, dental fillings, dental braces, tooth crowns, screws, wedges, plates, wires, pins, clips and connectors, with such a certificate. |
 | Article 120(3a)(b) | 2028-12-31 | The other class IIb devices, class IIa devices, and class I devices placed on the market in sterile condition or with a measuring function, with such a certificate. |
 | Article 120(3b) | 2028-12-31 | Devices that needed no notified body under Directive 93/42/EEC, need one under the Regulation, and whose declaration of conformity was drawn up before 26 May 2021. |
@@ -49,7 +49,7 @@ in `source`, the rule in `text` and, where the row has one, the date in `date`.
 | ID | Criteria | Verification |
 |---|---|---|
 | FR-037-AC-1 | The set records exactly the sources and dates of the table above, and each record names what its row requires. A missing or changed date is noticed. | Test |
-| FR-037-AC-2 | The README section on the MDR and both submission profile descriptions name the dates, the conditions and the duties, and the README says that an evaluation does not show the transition. | Test |
+| FR-037-AC-2 | The README section on the MDR and both submission profile descriptions name each date with its devices, each condition and the duties, and the README says that an evaluation does not show the transition. Swapped dates, a missing condition of compliance with the Directive, or a class I route without its sterile or measuring limit is noticed. | Test |
 
 ## Dependencies
 

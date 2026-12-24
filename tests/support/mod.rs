@@ -244,3 +244,32 @@ pub fn commit(dir: &Path, paths: &[&str]) {
 pub fn commit_all(dir: &Path) {
     commit(dir, &["."]);
 }
+
+/// The `spec-artifacts-process` module that Dossier's documents are exported
+/// with: the commit that the Makefile pins as `PROCESS_MODULE_REV`, installed
+/// by `make modules`. The npm release refuses the producer name that Dossier
+/// writes.
+pub fn process_module() -> PathBuf {
+    let module = root().join("tools/process-module/filament/modules/spec-artifacts-process");
+    assert!(
+        module.join("manifest.yaml").is_file(),
+        "{}: missing module; run `make modules`",
+        module.display()
+    );
+    module
+}
+
+/// `module_args` with the process module that Dossier's documents need.
+pub fn dossier_module_args() -> Vec<String> {
+    let pinned = process_module().display().to_string();
+    module_args()
+        .into_iter()
+        .map(|arg| {
+            if Path::new(&arg).ends_with("spec-artifacts-process") {
+                pinned.clone()
+            } else {
+                arg
+            }
+        })
+        .collect()
+}

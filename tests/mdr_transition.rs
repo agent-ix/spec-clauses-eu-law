@@ -78,26 +78,37 @@ const ARTICLE_120: [(&str, Option<&str>, &[&str]); 8] = [
     ("Article 120(13)", None, &["Article 10a"]),
 ];
 
-/// The words that a reader of the README or of a generated package needs.
-const SHOWN: [&str; 14] = [
-    "31 December 2027",
-    "31 December 2028",
-    "class III",
-    "class IIb implantable",
-    "class IIa",
-    "no notified body",
-    "significant change",
-    "unacceptable risk",
-    "quality management system",
-    "26 May 2024",
-    "26 September 2024",
-    "post-market surveillance",
-    "vigilance",
-    "registration",
+const PROFILES: [&str; 2] = ["eu-mdr-software.yaml", "eu-mdr-annex-ii-iii.yaml"];
+
+/// What the README says, each date with its devices and each condition.
+const README: [&str; 12] = [
+    "until 31 December 2027: class III devices, and class IIb implantable devices except sutures, staples, dental fillings, dental braces, tooth crowns, screws, wedges, plates, wires, pins, clips and connectors;",
+    "until 31 December 2028: the other class IIb devices, class IIa devices, and class I devices placed on the market sterile or with a measuring function.",
+    "Until 31 December 2028 this also holds for a device that needed no notified body under Directive 93/42/EEC, needs one under the MDR, and had its declaration of conformity drawn up before 26 May 2021.",
+    "Such a device does not yet have to meet the clauses",
+    "it still complies with the Directive;",
+    "it has no significant change in design or intended purpose;",
+    "it presents no unacceptable risk",
+    "a quality management system under Article 10(9) was in place by 26 May 2024;",
+    "a formal application to a notified body was lodged by 26 May 2024, and a written agreement with it was signed by 26 September 2024",
+    "post-market surveillance, market surveillance, vigilance, and registration of economic operators and of devices (Article 120(3d))",
+    "These MDR duties apply to such a device anyway",
+    "An evaluation does not show the transition",
 ];
 
-/// The statement that keeps a reader from taking the clauses as due today.
-const NOT_YET: &str = "does not yet have to meet the clauses";
+/// What each submission profile description says.
+const DESCRIPTION: [&str; 10] = [
+    "until 31 December 2027 (class III, and class IIb implantable devices with the exceptions of Article 120(3a))",
+    "or 31 December 2028 (other class IIb, class IIa, and class I devices that are sterile or have a measuring function)",
+    "until 31 December 2028, a device that needed no notified body under Directive 93/42/EEC and needs one now",
+    "does not yet have to meet the clauses",
+    "it still complies with the Directive,",
+    "has no significant change in design or intended purpose and presents no unacceptable risk;",
+    "a quality management system was in place by 26 May 2024;",
+    "an application to a notified body was lodged by 26 May 2024",
+    "with a written agreement signed by 26 September 2024",
+    "The MDR duties on post-market surveillance, market surveillance, vigilance and registration apply to it anyway.",
+];
 
 fn records() -> Vec<Value> {
     let text = fs::read_to_string(package().join("clauses/eu-mdr-2017-745-2026-07-19.json"))
@@ -152,9 +163,12 @@ fn a_missing_or_changed_date_is_noticed() {
     }
 }
 
-/// The text with each run of white space as one space.
+/// The text with each run of white space as one space, without bold marks.
 fn one_line(text: &str) -> String {
-    text.split_whitespace().collect::<Vec<_>>().join(" ")
+    text.replace("**", "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 fn readme_section() -> String {
@@ -177,21 +191,46 @@ fn description(profile: &str) -> String {
     )
 }
 
+/// The statements of `required` that `text` does not make.
+fn missing<'a>(text: &str, required: &[&'a str]) -> Vec<&'a str> {
+    required
+        .iter()
+        .copied()
+        .filter(|statement| !text.contains(statement))
+        .collect()
+}
+
 #[test]
 #[trace("FR-037-AC-2")]
 fn readme_and_both_profile_descriptions_show_the_transition() {
-    let section = readme_section();
-    for (place, text) in [
-        ("README", section.clone()),
-        ("eu-mdr-software", description("eu-mdr-software.yaml")),
-        (
-            "eu-mdr-annex-ii-iii",
-            description("eu-mdr-annex-ii-iii.yaml"),
-        ),
-    ] {
-        for words in SHOWN.into_iter().chain([NOT_YET]) {
-            assert!(text.contains(words), "{place}: no {words:?}");
+    assert_eq!(missing(&readme_section(), &README), Vec::<&str>::new());
+    for profile in PROFILES {
+        assert_eq!(
+            missing(&description(profile), &DESCRIPTION),
+            Vec::<&str>::new(),
+            "{profile}"
+        );
+    }
+}
+
+#[test]
+#[trace("FR-037-AC-2")]
+fn swapped_dates_or_a_dropped_condition_or_limit_is_noticed() {
+    let places = [
+        (readme_section(), &README[..]),
+        (description(PROFILES[0]), &DESCRIPTION[..]),
+        (description(PROFILES[1]), &DESCRIPTION[..]),
+    ];
+    for (text, required) in places {
+        let swapped = text
+            .replace("31 December 2027", "31 December 2029")
+            .replace("31 December 2028", "31 December 2027")
+            .replace("31 December 2029", "31 December 2028");
+        assert!(!missing(&swapped, required).is_empty(), "swapped dates");
+        for dropped in ["complies with the Directive", "sterile", "measuring"] {
+            let changed = text.replace(dropped, "");
+            assert_ne!(changed, text, "no {dropped:?} to drop");
+            assert!(!missing(&changed, required).is_empty(), "{dropped}");
         }
     }
-    assert!(section.contains("An evaluation does not show the transition"));
 }

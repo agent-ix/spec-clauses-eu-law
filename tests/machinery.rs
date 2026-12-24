@@ -159,7 +159,7 @@ fn dossier(action: &str, scope: &Path, home: &Path) -> Command {
         .arg(scope.join("dossier"))
         .arg("--config-root")
         .arg(home)
-        .args(module_args())
+        .args(dossier_module_args())
         .args([
             "--submission",
             PROFILE,

@@ -32,7 +32,7 @@
     },
     "anomaly-list": {
       "kind": "record",
-      "description": "Unresolved anomalies reported by `quoin anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+      "description": "Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
     }
   },
   "clauses": [

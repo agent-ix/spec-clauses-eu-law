@@ -18,7 +18,7 @@
     "applicationExceptions": [
       {
         "source": "Article 120(2)",
-        "text": "A certificate of Directive 90/385/EEC or 93/42/EEC that was issued from 25 May 2017, was valid on 26 May 2021 and has not been withdrawn since stays valid until the date of Article 120(3a). One that expired before 20 March 2023 counts only if, before it expired, the manufacturer and a notified body had signed a written agreement for the conformity assessment, or a competent authority had granted a derogation under Article 59(1) or required the assessment under Article 97(1)."
+        "text": "A certificate of Directive 90/385/EEC or 93/42/EEC that was issued from 25 May 2017, was valid on 26 May 2021 and has not been withdrawn since stays valid until the date of Article 120(3a). One that expired before 20 March 2023 counts only if the manufacturer and a notified body had signed, before it expired, a written agreement for the conformity assessment, or if a competent authority had granted a derogation under Article 59(1) or required the assessment under Article 97(1)."
       },
       {
         "source": "Article 120(3a)(a)",
@@ -62,7 +62,7 @@
   "outputCatalog": {
     "risk-management-records": {
       "kind": "record",
-      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; `quoin risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`. No accepted evidence: the proof is the typed records in the evaluated repository, and no evidence record kind covers those yet."
     },
     "it-requirements-statement": {
       "kind": "document",
