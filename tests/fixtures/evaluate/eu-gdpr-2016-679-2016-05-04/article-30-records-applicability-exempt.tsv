@@ -5,19 +5,19 @@
 clause_id	force	outcome	expected_outputs	reason_codes
 art-25(1)	mandatory	binding	privacy-by-default-settings,data-flow-model,software-architecture,security-risk-records	
 art-25(2)	mandatory	binding	privacy-by-default-settings,data-flow-model	
-art-30(1)(a)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(1)(b)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(1)(c)	mandatory	not_binding	records-of-processing	
-art-30(1)(d)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(1)(e)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(1)(f)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(1)(g)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(a)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(b)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(c)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(d)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(3)	mandatory	not_binding	records-of-processing	
-art-30(4)	mandatory	not_binding	records-of-processing,written-procedure	
+art-30(1)(a)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(1)(b)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(1)(c)	mandatory	not_binding	records-of-processing	context_value
+art-30(1)(d)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(1)(e)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(1)(f)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(1)(g)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(a)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(b)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(c)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(d)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(3)	mandatory	not_binding	records-of-processing	context_value
+art-30(4)	mandatory	not_binding	records-of-processing,written-procedure	context_value
 art-32(1)(a)	mandatory	binding	security-risk-records,verification-records	
 art-32(1)(b)	mandatory	binding	security-risk-records,verification-records	
 art-32(1)(c)	mandatory	binding	security-risk-records,verification-records,backup-restore-record	

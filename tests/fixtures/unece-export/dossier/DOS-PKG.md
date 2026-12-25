@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-199-g6819a1d4"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-199-g6819a1d4"
+  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
 engine:
   name: quoin
   version: "0.54.0"
@@ -42,6 +42,10 @@ Not stated.
 ### Equipment and sites on record and not covered
 
 None.
+
+## What healthy does not show
+
+Healthy describes evidence present in this project's current store. Removed suites and their violations may be absent. Verify the expected suite list, source project, revision and collection history independently. Review deletions and check coverage end times before relying on this result.
 
 ## Sections
 
@@ -94,6 +98,12 @@ The release tag v1.0.0 is confirmed by a released result of Engineering Assuranc
 - `package_scope_not_stated` DOS-PKG equipment or product: .ix/package-scope.yaml states no equipment and no product
 - `package_scope_not_stated` DOS-PKG period: .ix/package-scope.yaml states no period of the evidence
 - `package_scope_not_stated` DOS-PKG exclusions: .ix/package-scope.yaml states no list of what is left out
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10 7.4.1: the clause is binding and no control of the repository maps it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.1.1.3: the clause is binding and no control of the repository maps it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.1.2.2: the clause is binding and no control of the repository maps it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.1.2.3: the clause is binding and no control of the repository maps it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.1.2.5: the clause is binding and no control of the repository maps it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.1.4: the clause is binding and no control of the repository maps it
 - `section_document_incomplete` annual-monitoring-report: DOS-VR carries 1 gap(s)
 - `client_item_unconfirmed` annual-monitoring-report: vehicle-cybersecurity-monitoring-report is not confirmed: no client confirmation was recorded
 - `section_document_incomplete` cybersecurity-management-system: DOS-SEC carries 8 gap(s)

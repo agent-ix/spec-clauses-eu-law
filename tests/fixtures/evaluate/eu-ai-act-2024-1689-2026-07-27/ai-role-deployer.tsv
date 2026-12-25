@@ -2,20 +2,20 @@
 # context: ai_high_risk=yes
 # context: ai_role=deployer
 clause_id	force	outcome	expected_outputs	reason_codes
-art-9	mandatory	not_binding	risk-management-records	
-art-10	mandatory	not_binding	data-lineage,verification-records	
-art-11	mandatory	not_binding	model-description,software-architecture,verification-records	
-art-12	mandatory	not_binding	event-logging-design	
-art-13	mandatory	not_binding	model-description,written-procedure	
-art-14	mandatory	not_binding	human-oversight-design	
-art-15	mandatory	not_binding	verification-records,security-risk-records	
-art-16	mandatory	not_binding	model-description,release-record,written-procedure	
-art-17	mandatory	not_binding	written-procedure,audit-trail	
-art-18	mandatory	not_binding	model-description,event-logging-design	
-art-19	mandatory	not_binding	event-logging-design	
-art-20	mandatory	not_binding	written-procedure	
+art-9	mandatory	not_binding	risk-management-records	context_value
+art-10	mandatory	not_binding	data-lineage,verification-records	context_value
+art-11	mandatory	not_binding	model-description,software-architecture,verification-records	context_value
+art-12	mandatory	not_binding	event-logging-design	context_value
+art-13	mandatory	not_binding	model-description,written-procedure	context_value
+art-14	mandatory	not_binding	human-oversight-design	context_value
+art-15	mandatory	not_binding	verification-records,security-risk-records	context_value
+art-16	mandatory	not_binding	model-description,release-record,written-procedure	context_value
+art-17	mandatory	not_binding	written-procedure,audit-trail	context_value
+art-18	mandatory	not_binding	model-description,event-logging-design	context_value
+art-19	mandatory	not_binding	event-logging-design	context_value
+art-20	mandatory	not_binding	written-procedure	context_value
 art-26	mandatory	binding	human-oversight-design,written-procedure,event-logging-design	
-art-43	mandatory	not_binding	conformity-declaration,verification-records	
-art-47	mandatory	not_binding	conformity-declaration	
-art-72	mandatory	not_binding	post-market-monitoring-plan,event-logging-design	
-art-73	mandatory	not_binding	written-procedure	
+art-43	mandatory	not_binding	conformity-declaration,verification-records	context_value
+art-47	mandatory	not_binding	conformity-declaration	context_value
+art-72	mandatory	not_binding	post-market-monitoring-plan,event-logging-design	context_value
+art-73	mandatory	not_binding	written-procedure	context_value

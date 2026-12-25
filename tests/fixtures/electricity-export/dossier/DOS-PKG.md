@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-199-g6819a1d4"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-199-g6819a1d4"
+  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
 engine:
   name: quoin
   version: "0.54.0"
@@ -43,6 +43,10 @@ Not stated.
 
 None.
 
+## What healthy does not show
+
+Healthy describes evidence present in this project's current store. Removed suites and their violations may be absent. Verify the expected suite list, source project, revision and collection history independently. Review deletions and check coverage end times before relying on this result.
+
 ## Sections
 
 | Section | Title | Applicability | Clauses | Documents | Provided by the client |
@@ -56,12 +60,31 @@ None.
 | critical-impact-procurement | Procurement for critical-impact assets | does not apply | eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(4) | DOS-RMM incomplete (18 gaps); DOS-SEC incomplete (10 gaps); DOS-VR incomplete (1 gaps) | supplier-security-evidence: Supplier evidence supporting procurement verification for critical-impact assets. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed; procurement-records: Procurement specifications and verification records for ICT products, services, and processes used as critical-impact assets. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | supplier-assessment-recommendations | Supplier assessment recommendations | does not apply | eu/electricity-cybersecurity-2024-1366@2026-05-19 art-35(1) | DOS-RMM incomplete (18 gaps) | none |
 
+### Clauses in these sections that are not binding
+
+- Section critical-process-provider-report, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-27(3): critical_impact_processes is "no"; entity_impact is "critical"
+- Section supplier-perimeter-controls, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(2): supplier_supports_perimeter is "no"
+- Section procurement-specifications, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(3): procurement_scope is "other"
+- Section critical-impact-procurement, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(4): procurement_scope is "other"
+- Section supplier-assessment-recommendations, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-35(1): procurement_scope is "other"
+
 ## Source-profile evaluation
 
-- Evaluation file: sha256:8f6c93b621cc22c0b508fa82c09c7018dd6dd38a997e319913fc490d8d1aef41
+- Evaluation file: sha256:b9e4df804fe665fff87b4bb4c116ed86139a78bc8011c49fb831cf1a92d6cd5a
 - Source profile: eu-electricity-cybersecurity
 - Compared with `.ix/source-profile.yaml`: every value of this file is in the evaluation
 - The values that this file does not state were compared with the source profile.
+
+### Scope inputs that decided on clauses
+
+Each count is over every clause set of the evaluation.
+
+| Input | Answer | Clauses not binding because of it |
+|---|---|---|
+| critical_impact_processes | no | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
+| entity_impact | critical | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
+| procurement_scope | other | 3 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 3) |
+| supplier_supports_perimeter | no | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
 
 ## Clauses not in this package
 
@@ -170,6 +193,19 @@ This page compares the sections with the clause packs below, not with the publis
 - `package_scope_not_stated` DOS-PKG equipment or product: .ix/package-scope.yaml states no equipment and no product
 - `package_scope_not_stated` DOS-PKG period: .ix/package-scope.yaml states no period of the evidence
 - `package_scope_not_stated` DOS-PKG exclusions: .ix/package-scope.yaml states no list of what is left out
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-27: the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(1): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(2): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(3): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(4): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(5): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(6): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(1): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(3): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(4): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(6): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(7): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(9): the clause is binding and no control of the repository maps it
 - `section_document_incomplete` common-framework: DOS-RISK carries 1 gap(s)
 - `section_document_incomplete` common-framework: DOS-SEC carries 10 gap(s)
 - `section_document_incomplete` common-framework: DOS-VR carries 1 gap(s)

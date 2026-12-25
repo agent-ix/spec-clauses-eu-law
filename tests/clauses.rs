@@ -377,7 +377,9 @@ fn eu_submission_profiles_generate_applicability_and_evidence_gaps() {
             "eu-ai-act-annex-iv",
             "  ai_high_risk: yes\n  ai_role: provider\n  ai_annex_iv_8_applicable: yes\n  ai_annex_iv_9_applicable: no\n",
             "conformity-declaration",
-            "applies",
+            "applies; from 2027-12-02 for AI systems that are high-risk under Article 6(2) and \
+             Annex III; from 2028-08-02 for AI systems that are high-risk under Article 6(1) \
+             and Annex I, Section A",
             "post-market-monitoring",
             "does not apply",
             "eu-conformity-declaration",

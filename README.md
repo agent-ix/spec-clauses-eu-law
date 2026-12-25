@@ -176,8 +176,8 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 The commands in this section, except the two `dossier export` commands, which
 need Linux, were run with Dossier 0.2.0 built from commit
-`59a77637`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
-Quire 0.58.0. Use a Dossier build that is later than the 0.2.0 release (see
+`6819a1d4`, which is later than the 0.2.0 release, and with Quoin 0.54.0 and
+Quire 0.59.0. Use a Dossier build that is later than the 0.2.0 release (see
 [Before you install or update](#before-you-install-or-update)). The first
 commands need the modules of [Install](#install), Pandoc and Git.
 
@@ -217,17 +217,17 @@ mkdir -p "$SCOPE/spec"
 git add .ix
 git commit -qm "Select the electricity profile"
 dossier profile evaluate --out-dir electricity-bindings > electricity-applicability.json
-mkdir -p build
+LOG_DIR="$(mktemp -d)"
 generate_status=0
 dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
   "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --out "$SCOPE/dossier" > build/electricity-generate.log 2>&1 || generate_status=$?
-cat build/electricity-generate.log
-grep -q '^wrote DOS-PKG ' build/electricity-generate.log || exit 4
-grep -q '^wrote DOS-RMM ' build/electricity-generate.log || exit 4
+  --out "$SCOPE/dossier" > "$LOG_DIR/electricity-generate.log" 2>&1 || generate_status=$?
+cat "$LOG_DIR/electricity-generate.log"
+grep -q '^wrote DOS-PKG ' "$LOG_DIR/electricity-generate.log" || exit 4
+grep -q '^wrote DOS-RMM ' "$LOG_DIR/electricity-generate.log" || exit 4
 test -s "$SCOPE/dossier/DOS-PKG.md" || exit 4
 test -s "$SCOPE/dossier/DOS-RMM.md" || exit 4
 test "$generate_status" -eq 1 || exit 4
@@ -240,8 +240,10 @@ the clause mappings used by DOS-RMM; `--applicability` supplies the separate
 source-profile evaluation used by DOS-PKG. The process module supplies the
 matrix/traceability model used by the selected verification-report document.
 The example scope contains an empty `spec/` root; in a consuming project,
-keep `SCOPE` set to its root to include its records and requirements. Commit
-the generated dossier documents before exporting them. The resulting DOS-PKG
+keep `SCOPE` set to its root to include its records and requirements. Before
+exporting, commit the generated dossier documents and the applicability and
+binding files they were generated from. The export refuses a repository with
+files that differ from `HEAD`, so keep logs and the DOCX outside it. The resulting DOS-PKG
 reports section applicability and client-evidence gaps. Applicable control
 sections select the registered DOS-SEC (`security-controls`) and DOS-RMM
 documents. DOS-SEC renders available security records and reports missing
@@ -264,7 +266,7 @@ The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
 schema and registry root:
 
 ```sh
-git add dossier
+git add dossier electricity-applicability.json electricity-bindings
 git commit -qm "Add the electricity dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/electricity-dossier.docx"
@@ -275,8 +277,8 @@ dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
   --as-of 2026-12-21T00:00:00Z \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --to docx --output "$DOCX" > build/electricity-export.log 2>&1 || export_status=$?
-cat build/electricity-export.log
+  --to docx --output "$DOCX" > "$LOG_DIR/electricity-export.log" 2>&1 || export_status=$?
+cat "$LOG_DIR/electricity-export.log"
 test -s "$DOCX" || exit 4
 test "$export_status" -eq 1 || exit 4
 ```
@@ -335,10 +337,11 @@ To include release evidence, append `--snapshot PATH` for the committed release
 snapshot and `--release-verify PATH` for the Engineering Assurance release
 verification result to `MACHINERY_ARGS` before both generation and export. DOS-REL
 reports gaps for missing inputs. Review the generated DOS-PKG, DOS-TM, DOS-SEC,
-DOS-VR and DOS-REL. Commit the generated documents before exporting.
+DOS-VR and DOS-REL. Commit the generated documents, the declaration, and the
+applicability and binding files before exporting.
 
 ```sh
-git add dossier
+git add .ix dossier machinery-applicability.json machinery-bindings
 git commit -qm "Add the machinery dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
@@ -439,19 +442,19 @@ dossier discharge --rmm --pack spec_clauses_eu_law --repo . \
 ```
 
 Trimmed output (the other sets' matrices and most GDPR rows are left out; the
-rest is verbatim, including the Markdown escaping):
+rest is verbatim):
 
 ```text
 # Requirements mapping matrix: eu/gdpr-2016-679@2016-05-04
 
-| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
-| --- | --- | --- | --- | --- | --- |
-| art-30\(1\)\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| art-30\(2\)\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| art-32\(2\) | Applicable | Tailored | - | accepted\_risk \(approval risk-acceptance-2026-11\) | The privacy officer reviewed the risk records and accepted the residual risk. |
-| art-32\(4\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-list, evidence://customer-artifacts/data-handling, evidence://customer-artifacts/training-log \(not judged: evidence://customer-artifacts/access-list: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/data-handling: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/training-log: the record exists, and its content is not judged\) | - | - |
-| art-35\(1\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| art-35\(11\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| art-30(1)(a) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| art-30(2)(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | gdpr_role is "controller" | - |
+| art-32(2) | Applicable | Tailored | - | accepted_risk (approval risk-acceptance-2026-11) | The privacy officer reviewed the risk records and accepted the residual risk. | - |
+| art-32(4) | Applicable | Attested, not judged | evidence://customer-artifacts/access-list, evidence://customer-artifacts/data-handling, evidence://customer-artifacts/training-log (not judged: evidence://customer-artifacts/access-list: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/data-handling: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/training-log: the record exists, and its content is not judged) | - | - | - |
+| art-35(1) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| art-35(11) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
 ```
 
 "Attested, not judged" means a person attested the fact and the cited records
@@ -590,9 +593,11 @@ whether your device meets them.
 
 ### AI Act high-risk obligations
 
-**An evaluation does not show from when a clause applies.** It prints `binding`
-from the context that you declare, also when the duty starts later. Read the
-dates here (Article 113, as amended by Regulation (EU) 2026/1744):
+**An evaluation gives the dates but does not apply them.** `dossier profile
+evaluate` prints `binding` from the context that you declare, also when the duty
+starts later. It lists the dates of each clause beside the report, under
+`applicationDates`, and the `Applies` cell of a section of a generated package
+shows them. The matrix of `dossier discharge` does not. Read the dates here (Article 113, as amended by Regulation (EU) 2026/1744):
 
 - `art-9` to `art-20`, `art-26` and all of Annex IV apply from 2 December 2027
   for systems that are high-risk under Article 6(2) and Annex III, and from
@@ -1100,7 +1105,7 @@ which is built from a private repository. `make test` requires `DOSSIER_BIN`,
 runs them with all other tests and fails without it. `make test-public` leaves
 them ignored and prints the name of each test it did not run. The export fixtures
 are the output of the revision `DOSSIER_REV` in the `Makefile`
-(`d669f1067bd821c6deb18e5be1127e2ee197b5b7`) and are compared byte for byte, so
+(`31f6e3503f5e094d07d6917b0727facc4db4b25c`) and are compared byte for byte, so
 a later build can fail them without a defect in the pack. Those tests also need Pandoc 3.14, Engineering Assurance
 and `unzip` on `PATH`, and they pass the process, ISO and object modules as
 registries.
