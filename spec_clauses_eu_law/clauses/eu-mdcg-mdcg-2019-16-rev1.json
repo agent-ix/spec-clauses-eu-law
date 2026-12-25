@@ -369,7 +369,16 @@
         "security-risk-records",
         "soup-list",
         "written-procedure"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      }
     },
     {
       "id": "5.2",
