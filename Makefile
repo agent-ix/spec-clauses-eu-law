@@ -16,12 +16,15 @@ QUIRE ?= tools/quire-cli/bin/quire
 QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
-# release.
-QUIRE_CLI_REV := 2b8152882586f152e6328fe461013d7161996d7b
+# release, built with the engine commit that reads `needs` on a clause
+# (quire-rs FR-106), which no Quire CLI commit pins yet.
+QUIRE_CLI_REV := 95af40576a3233f95c4f56dfe9889ecb8ca9c1ff
+QUIRE_RS_REV := dab1c83347a76fd9d09c95ad637f8cde9949d5da
+QUIRE_PATCH := patch."https://github.com/agent-ix/quire-rs".quire-rs
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := c84df152109048f168804723b3c1c34cb71a6f1c
+QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
 
 # The spec-artifacts-process commit that the README test installs, in place of
 # the README's install from the default branch: no release accepts the producer
@@ -53,7 +56,9 @@ install:
 .PHONY: modules
 modules:
 	npm ci --prefix tools --no-audit --no-fund
-	$(CARGO) install --locked --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli quire-cli
+	$(CARGO) install --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli \
+		--config '$(QUIRE_PATCH).git="ssh://git@github.com/agent-ix/quire-rs.git"' \
+		--config '$(QUIRE_PATCH).rev="$(QUIRE_RS_REV)"' quire-cli
 	$(CARGO) install --locked --git https://github.com/agent-ix/quoin --rev $(QUOIN_REV) --root $(QUOIN_ROOT) quoin-cli
 	$(QUOIN_ROOT)/bin/quoin module install --no-project-config --config-root tools/process-module github:agent-ix/spec-artifacts-process//spec_artifacts_process@$(PROCESS_MODULE_REV)
 
