@@ -176,7 +176,7 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 The commands in this section, except the two `dossier export` commands, which
 need Linux, were run with Dossier 0.2.0 built from commit
-`59a77637`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
+`31f6e350`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
 Quire 0.58.0. Use a Dossier build that is later than the 0.2.0 release (see
 [Before you install or update](#before-you-install-or-update)). The first
 commands need the modules of [Install](#install), Pandoc and Git.
@@ -1100,7 +1100,7 @@ which is built from a private repository. `make test` requires `DOSSIER_BIN`,
 runs them with all other tests and fails without it. `make test-public` leaves
 them ignored and prints the name of each test it did not run. The export fixtures
 are the output of the revision `DOSSIER_REV` in the `Makefile`
-(`d669f1067bd821c6deb18e5be1127e2ee197b5b7`) and are compared byte for byte, so
+(`31f6e3503f5e094d07d6917b0727facc4db4b25c`) and are compared byte for byte, so
 a later build can fail them without a defect in the pack. Those tests also need Pandoc 3.14, Engineering Assurance
 and `unzip` on `PATH`, and they pass the process, ISO and object modules as
 registries.

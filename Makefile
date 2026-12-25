@@ -31,7 +31,7 @@ PROCESS_MODULE_REV := 73565ca659bc7f74c7316bdd8822ed9eb23629d8
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
-DOSSIER_REV := 59a77637b0aa415d230ff232633d4397efdbbb30
+DOSSIER_REV := 31f6e3503f5e094d07d6917b0727facc4db4b25c
 
 .PHONY: help
 help:
