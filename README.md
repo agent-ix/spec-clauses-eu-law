@@ -1067,7 +1067,7 @@ There is no Python.
 
 ```bash
 make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
-make test           # every test but the one below; needs DOSSIER_BIN
+make test           # every test; needs DOSSIER_BIN
 make test-public    # the tests that need no private program
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
@@ -1097,9 +1097,7 @@ DOS-SEC gaps in the file.
 
 The tests that generate or export submission documents need a `dossier` program,
 which is built from a private repository. `make test` requires `DOSSIER_BIN`,
-runs them with all other tests and fails without it. It names one test it does
-not run: a recorded Quoin run as discharge evidence, which `dossier` cannot yet
-read (PLAT-2920). `make test-public` leaves
+runs them with all other tests and fails without it. `make test-public` leaves
 them ignored and prints the name of each test it did not run. The export fixtures
 are the output of the revision `DOSSIER_REV` in the `Makefile`
 (`d669f1067bd821c6deb18e5be1127e2ee197b5b7`) and are compared byte for byte, so

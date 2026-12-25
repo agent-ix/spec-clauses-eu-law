@@ -695,9 +695,9 @@ fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
 }
 
 #[test]
-#[ignore = "PLAT-2920: Dossier refuses the run record of the current Quoin"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-008-AC-6")]
-fn plat_2920_a_recorded_run_covers_its_output() {
+fn a_recorded_run_covers_its_output() {
     let sets = manifest_sets();
     for (set, context, clause, records, state) in [
         (

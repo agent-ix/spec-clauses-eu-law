@@ -37,7 +37,7 @@ DOSSIER_REV := 59a77637b0aa415d230ff232633d4397efdbbb30
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
 	@echo "make modules        - build the pinned Quire and Quoin CLIs and install the modules into tools/"
-	@echo "make test           - every test but the PLAT-2920 one; needs DOSSIER_BIN"
+	@echo "make test           - every test; needs DOSSIER_BIN"
 	@echo "make test-public    - the tests that need no private program; names the ones not run"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
@@ -60,8 +60,7 @@ modules:
 .PHONY: test
 test:
 	@test -n "$(DOSSIER_BIN)" || { echo "make test needs DOSSIER_BIN: a dossier program built from $(DOSSIER_REV)." >&2; echo "Without that private program, run make test-public." >&2; exit 1; }
-	$(CARGO) test --locked -- --include-ignored --skip plat_2920
-	@echo "NOT RUN, until PLAT-2920: plat_2920_a_recorded_run_covers_its_output (dossier refuses a current Quoin run record)"
+	$(CARGO) test --locked -- --include-ignored
 
 .PHONY: test-public
 test-public:
