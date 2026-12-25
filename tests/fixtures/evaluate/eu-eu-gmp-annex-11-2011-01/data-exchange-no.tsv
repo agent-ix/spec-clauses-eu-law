@@ -25,7 +25,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 4.6	recommended	binding	verification-records,system-validation	
 4.7	recommended	binding	verification-records,system-validation	
 4.8	recommended	binding	verification-records,system-validation	
-5	recommended	not_binding	data-flow-model,verification-records	
+5	recommended	not_binding	data-flow-model,verification-records	context_value
 6	recommended	binding	written-procedure,verification-records	
 7.1	recommended	binding	access-control,signed-record,written-procedure	
 7.2	recommended	binding	backup-restore-record,written-procedure	

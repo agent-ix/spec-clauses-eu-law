@@ -43,7 +43,7 @@ IV-2(g)	mandatory	binding	verification-records
 IV-2(h)	mandatory	binding	security-risk-records,verification-records	
 IV-3	mandatory	binding	model-description,human-oversight-design,security-risk-records	
 IV-4	mandatory	binding	verification-records	
-IV-5	mandatory	not_binding	risk-management-records	
+IV-5	mandatory	not_binding	risk-management-records	context_value
 IV-6	mandatory	binding	release-record	
 IV-7	mandatory	binding	model-description,verification-records	
 IV-8	mandatory	binding	conformity-declaration	

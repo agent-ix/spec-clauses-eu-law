@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-174-g31f6e350"
+  version: "0.2.0-199-g6819a1d4"
 produced_by:
   name: dossier
-  version: "0.2.0-174-g31f6e350"
-  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
+  version: "0.2.0-199-g6819a1d4"
+  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
 engine:
   name: quoin
   version: "0.54.0"
@@ -42,6 +42,10 @@ Not stated.
 ### Equipment and sites on record and not covered
 
 None.
+
+## What healthy does not show
+
+Healthy describes evidence present in this project's current store. Removed suites and their violations may be absent. Verify the expected suite list, source project, revision and collection history independently. Review deletions and check coverage end times before relying on this result.
 
 ## Sections
 
@@ -189,6 +193,19 @@ This page compares the sections with the clause packs below, not with the publis
 - `package_scope_not_stated` DOS-PKG equipment or product: .ix/package-scope.yaml states no equipment and no product
 - `package_scope_not_stated` DOS-PKG period: .ix/package-scope.yaml states no period of the evidence
 - `package_scope_not_stated` DOS-PKG exclusions: .ix/package-scope.yaml states no list of what is left out
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-27: the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(1): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(2): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(3): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(4): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(5): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-26(6): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(1): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(3): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(4): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(6): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(7): the clause is binding and no control of the repository maps it
+- `clause_without_control` eu/electricity-cybersecurity-2024-1366@2026-05-19 art-38(9): the clause is binding and no control of the repository maps it
 - `section_document_incomplete` common-framework: DOS-RISK carries 1 gap(s)
 - `section_document_incomplete` common-framework: DOS-SEC carries 10 gap(s)
 - `section_document_incomplete` common-framework: DOS-VR carries 1 gap(s)

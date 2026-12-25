@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-174-g31f6e350"
+  version: "0.2.0-199-g6819a1d4"
 produced_by:
   name: dossier
-  version: "0.2.0-174-g31f6e350"
-  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
+  version: "0.2.0-199-g6819a1d4"
+  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
 engine:
   name: quoin
   version: "0.54.0"
@@ -42,6 +42,10 @@ Not stated.
 ### Equipment and sites on record and not covered
 
 None.
+
+## What healthy does not show
+
+Healthy describes evidence present in this project's current store. Removed suites and their violations may be absent. Verify the expected suite list, source project, revision and collection history independently. Review deletions and check coverage end times before relying on this result.
 
 ## Sections
 

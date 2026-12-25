@@ -14,7 +14,7 @@ art-17	mandatory	binding	written-procedure,audit-trail
 art-18	mandatory	binding	model-description,event-logging-design	
 art-19	mandatory	binding	event-logging-design	
 art-20	mandatory	binding	written-procedure	
-art-26	mandatory	not_binding	human-oversight-design,written-procedure,event-logging-design	
+art-26	mandatory	not_binding	human-oversight-design,written-procedure,event-logging-design	context_value
 art-43	mandatory	binding	conformity-declaration,verification-records	
 art-47	mandatory	binding	conformity-declaration	
 art-72	mandatory	binding	post-market-monitoring-plan,event-logging-design	

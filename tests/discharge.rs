@@ -337,6 +337,22 @@ impl World {
         path.display().to_string()
     }
 
+    /// Declare `suite` in the registry of the repository; Quoin records no run of
+    /// an undeclared one.
+    fn declare_suite(&self, suite: &str) {
+        let path = self.repo().join("spec/evidence/suites.md");
+        fs::create_dir_all(path.parent().expect("parent")).expect("directory");
+        fs::write(
+            path,
+            format!(
+                "---\nid: SUITES\ntitle: \"Suites\"\ntype: suite-registry\n---\n\n## Suites\n\n\
+                 | ID | Kind | Runner | Entry point |\n| --- | --- | --- | --- |\n\
+                 | {suite} | Unit | example-invalid-runner | tests/TM-001.md |\n"
+            ),
+        )
+        .expect("suite registry");
+    }
+
     /// Retain one record of `kind` and return its `evidence://` reference.
     fn retain(&self, number: usize, kind: &str, corpus: &str) -> String {
         assert!(
@@ -351,7 +367,8 @@ impl World {
                     &json!({"entries": [{"symbol": corpus, "outcome": "pass"}]}),
                 );
                 fs::create_dir_all(self.repo().join("spec")).expect("spec root");
-                let suite = format!("SUITE-{number}");
+                let suite = format!("SUITE-{number:03}");
+                self.declare_suite(&suite);
                 let recorded = run(Command::new(quoin())
                     .args(["evidence", "record", "--suite", &suite])
                     .args(["--tool", "example-invalid-runner 1.0.0"])

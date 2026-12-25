@@ -39,9 +39,9 @@ clause_id	force	outcome	expected_outputs	reason_codes
 12.3	recommended	binding	access-control,signer-registry,audit-trail	
 12.4	recommended	binding	audit-trail,approval-trail,signer-registry	
 13	recommended	binding	anomaly-list,written-procedure	
-14(a)	recommended	not_binding	signature-meaning,signer-registry,written-procedure	
-14(b)	recommended	not_binding	signed-record,approval-trail	
-14(c)	recommended	not_binding	signed-record,approval-trail	
+14(a)	recommended	not_binding	signature-meaning,signer-registry,written-procedure	context_value
+14(b)	recommended	not_binding	signed-record,approval-trail	context_value
+14(c)	recommended	not_binding	signed-record,approval-trail	context_value
 15	recommended	binding	batch-certification-record,written-procedure	
 16	recommended	binding	business-continuity-plan	
 17	recommended	binding	archive-verification-record,written-procedure	
