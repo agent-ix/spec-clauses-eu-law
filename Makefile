@@ -17,11 +17,11 @@ QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
 # release.
-QUIRE_CLI_REV := 2b8152882586f152e6328fe461013d7161996d7b
+QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := c84df152109048f168804723b3c1c34cb71a6f1c
+QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
 
 # The spec-artifacts-process commit that the README test installs, in place of
 # the README's install from the default branch: no release accepts the producer
