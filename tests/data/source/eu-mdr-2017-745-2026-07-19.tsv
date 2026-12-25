@@ -3,7 +3,7 @@
 # set-url: https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng
 # set-version: 2026-07-19
 # identifier-dates: -
-# exceptions: 2027-12-31 Article 120(3a)(a); 2028-12-31 Article 120(3a)(b); 2028-12-31 Article 120(3b); 2026-05-26 Article 120(3f)
+# exceptions: Article 120(2) states 2017-05-25, 2021-05-26, 2023-03-20; 2027-12-31 Article 120(3a)(a); 2028-12-31 Article 120(3a)(b); 2028-12-31 Article 120(3b) states 2021-05-26; Article 120(3c) states 2024-05-26, 2024-05-26, 2024-09-26; 2026-05-26 Article 120(3f) states 2024-05-26, 2024-09-26
 # Application date: Article 123(2). Exceptions read in Article 120. "-" heading: the section has none.
 clause	article	heading	title	deadline	times	applies	quote
 I-1	Annex I, section 1	-	Intended performance and safety	-	-	2021-05-26	Devices shall achieve the performance intended by their manufacturer and shall be designed and manufactured in such a way that, during normal conditions of use, they are suitable for their intended purpose.

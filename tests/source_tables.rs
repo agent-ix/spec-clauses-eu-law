@@ -174,8 +174,64 @@ fn is_date(value: &str) -> bool {
         if digits(year, 4) && digits(month, 2) && digits(day, 2))
 }
 
-/// Every difference between a set and its table, each naming the clause or the
-/// header that differs.
+/// The dates that a text states, in the order of the text and as often as it
+/// states them. A date is three words: day, month and year.
+fn dates_in_order(text: &str) -> Vec<String> {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    words
+        .windows(3)
+        .flat_map(|window| times(&window.join(" ")))
+        .filter(|time| is_date(time))
+        .collect()
+}
+
+/// Each application exception of the set that states a date: its citation and
+/// its header entry, such as `2026-05-26 Article 120(3f) states 2024-05-26`.
+fn exception_dates(set: &Value) -> Vec<(&str, String)> {
+    list(&set["source"]["applicationExceptions"])
+        .iter()
+        .filter_map(|exception| {
+            let source = text(exception, "source");
+            let date = exception.get("date").and_then(Value::as_str);
+            let stated = dates_in_order(text(exception, "text"));
+            if date.is_none() && stated.is_empty() {
+                return None;
+            }
+            let mut entry = date.map_or_else(String::new, |date| format!("{date} "));
+            entry.push_str(source);
+            if !stated.is_empty() {
+                entry.push_str(" states ");
+                entry.push_str(&stated.join(", "));
+            }
+            Some((source, entry))
+        })
+        .collect()
+}
+
+/// The differences of the `exceptions` header, each naming the exception whose
+/// entry the table lacks.
+fn exception_differences(set: &Value, value: &str) -> Vec<String> {
+    let entries = exception_dates(set);
+    let expected = joined(entries.iter().map(|(_, entry)| entry.clone()));
+    if value == expected {
+        return Vec::new();
+    }
+    let mut found: Vec<String> = entries
+        .iter()
+        .filter(|(_, entry)| !value.split("; ").any(|written| written == entry))
+        .map(|(source, entry)| format!("{source}: header exceptions: the table lacks {entry:?}"))
+        .collect();
+    // An extra, repeated or moved entry leaves no expected entry out.
+    if found.is_empty() {
+        found.push(format!(
+            "header exceptions: the table has {value:?}, the set {expected:?}"
+        ));
+    }
+    found
+}
+
+/// Every difference between a set and its table, each naming the clause, the
+/// header or the exception that differs.
 fn differences(set: &Value, table: &str) -> Vec<String> {
     let mut found = Vec::new();
     let mut headers = Vec::new();
@@ -238,14 +294,10 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
                     .filter(|time| is_date(time))
                     .collect::<BTreeSet<String>>(),
             ),
-            _ => joined(
-                list(&set["source"]["applicationExceptions"])
-                    .iter()
-                    .filter(|exception| exception.get("date").is_some())
-                    .map(|exception| {
-                        format!("{} {}", text(exception, "date"), text(exception, "source"))
-                    }),
-            ),
+            _ => {
+                found.extend(exception_differences(set, value));
+                continue;
+            }
         };
         if value != expected {
             found.push(format!(
@@ -581,5 +633,42 @@ fn fr_033_ac_7_a_changed_deadline_or_date_names_the_clause() {
                 .iter()
                 .any(|line| line.starts_with("header set-version"))
         );
+    }
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_changed_date_of_an_exception_names_the_exception() {
+    let changed_text = |stem: &str, source: &str, from: &str, to: &str| {
+        let Set { value, table, .. } = set(stem);
+        let mut changed = value.clone();
+        let exception = changed["source"]["applicationExceptions"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|exception| exception["source"] == source)
+            .expect("an exception");
+        let words = text(exception, "text");
+        assert!(words.contains(from), "{source} does not state {from}");
+        exception["text"] = json!(words.replacen(from, to, 1));
+        fails(&changed, &table, source, "exceptions");
+    };
+    for stem in ["eu-ai-act-2024-1689-2026", "eu-ai-act-2024-1689-annex-iv"] {
+        for (source, from, to) in [
+            ("Article 111(1)", "2 August 2027", "3 August 2027"),
+            ("Article 111(1)", "31 December 2030", "30 December 2030"),
+            ("Article 111(2)", "2 August 2030", "2 August 2031"),
+        ] {
+            changed_text(stem, source, from, to);
+        }
+    }
+    for (source, from, to) in [
+        ("Article 120(2)", "20 March 2023", "21 March 2023"),
+        ("Article 120(3b)", "26 May 2021", "27 May 2021"),
+        // The first of two equal dates, changed to another date of the text.
+        ("Article 120(3c)", "26 May 2024", "26 September 2024"),
+        ("Article 120(3f)", "26 September 2024", "26 October 2024"),
+    ] {
+        changed_text("eu-mdr-2017-745-2026", source, from, to);
     }
 }

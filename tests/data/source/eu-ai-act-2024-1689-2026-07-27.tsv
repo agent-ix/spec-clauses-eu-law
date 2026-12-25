@@ -7,7 +7,7 @@
 # set-url: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
 # set-version: 2026-07-27
 # identifier-dates: -
-# exceptions: -
+# exceptions: Article 111(1) states 2027-08-02, 2030-12-31; Article 111(2) states 2030-08-02
 clause	article	heading	title	deadline	times	applies	quote
 art-9	Article 9	Risk management system	Risk management and review	-	-	2027-12-02; 2028-08-02	A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.
 art-10	Article 10	Data and data governance	Training and test data	-	-	2027-12-02; 2028-08-02	Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.

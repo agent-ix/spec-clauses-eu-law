@@ -14,7 +14,7 @@
   "source": {
     "title": "UN Regulation No. 156 — Software update and software update management system",
     "identifier": "UN Regulation No. 156, base text ECE/TRANS/WP.29/2020/80 (OJ L 82, 9 March 2021, pp. 60–74 [2021/388]), as amended by the 01 series effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
-    "officialUrl": "https://unece.org/sites/default/files/2021-03/R156e.pdf"
+    "officialUrl": "https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.29/2025/142&l=en&t=pdf"
   },
   "classificationDimensions": {
     "r156_vehicle_in_scope": { "values": ["yes", "no"] },

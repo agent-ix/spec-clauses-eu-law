@@ -7,7 +7,7 @@
 # set-url: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
 # set-version: 2026-07-27
 # identifier-dates: -
-# exceptions: -
+# exceptions: Article 111(1) states 2027-08-02, 2030-12-31; Article 111(2) states 2030-08-02
 clause	article	heading	title	deadline	times	applies	quote
 IV-1(a)	Annex IV, point 1(a)	Technical documentation referred to in Article 11(1)	Intended use and system identity	-	-	2027-12-02; 2028-08-02	its intended purpose, the name of the provider and the version of the system reflecting its relation to previous versions;
 IV-1(b)	Annex IV, point 1(b)	Technical documentation referred to in Article 11(1)	System interactions	-	-	2027-12-02; 2028-08-02	how the AI system interacts with, or can be used to interact with, hardware or software, including with other AI systems, that are not part of the AI system itself, where applicable;
