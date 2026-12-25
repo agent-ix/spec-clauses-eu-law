@@ -72,7 +72,7 @@
       "id": "7.1.2.5",
       "force": "mandatory",
       "title": "Document each software update",
-      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, execution conditions, confirmation that verification and validation procedures passed, and confirmation that the update was executed safely and securely.",
+      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, how it may be executed and under what conditions, confirmation that verification and validation procedures passed, and confirmation that the update will be conducted safely and securely.",
       "subjects": ["vehicle-software-update", "update-record", "type-approval"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],

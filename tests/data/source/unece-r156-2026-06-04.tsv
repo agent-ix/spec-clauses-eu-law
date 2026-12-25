@@ -1,0 +1,23 @@
+# UN Regulation No. 156 with the 01 series of amendments. Read: base text in
+# OJ L 82, 9.3.2021 (http://publications.europa.eu/resource/celex/42021X0388),
+# ECE/TRANS/WP.29/2025/142 and paragraph 78(c) of ECE/TRANS/WP.29/1188 (both
+# from https://documents.un.org), and depositary notification
+# C.N.237.2026.TREATIES-XI.B.16.156 (binding as of 4 June 2026).
+# Paragraph numbers are those after the 01 series renumbering.
+# applies: the date the 01 series binds the Contracting Parties, 4 June 2026,
+# for the version of the Regulation that the set covers.
+# unece.org refused the request for the set address (HTTP 403), so the file
+# at that address was not opened.
+# url: https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.29/2025/142&l=en&t=pdf
+# accessed: 2026-12-24
+# set-url: https://unece.org/sites/default/files/2021-03/R156e.pdf
+# set-version: 2026-06-04
+# identifier-dates: 2021-03-09; 2026-06-04
+# exceptions: -
+clause	article	heading	title	deadline	times	applies	quote
+7.1.1.3	paragraph 7.1.1.3	Processes to be verified at initial assessment	Assign RXSWINs for approval-relevant updates	-	-	2026-06-04	A process whereby the vehicle manufacturer assigns a dedicated RXSWIN for every Regulation No. X type approval to which the vehicle manufacturer executes software updates to type approval relevant software of the Electronic Control System contributing to the UN Regulation No. X type approval relevant characteristics.
+7.1.2.2	paragraph 7.1.2.2	Requirements for the Software Update Management System of the vehicle manufacturer	Record system configuration before and after updates	-	-	2026-06-04	Documentation describing the configuration of any relevant type approved systems before and after an update, this shall include unique identification for the type approved system’s hardware and software (including software versions) and any relevant vehicle or system parameters;
+7.1.2.3	paragraph 7.1.2.3	Requirements for the Software Update Management System of the vehicle manufacturer	Maintain an auditable register for each RXSWIN	-	-	2026-06-04	For every RXSWIN, there shall be an auditable register describing all the software relevant to the RXSWIN of the vehicle type before and after an update.
+7.1.2.5	paragraph 7.1.2.5	Requirements for the Software Update Management System of the vehicle manufacturer	Document each software update	-	-	2026-06-04	(h) Confirmation that the software update will be conducted safely and securely;
+7.1.4	paragraph 7.1.4	Requirements for the Software Update Management System of the vehicle manufacturer	Restrict updates to already registered 01-series vehicles	-	-	2026-06-04	The vehicle manufacturer shall not execute software updates to vehicles approved to the 01 series of amendments of this Regulation already registered in the market, unless an RXSWIN has been assigned to every Regulation No. X type approval assessed during the performing of the process in paragraph 7.1.1.9.
+7.2.1.2	paragraph 7.2.1.2	Requirements for Software updates	RXSWIN identity, readability and protection	-	-	2026-06-04	Each RXSWIN shall be uniquely identifiable. When type approval relevant software is modified by the vehicle manufacturer, the RXSWIN shall be updated if it leads to a type approval extension or to a new type approval.
