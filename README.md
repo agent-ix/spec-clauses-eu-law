@@ -1067,7 +1067,7 @@ There is no Python.
 
 ```bash
 make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
-make test           # every test but the one below; needs DOSSIER_BIN
+make test           # every test; needs DOSSIER_BIN
 make test-public    # the tests that need no private program
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
