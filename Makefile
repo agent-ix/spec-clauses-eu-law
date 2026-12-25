@@ -16,11 +16,8 @@ QUIRE ?= tools/quire-cli/bin/quire
 QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
-# release, built with the engine commit that reads `needs` on a clause
-# (quire-rs FR-106), which no Quire CLI commit pins yet.
-QUIRE_CLI_REV := 95af40576a3233f95c4f56dfe9889ecb8ca9c1ff
-QUIRE_RS_REV := dab1c83347a76fd9d09c95ad637f8cde9949d5da
-QUIRE_PATCH := patch."https://github.com/agent-ix/quire-rs".quire-rs
+# release.
+QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
@@ -56,9 +53,7 @@ install:
 .PHONY: modules
 modules:
 	npm ci --prefix tools --no-audit --no-fund
-	$(CARGO) install --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli \
-		--config '$(QUIRE_PATCH).git="ssh://git@github.com/agent-ix/quire-rs.git"' \
-		--config '$(QUIRE_PATCH).rev="$(QUIRE_RS_REV)"' quire-cli
+	$(CARGO) install --locked --git https://github.com/agent-ix/quire-cli --rev $(QUIRE_CLI_REV) --root tools/quire-cli quire-cli
 	$(CARGO) install --locked --git https://github.com/agent-ix/quoin --rev $(QUOIN_REV) --root $(QUOIN_ROOT) quoin-cli
 	$(QUOIN_ROOT)/bin/quoin module install --no-project-config --config-root tools/process-module github:agent-ix/spec-artifacts-process//spec_artifacts_process@$(PROCESS_MODULE_REV)
 

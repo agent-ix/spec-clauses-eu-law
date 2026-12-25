@@ -527,6 +527,15 @@
         "records-of-processing",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "article_30_records_applicability",
@@ -641,7 +650,24 @@
         "processing-access-control",
         "written-procedure",
         "training-record"
-      ]
+      ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        },
+        "training-record": {
+          "completed-training": [
+            "person",
+            "subject",
+            "completed",
+            "date"
+          ]
+        }
+      }
     },
     {
       "id": "art-35(1)",
@@ -660,6 +686,14 @@
         "data-flow-model",
         "security-risk-records"
       ],
+      "needs": {
+        "dpia": {
+          "impact-assessment": [
+            "processing",
+            "risks"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -692,6 +726,13 @@
         "dpia",
         "data-flow-model"
       ],
+      "needs": {
+        "dpia": {
+          "impact-assessment": [
+            "officer_advice"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -724,6 +765,13 @@
         "dpia",
         "data-flow-model"
       ],
+      "needs": {
+        "dpia": {
+          "impact-assessment": [
+            "processing"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -789,6 +837,14 @@
         "data-flow-model",
         "privacy-by-default-settings"
       ],
+      "needs": {
+        "dpia": {
+          "impact-assessment": [
+            "processing",
+            "risks"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -821,6 +877,14 @@
         "dpia",
         "security-risk-records"
       ],
+      "needs": {
+        "dpia": {
+          "impact-assessment": [
+            "risks",
+            "measures"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [

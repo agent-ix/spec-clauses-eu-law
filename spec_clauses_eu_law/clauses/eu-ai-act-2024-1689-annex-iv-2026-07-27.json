@@ -573,6 +573,15 @@
         "model-description",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [

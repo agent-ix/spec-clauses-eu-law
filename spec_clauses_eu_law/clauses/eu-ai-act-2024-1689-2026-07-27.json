@@ -312,6 +312,15 @@
         "model-description",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -408,6 +417,15 @@
         "release-record",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -440,6 +458,15 @@
         "written-procedure",
         "audit-trail"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -567,6 +594,15 @@
         "written-procedure",
         "event-logging-design"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [

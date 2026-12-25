@@ -507,6 +507,15 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["risk-management-records", "security-risk-records", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -519,6 +528,15 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["risk-management-records", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -531,6 +549,15 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["risk-management-records", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -657,6 +684,15 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["security-risk-records", "written-procedure", "verification-records"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -669,6 +705,15 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["asset-inventory", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -681,6 +726,16 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["supplier-assessment", "supplier-security-evidence", "security-risk-records"],
+      "needs": {
+        "supplier-assessment": {
+          "supplier-assessment": [
+            "supplier",
+            "scope",
+            "method",
+            "decision"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -721,6 +776,16 @@
       "approvalRoles": ["system-owner"],
       "styles": {},
       "expectedOutputs": ["supplier-security-evidence", "supplier-assessment", "verification-records"],
+      "needs": {
+        "supplier-assessment": {
+          "supplier-assessment": [
+            "supplier",
+            "scope",
+            "method",
+            "decision"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -761,6 +826,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["security-monitoring-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -773,6 +847,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["cyber-attack-information-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] },
       "reportingObligations": [
         {
@@ -823,6 +906,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["cyber-attack-information-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -835,6 +927,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["cyber-attack-information-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] },
       "reportingObligations": [
         {
@@ -866,6 +967,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["cyber-attack-information-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     },
     {
@@ -878,6 +988,15 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": ["cyber-attack-information-record", "written-procedure"],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": { "op": "in", "dimension": "entity_impact", "values": ["high", "critical"] }
     }
   ]

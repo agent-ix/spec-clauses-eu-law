@@ -239,6 +239,15 @@
         "risk-management-records",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -343,6 +352,16 @@
         "soup-list",
         "supplier-assessment"
       ],
+      "needs": {
+        "supplier-assessment": {
+          "supplier-assessment": [
+            "supplier",
+            "scope",
+            "method",
+            "decision"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -641,6 +660,15 @@
         "written-procedure",
         "verification-records"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
@@ -673,6 +701,15 @@
         "signed-record",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -777,6 +814,15 @@
         "approval-trail",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -799,6 +845,15 @@
         "baseline-record",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -840,6 +895,15 @@
         "system-access-control",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -930,6 +994,15 @@
         "anomaly-list",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -952,6 +1025,15 @@
         "signer-registry",
         "written-procedure"
       ],
+      "needs": {
+        "written-procedure": {
+          "approved-procedure": [
+            "original",
+            "approval",
+            "in_effect"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [
