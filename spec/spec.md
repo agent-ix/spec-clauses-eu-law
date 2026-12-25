@@ -310,7 +310,8 @@ Expected outputs that already exist in the US Health-Law Output Catalog (`audit-
 | `system-access-control` | none | Customer-supplied | No command reads or checks who may access the computerised system |
 | `written-procedure`, `training-record` | none | Customer-supplied | The customer owns and supplies the record |
 | `electricity-cybersecurity-report-profile`, `asset-inventory`, `security-monitoring-record`, `cyber-attack-information-record`, `supplier-security-evidence` | none | Customer-supplied | The entity owns the electricity submission and suppliers provide evidence; Dossier reports available evidence and gaps without judging adequacy |
-| `supplier-agreement`, `supplier-assessment`, `system-inventory`, `backup-restore-record`, `periodic-evaluation-record`, `business-continuity-plan`, `archive-verification-record`, `batch-certification-record` | none | Customer-supplied | No backup or restore check, periodic evaluation, or archive re-verification after a signer or system change exists |
+| `backup-restore-record`, `business-continuity-plan` | none | Customer-supplied | The customer supplies the record; `quoin recovery-evidence` checks a signed recovery drill, and whether it is enough stays a person's decision |
+| `supplier-agreement`, `supplier-assessment`, `system-inventory`, `periodic-evaluation-record`, `archive-verification-record`, `batch-certification-record` | none | Customer-supplied | No periodic evaluation, or archive re-verification after a signer or system change exists |
 
 ## Electricity Cybersecurity Network Code
 

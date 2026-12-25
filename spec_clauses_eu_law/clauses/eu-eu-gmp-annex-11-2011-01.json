@@ -731,6 +731,14 @@
         "backup-restore-record",
         "written-procedure"
       ],
+      "needs": {
+        "backup-restore-record": {
+          "recovery-drill": [
+            "backup_check",
+            "timed_restore"
+          ]
+        }
+      },
       "applicability": {
         "op": "eq",
         "dimension": "gmp_regulated_use",
@@ -1151,6 +1159,14 @@
       "expectedOutputs": [
         "business-continuity-plan"
       ],
+      "needs": {
+        "business-continuity-plan": {
+          "recovery-drill": [
+            "plan",
+            "timed_restore"
+          ]
+        }
+      },
       "applicability": {
         "op": "all",
         "terms": [

@@ -37,11 +37,18 @@ kind of evidence and the facts that the record must show, and no record type.
 | `gdpr-2016-679` | `dpia` | `impact-assessment` | `officer_advice` | `art-35(2)` |
 | `gdpr-2016-679` | `dpia` | `impact-assessment` | `processing` | `art-35(7)(a)` |
 | `gdpr-2016-679` | `dpia` | `impact-assessment` | `risks`, `measures` | `art-35(7)(d)` |
+| `gdpr-2016-679` | `backup-restore-record` | `recovery-drill` | `timed_restore` | `art-32(1)(c)` |
+| `eu-gmp-annex-11` | `backup-restore-record` | `recovery-drill` | `backup_check`, `timed_restore` | `7.2` |
+| `eu-gmp-annex-11` | `business-continuity-plan` | `recovery-drill` | `plan`, `timed_restore` | `16` |
 
 - `written-procedure`: A written procedure answers the clause when its record gives the place of the original, the approval and the date from which it applies. A person reads whether the approval is one, and whether the procedure covers the clause.
 - `supplier-assessment`: An assessment answers the clause when it says which supplier, what for, how and with which decision.
 - `training-record`: A training counts when it says who finished what and when. A failed training does not show `completed`.
 - `dpia`: Each clause asks for one part of the assessment, so it needs the facts of that part only.
+- `recovery-drill`: the kind is declared by spec-objects-operational
+  [FR-012](ix://agent-ix/spec-objects-operational/FR-012). Each such clause also needs
+  `timed_restore`, so that a failed drill never counts. Whether the drill is signed by a
+  trusted key is checked by `quoin recovery-evidence`.
 - `art-35(7)(b)`, `art-35(9)` and `art-35(11)` SHALL NOT name a kind for the assessment. No fact shows that processing is proportionate, that people were asked, or that the assessment was reviewed again.
 - `needs` SHALL NOT change what the output accepted before. The producers of its catalog entry stay as they are.
 - A record that shows the facts is evidence that was supplied. Whether what it says is true and enough stays a person's judgment.

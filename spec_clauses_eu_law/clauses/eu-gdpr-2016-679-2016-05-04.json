@@ -592,7 +592,14 @@
         "security-risk-records",
         "verification-records",
         "backup-restore-record"
-      ]
+      ],
+      "needs": {
+        "backup-restore-record": {
+          "recovery-drill": [
+            "timed_restore"
+          ]
+        }
+      }
     },
     {
       "id": "art-32(1)(d)",
