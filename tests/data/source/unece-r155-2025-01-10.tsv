@@ -1,0 +1,13 @@
+# UN Regulation No. 155, OJ L 2025/5, Supplement 3 to the original version.
+# applies: the date of entry into force the publication states for that
+# revision, 10 January 2025. Read from the Publications Office copy.
+# url: http://publications.europa.eu/resource/oj/L_202500005
+# accessed: 2026-12-24
+# set-url: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng
+# set-version: 2025-01-10
+# identifier-dates: 2025-01-10
+# exceptions: -
+clause	article	heading	title	deadline	times	applies	quote
+7.2.2.2	paragraph 7.2.2.2	Requirements for the Cyber Security Management System	Cybersecurity management processes	-	-	2025-01-10	The vehicle manufacturer shall demonstrate that the processes used within their Cyber Security Management System ensure security is adequately considered, including risks and mitigations listed in Annex 5.
+7.3.3-7.3.4	paragraphs 7.3.3 and 7.3.4	Requirements for vehicle types	Vehicle-type risk assessment and proportionate mitigations	-	2024-07-01; 2029-07-01	2025-01-10	In particular, for type approvals of vehicles of Categories M, N and O first issued before 1 July 2024, and for type approvals of vehicles of Category L first issued before 1 July 2029, and for each extension thereof, the vehicle manufacturer shall ensure that another appropriate mitigation is implemented if a mitigation measure referred to in Annex 5, Part B or C is technically not feasible.
+7.4.1	paragraph 7.4.1	Reporting provisions	Cybersecurity monitoring report	after_report_months 12 after 7.4.1 latest	12 months	2025-01-10	The vehicle manufacturer shall report at least once a year, or more frequently if relevant, to the Approval Authority or the Technical Service the outcome of their monitoring activities

@@ -41,7 +41,7 @@
       "id": "7.2.2.2",
       "force": "mandatory",
       "title": "Cybersecurity management processes",
-      "text": "The manufacturer establishes and maintains processes across vehicle development, production and post-production to identify vehicle cyber risks, assess and treat them, verify mitigations, keep assessments current, and monitor, detect and respond to threats and vulnerabilities. The manufacturer supplies its management-system governance and process evidence; the toolchain can package vehicle threat, control and verification artifacts but cannot attest the management system.",
+      "text": "The manufacturer demonstrates that the processes of its cybersecurity management system ensure security is adequately considered, including the Annex 5 risks and mitigations: managing cybersecurity in its organisation, identifying, assessing, categorising and treating vehicle-type risks, verifying that they are managed, testing, keeping the risk assessment current, monitoring, detecting and responding to attacks, threats and vulnerabilities, checking that measures stay effective, and providing data to analyse attempted or successful attacks. The manufacturer supplies its management-system governance and process evidence; the toolchain can package vehicle threat, control and verification artifacts but cannot attest the management system.",
       "subjects": ["vehicle-cybersecurity", "management-system"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],
