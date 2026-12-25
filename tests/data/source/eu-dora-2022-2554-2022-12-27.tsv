@@ -1,0 +1,16 @@
+# Regulation (EU) 2022/2554 (OJ L 333, 27.12.2022). Short quotations, © European Union.
+# The time limits, and the quotes of art-19(4), are Article 5 of Delegated
+# Regulation (EU) 2025/301:
+# http://publications.europa.eu/resource/celex/32025R0301
+# Dates: Article 64 of Regulation (EU) 2022/2554.
+# url: http://publications.europa.eu/resource/celex/32022R2554
+# accessed: 2026-12-24
+# set-url: https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng
+# set-version: 2022-12-27
+# identifier-dates: -
+# exceptions: -
+clause	article	heading	title	deadline	times	applies	quote
+art-19(3)	Article 19(3)	Reporting of major ICT-related incidents and voluntary notification of significant cyber threats	Notice to clients of a major incident	no_deadline	-	2025-01-17	financial entities shall, without undue delay as soon as they become aware of it, inform their clients about the major ICT-related incident and about the measures that have been taken to mitigate the adverse effects of such incident.
+art-19(4)(a)	Article 19(4)(a)	Reporting of major ICT-related incidents and voluntary notification of significant cyber threats	Initial notification of a major incident	determination_hours_within_awareness 4 24	24 hours; 4 hours	2025-01-17	for the initial report: as early as possible, but in any case, within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours from the moment the financial entity has become aware of the ICT-related incident;
+art-19(4)(b)	Article 19(4)(b)	Reporting of major ICT-related incidents and voluntary notification of significant cyber threats	Intermediate report on a major incident	after_report_hours 72 after art-19(4)(a) first	72 hours	2025-01-17	for the intermediate report: at the latest within 72 hours from the submission of the initial notification, even where the status or the handling of the incident have not changed as referred to in Article 19(4), point (b), of Regulation (EU) 2022/2554.
+art-19(4)(c)	Article 19(4)(c)	Reporting of major ICT-related incidents and voluntary notification of significant cyber threats	Final report on a major incident	after_report_months 1 after art-19(4)(b) latest	1 months	2025-01-17	for the final report: no later than one month after either the submission of the intermediate report, or, where applicable, after the latest updated intermediate report.

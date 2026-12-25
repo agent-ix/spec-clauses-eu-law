@@ -62,3 +62,7 @@ path = "tests/mdr_transition.rs"
 [[test]]
 name = "readme_commands"
 path = "tests/readme_commands.rs"
+
+[[test]]
+name = "source_tables"
+path = "tests/source_tables.rs"

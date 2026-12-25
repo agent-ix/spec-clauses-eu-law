@@ -1035,8 +1035,8 @@
     {
       "id": "IV-7",
       "force": "mandatory",
-      "title": "Solutions selected",
-      "text": "The file describes the solutions used to address the system requirements without naming any particular standard.",
+      "title": "Standards applied or solutions adopted",
+      "text": "The file lists the harmonised standards applied in full or in part; where none was applied, it describes the solutions adopted to meet the system requirements and lists other relevant standards and specifications.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -1073,7 +1073,7 @@
       "id": "IV-8",
       "force": "mandatory",
       "title": "Conformity declaration",
-      "text": "The file identifies the applicable EU declaration of conformity when one exists.",
+      "text": "The file includes a copy of the EU declaration of conformity.",
       "subjects": [
         "ai-system",
         "technical-documentation"
