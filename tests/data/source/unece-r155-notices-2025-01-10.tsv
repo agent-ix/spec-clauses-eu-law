@@ -1,0 +1,13 @@
+# UN Regulation No. 155, OJ L 2025/5, Supplement 3 to the original version.
+# applies: the date of entry into force the publication states for that
+# revision, 10 January 2025. Read from the Publications Office copy.
+# url: http://publications.europa.eu/resource/oj/L_202500005
+# accessed: 2026-12-24
+# set-url: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng
+# set-version: 2025-01-10
+# identifier-dates: 2025-01-10
+# exceptions: -
+clause	article	heading	title	deadline	times	applies	quote
+6.9	paragraph 6.9	Certificate of Compliance for Cyber Security Management System	Notice of a change that affects the certificate	no_deadline	-	2025-01-10	The manufacturer shall inform the Approval Authority or its Technical Service of any change that will affect the relevance of the Certificate of Compliance for CSMS.
+6.10	paragraph 6.10	Certificate of Compliance for Cyber Security Management System	Application for a new or extended certificate	no_deadline	3 years	2025-01-10	In due time, permitting the Approval Authority to complete its assessment before the end of the period of validity of the Certificate of Compliance for CSMS, the manufacturer shall apply for a new or for the extension of the existing Certificate of Compliance for CSMS.
+8.1	paragraph 8.1	Modification of vehicle type and extension of type approval	Notice of a modification of the vehicle type	no_deadline	-	2025-01-10	Every modification of the vehicle type which affects its technical performance with respect to cybersecurity and/or documentation required in this Regulation shall be notified to the approval authority which approved the vehicle type.
