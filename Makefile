@@ -21,7 +21,7 @@ QUIRE_CLI_REV := 560fe453caf4409cd8e85f0656e94e5f2a4a33d1
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := df94468496392b11ee0759dcf37df9147c25f4b8
+QUOIN_REV := 946b88c94da2166440c4da289985f372ede6d7cf
 
 # The spec-artifacts-process commit that the README test installs, in place of
 # the README's install from the default branch: no release accepts the producer

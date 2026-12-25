@@ -7,11 +7,11 @@ document_kind: "verification-report"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-174-g31f6e350"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-174-g31f6e350"
+  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
 engine:
   name: quoin
   version: "0.54.0"

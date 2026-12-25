@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-174-g31f6e350"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-174-g31f6e350"
+  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
 engine:
   name: quoin
   version: "0.54.0"
@@ -56,12 +56,31 @@ None.
 | critical-impact-procurement | Procurement for critical-impact assets | does not apply | eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(4) | DOS-RMM incomplete (18 gaps); DOS-SEC incomplete (10 gaps); DOS-VR incomplete (1 gaps) | supplier-security-evidence: Supplier evidence supporting procurement verification for critical-impact assets. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed; procurement-records: Procurement specifications and verification records for ICT products, services, and processes used as critical-impact assets. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | supplier-assessment-recommendations | Supplier assessment recommendations | does not apply | eu/electricity-cybersecurity-2024-1366@2026-05-19 art-35(1) | DOS-RMM incomplete (18 gaps) | none |
 
+### Clauses in these sections that are not binding
+
+- Section critical-process-provider-report, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-27(3): critical_impact_processes is "no"; entity_impact is "critical"
+- Section supplier-perimeter-controls, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(2): supplier_supports_perimeter is "no"
+- Section procurement-specifications, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(3): procurement_scope is "other"
+- Section critical-impact-procurement, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-33(4): procurement_scope is "other"
+- Section supplier-assessment-recommendations, does not bind: eu/electricity-cybersecurity-2024-1366@2026-05-19 art-35(1): procurement_scope is "other"
+
 ## Source-profile evaluation
 
-- Evaluation file: sha256:8f6c93b621cc22c0b508fa82c09c7018dd6dd38a997e319913fc490d8d1aef41
+- Evaluation file: sha256:b9e4df804fe665fff87b4bb4c116ed86139a78bc8011c49fb831cf1a92d6cd5a
 - Source profile: eu-electricity-cybersecurity
 - Compared with `.ix/source-profile.yaml`: every value of this file is in the evaluation
 - The values that this file does not state were compared with the source profile.
+
+### Scope inputs that decided on clauses
+
+Each count is over every clause set of the evaluation.
+
+| Input | Answer | Clauses not binding because of it |
+|---|---|---|
+| critical_impact_processes | no | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
+| entity_impact | critical | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
+| procurement_scope | other | 3 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 3) |
+| supplier_supports_perimeter | no | 1 (eu/electricity-cybersecurity-2024-1366@2026-05-19: 1) |
 
 ## Clauses not in this package
 

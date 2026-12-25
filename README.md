@@ -439,19 +439,19 @@ dossier discharge --rmm --pack spec_clauses_eu_law --repo . \
 ```
 
 Trimmed output (the other sets' matrices and most GDPR rows are left out; the
-rest is verbatim, including the Markdown escaping):
+rest is verbatim):
 
 ```text
 # Requirements mapping matrix: eu/gdpr-2016-679@2016-05-04
 
-| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale |
-| --- | --- | --- | --- | --- | --- |
-| art-30\(1\)\(a\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| art-30\(2\)\(a\) | Not applicable | Not applicable | - | Not applicable per binding derivation | no reason given by the binding report |
-| art-32\(2\) | Applicable | Tailored | - | accepted\_risk \(approval risk-acceptance-2026-11\) | The privacy officer reviewed the risk records and accepted the residual risk. |
-| art-32\(4\) | Applicable | Attested, not judged | evidence://customer-artifacts/access-list, evidence://customer-artifacts/data-handling, evidence://customer-artifacts/training-log \(not judged: evidence://customer-artifacts/access-list: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/data-handling: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/training-log: the record exists, and its content is not judged\) | - | - |
-| art-35\(1\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
-| art-35\(11\) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - |
+| Req# | Applicability | Compliance | Evidence | Tailoring Description | Tailoring Rationale | Owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| art-30(1)(a) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| art-30(2)(a) | Not applicable | Not applicable | - | Not applicable per binding derivation | gdpr_role is "controller" | - |
+| art-32(2) | Applicable | Tailored | - | accepted_risk (approval risk-acceptance-2026-11) | The privacy officer reviewed the risk records and accepted the residual risk. | - |
+| art-32(4) | Applicable | Attested, not judged | evidence://customer-artifacts/access-list, evidence://customer-artifacts/data-handling, evidence://customer-artifacts/training-log (not judged: evidence://customer-artifacts/access-list: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/data-handling: the record exists, and its content is not judged; not judged: evidence://customer-artifacts/training-log: the record exists, and its content is not judged) | - | - | - |
+| art-35(1) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
+| art-35(11) | Applicable | Not compliant - undischarged: no discharge fact | - | - | - | no owner |
 ```
 
 "Attested, not judged" means a person attested the fact and the cited records

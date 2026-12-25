@@ -7,11 +7,11 @@ document_kind: "rmm"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-174-g31f6e350"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-174-g31f6e350"
+  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
 engine:
   name: quoin
   version: "0.54.0"
@@ -26,31 +26,31 @@ The rows are the clauses of the clause sets named here. A clause set can leave o
 
 ## eu/electricity-cybersecurity-2024-1366@2026-05-19
 
-| clauseId | force | applicability | compliance | reason | evidenceRefs | tailoringDescription | tailoringRationale |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| art-26(1) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(2) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(3) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(4) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(5) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(6) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-26(7) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-27 | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-27(3) | mandatory | not_applicable | not_applicable | (none) | [] | Not applicable per binding derivation | no reason given by the binding report |
-| art-28(2) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-28(3) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-32(1) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-32(2) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-33(2) | mandatory | not_applicable | not_applicable | (none) | [] | Not applicable per binding derivation | no reason given by the binding report |
-| art-33(3) | mandatory | not_applicable | not_applicable | (none) | [] | Not applicable per binding derivation | no reason given by the binding report |
-| art-33(4) | mandatory | not_applicable | not_applicable | (none) | [] | Not applicable per binding derivation | no reason given by the binding report |
-| art-35(1) | recommended | not_applicable | not_applicable | (none) | [] | Not applicable per binding derivation | no reason given by the binding report |
-| art-38(1) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-38(3) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-38(4) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-38(6) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-38(7) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
-| art-38(9) | mandatory | applicable | undischarged | no discharge fact | [] | (none) | (none) |
+| clauseId | force | applicability | compliance | reason | evidenceRefs | tailoringDescription | tailoringRationale | owner |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| art-26(1) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(2) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(3) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(4) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(5) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(6) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-26(7) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-27 | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-27(3) | mandatory | not_applicable | not_applicable | (none) | \[\] | Not applicable per binding derivation | critical_impact_processes is "no"; entity_impact is "critical" | (none) |
+| art-28(2) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-28(3) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-32(1) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-32(2) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-33(2) | mandatory | not_applicable | not_applicable | (none) | \[\] | Not applicable per binding derivation | supplier_supports_perimeter is "no" | (none) |
+| art-33(3) | mandatory | not_applicable | not_applicable | (none) | \[\] | Not applicable per binding derivation | procurement_scope is "other" | (none) |
+| art-33(4) | mandatory | not_applicable | not_applicable | (none) | \[\] | Not applicable per binding derivation | procurement_scope is "other" | (none) |
+| art-35(1) | recommended | not_applicable | not_applicable | (none) | \[\] | Not applicable per binding derivation | procurement_scope is "other" | (none) |
+| art-38(1) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-38(3) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-38(4) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-38(6) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-38(7) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
+| art-38(9) | mandatory | applicable | undischarged | no discharge fact | \[\] | (none) | (none) | no owner |
 
 ## Gaps
 

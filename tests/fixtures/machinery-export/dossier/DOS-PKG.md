@@ -7,11 +7,11 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-174-g31f6e350"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-174-g31f6e350"
+  commit: "31f6e3503f5e094d07d6917b0727facc4db4b25c"
 engine:
   name: quoin
   version: "0.54.0"
@@ -51,12 +51,24 @@ None.
 | control-system-safety | Control system resistance and safety limits | applies | eu/machinery-2023-1230@2026-07-27 annex-iii-1.2.1(a),(d) | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (7 gaps); DOS-VR incomplete (1 gaps) | manufacturer-safety-function-limits: Manufacturer risk assessment defining the limits of the product's safety functions. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | post-market-upload-trace | Post-market safety software upload tracing | does not apply | eu/machinery-2023-1230@2026-07-27 annex-iii-1.2.1(f) | DOS-REL incomplete (2 gaps) | post-market-safety-software-log: Manufacturer evidence that tracing is enabled before the first upload and covers intervention data and uploaded safety software versions. Once uploads occur, include field logs and evidence of five-year retention from each upload. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 
+### Clauses in these sections that are not binding
+
+- Section post-market-upload-trace, does not bind: eu/machinery-2023-1230@2026-07-27 annex-iii-1.2.1(f): post_market_safety_software_uploads is "no"
+
 ## Source-profile evaluation
 
-- Evaluation file: sha256:c170fde25f1a40e4a61f1c59c7d25b7297dd27038dfee0ba79e5f7e27da1db5d
+- Evaluation file: sha256:20c5550aaaf88689eb34c349c3a2759d4e08c4cc0cdf337411d6017918edb7e0
 - Source profile: eu-machinery-cybersecurity
 - Compared with `.ix/source-profile.yaml`: every value of this file is in the evaluation
 - The values that this file does not state were compared with the source profile.
+
+### Scope inputs that decided on clauses
+
+Each count is over every clause set of the evaluation.
+
+| Input | Answer | Clauses not binding because of it |
+|---|---|---|
+| post_market_safety_software_uploads | no | 1 (eu/machinery-2023-1230@2026-07-27: 1) |
 
 ## Clauses not in this package
 
