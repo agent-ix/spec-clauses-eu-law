@@ -223,4 +223,3 @@ pub fn resolve<'a, T>(
     }
     Some(found)
 }
-

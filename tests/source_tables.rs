@@ -34,8 +34,8 @@ struct Set {
 fn sets() -> Vec<Set> {
     clause_set_files()
         .into_iter()
-        .map(|(_, file)| {
-            let path = package().join(&file);
+        .map(|(file, _)| {
+            let path = package().join("clauses").join(&file);
             let stem = path.file_stem().unwrap().to_string_lossy().into_owned();
             let text = fs::read_to_string(&path).expect("clause set");
             let table = root().join("tests/data/source").join(format!("{stem}.tsv"));
@@ -134,7 +134,10 @@ fn deadlines(set: &Value, clause: &Value) -> String {
             "occurrence",
         ];
         for key in deadline.keys() {
-            assert!(known.contains(&key.as_str()), "unknown deadline member {key}");
+            assert!(
+                known.contains(&key.as_str()),
+                "unknown deadline member {key}"
+            );
         }
         words.join(" ")
     }))
@@ -165,9 +168,8 @@ fn set_dates(set: &Value, id: &str) -> Option<BTreeSet<String>> {
 
 fn is_date(value: &str) -> bool {
     let parts: Vec<&str> = value.split('-').collect();
-    let digits = |part: &str, length| {
-        part.len() == length && part.bytes().all(|byte| byte.is_ascii_digit())
-    };
+    let digits =
+        |part: &str, length| part.len() == length && part.bytes().all(|byte| byte.is_ascii_digit());
     matches!(parts[..], [year, month, day]
         if digits(year, 4) && digits(month, 2) && digits(day, 2))
 }
@@ -204,7 +206,11 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         }
     }
     if !table.ends_with('\n') {
-        found.push("the table does not end with a line break: half written".to_owned());
+        let last = table.lines().next_back().unwrap_or_default();
+        let id = last.split('\t').next().unwrap_or_default();
+        found.push(format!(
+            "{id}: the table is half written: no line break at the end"
+        ));
     }
 
     for name in HEADERS {
@@ -225,9 +231,12 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             "set-url" => text(&set["source"], "officialUrl").to_owned(),
             "set-version" => text(set, "version").to_owned(),
             "identifier-dates" => joined(
-                times(text(&set["source"], "identifier"))
-                    .into_iter()
-                    .filter(|time| is_date(time)),
+                // By part: `Annex 11 (January 2011)` states no day.
+                text(&set["source"], "identifier")
+                    .split(['(', ')', ',', ';'])
+                    .flat_map(times)
+                    .filter(|time| is_date(time))
+                    .collect::<BTreeSet<String>>(),
             ),
             _ => joined(
                 list(&set["source"]["applicationExceptions"])
@@ -270,7 +279,9 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         let id = row[0];
         for (column, cell) in COLUMNS.iter().zip(row) {
             if cell.is_empty() || cell.trim() != *cell {
-                found.push(format!("{id}: {column} is empty or has outer space: {cell:?}"));
+                found.push(format!(
+                    "{id}: {column} is empty or has outer space: {cell:?}"
+                ));
             }
         }
         let [_, article, _, title, deadline, stated, applies, quote] = *row;
@@ -410,11 +421,19 @@ fn fr_033_ac_7_a_missing_extra_repeated_or_moved_row_names_the_clause() {
             fails(&value, &table.replacen(&line, "", 1), id, "has no row");
             fails(&value, &format!("{table}{line}"), id, "more than one row");
             let extra = line.replacen(id, &format!("{id}x"), 1);
-            fails(&value, &format!("{table}{extra}"), &format!("{id}x"), "no clause");
+            fails(
+                &value,
+                &format!("{table}{extra}"),
+                &format!("{id}x"),
+                "no clause",
+            );
 
             // The set without the clause, and the set with one more.
             let mut fewer = value.clone();
-            let clause = fewer["clauses"].as_array_mut().unwrap().remove(at(&value, id));
+            let clause = fewer["clauses"]
+                .as_array_mut()
+                .unwrap()
+                .remove(at(&value, id));
             fails(&fewer, &table, id, "no clause");
             let mut more = value.clone();
             let mut added = clause;
@@ -450,12 +469,9 @@ fn fr_033_ac_7_an_empty_or_half_written_table_or_field_fails() {
         let last = rows(&table).pop().unwrap();
         let id = last.split('\t').next().unwrap();
         // Cut inside the last row, and at its end without the line break.
-        fails(&value, &table[..table.len() - last.len() / 2], id, "columns");
-        assert!(
-            differences(&value, table.trim_end_matches('\n'))
-                .iter()
-                .any(|line| line.contains("half written"))
-        );
+        for cut in [last.len() / 2, 1] {
+            fails(&value, &table[..table.len() - cut], id, "half written");
+        }
         for column in &COLUMNS[1..] {
             let empty = with_cell(&table, first, column, |_| String::new());
             fails(&value, &empty, first, "empty");
@@ -560,6 +576,10 @@ fn fr_033_ac_7_a_changed_deadline_or_date_names_the_clause() {
         let mut changed = value.clone();
         changed["version"] = json!(format!("{}1", text(&value, "version")));
         let found = differences(&changed, &table);
-        assert!(found.iter().any(|line| line.starts_with("header set-version")));
+        assert!(
+            found
+                .iter()
+                .any(|line| line.starts_with("header set-version"))
+        );
     }
 }
