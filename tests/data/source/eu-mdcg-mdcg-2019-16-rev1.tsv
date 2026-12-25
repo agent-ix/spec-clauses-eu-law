@@ -1,0 +1,28 @@
+# url: https://health.ec.europa.eu/document/download/b23b362f-8a56-434c-922a-5b3ca4d0a7a1_en?filename=md_cybersecurity_en.pdf
+# accessed: 2026-12-24
+# set-url: https://health.ec.europa.eu/document/download/b23b362f-8a56-434c-922a-5b3ca4d0a7a1_en?filename=md_cybersecurity_en.pdf
+# set-version: rev1
+# identifier-dates: -
+# exceptions: -
+# Revision 1 is dated July 2020 (document cover and the Commission guidance page); no day
+# is given, so applies holds the first day of that month.
+clause	article	heading	title	deadline	times	applies	quote
+2.1	section 2.1	IT Security, Information Security, Operation Security	Security goals for intended use	-	-	2020-07-01	manufacturers of in vitro diagnostic medical device and medical device to fulfil minimum requirements concerning hardware, IT networks3 characteristics and IT security measures, including protection against unauthorised access.
+2.2	section 2.2	Safety, Security and Effectiveness	Security and patient safety	-	-	2020-07-01	Therefore, when assessing risks in accordance with Annex I of the Medical Devices Regulations, it is important to include security issues in the risk assessment
+2.3	section 2.3	Intended use and intended operational environment of use	Use and operating environment	-	-	2020-07-01	A medical device should be designed in a layered defence in depth approach and therefore should not rely on security controls in the operating environment.
+2.4	section 2.4	Reasonably foreseeable misuse	Foreseeable cybersecurity misuse	-	-	2020-07-01	the manufacturer should foresee or evaluate the potential exploitation of those vulnerabilities that may be a result of reasonably foreseeable misuse.
+2.5	section 2.5	Operating Environment	Providers' operating environment	-	-	2020-07-01	Healthcare providers should adopt a risk management process adhering to general cybersecurity best practices to maintain the healthcare provider’s overall security status
+2.6	section 2.6	Joint Responsibility - Specific expectations from other stakeholders	Stakeholder security responsibilities	-	-	2020-07-01	All of these actors share responsibilities for ensuring a secured environment for the benefit of patients’ safety.
+3.1	section 3.1	“Secure by design”	Security through the lifecycle	-	-	2020-07-01	The purpose of the security management practice is to ensure that the security-related activities are adequately planned, documented and executed throughout the product’s lifecycle.
+3.2	section 3.2	Security Risk Management	Security risk management	-	-	2020-07-01	The process elements are security risk analysis, security risk evaluation, security risk control, evaluation of residual security risk and reporting.
+3.3	section 3.3	Security Capabilities	Security capabilities	-	-	2020-07-01	the manufacturer should demonstrate for each security measure that not only the goals of safety and effectiveness are maintained with the implementation of a specific capability
+3.4	section 3.4	Security Risk Assessment	Security risk assessment	-	-	2020-07-01	the manufacturer should consider the device’s intended clinical use and intended operational environment when determining the appropriate balance of safety, effectiveness and security.
+3.5	section 3.5	Security Benefit Risk Analysis	Security benefit-risk analysis	-	-	2020-07-01	an overall Benefit Risk Analysis is to be executed based on the intended use and possible safety and performance impact using the safety risk assessment
+3.6	section 3.6	Minimum IT Requirements	Minimum operating-environment requirements	-	-	2020-07-01	IT security measures foreseen for the operating environment in general should not serve the purpose of compensating security controls for medical device vulnerabilities, unless there is sufficient justification.
+3.7	section 3.7	Verification/Validation	Security verification and validation	-	-	2020-07-01	Methods can include security feature testing, fuzz testing, vulnerability scanning and penetration testing
+3.8	section 3.8	Lifecycle Aspects	Cybersecurity lifecycle maintenance	-	-	2020-07-01	During the support lifetime of the device, the manufacturer should put in place a process to gather post-market information with respect to the security of the device
+4.1	section 4.1	Documentation	Cybersecurity technical documentation	-	-	2020-07-01	the technical documentation needs to be updated with information raised through the manufacturers post market surveillance system related to handling and remediation of cybersecurity incidents and vulnerabilities
+4.2	section 4.2	Instructions for use	Cybersecurity instructions for use	-	-	2020-07-01	this article sets out the need to provide information on the risk assessment for the device as regards to IT security risks.
+4.3	section 4.3	Information to be provided to healthcare providers	Information for healthcare providers	-	-	2020-07-01	Description of backup and restore features and procedures to regain configurations.
+5.1	section 5.1	Post-market surveillance system	Cybersecurity post-market surveillance	-	-	2020-07-01	Cybersecurity considerations for medical devices should be part of this PMS system.
+5.2	section 5.2	Vigilance	Cybersecurity vigilance	-	-	2020-07-01	The manufacturers shall carry out investigations of serious incidents related to a cybersecurity incident in order to provide a comprehensive description of the serious incident

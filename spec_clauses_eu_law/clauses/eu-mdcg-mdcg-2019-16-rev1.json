@@ -137,8 +137,8 @@
     {
       "id": "2.5",
       "force": "recommended",
-      "title": "Operating environment assumptions",
-      "text": "The manufacturer defines risk-based baseline protections for the operating environment and records assumptions needed for secure operation.",
+      "title": "Providers' operating environment",
+      "text": "The manufacturer considers that healthcare providers manage their networks' risks in different ways; providers are expected to apply good practice such as physical security, access control, network segmentation, patching, malware protection, security training, and auditability.",
       "subjects": [
         "it-security",
         "technical-documentation"
@@ -255,7 +255,7 @@
       "id": "3.6",
       "force": "recommended",
       "title": "Minimum operating-environment requirements",
-      "text": "Minimum operating-environment requirements are risk based and state the external hardware, network, and security measures needed without relying on them to compensate for device vulnerabilities.",
+      "text": "Minimum operating-environment requirements are risk based and state the external hardware, network, and security measures needed without, unless sufficiently justified, relying on them to compensate for device vulnerabilities.",
       "subjects": [
         "it-security",
         "technical-documentation"
