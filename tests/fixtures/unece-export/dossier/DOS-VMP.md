@@ -7,11 +7,11 @@ document_kind: "vulnerability-management-plan"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-93-g59a77637"
+  version: "0.2.0-199-g6819a1d4"
 produced_by:
   name: dossier
-  version: "0.2.0-93-g59a77637"
-  commit: "59a77637b0aa415d230ff232633d4397efdbbb30"
+  version: "0.2.0-199-g6819a1d4"
+  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
 engine:
   name: quoin
   version: "0.54.0"
