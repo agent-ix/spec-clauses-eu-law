@@ -1,0 +1,16 @@
+# url: http://publications.europa.eu/resource/celex/02017R0745-20260719
+# accessed: 2026-12-24
+# set-url: https://eur-lex.europa.eu/eli/reg/2017/745/2026-07-19/eng
+# set-version: 2026-07-19
+# identifier-dates: -
+# exceptions: -
+# Application date: Article 123(2). Article 123(3), point (d): what relates to the
+# electronic system applies 6 months after the notice of Article 34(3).
+clause	article	heading	title	deadline	times	applies	quote
+art-87(3)	Article 87(3)	Reporting of serious incidents and field safety corrective actions	Report of a serious incident	aware_days 15	15 days	2021-05-26	not later than 15 days after they become aware of the incident.
+art-87(4)	Article 87(4)	Reporting of serious incidents and field safety corrective actions	Report of a serious public health threat	aware_days 2	2 days	2021-05-26	in the event of a serious public health threat the report referred to in paragraph 1 shall be provided immediately, and not later than 2 days after the manufacturer becomes aware of that threat.
+art-87(5)	Article 87(5)	Reporting of serious incidents and field safety corrective actions	Report of a death or serious deterioration	aware_days 10	10 days	2021-05-26	as soon as it suspects a causal relationship between the device and the serious incident but not later than 10 days after the date on which the manufacturer becomes aware of the serious incident.
+art-87(6)	Article 87(6)	Reporting of serious incidents and field safety corrective actions	Complete report after an incomplete one	no_deadline; no_deadline; no_deadline	-	2021-05-26	Where necessary to ensure timely reporting, the manufacturer may submit an initial report that is incomplete followed up by a complete report.
+art-87(8)	Article 87(8)	Reporting of serious incidents and field safety corrective actions	Report of a field safety corrective action	no_deadline	-	2021-05-26	the manufacturer shall, without undue delay, report the field safety corrective action referred to in point (b) of paragraph 1 in advance of the field safety corrective action being undertaken.
+art-89(5)	Article 89(5)	Analysis of serious incidents and field safety corrective actions	Final report of the investigation	no_deadline; no_deadline; no_deadline	-	2021-05-26	The manufacturer shall provide a final report to the competent authority setting out its findings from the investigation by means of the electronic system referred to in Article 92.
+art-89(8)	Article 89(8)	Analysis of serious incidents and field safety corrective actions	Field safety notice to users	no_deadline	-	2021-05-26	The manufacturer shall ensure that information about the field safety corrective action taken is brought without delay to the attention of users of the device in question by means of a field safety notice.
