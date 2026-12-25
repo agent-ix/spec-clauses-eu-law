@@ -107,6 +107,10 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 Each clause of the electricity set SHALL cite provisions of Commission Delegated Regulation (EU) 2024/1366 that put a duty on, or address a recommendation to, a high-impact or critical-impact entity. Its title SHALL name the subject of those provisions in words of their heading or text and its force SHALL be theirs. Its text SHALL state the deadline that the source gives the entity, and SHALL NOT state a period or date that the source does not give for them. A source table that is read from the official text, and not from the set, SHALL record the edition, its address, the day of reading and, for each provision, the heading, subject, force, deadline, application date and the words that show them. A period that another article gives for the same duty is recorded with that article. A period of another duty, which needs or yields the subject of the clause, SHALL stand in a clause text only in a sentence that names the provision that sets it, followed by the provision from whose event it runs. The source table records each such period for each provision.
 
+### Source tables
+
+Each clause set SHALL have a source table, `tests/data/source/<set file>.tsv`, that is filled from the official text and not from the set. It records the address that was read, the day of reading, the address and version of the set, the dates of the source record, and one row for each clause in the order of the set: the clause ID, the citation, the official heading, the title, the deadlines of the report obligations, the periods and dates that the clause states, the application dates and words quoted from the provision. The title of a set is original wording; the title of a row is the one that a reviewer accepted against the quoted words, and the set SHALL equal it character for character. The application dates of a row are compared with `source.applicationDates` where the set has that member.
+
 ### Submission profiles
 
 Each submission profile SHALL select the sets of this table and place every clause of each selected set in exactly one of its sections.
@@ -130,6 +134,8 @@ Each submission profile SHALL select the sets of this table and place every clau
 | FR-033-AC-3 | Each clause of the electricity set cites provisions of the source table and each provision of that table is cited by a clause; the title of a clause, its force, periods and dates agree with them, a period of another duty stands only with the provisions that set and start it, and the address and edition of the set are those of the table. A difference names the clause. | Test |
 | FR-033-AC-4 | The text of each electricity clause states the deadline that the source gives the entity, and each provision with a deadline has a clause. | Test |
 | FR-033-AC-5 | Each submission profile selects the sets of the table above, and each clause of a selected set is in exactly one section. A difference names the profile and the clause. | Test |
+| FR-033-AC-6 | Each clause set has one source table and no table is left over. The clause IDs, their order, the citation, title, deadlines, periods, dates and application dates of each set equal those of its table, and the address, version and dates of the source record equal its header. A difference names the clause or the header. | Test |
+| FR-033-AC-7 | The comparison of AC-6 fails and names the clause for a missing, extra, repeated or moved row, a clause of the set or of the table that the other does not have, an empty field, an empty or half-written table, a title that differs by punctuation, space, case or a similar character, and a number, deadline or date that is off by one. | Test |
 
 ## Dependencies
 
