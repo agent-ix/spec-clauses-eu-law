@@ -249,7 +249,7 @@
       "id": "2",
       "force": "recommended",
       "title": "Personnel",
-      "text": "Close cooperation and suitable training and access for all people involved. Tool limit: the customer owns and supplies this record.",
+      "text": "Close cooperation between the people involved, each with appropriate qualifications, level of access and defined responsibilities. Tool limit: the customer owns and supplies this record.",
       "subjects": [
         "personnel"
       ],
@@ -332,7 +332,7 @@
       "id": "3.3",
       "force": "recommended",
       "title": "Off-the-shelf product assessment",
-      "text": "Documentation and quality information of off-the-shelf products is assessed. Tool limit: assessing the supplier stays with the customer.",
+      "text": "The regulated user reviews the documentation supplied with off-the-shelf products to check that user requirements are met. Tool limit: assessing the supplier stays with the customer.",
       "subjects": [
         "suppliers"
       ],
@@ -755,7 +755,7 @@
       "id": "9",
       "force": "recommended",
       "title": "Audit trail",
-      "text": "Risk-based audit trail of GMP-relevant changes and deletions, with reasons, readable and regularly reviewed. Tool limit: deleted tags are invisible, and no reason-for-change field exists for every change. Tool limit: the customer owns and supplies this record.",
+      "text": "Consider, on a risk assessment, a system-generated audit trail of GMP-relevant changes and deletions. Document why such data is changed or deleted; audit trails are available in a generally intelligible form and regularly reviewed. Tool limit: deleted tags are invisible, and no reason-for-change field exists for every change. Tool limit: the customer owns and supplies this record.",
       "subjects": [
         "audit-trail"
       ],
@@ -1089,7 +1089,7 @@
       "id": "17",
       "force": "recommended",
       "title": "Archiving",
-      "text": "Archived data is periodically confirmed to be reachable, legible and intact, and retrieval is retested when equipment or programs change. Tool limit: the customer owns and supplies this record.",
+      "text": "Archived data is checked to be reachable, legible and intact, and retrieval is retested when equipment or programs change. Tool limit: the customer owns and supplies this record.",
       "subjects": [
         "archiving"
       ],
