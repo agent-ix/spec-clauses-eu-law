@@ -209,10 +209,10 @@ The table is normative for clause IDs, force, applicability and expected outputs
 | Clause ID | Subject (original summary) | Applicability | Expected outputs |
 |---|---|---|---|
 | `1` | Risk management across the system lifecycle, covering patient safety, data integrity and product quality | gmp_regulated_use | `risk-management-records`, `written-procedure` |
-| `2` | Close cooperation and suitable training and access for all people involved | gmp_regulated_use | `written-procedure`, `training-record` |
+| `2` | Close cooperation between all people involved, each with appropriate qualifications, access and responsibilities | gmp_regulated_use | `written-procedure`, `training-record` |
 | `3.1` | Formal agreement with a third party that provides or supports the system | D third_party_supplier | `supplier-agreement` |
 | `3.2` | Supplier competence and reliability weigh heavily in selection | D third_party_supplier | `supplier-assessment` |
-| `3.3` | Documentation and quality information of off-the-shelf products is assessed | D third_party_supplier | `soup-list`, `supplier-assessment` |
+| `3.3` | Documentation of off-the-shelf products is reviewed against user requirements | D third_party_supplier | `soup-list`, `supplier-assessment` |
 | `3.4` | Inspectors can obtain the supplier's quality-system and audit information when they ask | D third_party_supplier | `supplier-assessment` |
 | `4.1` | Validation documentation covers the lifecycle and is justified by risk | gmp_regulated_use | `system-validation`, `verification-records` |
 | `4.2` | Validation documentation includes change-control and deviation records | gmp_regulated_use | `change-assurance-record`, `anomaly-list` |
@@ -228,7 +228,7 @@ The table is normative for clause IDs, force, applicability and expected outputs
 | `7.2` | Regular backups, with integrity, accuracy and restorability checked in validation and periodically | gmp_regulated_use | `backup-restore-record`, `written-procedure` |
 | `8.1` | Clear printed copies of stored electronic data can be obtained | gmp_regulated_use | `record-export` |
 | `8.2` | Batch-release supporting records can be printed showing whether data changed since first entry | D batch_release_records | `record-export`, `audit-trail` |
-| `9` | Risk-based audit trail of GMP-relevant changes and deletions, with reasons, readable and regularly reviewed | gmp_regulated_use | `audit-trail`, `approval-trail`, `written-procedure` |
+| `9` | A risk-based audit trail of GMP-relevant changes and deletions is considered; reasons are documented, and trails are readable and regularly reviewed | gmp_regulated_use | `audit-trail`, `approval-trail`, `written-procedure` |
 | `10` | Changes and configuration changes only under a defined, controlled procedure | gmp_regulated_use | `change-assurance-record`, `baseline-record`, `written-procedure` |
 | `11` | Periodic evaluation confirms the system stays validated and GMP-compliant | gmp_regulated_use | `periodic-evaluation-record` |
 | `12.1` | Physical or logical controls limit access to authorised people | gmp_regulated_use | `system-access-control`, `written-procedure` |
@@ -241,7 +241,7 @@ The table is normative for clause IDs, force, applicability and expected outputs
 | `14(c)` | A signature shows when it was applied | D electronic_signature_use | `signed-record`, `approval-trail` |
 | `15` | A system used for batch certification lets only Qualified Persons certify and records who did | D batch_certification_in_system | `batch-certification-record`, `written-procedure` |
 | `16` | Continuity arrangements for systems supporting critical processes, documented and tested | D critical_process_support | `business-continuity-plan` |
-| `17` | Archived data is periodically confirmed to be reachable, legible and intact, and retrieval is retested when equipment or programs change | D data_archived | `archive-verification-record`, `written-procedure` |
+| `17` | Archived data is checked to be reachable, legible and intact, and retrieval is retested when equipment or programs change | D data_archived | `archive-verification-record`, `written-procedure` |
 
 A clause whose expected outputs are all procedures is customer-owned: `2`, `3.1`, `3.2`, `3.4`, `4.5`, `7.2`, `11`, `15`, `16` and `17`.
 
