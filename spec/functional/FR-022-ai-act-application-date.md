@@ -12,7 +12,7 @@ relationships:
 
 ## Description
 
-An evaluation reports a clause as binding from the declared context only; it does not say from when the clause applies. Each AI Act set SHALL therefore state the application dates of its clauses by scope, from Article 113 of the consolidated source version in [FR-016](./FR-016-ai-act-sets-declared.md), in the member `source.applicationDates`.
+An evaluation reports a clause as binding from the declared context only, also before the clause applies; no date changes an outcome. Each AI Act set SHALL therefore state the application dates of its clauses by scope, from Article 113 of the consolidated source version in [FR-016](./FR-016-ai-act-sets-declared.md), in the member `source.applicationDates`.
 
 For the version `2026-07-27`, which includes the amendments of Regulation (EU) 2026/1744, the dates SHALL be:
 
@@ -40,7 +40,7 @@ For the version `2026-07-27`, which includes the amendments of Regulation (EU) 2
 | FR-022-AC-4 | Both sets state the exceptions of Article 111(1), Article 111(2) and Article 2(2) with their citations. | Test |
 | FR-022-AC-5 | The record of the general date, the README and `spec.md` say that Articles 43, 47, 72 and 73 take effect only from 2 December 2027 (Annex III) or 2 August 2028 (Annex I, Section A), because Article 6 applies only from then. A record without this limit fails the test. | Test |
 | FR-022-AC-6 | The README names each duty that the sets leave out with its date: Articles 4 and 5 from 2 February 2025, Articles 52(1) and 53 to 55 from 2 August 2025, Article 4a from 27 July 2026, Article 50 from 2 August 2026, and Articles 6(4), 8, 21 to 25, 27, 48, 49, 71 and 86 with the high-risk rules. It names Articles 41(5), 44(3), 46(2), 57 to 61, 74 to 77, 78(3), 79 to 83 and 91 to 93 as depending on a further event or on who the provider is, with their dates: 2 August 2026, for Article 78 2 August 2025, and the dates of the high-risk rules where they concern only high-risk systems. It says that Articles 41(5), 79 and 91 to 93 also bind without a high-risk system, and that a provider under the competence of the AI Office (Article 75(1)) reports serious incidents to the AI Office (Article 75(1a)). The description of the submission profile names Articles 4, 5 and 50. | Test |
-| FR-022-AC-7 | The matrix of `dossier` of each AI Act set on 1 December 2027 and on 2 August 2028 has the same rows, reports the clauses of the declared context as applicable on both and holds no application date. The sets record the dates, and the README section says that an evaluation does not show them. | Test |
+| FR-022-AC-7 | The matrix of `dossier` of each AI Act set on 1 December 2027 and on 2 August 2028 has the same rows, reports the clauses of the declared context as applicable on both and holds no application date. The sets record the dates, and the README section says that `dossier profile evaluate` and the generated package show them, that they change no outcome and that the discharge matrix does not show them. | Test |
 
 ## Dependencies
 

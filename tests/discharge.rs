@@ -799,7 +799,13 @@ fn an_ai_act_duty_reads_the_same_before_and_after_its_date() {
         );
     }
     let guide = readme_section("AI Act high-risk obligations");
-    assert!(guide.contains("An evaluation does not show from when a clause applies."));
+    for said in [
+        "An evaluation gives the dates but does not apply them.",
+        "under `applicationDates`",
+        "The matrix of `dossier discharge` does not.",
+    ] {
+        assert!(guide.contains(said), "README: {said}");
+    }
     for (_, date) in AI_ACT_DATES {
         assert!(guide.contains(date), "README: {date}");
     }

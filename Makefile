@@ -17,21 +17,21 @@ QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
 # release.
-QUIRE_CLI_REV := 560fe453caf4409cd8e85f0656e94e5f2a4a33d1
+QUIRE_CLI_REV := 2b8152882586f152e6328fe461013d7161996d7b
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := 946b88c94da2166440c4da289985f372ede6d7cf
+QUOIN_REV := c84df152109048f168804723b3c1c34cb71a6f1c
 
 # The spec-artifacts-process commit that the README test installs, in place of
 # the README's install from the default branch: no release accepts the producer
 # name that Dossier writes.
-PROCESS_MODULE_REV := 73565ca659bc7f74c7316bdd8822ed9eb23629d8
+PROCESS_MODULE_REV := e44319eed04bd4c29072b78a498c4e08fa09c603
 
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
-DOSSIER_REV := 31f6e3503f5e094d07d6917b0727facc4db4b25c
+DOSSIER_REV := 6819a1d461d99e5ae43a1393e09f8781088107fc
 
 .PHONY: help
 help:

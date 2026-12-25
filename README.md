@@ -174,10 +174,10 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
-The commands in this section, except the two `dossier export` commands, which
-need Linux, were run with Dossier 0.2.0 built from commit
-`31f6e350`, which is later than the 0.2.0 release, and with Quoin 0.53.0 and
-Quire 0.58.0. Use a Dossier build that is later than the 0.2.0 release (see
+The commands in this section were run on Linux, which the two `dossier export`
+commands need, with Dossier 0.2.0 built from commit
+`6819a1d4`, which is later than the 0.2.0 release, and with Quoin 0.54.0 and
+Quire 0.59.0. Use a Dossier build that is later than the 0.2.0 release (see
 [Before you install or update](#before-you-install-or-update)). The first
 commands need the modules of [Install](#install), Pandoc and Git.
 
@@ -593,9 +593,11 @@ whether your device meets them.
 
 ### AI Act high-risk obligations
 
-**An evaluation does not show from when a clause applies.** It prints `binding`
-from the context that you declare, also when the duty starts later. Read the
-dates here (Article 113, as amended by Regulation (EU) 2026/1744):
+**An evaluation gives the dates but does not apply them.** `dossier profile
+evaluate` prints `binding` from the context that you declare, also when the duty
+starts later. It lists the dates of each clause beside the report, under
+`applicationDates`, and the `Applies` cell of a section of a generated package
+shows them. The matrix of `dossier discharge` does not. Read the dates here (Article 113, as amended by Regulation (EU) 2026/1744):
 
 - `art-9` to `art-20`, `art-26` and all of Annex IV apply from 2 December 2027
   for systems that are high-risk under Article 6(2) and Annex III, and from
