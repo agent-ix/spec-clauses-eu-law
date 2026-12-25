@@ -217,17 +217,17 @@ mkdir -p "$SCOPE/spec"
 git add .ix
 git commit -qm "Select the electricity profile"
 dossier profile evaluate --out-dir electricity-bindings > electricity-applicability.json
-mkdir -p build
+LOG_DIR="$(mktemp -d)"
 generate_status=0
 dossier generate --version 1.0 --as-of 2026-12-21T00:00:00Z --scope "$SCOPE" \
   "${EXPORT_MODULES[@]}" \
   --submission eu-electricity-cybersecurity \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --out "$SCOPE/dossier" > build/electricity-generate.log 2>&1 || generate_status=$?
-cat build/electricity-generate.log
-grep -q '^wrote DOS-PKG ' build/electricity-generate.log || exit 4
-grep -q '^wrote DOS-RMM ' build/electricity-generate.log || exit 4
+  --out "$SCOPE/dossier" > "$LOG_DIR/electricity-generate.log" 2>&1 || generate_status=$?
+cat "$LOG_DIR/electricity-generate.log"
+grep -q '^wrote DOS-PKG ' "$LOG_DIR/electricity-generate.log" || exit 4
+grep -q '^wrote DOS-RMM ' "$LOG_DIR/electricity-generate.log" || exit 4
 test -s "$SCOPE/dossier/DOS-PKG.md" || exit 4
 test -s "$SCOPE/dossier/DOS-RMM.md" || exit 4
 test "$generate_status" -eq 1 || exit 4
@@ -240,8 +240,10 @@ the clause mappings used by DOS-RMM; `--applicability` supplies the separate
 source-profile evaluation used by DOS-PKG. The process module supplies the
 matrix/traceability model used by the selected verification-report document.
 The example scope contains an empty `spec/` root; in a consuming project,
-keep `SCOPE` set to its root to include its records and requirements. Commit
-the generated dossier documents before exporting them. The resulting DOS-PKG
+keep `SCOPE` set to its root to include its records and requirements. Before
+exporting, commit the generated dossier documents and the applicability and
+binding files they were generated from. The export refuses a repository with
+files that differ from `HEAD`, so keep logs and the DOCX outside it. The resulting DOS-PKG
 reports section applicability and client-evidence gaps. Applicable control
 sections select the registered DOS-SEC (`security-controls`) and DOS-RMM
 documents. DOS-SEC renders available security records and reports missing
@@ -264,7 +266,7 @@ The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
 schema and registry root:
 
 ```sh
-git add dossier
+git add dossier electricity-applicability.json electricity-bindings
 git commit -qm "Add the electricity dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/electricity-dossier.docx"
@@ -275,8 +277,8 @@ dossier export --scope "$SCOPE" --out "$SCOPE/dossier" \
   --as-of 2026-12-21T00:00:00Z \
   --applicability electricity-applicability.json \
   --clause-binding electricity-bindings/01-electricity-cybersecurity-2024-1366.json \
-  --to docx --output "$DOCX" > build/electricity-export.log 2>&1 || export_status=$?
-cat build/electricity-export.log
+  --to docx --output "$DOCX" > "$LOG_DIR/electricity-export.log" 2>&1 || export_status=$?
+cat "$LOG_DIR/electricity-export.log"
 test -s "$DOCX" || exit 4
 test "$export_status" -eq 1 || exit 4
 ```
@@ -335,10 +337,11 @@ To include release evidence, append `--snapshot PATH` for the committed release
 snapshot and `--release-verify PATH` for the Engineering Assurance release
 verification result to `MACHINERY_ARGS` before both generation and export. DOS-REL
 reports gaps for missing inputs. Review the generated DOS-PKG, DOS-TM, DOS-SEC,
-DOS-VR and DOS-REL. Commit the generated documents before exporting.
+DOS-VR and DOS-REL. Commit the generated documents, the declaration, and the
+applicability and binding files before exporting.
 
 ```sh
-git add dossier
+git add .ix dossier machinery-applicability.json machinery-bindings
 git commit -qm "Add the machinery dossier"
 OUTPUT_DIR="$(mktemp -d)"
 DOCX="$OUTPUT_DIR/machinery-cybersecurity.docx"
