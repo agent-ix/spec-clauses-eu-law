@@ -693,7 +693,7 @@ Unless a row says otherwise, clauses apply when ai_high_risk=yes and ai_role=pro
 | art-15 | `quoin matrix`, `quoin evidence record` | tests tagged to requirements; threat, risk and control records | None |
 | art-16 | `dossier release snapshot` | AI system description; written procedure | None |
 | art-17 | `engineering-assurance approval-trail` | written procedure | None |
-| art-18 | Nothing | AI system description; event logging design | None |
+| art-18 | Nothing | AI system description | None |
 | art-19 | Nothing | event logging design | None |
 | art-20 | Nothing | written procedure | None |
 | art-26 | Nothing | human oversight design; written procedure; event logging design | Applies when ai_high_risk=yes and ai_role=deployer |

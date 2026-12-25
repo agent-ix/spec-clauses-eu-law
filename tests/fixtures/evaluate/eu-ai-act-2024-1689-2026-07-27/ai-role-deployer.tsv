@@ -11,7 +11,7 @@ art-14	mandatory	not_binding	human-oversight-design
 art-15	mandatory	not_binding	verification-records,security-risk-records	
 art-16	mandatory	not_binding	model-description,release-record,written-procedure	
 art-17	mandatory	not_binding	written-procedure,audit-trail	
-art-18	mandatory	not_binding	model-description,event-logging-design	
+art-18	mandatory	not_binding	model-description	
 art-19	mandatory	not_binding	event-logging-design	
 art-20	mandatory	not_binding	written-procedure	
 art-26	mandatory	binding	human-oversight-design,written-procedure,event-logging-design	

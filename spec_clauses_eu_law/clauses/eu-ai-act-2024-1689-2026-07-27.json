@@ -469,8 +469,7 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": [
-        "model-description",
-        "event-logging-design"
+        "model-description"
       ],
       "applicability": {
         "op": "all",

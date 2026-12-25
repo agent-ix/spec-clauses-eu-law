@@ -149,7 +149,7 @@ This table is normative for IDs, force, applicability, and expected outputs. The
 | `art-15` | Accuracy, robustness and cybersecurity | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `verification-records`, `security-risk-records` |
 | `art-16` | Provider duties for conformity, documentation, corrective action and cooperation | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `model-description`, `release-record`, `written-procedure` |
 | `art-17` | Quality-management system | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `written-procedure`, `audit-trail` |
-| `art-18` | Retention of documentation and logs | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `model-description`, `event-logging-design` |
+| `art-18` | Retention of provider documentation | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `model-description` |
 | `art-19` | Automatically generated logs under provider control | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `event-logging-design` |
 | `art-20` | Corrective action and authority notification | `all[eq ai_high_risk yes, eq ai_role provider]` | mandatory | `written-procedure` |
 | `art-26` | Deployer use, oversight, monitoring and incident duties | `all[eq ai_high_risk yes, eq ai_role deployer]` | mandatory | `human-oversight-design`, `written-procedure`, `event-logging-design` |
@@ -186,8 +186,8 @@ This table is normative for every Annex IV point included. Each point has mandat
 | `IV-4` | Suitability of performance metrics for the system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_4_applicable yes]` | `verification-records` |
 | `IV-5` | Risk-management system | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_5_applicable yes]` | `risk-management-records` |
 | `IV-6` | Relevant lifecycle changes | Changes made by the provider through the system lifecycle | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_6_applicable yes]` | `release-record` |
-| `IV-7` | Applied standards or other solutions used to meet requirements | Applicable solutions; no particular standard is identified by this set | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_7_applicable yes]` | `model-description`, `verification-records` |
-| `IV-8` | EU declaration of conformity | Where the relevant declaration exists | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_8_applicable yes]` | `conformity-declaration` |
+| `IV-7` | Standards applied or solutions adopted | The harmonised standards applied, or the solutions adopted with other relevant standards | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_7_applicable yes]` | `model-description`, `verification-records` |
+| `IV-8` | Copy of the EU declaration of conformity | Where the relevant declaration exists | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_8_applicable yes]` | `conformity-declaration` |
 | `IV-9` | Post-market performance evaluation system and monitoring plan | As applicable to the relevant system | `all[eq ai_high_risk yes, eq ai_role provider, eq ai_annex_iv_9_applicable yes]` | `post-market-monitoring-plan` |
 
 The `ai_annex_iv_<point>_applicable` dimensions are person-supplied yes/no values. Each point can therefore resolve independently to binding, not_binding, or unresolved without inferring system features. For `IV-7`, the set records the documentation category without naming, numbering, quoting, or paraphrasing any harmonised standard, standardisation-request deliverable, or other paywalled standard.
