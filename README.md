@@ -174,8 +174,8 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
-The commands in this section were run on Linux, which the two `dossier export`
-commands need, with Dossier 0.2.0 built from commit
+The commands in this section, except the two `dossier export` commands, which
+need Linux, were run with Dossier 0.2.0 built from commit
 `6819a1d4`, which is later than the 0.2.0 release, and with Quoin 0.54.0 and
 Quire 0.59.0. Use a Dossier build that is later than the 0.2.0 release (see
 [Before you install or update](#before-you-install-or-update)). The first
