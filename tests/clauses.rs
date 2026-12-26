@@ -18,7 +18,6 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use agent_ix_clause_pack_test_support::check_module;
-use ix_trace_rs::trace;
 use support::{
     Query, clause_set_files, commit_all, copy_tree, dossier_bin, evaluate, files, fixtures,
     module_named, package, process_module, publish_check, quire, root, run, scratch,
@@ -80,7 +79,6 @@ fn each_evaluation_prints_its_expected_binding() {
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 #[test]
-#[trace("FR-006-AC-1")]
 fn electricity_output_catalog_entries_match_the_pack_catalog() {
     let module = check_module(&package()).unwrap_or_else(|problems| panic!("{problems}"));
     let set = module
