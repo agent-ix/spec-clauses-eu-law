@@ -17,6 +17,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use agent_ix_clause_pack_test_support::check_module;
 use support::{
     Query, clause_set_files, commit_all, copy_tree, dossier_bin, evaluate, files, fixtures,
     module_named, package, process_module, publish_check, quire, root, run, scratch,
@@ -79,13 +80,14 @@ fn each_evaluation_prints_its_expected_binding() {
 }
 #[test]
 fn electricity_output_catalog_entries_match_the_pack_catalog() {
-    let path = package().join("clauses/eu-electricity-2024-1366-2026-05-19.json");
-    let set: serde_json::Value = serde_json::from_str(
-        &fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display())),
-    )
-    .expect("electricity clause set JSON");
+    let module = check_module(&package()).unwrap_or_else(|problems| panic!("{problems}"));
+    let set = module
+        .sets
+        .iter()
+        .find(|set| set.file == "clauses/eu-electricity-2024-1366-2026-05-19.json")
+        .expect("electricity clause set listed in manifest");
     let catalog = fs::read_to_string(root().join("spec/spec.md")).expect("pack specification");
-    let outputs = set["outputCatalog"]
+    let outputs = set.document["outputCatalog"]
         .as_object()
         .expect("electricity output catalog");
     for (name, definition) in outputs {

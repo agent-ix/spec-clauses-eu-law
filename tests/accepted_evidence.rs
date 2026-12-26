@@ -287,7 +287,7 @@ fn every_expected_output_names_a_producer_or_a_stated_reason() {
 }
 
 #[test]
-#[trace("FR-006-AC-5")]
+#[trace("FR-006-AC-1", "FR-006-AC-5")]
 fn every_catalog_entry_matches_the_specification_tables() {
     let pack: BTreeMap<String, Entry> = pack_entries()
         .into_iter()
