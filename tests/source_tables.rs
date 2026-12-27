@@ -290,6 +290,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             "set-version" => text(set, "version").to_owned(),
             "application-dates" => match set["source"].get("applicationDates") {
                 Some(Value::Array(_)) => "recorded".to_owned(),
+                None if value == "none-stated" => "none-stated".to_owned(),
                 None => "not-recorded".to_owned(),
                 Some(_) => "an invalid applicationDates member".to_owned(),
             },
@@ -334,6 +335,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         found.push(format!("{id}: rows are not in the order of the set"));
     }
 
+    let no_application_day = headers.contains(&("application-dates", "none-stated"));
     for row in &rows {
         let id = row[0];
         for (column, cell) in COLUMNS.iter().zip(row) {
@@ -357,8 +359,15 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         if quote == "-" || title == "-" {
             found.push(format!("{id}: a row needs a title and quoted words"));
         }
-        if !applies.split("; ").all(is_date) {
-            found.push(format!("{id}: applies is not a list of dates: {applies:?}"));
+        if applies != "-" && !applies.split("; ").all(is_date) {
+            found.push(format!(
+                "{id}: applies is neither a date list nor '-': {applies:?}"
+            ));
+        }
+        if no_application_day && applies != "-" {
+            found.push(format!(
+                "{id}: applies names a day the source does not state"
+            ));
         }
         let Some(clause) = clauses.iter().find(|clause| clause["id"] == id) else {
             continue;
@@ -378,7 +387,11 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         differ("deadline", deadline, &deadlines(set, clause));
         differ("times", stated, &stated_times(clause));
         if let Some(dates) = set_dates(set, id) {
-            let table: BTreeSet<String> = applies.split("; ").map(str::to_owned).collect();
+            let table: BTreeSet<String> = applies
+                .split("; ")
+                .filter(|date| *date != "-")
+                .map(str::to_owned)
+                .collect();
             differ("applies", &joined(table), &joined(dates));
         }
     }
@@ -511,6 +524,29 @@ fn fr_033_ac_7_a_removed_application_schedule_names_the_header() {
             .any(|difference| difference.starts_with("header application-dates:")),
         "{found:?}"
     );
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_changed_dora_reporting_date_names_the_affected_clauses() {
+    let mut dora = set("eu-dora");
+    dora.value["source"]["applicationDates"][1]["date"] = json!("2025-03-11");
+    for id in ["art-19(4)(a)", "art-19(4)(b)", "art-19(4)(c)"] {
+        fails(&dora.value, &dora.table, id, "applies");
+    }
+    assert!(
+        !differences(&dora.value, &dora.table)
+            .iter()
+            .any(|line| line.starts_with("art-19(3):"))
+    );
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_fabricated_day_for_month_only_guidance_names_the_clause() {
+    let mdcg = set("eu-mdcg");
+    let changed = with_cell(&mdcg.table, "2.1", "applies", |_| "2020-07-01".to_owned());
+    fails(&mdcg.value, &changed, "2.1", "source does not state");
 }
 
 #[test]
