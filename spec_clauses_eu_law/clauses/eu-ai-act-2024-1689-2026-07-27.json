@@ -236,7 +236,7 @@
       "id": "art-11",
       "force": "mandatory",
       "title": "Technical documentation",
-      "text": "The provider prepares technical documentation that supports conformity assessment and keeps it current.",
+      "text": "The provider prepares technical documentation that supports conformity assessment before placing the system on the market or putting it into service, then keeps the documentation current.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -269,7 +269,7 @@
       "id": "art-12",
       "force": "mandatory",
       "title": "Event logging",
-      "text": "The provider designs event logging that supports traceability of system operation and relevant events.",
+      "text": "The provider designs the system to record relevant events automatically throughout its lifetime and support traceability of its operation.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -580,7 +580,7 @@
       "id": "art-26",
       "force": "mandatory",
       "title": "Deployer operation and oversight",
-      "text": "The deployer uses the system according to its instructions, assigns competent oversight, monitors operation, and reports serious incidents.",
+      "text": "The deployer uses the system according to its instructions, assigns competent oversight, monitors operation, and reports serious incidents. The deployer keeps automatically generated logs under its control for a period suited to the system's purpose and at least six months, unless applicable Union or national law provides otherwise.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -712,7 +712,7 @@
       "id": "art-47",
       "force": "mandatory",
       "title": "Declaration of conformity",
-      "text": "The provider completes and makes available the required EU declaration of conformity.",
+      "text": "The provider completes the required EU declaration of conformity and keeps it available to national competent authorities for ten years after the system is placed on the market or put into service.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -743,7 +743,7 @@
       "id": "art-72",
       "force": "mandatory",
       "title": "Post-market monitoring",
-      "text": "The provider establishes a post-market monitoring system and plan for the system.",
+      "text": "The provider establishes a post-market monitoring system and plan and uses it to collect, document, and analyse performance data throughout the system's lifetime.",
       "subjects": [
         "ai-system",
         "technical-documentation"
