@@ -331,11 +331,11 @@ R156 separately maps the 01-series RXSWIN assignment process in 7.1.1.3; update 
 
 ## Reporting Deadlines
 
-Five sets carry `reportingObligations` for a reporting clock: the AI Act and R155 sets on existing clauses, and three sets that hold only reporting duties. [FR-034](./functional/FR-034-reporting-deadlines.md) has every rule with its start event, period and recipient. The three sets have only the output `written-procedure`:
+Five sets carry `reportingObligations` for a reporting clock: the AI Act and R155 sets on existing clauses, and three additional sets. [FR-034](./functional/FR-034-reporting-deadlines.md) has every rule with its start event, period and recipient. Every clause in the three additional sets expects only the output `written-procedure`:
 
 | Set | Clauses | Applicability | Rights |
 |---|---|---|---|
-| `eu/dora-2022-2554@2022-12-27` | Articles 11(1), 11(6)(a), 12(1) to (2), 19(3) and 19(4)(a) to (c); Delegated Regulation (EU) 2024/1774 Article 25 | always | EUR-Lex legal documents may be reused unless otherwise specified |
+| `eu/dora-2022-2554@2022-12-27` | Article 19(3) and 19(4), points (a) to (c) | always | EUR-Lex legal documents may be reused unless otherwise specified |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | Articles 87(3) to (6), 87(8), 89(5) and 89(8) | always | as the MDR set |
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | Paragraphs 6.9, 6.10 and 8.1 | `eq r155_vehicle_in_scope yes` | as the R155 set |
 
@@ -509,6 +509,16 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | eu-gmp-annex-11 | 15 | batch-certification-record, written-procedure |
 | eu-gmp-annex-11 | 16 | business-continuity-plan |
 | eu-gmp-annex-11 | 17 | archive-verification-record, written-procedure |
+| dora-2022-2554 | art-11(1) | written-procedure |
+| dora-2022-2554 | art-11(6)(a) | written-procedure |
+| dora-2022-2554 | art-12(1) | written-procedure |
+| dora-2022-2554 | art-12(2) | written-procedure |
+| dora-2022-2554 | art-12(3) | written-procedure |
+| dora-2022-2554 | art-12(4) | written-procedure |
+| dora-2022-2554 | art-12(5) | written-procedure |
+| dora-2022-2554 | art-12(6) | written-procedure |
+| dora-2022-2554 | art-12(7) | written-procedure |
+| dora-2022-2554 | delegated-2024-1774-art-25 | written-procedure |
 | dora-2022-2554 | art-19(3) | written-procedure |
 | dora-2022-2554 | art-19(4)(a) | written-procedure |
 | dora-2022-2554 | art-19(4)(b) | written-procedure |

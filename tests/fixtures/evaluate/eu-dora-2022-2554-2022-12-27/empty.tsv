@@ -1,5 +1,15 @@
 # set: eu/dora-2022-2554@2022-12-27
 clause_id	force	outcome	expected_outputs	reason_codes
+art-11(1)	mandatory	unresolved	written-procedure	
+art-11(6)(a)	mandatory	unresolved	written-procedure	
+art-12(1)	mandatory	unresolved	written-procedure	
+art-12(2)	mandatory	unresolved	written-procedure	
+art-12(3)	mandatory	unresolved	written-procedure	
+art-12(4)	mandatory	unresolved	written-procedure	
+art-12(5)	mandatory	unresolved	written-procedure	
+art-12(6)	mandatory	unresolved	written-procedure	
+art-12(7)	mandatory	unresolved	written-procedure	
+delegated-2024-1774-art-25	mandatory	unresolved	written-procedure	
 art-19(3)	mandatory	binding	written-procedure	
 art-19(4)(a)	mandatory	binding	written-procedure	
 art-19(4)(b)	mandatory	binding	written-procedure	

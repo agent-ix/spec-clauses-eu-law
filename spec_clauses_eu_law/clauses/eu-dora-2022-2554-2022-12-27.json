@@ -40,7 +40,17 @@
       }
     ]
   },
-  "classificationDimensions": {},
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "The incident reporting clauses apply when the entity is subject to DORA Article 19. The recovery clauses apply only when the selected entity is in scope for Articles 11 and 12; the caller supplies dora_recovery_scope because Article 16 and other entity-specific scope exceptions are not decided by this pack. The set summarizes Article 11(1), 11(6)(a), Article 12(1) to (7), and Article 25(1), (2) and (5) of Delegated Regulation (EU) 2024/1774.",
+    "omissions": [
+      {"what":"DORA Article 11(2) to (5), 11(6)(b), 11(7) to (11)","ids":["art-11(2)","art-11(3)","art-11(4)","art-11(5)","art-11(6)(b)","art-11(7)","art-11(8)","art-11(9)","art-11(10)","art-11(11)"],"reason":"These plan detail, governance, crisis management, sector-specific and supervisory duties are not part of this recovery and backup selection."},
+      {"what":"Delegated Regulation (EU) 2024/1774 Article 25(3) and (4)","ids":["delegated-2024-1774-art-25(3)","delegated-2024-1774-art-25(4)"],"reason":"These provisions add testing participants for central counterparties and central securities depositories, respectively, and are outside this general financial-entity clause."}
+    ]
+  },
+  "classificationDimensions": {
+    "dora_recovery_scope": {"values": ["in_scope", "out_of_scope"]}
+  },
   "outputCatalog": {
     "written-procedure": {
       "kind": "procedure",
@@ -54,9 +64,10 @@
     {
       "id": "art-11(1)",
       "force": "mandatory",
-      "title": "Maintain ICT business continuity and response and recovery plans",
-      "text": "The financial entity maintains ICT business continuity and response and recovery plans as part of its ICT risk management framework. The plans are documented, reviewed and tested, and include activation and deactivation criteria, roles and responsibilities, and arrangements for recovery of critical or important functions.",
+      "title": "Maintain an ICT business continuity policy",
+      "text": "As part of its ICT risk management framework, the financial entity puts in place a comprehensive ICT business continuity policy as part of its overall business continuity policy.",
       "subjects": ["ict-continuity", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
       "obligatedActors": ["financial entity"],
       "approvalRoles": [],
       "styles": {},
@@ -66,8 +77,9 @@
       "id": "art-11(6)(a)",
       "force": "mandatory",
       "title": "Test ICT continuity and recovery plans",
-      "text": "The financial entity tests its ICT business continuity plans and ICT response and recovery plans at least yearly and after substantive changes to ICT systems supporting critical or important functions. Tests include cyber-attack and switchover scenarios, including backups and redundant facilities necessary under Article 12 where the entity is not a microenterprise.",
+      "text": "The financial entity tests ICT business continuity and response and recovery plans for ICT systems supporting all functions at least yearly and after substantive changes to ICT systems supporting critical or important functions. Financial entities other than microenterprises include cyber-attack and switchover scenarios between primary infrastructure and the redundant capacity, backups and facilities needed under Article 12.",
       "subjects": ["ict-continuity", "ict-recovery", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
       "obligatedActors": ["financial entity"],
       "approvalRoles": [],
       "styles": {},
@@ -77,8 +89,9 @@
       "id": "art-12(1)",
       "force": "mandatory",
       "title": "Maintain backup and restoration arrangements",
-      "text": "The financial entity maintains backup policies and procedures that specify the scope of data to be backed up and the minimum frequency, and restoration and recovery procedures and methods. Backup systems are activated without undue delay when needed, and restoration is performed using the financial entity's own data and systems.",
+      "text": "To restore ICT systems and data with minimum downtime, disruption and loss, the financial entity documents backup policies and procedures specifying data scope and minimum frequency based on information criticality or data confidentiality, together with restoration and recovery procedures and methods.",
       "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
       "obligatedActors": ["financial entity"],
       "approvalRoles": [],
       "styles": {},
@@ -88,8 +101,69 @@
       "id": "art-12(2)",
       "force": "mandatory",
       "title": "Restore from backup and verify integrity",
-      "text": "The financial entity maintains redundant ICT capacity and restoration and recovery systems that meet its recovery objectives. It tests backup and restoration procedures periodically and verifies the integrity and completeness of backups before restoring data.",
+      "text": "The financial entity sets up backup systems that can be activated in accordance with its backup policies and procedures, and restoration and recovery procedures and methods. Activation must not jeopardise network and information system security or data availability, authenticity, integrity or confidentiality.",
       "subjects": ["backup", "ict-recovery", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(3)",
+      "force": "mandatory",
+      "title": "Restore data from own systems where applicable",
+      "text": "Where a financial entity restores data from its own systems, it restores from data and system backups in a manner that allows it to restore the data and systems reliably.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(4)",
+      "force": "mandatory",
+      "title": "Protect ICT systems and enable timely restoration",
+      "text": "ICT systems are securely protected from unauthorised access and ICT corruption, and allow timely restoration of services using data and system backups as necessary.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(5)",
+      "force": "mandatory",
+      "title": "Maintain geographically separate recovery capacity",
+      "text": "Financial entities other than microenterprises maintain redundant ICT capacity, updated systems and network infrastructure that are geographically separate from the primary processing site, bear a distinct risk profile and are protected from the same event affecting the primary site.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(6)",
+      "force": "mandatory",
+      "title": "Set recovery time and point objectives by function",
+      "text": "When determining recovery time and recovery point objectives for each function, financial entities take into account whether the function is critical or important and the potential overall impact on market efficiency.",
+      "subjects": ["ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(7)",
+      "force": "mandatory",
+      "title": "Check data integrity during recovery",
+      "text": "When recovering from an ICT-related incident, financial entities perform necessary checks, including multiple checks and reconciliations, to maintain the highest level of data integrity.",
+      "subjects": ["ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
       "obligatedActors": ["financial entity"],
       "approvalRoles": [],
       "styles": {},
@@ -99,8 +173,9 @@
       "id": "delegated-2024-1774-art-25",
       "force": "mandatory",
       "title": "Test continuity plans against severe but plausible scenarios",
-      "text": "When testing ICT business continuity plans, the financial entity takes account of its business impact analysis and ICT risk assessment, assesses continuity of critical or important functions, and uses scenarios that simulate potential disruption, including severe but plausible scenarios. Tests challenge plan assumptions and include relevant stakeholders where appropriate.",
+      "text": "Tests of ICT business continuity plans take account of the business impact analysis and ICT risk assessment, assess continuity of critical or important functions, use disruption scenarios including severe but plausible cases, and challenge plan assumptions. Where appropriate, they involve relevant personnel, clients, ICT third-party service providers, relevant authorities and interconnected entities. The financial entity documents test results, analyses deficiencies, reports them to management and addresses them.",
       "subjects": ["ict-continuity", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
       "obligatedActors": ["financial entity"],
       "approvalRoles": [],
       "styles": {},
