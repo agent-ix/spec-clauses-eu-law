@@ -111,7 +111,7 @@ Each clause of the electricity set SHALL cite provisions of Commission Delegated
 
 Each clause set SHALL have a source table, `tests/data/source/<set file>.tsv`, that is filled from the official text and not from the set. It records the address that was read, the day of reading, the address and version of the set, the dates of the source record (for each application exception its date and, in the order of its text, the dates that the text states), and one row for each clause in the order of the set: the clause ID, the citation, the official heading, the title, the deadlines of the report obligations, the periods and dates that the clause states, the application dates and words quoted from the provision. The title of a set is original wording; the title of a row is the one that a reviewer accepted against the quoted words, and the set SHALL equal it character for character. The application dates of a row are compared with `source.applicationDates` where the set has that member.
 
-The table also records the accepted original summary as a JSON string and declares whether the set records an application schedule. The clause summary SHALL equal the recorded summary. A set that declares an application schedule in its table SHALL carry `source.applicationDates`; compare its dates by clause.
+The table also records the accepted original summary as a JSON string and declares whether the set records an application schedule. The clause summary SHALL equal the recorded summary. A set that declares an application schedule in its table SHALL carry `source.applicationDates`; compare its dates by clause. Use `-` when the source gives no exact application date.
 
 ### Submission profiles
 

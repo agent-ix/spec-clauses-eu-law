@@ -357,8 +357,10 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         if quote == "-" || title == "-" {
             found.push(format!("{id}: a row needs a title and quoted words"));
         }
-        if !applies.split("; ").all(is_date) {
-            found.push(format!("{id}: applies is not a list of dates: {applies:?}"));
+        if applies != "-" && !applies.split("; ").all(is_date) {
+            found.push(format!(
+                "{id}: applies is neither a date list nor '-': {applies:?}"
+            ));
         }
         let Some(clause) = clauses.iter().find(|clause| clause["id"] == id) else {
             continue;
@@ -378,7 +380,11 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         differ("deadline", deadline, &deadlines(set, clause));
         differ("times", stated, &stated_times(clause));
         if let Some(dates) = set_dates(set, id) {
-            let table: BTreeSet<String> = applies.split("; ").map(str::to_owned).collect();
+            let table: BTreeSet<String> = applies
+                .split("; ")
+                .filter(|date| *date != "-")
+                .map(str::to_owned)
+                .collect();
             differ("applies", &joined(table), &joined(dates));
         }
     }
@@ -510,6 +516,21 @@ fn fr_033_ac_7_a_removed_application_schedule_names_the_header() {
             .iter()
             .any(|difference| difference.starts_with("header application-dates:")),
         "{found:?}"
+    );
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_changed_dora_reporting_date_names_the_affected_clauses() {
+    let mut dora = set("eu-dora");
+    dora.value["source"]["applicationDates"][1]["date"] = json!("2025-03-11");
+    for id in ["art-19(4)(a)", "art-19(4)(b)", "art-19(4)(c)"] {
+        fails(&dora.value, &dora.table, id, "applies");
+    }
+    assert!(
+        !differences(&dora.value, &dora.table)
+            .iter()
+            .any(|line| line.starts_with("art-19(3):"))
     );
 }
 
