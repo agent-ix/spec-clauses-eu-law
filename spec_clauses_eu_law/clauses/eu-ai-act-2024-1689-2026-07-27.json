@@ -486,8 +486,8 @@
     {
       "id": "art-18",
       "force": "mandatory",
-      "title": "Documentation and log retention",
-      "text": "The provider retains the required technical documentation and logs for the applicable retention period.",
+      "title": "Documentation retention",
+      "text": "The provider keeps the required documentation available to the competent authorities for 10 years after placing the high-risk AI system on the market or putting it into service.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -496,8 +496,7 @@
       "approvalRoles": [],
       "styles": {},
       "expectedOutputs": [
-        "model-description",
-        "event-logging-design"
+        "model-description"
       ],
       "applicability": {
         "op": "all",
@@ -519,7 +518,7 @@
       "id": "art-19",
       "force": "mandatory",
       "title": "Provider log control",
-      "text": "The provider retains automatically generated logs that are under its control.",
+      "text": "The provider retains automatically generated logs under its control for a period suited to the system's intended purpose, with a minimum of 6 months unless applicable Union or national law provides otherwise.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -776,7 +775,7 @@
       "id": "art-73",
       "force": "mandatory",
       "title": "Serious incident reporting",
-      "text": "The provider reports qualifying serious incidents and serious malfunctions through the required process.",
+      "text": "The provider reports serious incidents to the market surveillance authorities through the required process.",
       "subjects": [
         "ai-system",
         "technical-documentation"
