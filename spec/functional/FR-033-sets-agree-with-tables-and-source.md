@@ -86,6 +86,11 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
+| `art-11(1)` | `always` | A person selects the set for an organization that DORA binds |
+| `art-11(6)(a)` | `always` | A person selects the set for an organization that DORA binds |
+| `art-12(1)` | `always` | A person selects the set for an organization that DORA binds |
+| `art-12(2)` | `always` | A person selects the set for an organization that DORA binds |
+| `delegated-2024-1774-art-25` | `always` | A person selects the set for an organization that DORA binds |
 | `art-19(3)` | `always` | [FR-034](./FR-034-reporting-deadlines.md): a person selects the set for an organization that it binds |
 | `art-19(4)(a)` | `always` | FR-034 |
 | `art-19(4)(b)` | `always` | FR-034 |

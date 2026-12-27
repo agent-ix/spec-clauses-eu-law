@@ -335,7 +335,7 @@ Five sets carry `reportingObligations` for a reporting clock: the AI Act and R15
 
 | Set | Clauses | Applicability | Rights |
 |---|---|---|---|
-| `eu/dora-2022-2554@2022-12-27` | Article 19(3) and 19(4), points (a) to (c) | always | EUR-Lex legal documents may be reused unless otherwise specified |
+| `eu/dora-2022-2554@2022-12-27` | Articles 11(1), 11(6)(a), 12(1) to (2), 19(3) and 19(4)(a) to (c); Delegated Regulation (EU) 2024/1774 Article 25 | always | EUR-Lex legal documents may be reused unless otherwise specified |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | Articles 87(3) to (6), 87(8), 89(5) and 89(8) | always | as the MDR set |
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | Paragraphs 6.9, 6.10 and 8.1 | `eq r155_vehicle_in_scope yes` | as the R155 set |
 

@@ -2,7 +2,7 @@
   "schemaVersion": "clause-set-v1",
   "authority": "eu",
   "id": "dora-2022-2554",
-  "title": "DORA reporting of major ICT-related incidents",
+  "title": "DORA ICT recovery and major incident reporting",
   "version": "2022-12-27",
   "reportingObligationSchema": "reporting-packs/v1",
   "rights": {
@@ -14,7 +14,7 @@
   },
   "source": {
     "title": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector",
-    "identifier": "Regulation (EU) 2022/2554, Article 19(3) and (4); time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
+    "identifier": "Regulation (EU) 2022/2554, Articles 11(1), 11(6)(a), 12(1) to (4), (6) and (7), and 19(3) and (4); Commission Delegated Regulation (EU) 2024/1774, Articles 25(1), (2) and (5); incident time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
     "officialUrl": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
     "applicationDates": [
       {
@@ -30,6 +30,13 @@
         "provisions": "Article 5",
         "source": "Delegated Regulation (EU) 2025/301, Article 7 (published 20 February 2025)",
         "clauses": ["art-19(4)(a)", "art-19(4)(b)", "art-19(4)(c)"]
+      },
+      {
+        "date": "2025-01-17",
+        "scope": "DORA recovery and business continuity obligations",
+        "provisions": "Articles 11(1), 11(6)(a), 12(1) to (4), (6) and (7); Delegated Regulation (EU) 2024/1774 Article 25(1), (2) and (5)",
+        "source": "Regulation (EU) 2022/2554 Article 64; Delegated Regulation (EU) 2024/1774 Article 35",
+        "clauses": ["art-11(1)", "art-11(6)(a)", "art-12(1)", "art-12(2)", "art-12(3)", "art-12(4)", "art-12(6)", "art-12(7)", "delegated-2024-1774-art-25"]
       }
     ]
   },
@@ -44,6 +51,61 @@
     }
   },
   "clauses": [
+    {
+      "id": "art-11(1)",
+      "force": "mandatory",
+      "title": "Maintain ICT business continuity and response and recovery plans",
+      "text": "The financial entity maintains ICT business continuity and response and recovery plans as part of its ICT risk management framework. The plans are documented, reviewed and tested, and include activation and deactivation criteria, roles and responsibilities, and arrangements for recovery of critical or important functions.",
+      "subjects": ["ict-continuity", "ict-recovery"],
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-11(6)(a)",
+      "force": "mandatory",
+      "title": "Test ICT continuity and recovery plans",
+      "text": "The financial entity tests its ICT business continuity plans and ICT response and recovery plans at least yearly and after substantive changes to ICT systems supporting critical or important functions. Tests include cyber-attack and switchover scenarios, including backups and redundant facilities necessary under Article 12 where the entity is not a microenterprise.",
+      "subjects": ["ict-continuity", "ict-recovery", "testing"],
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(1)",
+      "force": "mandatory",
+      "title": "Maintain backup and restoration arrangements",
+      "text": "The financial entity maintains backup policies and procedures that specify the scope of data to be backed up and the minimum frequency, and restoration and recovery procedures and methods. Backup systems are activated without undue delay when needed, and restoration is performed using the financial entity's own data and systems.",
+      "subjects": ["backup", "ict-recovery"],
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "art-12(2)",
+      "force": "mandatory",
+      "title": "Restore from backup and verify integrity",
+      "text": "The financial entity maintains redundant ICT capacity and restoration and recovery systems that meet its recovery objectives. It tests backup and restoration procedures periodically and verifies the integrity and completeness of backups before restoring data.",
+      "subjects": ["backup", "ict-recovery", "testing"],
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
+    {
+      "id": "delegated-2024-1774-art-25",
+      "force": "mandatory",
+      "title": "Test continuity plans against severe but plausible scenarios",
+      "text": "When testing ICT business continuity plans, the financial entity takes account of its business impact analysis and ICT risk assessment, assesses continuity of critical or important functions, and uses scenarios that simulate potential disruption, including severe but plausible scenarios. Tests challenge plan assumptions and include relevant stakeholders where appropriate.",
+      "subjects": ["ict-continuity", "testing"],
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"]
+    },
     {
       "id": "art-19(3)",
       "force": "mandatory",
