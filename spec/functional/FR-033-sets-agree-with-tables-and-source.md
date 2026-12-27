@@ -92,7 +92,6 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 | `art-12(2)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
 | `art-12(3)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
 | `art-12(4)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(5)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
 | `art-12(6)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
 | `art-12(7)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
 | `delegated-2024-1774-art-25` | `eq dora_recovery_scope in_scope` | Delegated Regulation Article 25 applies to entities subject to DORA Article 11(6) |
