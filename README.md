@@ -94,7 +94,7 @@ its own evidence.
   matrix in the submission packages they generate, show a clause as "Compliant"
   when one record fits one of its outputs.
 - **Quoin 0.47.0 and later do not evaluate the matrix.** The program that took
-  this over applies the rule from the first release after 0.2.0.
+  this over applies the rule from release 0.3.0 onward.
 
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:
@@ -174,12 +174,9 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
-The commands in this section, except the two `dossier export` commands, which
-need Linux, were run with Dossier 0.2.0 built from commit
-`6819a1d4`, which is later than the 0.2.0 release, and with Quoin 0.54.0 and
-Quire 0.59.0. Use a Dossier build that is later than the 0.2.0 release (see
-[Before you install or update](#before-you-install-or-update)). The first
-commands need the modules of [Install](#install), Pandoc and Git.
+Use Dossier `0.3.0`, Quoin 0.54.0 and Quire CLI 0.60.0 for these commands.
+The `dossier export` commands need Linux. The first commands need the modules
+of [Install](#install), Pandoc and Git.
 
 The package also ships the `eu-electricity-cybersecurity` submission profile.
 Install the module and select its electricity clause set in the project's
@@ -255,11 +252,11 @@ It does not decide legal applicability or control adequacy, make approval
 decisions or submit materials to an authority.
 
 The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
-and earlier refuse that name, so an export fails with them. Install the current
-module:
+and earlier refuse that name, so an export fails with them. Install the same
+process module revision as the Quoin 0.54.0 default catalog:
 
 ```sh
-quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@12e1d5e83c6534f192f337418657c7df0f6e9b4c
 ```
 
 The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
@@ -1072,7 +1069,8 @@ There is no Python.
 
 ```bash
 make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
-make test           # every test; needs DOSSIER_BIN
+make test           # every test; needs DOSSIER_BIN and DOSSIER_GUIDE_BIN
+make test-readme    # the published-tool walkthrough; needs DOSSIER_GUIDE_BIN
 make test-public    # the tests that need no private program
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
@@ -1100,15 +1098,14 @@ fixture, then exports that package through Dossier and the pinned Quire CLI as
 DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
 DOS-SEC gaps in the file.
 
-The tests that generate or export submission documents need a `dossier` program,
-which is built from a private repository. `make test` requires `DOSSIER_BIN`,
-runs them with all other tests and fails without it. `make test-public` leaves
-them ignored and prints the name of each test it did not run. The export fixtures
-are the output of the revision `DOSSIER_REV` in the `Makefile`
-(`31f6e3503f5e094d07d6917b0727facc4db4b25c`) and are compared byte for byte, so
-a later build can fail them without a defect in the pack. Those tests also need Pandoc 3.14, Engineering Assurance
-and `unzip` on `PATH`, and they pass the process, ISO and object modules as
-registries.
+`make test` needs two Dossier executables from the private repository. Set
+`DOSSIER_BIN` to the build of `DOSSIER_REV` in the [Makefile](Makefile) for the
+byte-for-byte export fixtures. Set `DOSSIER_GUIDE_BIN` to the release named by
+`DOSSIER_GUIDE_VERSION` for the walkthrough. `make test-readme` runs the
+walkthrough on its own. `make test-public` lists the ignored tests that need
+private programs. The document tests also need Pandoc 3.14, Engineering
+Assurance and `unzip` on `PATH`, and pass the process, ISO and object modules
+as registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
 it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) is

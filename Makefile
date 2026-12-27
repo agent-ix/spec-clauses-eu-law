@@ -23,21 +23,22 @@ QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
 # release.
 QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
 
-# The spec-artifacts-process commit that the README test installs, in place of
-# the README's install from the default branch: no release accepts the producer
-# name that Dossier writes.
-PROCESS_MODULE_REV := e44319eed04bd4c29072b78a498c4e08fa09c603
+# The spec-artifacts-process revision used in the guide and the Quoin 0.54.0
+# default catalog.
+PROCESS_MODULE_REV := 12e1d5e83c6534f192f337418657c7df0f6e9b4c
 
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
 DOSSIER_REV := 6819a1d461d99e5ae43a1393e09f8781088107fc
+DOSSIER_GUIDE_VERSION := 0.3.0
 
 .PHONY: help
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
 	@echo "make modules        - build the pinned Quire and Quoin CLIs and install the modules into tools/"
-	@echo "make test           - every test; needs DOSSIER_BIN"
+	@echo "make test           - every test; needs DOSSIER_BIN and DOSSIER_GUIDE_BIN"
+	@echo "make test-readme    - run the published-tool guide; needs DOSSIER_GUIDE_BIN"
 	@echo "make test-public    - the tests that need no private program; names the ones not run"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
@@ -60,12 +61,18 @@ modules:
 .PHONY: test
 test:
 	@test -n "$(DOSSIER_BIN)" || { echo "make test needs DOSSIER_BIN: a dossier program built from $(DOSSIER_REV)." >&2; echo "Without that private program, run make test-public." >&2; exit 1; }
-	$(CARGO) test --locked -- --include-ignored
+	@test -n "$(DOSSIER_GUIDE_BIN)" || { echo "make test needs DOSSIER_GUIDE_BIN: Dossier $(DOSSIER_GUIDE_VERSION)." >&2; exit 2; }
+	DOSSIER_BIN="$(DOSSIER_BIN)" DOSSIER_GUIDE_BIN="$(DOSSIER_GUIDE_BIN)" $(CARGO) test --locked -- --include-ignored
+
+.PHONY: test-readme
+test-readme:
+	@test -n "$(DOSSIER_GUIDE_BIN)" || { echo "make test-readme needs DOSSIER_GUIDE_BIN: Dossier $(DOSSIER_GUIDE_VERSION)." >&2; exit 2; }
+	DOSSIER_GUIDE_BIN="$(DOSSIER_GUIDE_BIN)" $(CARGO) test --locked --test readme_commands -- --include-ignored
 
 .PHONY: test-public
 test-public:
 	$(CARGO) test --locked
-	@echo "NOT RUN, because they need the private dossier program (DOSSIER_BIN):"
+	@echo "NOT RUN, because they need private Dossier programs (DOSSIER_BIN or DOSSIER_GUIDE_BIN):"
 	@$(CARGO) test --locked -q -- --list --ignored | grep ': test$$'
 
 .PHONY: publish-check

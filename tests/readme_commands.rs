@@ -1,29 +1,26 @@
 //! The commands of the README run as written and print what the page shows
 //! (FR-038).
 //!
-//! The run is ignored in `cargo test`, because it needs Dossier. `make test`
-//! runs it: `DOSSIER_BIN` names its binary, and `pandoc`,
+//! The run is ignored in `cargo test`, because it needs the released Dossier.
+//! `make test-readme` uses `DOSSIER_GUIDE_BIN` for its binary. `pandoc`,
 //! `engineering-assurance`, `git` and `bash` must be on `PATH`. `QUIRE` and
 //! `QUOIN` may name a Quire CLI and a Quoin other than the pinned ones.
 //!
 //! The test fetches nothing. It installs the pack from this checkout and the
-//! other modules from `tools/`, where `make modules` puts them. The page's
-//! block that installs the current `spec-artifacts-process` module from its
-//! default branch is not run: the commit that the Makefile pins as
-//! `PROCESS_MODULE_REV` is installed in its place.
+//! other modules from `tools/`, where `make modules` puts them. The page and
+//! `PROCESS_MODULE_REV` pin the same process-module revision. The test installs
+//! the local copy in place of fetching it again.
 
 mod support;
 
 use std::env;
 use std::fs;
 use std::os::unix::fs::symlink;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use ix_trace_rs::trace;
-use support::{
-    dossier_bin, module_named, package, process_module, quire, quoin, root, run, scratch,
-};
+use support::{module_named, package, process_module, quire, quoin, root, run, scratch};
 
 /// The modules that the page's commands name, besides this pack and the
 /// process module.
@@ -34,10 +31,6 @@ const MODULES: [&str; 5] = [
     "spec-objects-safety",
     "spec-objects-security",
 ];
-
-/// The command of the page that installs that module from its default branch.
-const PROCESS_INSTALL: &str =
-    "quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process\n";
 
 /// The heading whose commands start in a repository of their own, as its text
 /// says.
@@ -53,6 +46,16 @@ struct Session {
 
 fn readme() -> String {
     fs::read_to_string(root().join("README.md")).expect("README")
+}
+
+fn make_pin(name: &str) -> String {
+    let makefile = fs::read_to_string(root().join("Makefile")).expect("Makefile");
+    let prefix = format!("{name} := ");
+    makefile
+        .lines()
+        .find_map(|line| line.strip_prefix(&prefix))
+        .unwrap_or_else(|| panic!("the Makefile must define {name}"))
+        .to_owned()
 }
 
 /// The section `Use it`, up to the next section of its level.
@@ -116,14 +119,14 @@ fn missing<'a>(expected: &'a str, output: &str) -> Vec<&'a str> {
 
 /// Run one session in a new git repository with an empty home, and return what
 /// it prints.
-fn shell(name: &str, commands: &[String]) -> String {
+fn shell(name: &str, commands: &[String], dossier: &Path) -> String {
     let dir = scratch(name);
     let (bin, home, repo) = (dir.join("bin"), dir.join("home"), dir.join("repo"));
     for path in [&bin, &home, &repo] {
         fs::create_dir_all(path).expect("directory");
     }
     for (program, path) in [
-        ("dossier", dossier_bin()),
+        ("dossier", dossier.to_path_buf()),
         ("quire", quire()),
         ("quoin", quoin()),
     ] {
@@ -173,15 +176,25 @@ fn shell(name: &str, commands: &[String]) -> String {
 }
 
 #[test]
-#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
-#[trace("FR-038-AC-1")]
+#[ignore = "needs the released Dossier in DOSSIER_GUIDE_BIN"]
+#[trace("FR-038-AC-1", "FR-038-AC-2")]
 fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
+    let dossier = PathBuf::from(
+        env::var_os("DOSSIER_GUIDE_BIN").expect("set DOSSIER_GUIDE_BIN to the guide release"),
+    );
+    let version = run(Command::new(&dossier).arg("--version"));
+    assert!(version.success, "{}", version.text);
+    assert_eq!(version.stdout.trim(), make_pin("DOSSIER_GUIDE_VERSION"));
+    let process_install = format!(
+        "quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@{}\n",
+        make_pin("PROCESS_MODULE_REV")
+    );
     let readme = readme();
     let mut sessions = sessions(use_it(&readme));
     let mut replaced = 0;
     for session in &mut sessions {
         let count = session.commands.len();
-        session.commands.retain(|block| block != PROCESS_INSTALL);
+        session.commands.retain(|block| block != &process_install);
         replaced += count - session.commands.len();
     }
     assert_eq!(replaced, 1, "the block that installs the process module");
@@ -189,7 +202,11 @@ fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
     let mut compared = 0;
     for (index, session) in sessions.iter().enumerate() {
         assert!(!session.commands.is_empty(), "session {index}: no commands");
-        let output = shell(&format!("readme-{index}"), &runnable(&session.commands));
+        let output = shell(
+            &format!("readme-{index}"),
+            &runnable(&session.commands),
+            &dossier,
+        );
         for printed in &session.printed {
             assert_eq!(
                 missing(printed, &output),
@@ -213,24 +230,15 @@ fn a_changed_or_reordered_output_line_is_noticed() {
 
 #[test]
 #[trace("FR-038-AC-2")]
-fn use_it_names_dossier_with_its_version_and_build() {
+fn use_it_names_the_dossier_release() {
     let readme = readme();
     let section = use_it(&readme)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
-    let commit = section
-        .split_once("Dossier 0.2.0 built from commit `")
-        .and_then(|(_, rest)| rest.split_once('`'))
-        .map(|(commit, _)| commit)
-        .expect("no Dossier version and commit");
-    let makefile = fs::read_to_string(root().join("Makefile")).expect("Makefile");
-    let revision = makefile
-        .lines()
-        .find_map(|line| line.strip_prefix("DOSSIER_REV := "))
-        .expect("DOSSIER_REV");
+    let version = make_pin("DOSSIER_GUIDE_VERSION");
     assert!(
-        commit.len() >= 7 && revision.starts_with(commit),
-        "the page names {commit:?}, `make test` runs {revision:?}"
+        section.contains(&format!("Dossier `{version}`")),
+        "the page must name Dossier `{version}`"
     );
 }
