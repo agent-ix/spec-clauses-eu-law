@@ -1,0 +1,3588 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "eu",
+  "id": "dora-2022-2554",
+  "title": "DORA digital operational resilience",
+  "version": "2022-12-27-data2",
+  "reportingObligationSchema": "reporting-packs/v1",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "EUR-Lex legal documents may be reused for commercial or non-commercial purposes unless otherwise specified.",
+    "attribution": "© European Union. Source: <https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng>, <https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj/eng> and <https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/eng>. Changes made."
+  },
+  "source": {
+    "title": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector",
+    "identifier": "Regulation (EU) 2022/2554, Articles 5 to 9, 10(1) to (3), 11, 12(1) to (4), (6) and (7), 13, 14, 16(1) and (2), 17, 18(1) and (2), 19(1), (3) and (4), 24, 25(1) and (3), 26, 27, 28(1) to (8), 29, 30(1) to (4), 31(12) and 42(3), without the parts that scope.omissions lists; Commission Delegated Regulation (EU) 2024/1774, Articles 25(1), (2) and (5); incident time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+    "applicationDates": [
+      {
+        "date": "2025-01-17",
+        "scope": "DORA obligations of financial entities",
+        "provisions": "Regulation (EU) 2022/2554, every provision in this set",
+        "source": "Regulation (EU) 2022/2554, Article 64",
+        "clauses": [
+          "art-5(1)",
+          "art-5(2)",
+          "art-5(3)",
+          "art-5(4)",
+          "art-6(1)",
+          "art-6(2)",
+          "art-6(3)",
+          "art-6(4)",
+          "art-6(5)",
+          "art-6(6)",
+          "art-6(7)",
+          "art-6(8)",
+          "art-7",
+          "art-8(1)",
+          "art-8(2)",
+          "art-8(3)",
+          "art-8(4)",
+          "art-8(5)",
+          "art-8(6)",
+          "art-8(7)",
+          "art-9(1)",
+          "art-9(2)",
+          "art-9(3)",
+          "art-9(4)(a)",
+          "art-9(4)(b)",
+          "art-9(4)(c)",
+          "art-9(4)(d)",
+          "art-9(4)(e)",
+          "art-9(4)(f)",
+          "art-10(1)",
+          "art-10(2)",
+          "art-10(3)",
+          "art-11(1)",
+          "art-11(2)",
+          "art-11(3)",
+          "art-11(4)",
+          "art-11(5)",
+          "art-11(6)",
+          "art-11(6)(a)",
+          "art-11(6)(b)",
+          "art-11(7)",
+          "art-11(8)",
+          "art-11(10)",
+          "art-12(1)",
+          "art-12(2)",
+          "art-12(3)",
+          "art-12(4)",
+          "art-12(6)",
+          "art-12(7)",
+          "art-13(1)",
+          "art-13(2)",
+          "art-13(3)",
+          "art-13(4)",
+          "art-13(5)",
+          "art-13(6)",
+          "art-13(7)",
+          "art-14(1)",
+          "art-14(2)",
+          "art-14(3)",
+          "art-16(1)(a)",
+          "art-16(1)(b)",
+          "art-16(1)(c)",
+          "art-16(1)(d)",
+          "art-16(1)(e)",
+          "art-16(1)(f)",
+          "art-16(1)(g)",
+          "art-16(1)(h)",
+          "art-16(2)",
+          "art-17(1)",
+          "art-17(2)",
+          "art-17(3)",
+          "art-18(1)",
+          "art-18(2)",
+          "art-19(1)",
+          "art-19(3)",
+          "art-19(4)(a)",
+          "art-19(4)(b)",
+          "art-19(4)(c)",
+          "art-24(1)",
+          "art-24(2)",
+          "art-24(3)",
+          "art-24(4)",
+          "art-24(5)",
+          "art-24(6)",
+          "art-25(1)",
+          "art-25(3)",
+          "art-26(1)",
+          "art-26(2)",
+          "art-26(3)",
+          "art-26(5)",
+          "art-26(6)",
+          "art-26(7)",
+          "art-26(8)",
+          "art-27(1)",
+          "art-27(2)",
+          "art-27(3)",
+          "art-28(1)",
+          "art-28(2)",
+          "art-28(3)",
+          "art-28(4)",
+          "art-28(5)",
+          "art-28(6)",
+          "art-28(7)",
+          "art-28(8)",
+          "art-29(1)",
+          "art-29(2)",
+          "art-30(1)",
+          "art-30(2)(a)",
+          "art-30(2)(b)",
+          "art-30(2)(c)",
+          "art-30(2)(d)",
+          "art-30(2)(e)",
+          "art-30(2)(f)",
+          "art-30(2)(g)",
+          "art-30(2)(h)",
+          "art-30(2)(i)",
+          "art-30(3)(a)",
+          "art-30(3)(b)",
+          "art-30(3)(c)",
+          "art-30(3)(d)",
+          "art-30(3)(e)",
+          "art-30(3)(f)",
+          "art-30(4)",
+          "art-31(12)",
+          "art-42(3)"
+        ]
+      },
+      {
+        "date": "2025-03-12",
+        "scope": "Time limits for reports to the competent authority",
+        "provisions": "Article 5",
+        "source": "Delegated Regulation (EU) 2025/301, Article 7 (published 20 February 2025)",
+        "clauses": [
+          "art-19(4)(a)",
+          "art-19(4)(b)",
+          "art-19(4)(c)"
+        ]
+      },
+      {
+        "date": "2025-01-17",
+        "scope": "Testing of ICT business continuity plans",
+        "provisions": "Delegated Regulation (EU) 2024/1774 Article 25(1), (2) and (5)",
+        "source": "Regulation (EU) 2022/2554, Articles 11(6) and 64; Delegated Regulation (EU) 2024/1774, Article 25(1)",
+        "clauses": [
+          "delegated-2024-1774-art-25"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "Select this set for a financial entity that DORA binds; the set does not decide that. It holds the duties that Chapters II to V of Regulation (EU) 2022/2554 put on a financial entity, except the parts listed under omissions, and Article 25(1), (2) and (5) of Delegated Regulation (EU) 2024/1774. The caller supplies four facts. dora_ict_risk_framework is simplified for an entity that Article 16(1), first subparagraph, lists, and full for any other. dora_microenterprise follows the definition in Article 3, point (60). dora_tlpt_identified is yes when the competent authority has identified the entity for threat-led penetration testing under Article 26(8). dora_ict_third_party_services is critical_or_important when any contracted ICT service supports a critical or important function, other when ICT services are contracted and none does, and none when no ICT service is contracted; services from a provider in the same group count as contracted.",
+    "omissions": [
+      {
+        "what": "DORA Articles 1 to 4",
+        "ids": [
+          "art-1",
+          "art-2",
+          "art-3",
+          "art-4"
+        ],
+        "reason": "Subject matter, scope, definitions and the proportionality principle. Article 4 governs how the other duties are carried out; whether a measure is proportionate stays a decision of the entity and its authority."
+      },
+      {
+        "what": "DORA Articles 6(9), 6(10), 19(2), 19(5), 26(4) and 45",
+        "ids": [
+          "art-6(9)",
+          "art-6(10)",
+          "art-19(2)",
+          "art-19(5)",
+          "art-26(4)",
+          "art-45"
+        ],
+        "reason": "Options: a multi-vendor strategy, outsourced compliance verification, voluntary notice of a cyber threat, outsourced incident reporting, pooled testing, and arrangements for sharing threat information. An entity that uses one has related duties that this set does not hold: it stays responsible for what it outsources, it answers for the impact of pooled testing, and it notifies its authority when it joins or leaves a sharing arrangement."
+      },
+      {
+        "what": "DORA Article 10(4), Article 11(9), the second and third subparagraphs of Article 12(3), Article 12(5) and Article 25(2)",
+        "ids": [
+          "art-10(4)",
+          "art-11(9)",
+          "art-12(3)-ccp",
+          "art-12(3)-data-reporting-service-provider",
+          "art-12(5)",
+          "art-25(2)"
+        ],
+        "reason": "Binds only central securities depositories, central counterparties or data reporting service providers. Such an entity needs these provisions in addition to this set."
+      },
+      {
+        "what": "DORA Article 23",
+        "ids": [
+          "art-23"
+        ],
+        "reason": "Extends the incident duties to operational or security payment-related incidents of credit institutions, payment institutions, account information service providers and electronic money institutions. The incident clauses of this set do not name those incidents, so such an entity applies them to payment-related incidents as well."
+      },
+      {
+        "what": "DORA Articles 11(11), 15, 16(3), 18(3) and (4), 19(6) to (8), 20 to 22, 26(9) to (11), 28(9) and (10), 30(5), 31 except paragraph 12, 32 to 44 except Article 42(3), and 46 to 64",
+        "ids": [
+          "art-11(11)",
+          "art-15",
+          "art-16(3)",
+          "art-18(3)",
+          "art-18(4)",
+          "art-19(6)",
+          "art-19(7)",
+          "art-19(8)",
+          "art-20",
+          "art-21",
+          "art-22",
+          "art-26(9)",
+          "art-26(10)",
+          "art-26(11)",
+          "art-28(9)",
+          "art-28(10)",
+          "art-30(5)",
+          "art-31-other-paragraphs",
+          "art-32-to-44-except-42(3)",
+          "art-46-to-64"
+        ],
+        "reason": "Tasks and powers of the European Supervisory Authorities, the Commission and competent authorities, oversight of critical ICT third-party service providers, penalties, and final provisions. They put no further duty on a financial entity that this set would track."
+      },
+      {
+        "what": "Delegated Regulation (EU) 2024/1774 except Article 25(1), (2) and (5)",
+        "ids": [
+          "delegated-2024-1774-other-articles",
+          "delegated-2024-1774-art-25(3)",
+          "delegated-2024-1774-art-25(4)"
+        ],
+        "reason": "Details the ICT security policies, the continuity and recovery plans, the framework review report and the simplified framework. Its requirements are binding and more specific than the clauses on Articles 6 to 16 of this set, which do not cover them. Article 25(3) and (4) binds only central counterparties and central securities depositories."
+      },
+      {
+        "what": "The other delegated and implementing acts under DORA: classification thresholds for incidents (2024/1772), the policy on ICT contracts for critical or important functions (2024/1773), the templates of the register of information (2024/2956), the reporting templates (2025/302), subcontracting (2025/532) and threat-led penetration testing (2025/1190)",
+        "ids": [
+          "delegated-2024-1772",
+          "delegated-2024-1773",
+          "implementing-2024-2956",
+          "implementing-2025-302",
+          "delegated-2025-532",
+          "delegated-2025-1190"
+        ],
+        "reason": "Binding technical detail that this set does not cover and that was not read for it. Compliance with a clause on Articles 18, 19, 26 to 28 or 30 also depends on the matching act."
+      }
+    ]
+  },
+  "classificationDimensions": {
+    "dora_ict_risk_framework": {
+      "values": [
+        "full",
+        "simplified"
+      ]
+    },
+    "dora_microenterprise": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "dora_tlpt_identified": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "dora_ict_third_party_services": {
+      "values": [
+        "critical_or_important",
+        "other",
+        "none"
+      ]
+    }
+  },
+  "outputCatalog": {
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "training-record": {
+      "kind": "procedure",
+      "description": "Customer-owned training record.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "continuity-policy": {
+      "kind": "procedure",
+      "description": "Customer-owned ICT business continuity policy.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "backup-restore-evidence": {
+      "kind": "record",
+      "description": "Customer-owned backup, restoration and recovery evidence.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "continuity-test-evidence": {
+      "kind": "record",
+      "description": "Customer-owned continuity test results, deficiencies and actions.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "continuity-plan": {
+      "kind": "document",
+      "description": "Customer-owned ICT business continuity, response and recovery plans.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "business-impact-analysis": {
+      "kind": "document",
+      "description": "Customer-owned analysis of the business impact of severe ICT disruption.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-risk-framework": {
+      "kind": "document",
+      "description": "Customer-owned ICT risk management framework, with its strategies, policies, procedures and protocols.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-governance-record": {
+      "kind": "record",
+      "description": "Customer-owned record of management body decisions, oversight, assigned roles and reports on ICT risk.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-risk-review-record": {
+      "kind": "record",
+      "description": "Customer-owned record of reviews of the ICT risk management framework, the lessons used and the changes made.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-risk-assessment-record": {
+      "kind": "record",
+      "description": "Customer-owned record of ICT risk assessments, threats, vulnerabilities and risk scenarios.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-audit-record": {
+      "kind": "record",
+      "description": "Customer-owned record of internal ICT audits, their findings and the follow-up.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-asset-register": {
+      "kind": "record",
+      "description": "Customer-owned register of ICT supported functions, information assets, ICT assets and their dependencies.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-security-control-evidence": {
+      "kind": "record",
+      "description": "Customer-owned evidence that ICT security, monitoring, detection and change controls operate.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-incident-record": {
+      "kind": "record",
+      "description": "Customer-owned record of ICT-related incidents and cyber threats, with classification, impact, root cause and review.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "resilience-test-programme": {
+      "kind": "document",
+      "description": "Customer-owned digital operational resilience testing programme and test scope.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "resilience-test-record": {
+      "kind": "record",
+      "description": "Customer-owned record of resilience tests, testers, findings, remediation and validation.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-third-party-strategy": {
+      "kind": "document",
+      "description": "Customer-owned strategy and policy on ICT third-party risk.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-third-party-register": {
+      "kind": "record",
+      "description": "Customer-owned register of information on contracts for ICT services and the yearly report on it.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-third-party-assessment": {
+      "kind": "record",
+      "description": "Customer-owned assessment of ICT third-party service providers, contracts and concentration risk, with audits of providers.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-third-party-contract": {
+      "kind": "document",
+      "description": "Customer-owned contract for ICT services with its required terms.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "ict-exit-plan": {
+      "kind": "document",
+      "description": "Customer-owned exit strategy, exit plan and transition plan for ICT services.",
+      "producers": [
+        "customer-artifact"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "id": "art-5(1)",
+      "force": "mandatory",
+      "title": "Keep an internal governance and control framework for ICT risk",
+      "text": "The financial entity has internal governance and controls under which ICT risk is managed effectively and prudently, so that its digital operational resilience is high.",
+      "subjects": [
+        "governance",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework"
+      ]
+    },
+    {
+      "id": "art-5(2)",
+      "force": "mandatory",
+      "title": "Management body directs ICT risk management and answers for it",
+      "text": "The management body decides on the ICT risk arrangements, supervises them and answers for them. It carries final responsibility for ICT risk; has data protection policies in place for availability, authenticity, integrity and confidentiality; settles ICT roles and how they work together; and approves the resilience strategy with its risk tolerance. It approves and periodically reviews the continuity policy and the response and recovery plans, the ICT audit plans and audits, the resilience budget including training, and the policy on ICT services from third parties. It sets up reporting lines that tell it about third-party ICT arrangements, planned material changes to them and the effect on critical or important functions, and at least about major incidents with their impact and the measures taken.",
+      "subjects": [
+        "governance",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "management body"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-5(3)",
+      "force": "mandatory",
+      "title": "Assign oversight of ICT third-party arrangements",
+      "text": "A financial entity that is not a microenterprise either creates a role that monitors its arrangements with ICT third-party service providers or names a senior manager who oversees the related risk exposure and documentation.",
+      "subjects": [
+        "governance",
+        "ict-third-party"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-5(4)",
+      "force": "mandatory",
+      "title": "Keep management body knowledge of ICT risk current",
+      "text": "Each member of the management body keeps enough current knowledge and skill to understand ICT risk and what it means for operations. This includes regular specific training in proportion to the ICT risk managed.",
+      "subjects": [
+        "governance",
+        "training"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "management body"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record",
+        "training-record"
+      ]
+    },
+    {
+      "id": "art-6(1)",
+      "force": "mandatory",
+      "title": "Maintain a documented ICT risk management framework",
+      "text": "Within its overall risk management, the financial entity has a complete and well-documented framework for ICT risk that lets it deal with that risk quickly and thoroughly.",
+      "subjects": [
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework"
+      ]
+    },
+    {
+      "id": "art-6(2)",
+      "force": "mandatory",
+      "title": "Cover all information and ICT assets in the framework",
+      "text": "The framework holds the strategies, policies, procedures, protocols and tools needed to protect every information asset and ICT asset, software and hardware alike, and the physical sites that house them, against risks such as damage and unauthorised access or use.",
+      "subjects": [
+        "ict-risk",
+        "asset-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework"
+      ]
+    },
+    {
+      "id": "art-6(3)",
+      "force": "mandatory",
+      "title": "Reduce ICT risk impact and inform authorities on request",
+      "text": "The financial entity applies its framework to keep the impact of ICT risk as small as possible. When a competent authority asks, it supplies full and current information on its ICT risk and on the framework.",
+      "subjects": [
+        "ict-risk",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework",
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-6(4)",
+      "force": "mandatory",
+      "title": "Separate ICT risk control from operations and audit",
+      "text": "ICT risk management, control and internal audit are suitably separated and independent, under a three lines of defence model or an internal risk management and control model. A financial entity that is not a microenterprise also has a control function answer for ICT risk management and its supervision, and that function is independent enough to avoid conflicts of interest.",
+      "subjects": [
+        "governance",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-6(5)",
+      "force": "mandatory",
+      "title": "Review the ICT risk management framework at least yearly",
+      "text": "The framework is documented and reviewed at least yearly; a microenterprise reviews it periodically. A review also follows a major ICT-related incident, a supervisory instruction, or conclusions of resilience tests or audits. Lessons from its use lead to continuous improvement, and a competent authority that asks receives a report on the review.",
+      "subjects": [
+        "ict-risk",
+        "review"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework",
+        "ict-risk-review-record"
+      ]
+    },
+    {
+      "id": "art-6(6)",
+      "force": "mandatory",
+      "title": "Audit the ICT risk management framework internally",
+      "text": "In a financial entity that is not a microenterprise, internal auditors regularly audit the framework under the audit plan. They have adequate ICT risk knowledge, skill and independence, and the ICT risk determines how often and on what they audit.",
+      "subjects": [
+        "audit",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-audit-record"
+      ]
+    },
+    {
+      "id": "art-6(7)",
+      "force": "mandatory",
+      "title": "Follow up critical ICT audit findings",
+      "text": "A formal process follows the conclusions of the internal audit review. It has rules for checking and correcting critical ICT audit findings in good time.",
+      "subjects": [
+        "audit",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-audit-record",
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-6(8)",
+      "force": "mandatory",
+      "title": "Set a digital operational resilience strategy",
+      "text": "The framework contains a strategy for putting it into effect. The strategy explains how the framework serves business objectives; sets the ICT risk tolerance and analyses tolerance for disruption; gives security objectives with key performance and risk measures; and describes the ICT reference architecture with the changes it needs. It also outlines the means to detect incidents and limit their impact, shows the present state of resilience from reported major incidents and the effect of preventive measures, provides for resilience testing, and outlines how incidents that must be disclosed are communicated.",
+      "subjects": [
+        "governance",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework"
+      ]
+    },
+    {
+      "id": "art-7",
+      "force": "mandatory",
+      "title": "Use suitable, reliable and current ICT systems",
+      "text": "The ICT systems, protocols and tools in use are kept up to date. They suit the scale of the operations they support, are reliable, have the capacity to process data correctly and on time at peak volumes and when new technology arrives, and can absorb the extra processing that stressed markets or other adverse situations demand.",
+      "subjects": [
+        "ict-systems",
+        "capacity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-8(1)",
+      "force": "mandatory",
+      "title": "Identify and document ICT supported functions and their assets",
+      "text": "The financial entity identifies, classifies and documents each business function that relies on ICT, the roles and responsibilities, the supporting information assets and ICT assets, and their dependencies in relation to ICT risk. It checks at least yearly, and when needed, that the classification and documents are still adequate.",
+      "subjects": [
+        "asset-management",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-asset-register"
+      ]
+    },
+    {
+      "id": "art-8(2)",
+      "force": "mandatory",
+      "title": "Identify ICT risk sources, threats and vulnerabilities continuously",
+      "text": "The financial entity identifies the sources of its ICT risk on a continuing basis, including exposure to and from other financial entities, and assesses the threats and vulnerabilities that matter to its functions and assets. It reviews its risk scenarios regularly and at least yearly.",
+      "subjects": [
+        "ict-risk",
+        "threat",
+        "vulnerability"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record"
+      ]
+    },
+    {
+      "id": "art-8(3)",
+      "force": "mandatory",
+      "title": "Assess risk upon each major ICT change",
+      "text": "A financial entity that is not a microenterprise assesses the risk of each major change to its network and information system infrastructure, or to processes or procedures that affect the functions, information assets or ICT assets that rely on ICT.",
+      "subjects": [
+        "ict-risk",
+        "change-management"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record"
+      ]
+    },
+    {
+      "id": "art-8(4)",
+      "force": "mandatory",
+      "title": "Map critical assets, configurations and interdependencies",
+      "text": "The financial entity identifies all its information assets and ICT assets, with remote sites, network resources and hardware included, and maps those it considers critical. The map also shows how assets are configured, linked and dependent on each other.",
+      "subjects": [
+        "asset-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-asset-register"
+      ]
+    },
+    {
+      "id": "art-8(5)",
+      "force": "mandatory",
+      "title": "Document processes that depend on ICT third parties",
+      "text": "The financial entity documents every process that depends on an ICT third-party service provider and identifies its interconnections with providers whose services support critical or important functions.",
+      "subjects": [
+        "asset-management",
+        "ict-third-party"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-asset-register"
+      ]
+    },
+    {
+      "id": "art-8(6)",
+      "force": "mandatory",
+      "title": "Keep the inventories current",
+      "text": "Inventories hold the functions, assets and third-party dependencies identified under this Article. They are updated periodically and whenever a major change occurs.",
+      "subjects": [
+        "asset-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-asset-register"
+      ]
+    },
+    {
+      "id": "art-8(7)",
+      "force": "mandatory",
+      "title": "Assess legacy ICT systems at least yearly",
+      "text": "A financial entity that is not a microenterprise carries out a dedicated risk assessment of all its legacy ICT systems regularly and at least yearly, and in any case before and after it connects technologies, applications or systems.",
+      "subjects": [
+        "ict-risk",
+        "legacy-systems"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record"
+      ]
+    },
+    {
+      "id": "art-9(1)",
+      "force": "mandatory",
+      "title": "Monitor and control ICT security continuously",
+      "text": "The security and operation of ICT systems and tools are monitored and controlled without interruption. Suitable security tools, policies and procedures keep the impact of ICT risk on them as small as possible.",
+      "subjects": [
+        "security-monitoring"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(2)",
+      "force": "mandatory",
+      "title": "Implement ICT security policies and tools",
+      "text": "The financial entity designs, obtains and puts into use security policies, procedures, protocols and tools that keep ICT systems resilient and available, first of all those behind critical or important functions, and that protect data to a high standard when stored, used or transferred.",
+      "subjects": [
+        "ict-security",
+        "data-protection"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(3)",
+      "force": "mandatory",
+      "title": "Protect data in transfer, processing and administration",
+      "text": "ICT solutions and processes, chosen in proportion to the entity, secure the ways data is transferred; reduce the risk of corrupted or lost data, unauthorised access and disruptive technical flaws; prevent data from becoming unavailable, altered, disclosed or lost; and guard against poor administration, processing risks and human error.",
+      "subjects": [
+        "data-protection",
+        "ict-security"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(4)(a)",
+      "force": "mandatory",
+      "title": "Maintain an information security policy",
+      "text": "A documented information security policy sets the rules that protect data, information assets and ICT assets, those of customers included where applicable.",
+      "subjects": [
+        "ict-security",
+        "policy"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-9(4)(b)",
+      "force": "mandatory",
+      "title": "Manage networks so that they can be isolated",
+      "text": "Networks and infrastructure are managed soundly on the basis of risk, with suitable techniques that may include automatic isolation of affected information assets during a cyber-attack. Network connections are designed so that they can be cut or segmented at once to limit contagion, above all between interconnected financial processes.",
+      "subjects": [
+        "network-security"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(4)(c)",
+      "force": "mandatory",
+      "title": "Limit physical and logical access",
+      "text": "People and systems reach information assets and ICT assets, physically or logically, only as far as approved and legitimate activities need. Policies, procedures and controls govern how access rights are given and kept in order.",
+      "subjects": [
+        "access-control"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(4)(d)",
+      "force": "mandatory",
+      "title": "Require strong authentication and protect cryptographic keys",
+      "text": "Policies and protocols provide for strong authentication based on relevant standards and dedicated control systems. They also protect cryptographic keys, with data encrypted according to its approved classification and the ICT risk assessment.",
+      "subjects": [
+        "authentication",
+        "cryptography"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(4)(e)",
+      "force": "mandatory",
+      "title": "Control ICT changes",
+      "text": "Documented, risk-based change management covers software, hardware, firmware, systems and security parameters as part of the entity's overall change process. Every change to an ICT system is recorded, tested, assessed, approved, carried out and verified under control. The appropriate level of management approves the process, and specific protocols support it.",
+      "subjects": [
+        "change-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-9(4)(f)",
+      "force": "mandatory",
+      "title": "Maintain patch and update policies",
+      "text": "Documented policies cover patches and updates fully and suitably.",
+      "subjects": [
+        "patch-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-10(1)",
+      "force": "mandatory",
+      "title": "Detect anomalies and single points of failure",
+      "text": "The financial entity can promptly detect anomalous activity, network performance problems and ICT-related incidents, and can identify potential material single points of failure. These detection mechanisms are tested regularly.",
+      "subjects": [
+        "detection",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence",
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-10(2)",
+      "force": "mandatory",
+      "title": "Set alert thresholds and automatic alerts",
+      "text": "Detection works in several layers of control. Defined thresholds and criteria start the incident response process, and automatic alerts reach the staff responsible for that response.",
+      "subjects": [
+        "detection"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-10(3)",
+      "force": "mandatory",
+      "title": "Resource the monitoring of users, anomalies and incidents",
+      "text": "The financial entity assigns enough resources and capability to watch user activity, ICT anomalies and ICT-related incidents, cyber-attacks in particular.",
+      "subjects": [
+        "detection",
+        "security-monitoring"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-11(1)",
+      "force": "mandatory",
+      "title": "Maintain an ICT business continuity policy",
+      "text": "As part of its ICT risk management framework, the financial entity puts in place a comprehensive ICT business continuity policy as part of its overall business continuity policy.",
+      "subjects": [
+        "ict-continuity",
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-policy"
+      ]
+    },
+    {
+      "id": "art-11(2)",
+      "force": "mandatory",
+      "title": "Implement response and recovery arrangements",
+      "text": "Documented arrangements, plans, procedures and mechanisms put the ICT continuity policy into practice. They keep critical or important functions running; resolve incidents quickly while limiting damage and giving priority to resuming activities; start without delay the containment and recovery plans suited to the type of incident; estimate the first impacts and losses; and set communication and crisis management steps, including the reports to the competent authorities.",
+      "subjects": [
+        "ict-continuity",
+        "incident-response"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-plan"
+      ]
+    },
+    {
+      "id": "art-11(3)",
+      "force": "mandatory",
+      "title": "Maintain ICT response and recovery plans",
+      "text": "The financial entity puts ICT response and recovery plans in place as part of its ICT risk management. In an entity that is not a microenterprise, independent internal audit reviews them.",
+      "subjects": [
+        "ict-continuity",
+        "ict-recovery",
+        "audit"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-plan",
+        "ict-audit-record"
+      ]
+    },
+    {
+      "id": "art-11(4)",
+      "force": "mandatory",
+      "title": "Maintain and test ICT business continuity plans",
+      "text": "Suitable ICT business continuity plans exist, are kept up to date and are tested periodically. They address in particular the critical or important functions that ICT third-party service providers perform under contract.",
+      "subjects": [
+        "ict-continuity",
+        "ict-third-party",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-plan",
+        "continuity-test-evidence"
+      ]
+    },
+    {
+      "id": "art-11(5)",
+      "force": "mandatory",
+      "title": "Analyse the business impact of severe disruption",
+      "text": "A business impact analysis assesses what severe disruption could do, with quantitative and qualitative measures, internal and external data, and scenarios where suitable. It takes account of how critical the mapped functions, support processes, third-party dependencies and information assets are and how they depend on each other. ICT assets and services are designed and used in line with it, in particular so that critical components are redundant.",
+      "subjects": [
+        "ict-continuity",
+        "business-impact"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "business-impact-analysis"
+      ]
+    },
+    {
+      "id": "art-11(6)",
+      "force": "mandatory",
+      "title": "Review the continuity policy and plans regularly",
+      "text": "The financial entity reviews its ICT continuity policy and its response and recovery plans regularly, using test results and the recommendations of audits and supervisory reviews.",
+      "subjects": [
+        "ict-continuity",
+        "review"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-policy",
+        "ict-risk-review-record"
+      ]
+    },
+    {
+      "id": "art-11(6)(a)",
+      "force": "mandatory",
+      "title": "Test ICT continuity and recovery plans",
+      "text": "The financial entity tests ICT business continuity and response and recovery plans for ICT systems supporting all functions at least once a year and after substantive changes to ICT systems supporting critical or important functions. Financial entities other than microenterprises include cyber-attack and switchover scenarios between primary infrastructure and the redundant capacity, backups and facilities needed under Article 12.",
+      "subjects": [
+        "ict-continuity",
+        "ict-recovery",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-test-evidence"
+      ]
+    },
+    {
+      "id": "art-11(6)(b)",
+      "force": "mandatory",
+      "title": "Test crisis communication plans",
+      "text": "The financial entity tests the crisis communication plans that it keeps under Article 14.",
+      "subjects": [
+        "crisis-communication",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-test-evidence"
+      ]
+    },
+    {
+      "id": "art-11(7)",
+      "force": "mandatory",
+      "title": "Maintain a crisis management function",
+      "text": "A financial entity that is not a microenterprise has a crisis management function. When continuity or recovery plans are activated, that function sets out clear procedures for internal and external crisis communication, among other tasks.",
+      "subjects": [
+        "crisis-management"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record",
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-11(8)",
+      "force": "mandatory",
+      "title": "Record activities before and during disruption",
+      "text": "When continuity or recovery plans are activated, the financial entity keeps records of what was done before and during the disruption and can access them readily.",
+      "subjects": [
+        "ict-continuity",
+        "records"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-11(10)",
+      "force": "mandatory",
+      "title": "Report yearly incident costs and losses on request",
+      "text": "When a competent authority asks, a financial entity that is not a microenterprise reports its estimate of the total yearly costs and losses from major ICT-related incidents.",
+      "subjects": [
+        "ict-incident",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-12(1)",
+      "force": "mandatory",
+      "title": "Maintain backup and restoration arrangements",
+      "text": "To restore ICT systems and data with minimum downtime, disruption and loss, the financial entity documents backup policies and procedures specifying data scope and minimum frequency based on information criticality or data confidentiality, together with restoration and recovery procedures and methods.",
+      "subjects": [
+        "backup",
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-12(2)",
+      "force": "mandatory",
+      "title": "Activate backup systems safely and test procedures periodically",
+      "text": "The financial entity sets up backup systems that can be activated in accordance with its backup policies and procedures and restoration and recovery procedures and methods. Activation must not jeopardise network and information system security or data availability, authenticity, integrity or confidentiality. Backup, restoration and recovery procedures are tested periodically.",
+      "subjects": [
+        "backup",
+        "ict-recovery",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-12(3)",
+      "force": "mandatory",
+      "title": "Restore from own-system backups using segregated systems",
+      "text": "When restoring backup data using its own systems, the financial entity uses ICT systems physically and logically segregated from the source ICT system. Those ICT systems are protected from unauthorised access and ICT corruption and allow timely restoration of services using data and system backups as necessary.",
+      "subjects": [
+        "backup",
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-12(4)",
+      "force": "mandatory",
+      "title": "Maintain redundant ICT capacity or assess its need",
+      "text": "Financial entities other than microenterprises maintain redundant ICT capacities with resources, capabilities and functions adequate for business needs. Microenterprises assess the need for such capacities based on their risk profile.",
+      "subjects": [
+        "backup",
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-12(6)",
+      "force": "mandatory",
+      "title": "Set recovery time and point objectives by function",
+      "text": "When determining recovery time and recovery point objectives for each function, financial entities take into account whether the function is critical or important and the potential overall impact on market efficiency. The time objectives ensure that agreed service levels are met in extreme scenarios.",
+      "subjects": [
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-12(7)",
+      "force": "mandatory",
+      "title": "Check data integrity during recovery",
+      "text": "When recovering from an ICT-related incident, financial entities perform necessary checks, including multiple checks and reconciliations, to maintain the highest level of data integrity. They also check data reconstructed from external stakeholders so that data remains consistent between systems.",
+      "subjects": [
+        "ict-recovery"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "delegated-2024-1774-art-25",
+      "force": "mandatory",
+      "title": "Test continuity plans against severe but plausible scenarios",
+      "text": "Tests of ICT business continuity plans take account of the business impact analysis and ICT risk assessment and assess continuity of critical or important functions. They use all scenarios considered in the plans, including severe but plausible disruptions such as cyber-attacks and disruption or failure of ICT services provided by ICT third parties. Where applicable, tests assess ICT third-party services and consider risks from provider insolvency, failure and political risks in the provider's jurisdiction. Entities other than microenterprises include switchovers between primary infrastructure and redundant capacity, backups and facilities; these tests verify that critical or important functions continue to operate for sufficient time and can return to normal operation. Tests challenge assumptions, including governance and crisis communications, and use procedures to verify that relevant personnel, ICT third-party service providers, systems and services can respond to the scenarios in Article 26(2). The financial entity documents test results, analyses deficiencies, reports them to the management body and addresses them.",
+      "subjects": [
+        "ict-continuity",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-test-evidence"
+      ]
+    },
+    {
+      "id": "art-13(1)",
+      "force": "mandatory",
+      "title": "Gather and analyse threat and incident information",
+      "text": "The financial entity has the staff and means to collect information on vulnerabilities, cyber threats and ICT-related incidents, and to analyse how these may affect its digital operational resilience.",
+      "subjects": [
+        "threat",
+        "vulnerability",
+        "ict-incident"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record"
+      ]
+    },
+    {
+      "id": "art-13(2)",
+      "force": "mandatory",
+      "title": "Review major incidents after disruption",
+      "text": "When core activities were disrupted by a major ICT-related incident, a review analyses the causes and the improvements needed in ICT operations or in the continuity policy. It establishes whether procedures were followed and actions worked, including how promptly alerts and severity were handled, the quality and speed of forensic work where appropriate, escalation, and communication inside and outside the entity. An entity that is not a microenterprise tells the competent authorities on request which changes followed.",
+      "subjects": [
+        "ict-incident",
+        "review"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-13(3)",
+      "force": "mandatory",
+      "title": "Feed lessons into the ICT risk assessment",
+      "text": "Lessons from resilience tests, real incidents, activated continuity and recovery plans, exchanges with counterparts and supervisory reviews flow continuously into the ICT risk assessment. They are the basis for reviewing the relevant parts of the framework.",
+      "subjects": [
+        "ict-risk",
+        "review"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record",
+        "ict-risk-review-record"
+      ]
+    },
+    {
+      "id": "art-13(4)",
+      "force": "mandatory",
+      "title": "Monitor the resilience strategy and the evolution of ICT risk",
+      "text": "The financial entity monitors how well its resilience strategy works. It follows how ICT risk develops and analyses the frequency, type, scale and patterns of incidents to understand its exposure, above all for critical or important functions, and to be better prepared.",
+      "subjects": [
+        "ict-risk",
+        "ict-incident"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-review-record"
+      ]
+    },
+    {
+      "id": "art-13(5)",
+      "force": "mandatory",
+      "title": "Report findings to the management body at least yearly",
+      "text": "At least yearly, senior ICT staff report the lessons learned under Article 13(3) to the management body and make recommendations.",
+      "subjects": [
+        "governance",
+        "review"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-13(6)",
+      "force": "mandatory",
+      "title": "Train all staff in ICT security and resilience",
+      "text": "Security awareness programmes and resilience training are compulsory for every employee and for senior management, at a level that fits their function. ICT third-party service providers are included where appropriate.",
+      "subjects": [
+        "training"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "training-record"
+      ]
+    },
+    {
+      "id": "art-13(7)",
+      "force": "mandatory",
+      "title": "Follow technological developments",
+      "text": "A financial entity that is not a microenterprise follows relevant technology continuously, also to understand how its use could affect ICT security and resilience, and keeps up with current ICT risk management practice against new and existing forms of cyber-attack.",
+      "subjects": [
+        "ict-risk",
+        "technology-watch"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record"
+      ]
+    },
+    {
+      "id": "art-14(1)",
+      "force": "mandatory",
+      "title": "Maintain crisis communication plans",
+      "text": "Crisis communication plans allow the financial entity to disclose responsibly at least its major ICT-related incidents or vulnerabilities to clients and counterparts and, as appropriate, to the public.",
+      "subjects": [
+        "crisis-communication"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-14(2)",
+      "force": "mandatory",
+      "title": "Set communication policies for staff and stakeholders",
+      "text": "Communication policies cover internal staff and external stakeholders. For staff they distinguish people who work on ICT risk management, response and recovery in particular, from people who only need to be informed.",
+      "subjects": [
+        "crisis-communication"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-14(3)",
+      "force": "mandatory",
+      "title": "Name a person for incident communication",
+      "text": "At least one person carries out the communication strategy for ICT-related incidents and acts as the contact for the public and the media.",
+      "subjects": [
+        "crisis-communication",
+        "governance"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "full"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-16(1)(a)",
+      "force": "mandatory",
+      "title": "Maintain a simplified ICT risk management framework",
+      "text": "An entity under the simplified framework keeps a sound, documented ICT risk management framework. It describes the measures for managing ICT risk quickly and fully and for protecting the relevant physical components and infrastructure.",
+      "subjects": [
+        "ict-risk",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-framework"
+      ]
+    },
+    {
+      "id": "art-16(1)(b)",
+      "force": "mandatory",
+      "title": "Monitor all ICT systems continuously",
+      "text": "An entity under the simplified framework monitors the security and operation of all its ICT systems without interruption.",
+      "subjects": [
+        "security-monitoring",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-16(1)(c)",
+      "force": "mandatory",
+      "title": "Use sound, resilient and updated ICT systems",
+      "text": "An entity under the simplified framework limits the impact of ICT risk with sound, resilient and current systems, protocols and tools that suit its activities and services and adequately protect data in its networks and information systems.",
+      "subjects": [
+        "ict-systems",
+        "data-protection",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-16(1)(d)",
+      "force": "mandatory",
+      "title": "Detect risk sources and anomalies and handle incidents",
+      "text": "An entity under the simplified framework can promptly find sources of ICT risk and anomalies in its networks and information systems and deals with ICT-related incidents swiftly.",
+      "subjects": [
+        "detection",
+        "ict-incident",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record",
+        "ict-security-control-evidence"
+      ]
+    },
+    {
+      "id": "art-16(1)(e)",
+      "force": "mandatory",
+      "title": "Identify key ICT third-party dependencies",
+      "text": "An entity under the simplified framework identifies the ICT third-party service providers on which it chiefly depends.",
+      "subjects": [
+        "ict-third-party",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-asset-register"
+      ]
+    },
+    {
+      "id": "art-16(1)(f)",
+      "force": "mandatory",
+      "title": "Maintain continuity plans with backup and restoration",
+      "text": "An entity under the simplified framework keeps critical or important functions going with business continuity plans and with response and recovery measures. These include backup and restoration as a minimum.",
+      "subjects": [
+        "ict-continuity",
+        "backup",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-plan",
+        "backup-restore-evidence"
+      ]
+    },
+    {
+      "id": "art-16(1)(g)",
+      "force": "mandatory",
+      "title": "Test plans and controls regularly",
+      "text": "An entity under the simplified framework regularly tests its continuity plans and measures, and tests whether the controls of its framework and its ICT systems work.",
+      "subjects": [
+        "testing",
+        "ict-continuity",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "continuity-test-evidence",
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-16(1)(h)",
+      "force": "mandatory",
+      "title": "Apply test and incident lessons and train staff",
+      "text": "An entity under the simplified framework carries relevant conclusions from tests and post-incident analysis into its ICT risk assessment. It develops security awareness programmes and resilience training for staff and management according to its needs and ICT risk profile.",
+      "subjects": [
+        "ict-risk",
+        "training",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-assessment-record",
+        "training-record"
+      ]
+    },
+    {
+      "id": "art-16(2)",
+      "force": "mandatory",
+      "title": "Review the simplified framework",
+      "text": "The simplified framework is documented and is reviewed periodically and upon major ICT-related incidents, in line with supervisory instructions. Lessons from its use lead to continuous improvement, and a competent authority that asks receives a report on the review.",
+      "subjects": [
+        "ict-risk",
+        "review",
+        "simplified-framework"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_risk_framework",
+        "value": "simplified"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-risk-review-record"
+      ]
+    },
+    {
+      "id": "art-17(1)",
+      "force": "mandatory",
+      "title": "Maintain an incident management process",
+      "text": "The financial entity has a working process to detect, manage and notify ICT-related incidents.",
+      "subjects": [
+        "ict-incident"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-17(2)",
+      "force": "mandatory",
+      "title": "Record incidents and threats and address root causes",
+      "text": "The financial entity keeps a record of every ICT-related incident and every significant cyber threat. Procedures ensure that incidents are monitored, handled and followed up consistently, and that root causes are found, documented and dealt with so that the incidents do not recur.",
+      "subjects": [
+        "ict-incident",
+        "records"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record",
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-17(3)",
+      "force": "mandatory",
+      "title": "Cover warning, classification, roles, escalation and response",
+      "text": "The incident process has early warning indicators; procedures to track, log and classify incidents by priority, severity and criticality of the services hit; and roles for each type of incident and scenario. It has plans for communication with staff, stakeholders, media, clients and counterparts and for internal escalation, customer complaints about ICT included. At least major incidents are reported to senior management and to the management body with their impact, the response and further controls. Response procedures limit the impact and make services operational and secure again in good time.",
+      "subjects": [
+        "ict-incident",
+        "incident-response"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-18(1)",
+      "force": "mandatory",
+      "title": "Classify incidents and determine their impact",
+      "text": "The financial entity classifies each ICT-related incident and determines its impact from the clients, counterparts and transactions affected and any harm to reputation; duration and downtime; geographical spread; data losses; how critical the affected services are; and the economic impact in absolute and relative terms.",
+      "subjects": [
+        "ict-incident",
+        "classification"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-18(2)",
+      "force": "mandatory",
+      "title": "Classify significant cyber threats",
+      "text": "The financial entity decides whether a cyber threat is significant from how critical the services at risk are, the number or relevance of the clients or counterparts targeted, and the geographical spread of the areas at risk.",
+      "subjects": [
+        "threat",
+        "classification"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-incident-record"
+      ]
+    },
+    {
+      "id": "art-19(1)",
+      "force": "mandatory",
+      "title": "Report major incidents to the competent authority",
+      "text": "The financial entity reports each major ICT-related incident to its competent authority. The notification and reports use the prescribed templates and hold what the authority needs to judge the significance of the incident and possible effects across borders. If a technical problem prevents use of the template for the initial notification, the entity notifies by other means.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-19(3)",
+      "force": "mandatory",
+      "title": "Notice to clients of a major incident",
+      "text": "When a major ICT-related incident affects the financial interests of clients, the financial entity informs them without undue delay and tells them what it did to mitigate the effects. For a significant cyber threat it tells the clients who may be affected, where applicable, which protection they could take.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA client notice",
+          "deadline": {
+            "kind": "no_deadline"
+          },
+          "recipient": "The clients whose financial interests the incident affects",
+          "recipientKinds": [
+            "customer"
+          ],
+          "contents": [
+            "The major ICT-related incident",
+            "The measures taken to mitigate its adverse effects"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(3)"
+          ],
+          "note": "Inform the clients without undue delay as soon as the entity becomes aware of the incident. The text sets no number of hours, days or months."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(a)",
+      "force": "mandatory",
+      "title": "Initial notification of a major incident",
+      "text": "The financial entity sends the competent authority an initial notification within 4 hours from the classification of the incident as major and no later than 24 hours from awareness. When it classifies the incident as major later than that, 4 hours from the classification remain.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA initial notification",
+          "deadline": {
+            "kind": "determination_hours_within_awareness",
+            "hours": 4,
+            "awareHours": 24
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "General information: the type of submission, the financial entity and its identifier, the submitting entity, contact persons, the parent undertaking and the currency",
+            "The incident reference, the times of detection and of classification, and a description of the incident",
+            "The classification criteria that were met, the Member States affected, and how the incident was discovered and where it originated",
+            "Whether the business continuity plan was activated, and whether an incident was reclassified as not major"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (a)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (a), and Article 5(2)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 2"
+          ],
+          "note": "Send it as early as possible, within 4 hours from the classification of the incident as major and no later than 24 hours from awareness of the incident. When the entity classifies the incident as major only after those 24 hours, 4 hours from the classification remain. For a due date on a weekend or a bank holiday, Article 5(4) allows some entities to report by noon of the next working day; this record gives the earlier date."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(b)",
+      "force": "mandatory",
+      "title": "Intermediate report on a major incident",
+      "text": "The financial entity sends an intermediate report within 72 hours from the initial notification, even when nothing has changed, and an updated one when regular activities are recovered or the authority asks for it.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA intermediate report",
+          "deadline": {
+            "kind": "after_report_hours",
+            "stage": "DORA initial notification",
+            "occurrence": "first",
+            "hours": 72
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The reference that the competent authority gave, and the times of occurrence and of recovery",
+            "The classification criteria, the type of incident, and the threats and techniques used",
+            "The affected functions and infrastructure, the effect on clients, and reports made to other authorities",
+            "Temporary measures, and indicators of compromise where applicable"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (b)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (b)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 3"
+          ],
+          "note": "Due within 72 hours from the submission of the initial notification, also when the status has not changed. An updated intermediate report follows without undue delay, and in any case when regular activities are recovered; the text gives no number for it. The authority may also request one. Article 5(4) on weekends and bank holidays applies as for the initial notification; this record gives the earlier date."
+        }
+      ]
+    },
+    {
+      "id": "art-19(4)(c)",
+      "force": "mandatory",
+      "title": "Final report on a major incident",
+      "text": "The financial entity sends a final report no later than one month after the intermediate report or the latest updated one, with the root causes and the actual effects.",
+      "subjects": [
+        "ict-incident",
+        "reporting"
+      ],
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ],
+      "reportingObligations": [
+        {
+          "regime": "dora-major-incident",
+          "stage": "DORA final report",
+          "deadline": {
+            "kind": "after_report_months",
+            "stage": "DORA intermediate report",
+            "occurrence": "latest",
+            "months": 1
+          },
+          "recipient": "The relevant competent authority of the financial entity under Article 46",
+          "recipientKinds": [
+            "authority",
+            "regulator"
+          ],
+          "contents": [
+            "The root causes, and the times at which the incident was resolved and the root cause addressed",
+            "How the incident was resolved, and information for resolution authorities where relevant",
+            "The direct and indirect costs and losses, and recoveries",
+            "Whether the incident is a recurring one"
+          ],
+          "citations": [
+            "Regulation (EU) 2022/2554, Article 19(4), point (c)",
+            "Delegated Regulation (EU) 2025/301, Article 5(1), point (c)",
+            "Delegated Regulation (EU) 2025/301, Articles 1 and 4"
+          ],
+          "note": "Due no later than one month after the submission of the intermediate report or, where applicable, of the latest updated intermediate report. Article 5(4) of Delegated Regulation (EU) 2025/301 lets every financial entity submit the final report by noon of the next working day when the limit falls on a weekend day or a bank holiday; the exclusions of Article 5(5) and (6) do not apply to the final report. This record gives the earlier date."
+        }
+      ]
+    },
+    {
+      "id": "art-24(1)",
+      "force": "mandatory",
+      "title": "Maintain a digital operational resilience testing programme",
+      "text": "A financial entity that is not a microenterprise sets up, maintains and reviews a full programme of resilience tests within its ICT risk management. The programme assesses readiness for incidents, finds weaknesses and gaps, and leads to prompt correction.",
+      "subjects": [
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-programme"
+      ]
+    },
+    {
+      "id": "art-24(2)",
+      "force": "mandatory",
+      "title": "Include a range of assessments and tests",
+      "text": "The testing programme combines several assessments, tests, methods, practices and tools, applied as Articles 25 and 26 require.",
+      "subjects": [
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-programme"
+      ]
+    },
+    {
+      "id": "art-24(3)",
+      "force": "mandatory",
+      "title": "Choose tests on the basis of risk",
+      "text": "A financial entity that is not a microenterprise bases its testing on risk. It considers how ICT risk changes, the specific risks it faces or may face, how critical its information assets and services are, and any other factor it finds relevant.",
+      "subjects": [
+        "testing",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-programme"
+      ]
+    },
+    {
+      "id": "art-24(4)",
+      "force": "mandatory",
+      "title": "Use independent testers",
+      "text": "Independent parties, internal or external, carry out the tests of a financial entity that is not a microenterprise. For internal testers the entity provides enough resources and avoids conflicts of interest while the test is designed and carried out.",
+      "subjects": [
+        "testing",
+        "independence"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-24(5)",
+      "force": "mandatory",
+      "title": "Prioritise, remedy and validate test findings",
+      "text": "A financial entity that is not a microenterprise has procedures and policies to rank, classify and correct every issue that testing reveals, and internal methods to validate that each weakness or gap is fully resolved.",
+      "subjects": [
+        "testing",
+        "remediation"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record",
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-24(6)",
+      "force": "mandatory",
+      "title": "Test systems behind critical functions at least yearly",
+      "text": "A financial entity that is not a microenterprise has all ICT systems and applications that support critical or important functions tested suitably at least yearly.",
+      "subjects": [
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-25(1)",
+      "force": "mandatory",
+      "title": "Carry out appropriate types of tests",
+      "text": "The programme provides for tests that suit the entity. The text gives as examples vulnerability assessments and scans, open source analyses, network security assessments, gap analyses, physical security reviews, questionnaires and scanning tools, source code reviews where feasible, scenario-based, compatibility, performance and end-to-end tests, and penetration tests.",
+      "subjects": [
+        "testing",
+        "vulnerability"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "no"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-25(3)",
+      "force": "mandatory",
+      "title": "Plan microenterprise testing on the basis of risk",
+      "text": "A microenterprise carries out the tests of Article 25(1) with a risk-based approach and strategic planning. It balances the resources and time that testing takes against urgency, type of risk, how critical its information assets and services are, and other relevant factors such as its ability to take calculated risks.",
+      "subjects": [
+        "testing",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_microenterprise",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(1)",
+      "force": "mandatory",
+      "title": "Carry out threat-led penetration testing at least every 3 years",
+      "text": "A financial entity that its competent authority has identified for this purpose carries out advanced testing by threat-led penetration testing at least every 3 years. The authority may ask for a higher or lower frequency.",
+      "subjects": [
+        "testing",
+        "tlpt"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(2)",
+      "force": "mandatory",
+      "title": "Scope threat-led tests to critical functions on live systems",
+      "text": "Each threat-led penetration test covers several or all critical or important functions and runs on the live production systems behind them. The entity identifies the underlying systems, processes, technologies and ICT services, outsourced ones included, and assesses which functions to cover. That assessment sets the exact scope, which the competent authorities validate.",
+      "subjects": [
+        "testing",
+        "tlpt"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-programme",
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(3)",
+      "force": "mandatory",
+      "title": "Secure the participation of ICT third parties in the test",
+      "text": "When ICT third-party service providers are within the scope of the test, the financial entity takes the measures and safeguards that ensure their participation. It stays fully responsible for compliance.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "ict-third-party"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(5)",
+      "force": "mandatory",
+      "title": "Control the risks of the test",
+      "text": "With the cooperation of ICT third-party service providers, testers and others involved, the financial entity applies effective controls against the risk that the test affects data, damages assets or disrupts critical or important functions, services or operations at the entity, its counterparts or the financial sector.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(6)",
+      "force": "mandatory",
+      "title": "Give the authority the findings and remediation plans",
+      "text": "When the test has ended and the reports and remediation plans are agreed, the financial entity and, where applicable, the external testers send the designated authority the main findings in summary, with the plans to fix them and proof that the test met the requirements.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(7)",
+      "force": "mandatory",
+      "title": "Notify the competent authority of the test attestation",
+      "text": "After the authority attests that the test met the requirements, the financial entity notifies its competent authority of the attestation, the summary of relevant findings and the remediation plans.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-26(8)",
+      "force": "mandatory",
+      "title": "Contract testers and rotate in external ones",
+      "text": "The financial entity contracts testers who meet Article 27. If it uses internal testers, it contracts external testers every three tests. A credit institution classified as significant uses external testers only.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "independence"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-27(1)",
+      "force": "mandatory",
+      "title": "Use only qualified and insured testers",
+      "text": "Testers for threat-led penetration testing are highly suitable and reputable; have proven technical and organisational ability in threat intelligence, penetration testing and red teaming; are certified by an accreditation body in a Member State or follow a formal code of conduct or ethical framework; supply independent assurance or an audit report on how they manage the risks of the test, protection of confidential information and redress included; and are fully covered by professional indemnity insurance, misconduct and negligence included.",
+      "subjects": [
+        "testing",
+        "tlpt"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-27(2)",
+      "force": "mandatory",
+      "title": "Meet the conditions for internal testers",
+      "text": "Internal testers are used only when the competent or designated authority has approved it, the competent authority has verified that the entity has enough dedicated resources and that conflicts of interest are avoided while the test is designed and carried out, and the provider of threat intelligence is external to the entity.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "independence"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record"
+      ]
+    },
+    {
+      "id": "art-27(3)",
+      "force": "mandatory",
+      "title": "Protect test results in tester contracts",
+      "text": "Contracts with external testers require sound management of the test results. Any processing of the data, from its creation to its destruction, must not create risks for the financial entity.",
+      "subjects": [
+        "testing",
+        "tlpt",
+        "contract"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_tlpt_identified",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "resilience-test-record",
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-28(1)",
+      "force": "mandatory",
+      "title": "Manage ICT third-party risk and keep full responsibility",
+      "text": "ICT third-party risk is managed as part of ICT risk, within the ICT risk management framework. An entity that contracts for ICT services stays fully responsible at all times for its obligations under DORA and applicable financial services law. Its management of this risk is proportionate to its ICT dependencies and to the risks of the contracts, considering how critical each service is and the potential effect on the continuity of financial services.",
+      "subjects": [
+        "ict-third-party",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-strategy"
+      ]
+    },
+    {
+      "id": "art-28(2)",
+      "force": "mandatory",
+      "title": "Adopt and review a strategy on ICT third-party risk",
+      "text": "A financial entity that is neither a microenterprise nor under the simplified framework adopts a strategy on ICT third-party risk and reviews it regularly. The strategy includes a policy on ICT services that support critical or important functions, considers any multi-vendor strategy, and applies at entity level and, where relevant, at sub-consolidated and consolidated level. The management body regularly reviews the risks found in contracts for services that support critical or important functions.",
+      "subjects": [
+        "ict-third-party",
+        "governance"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "dora_ict_risk_framework",
+            "value": "full"
+          },
+          {
+            "op": "eq",
+            "dimension": "dora_microenterprise",
+            "value": "no"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-strategy",
+        "ict-governance-record"
+      ]
+    },
+    {
+      "id": "art-28(3)",
+      "force": "mandatory",
+      "title": "Maintain a register of ICT service contracts and report on it",
+      "text": "A current register covers every contract for ICT services from third parties, at entity, sub-consolidated and consolidated level. Contracts are documented, with those that support critical or important functions kept distinct. At least yearly the entity reports to the competent authorities the number of new arrangements, the categories of provider, the types of contract, and the services and functions provided. On request it makes available the register, or parts of it, with any information needed for supervision. It tells the authority in good time of a planned contract that supports a critical or important function and of a function that has become critical or important.",
+      "subjects": [
+        "ict-third-party",
+        "records",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-register"
+      ]
+    },
+    {
+      "id": "art-28(4)",
+      "force": "mandatory",
+      "title": "Assess providers and risks before contracting",
+      "text": "Before it contracts for ICT services, the financial entity assesses whether the services support a critical or important function, whether supervisory conditions are met, all relevant risks including added concentration risk, and conflicts of interest. It carries out due diligence on the prospective provider and makes sure throughout the selection that the provider is suitable.",
+      "subjects": [
+        "ict-third-party",
+        "due-diligence"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-28(5)",
+      "force": "mandatory",
+      "title": "Contract only with providers that meet security standards",
+      "text": "The financial entity contracts only with ICT third-party service providers that meet appropriate information security standards. For critical or important functions, it first considers whether the provider uses the most current and highest quality standards.",
+      "subjects": [
+        "ict-third-party",
+        "ict-security"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-28(6)",
+      "force": "mandatory",
+      "title": "Plan audits and inspections of providers on the basis of risk",
+      "text": "The financial entity decides in advance, on the basis of risk, how often and in which areas it audits and inspects its ICT third-party service providers, following commonly accepted audit standards and any supervisory instruction on them. For technically complex services it verifies that the auditors, internal, external or pooled, have the skills and knowledge to do the audit effectively.",
+      "subjects": [
+        "ict-third-party",
+        "audit"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-28(7)",
+      "force": "mandatory",
+      "title": "Keep the right to terminate ICT service contracts",
+      "text": "ICT service contracts can be ended when the provider significantly breaches law, regulation or contract terms; when monitoring finds circumstances that could change how the functions are performed; when the provider shows weaknesses in its ICT risk management, in the protection of data in particular; or when the contract or its circumstances keep the competent authority from supervising the entity effectively.",
+      "subjects": [
+        "ict-third-party",
+        "contract"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-28(8)",
+      "force": "mandatory",
+      "title": "Maintain exit strategies for critical ICT services",
+      "text": "Exit strategies exist for ICT services that support critical or important functions. They consider failure of the provider, falling quality, disruption, material risks to the service and termination of the contract. The entity can leave without disrupting its business, limiting its regulatory compliance or harming services to clients. Exit plans are complete, documented, sufficiently tested and periodically reviewed. Alternatives and transition plans allow services and data to be moved securely and in full to another provider or in-house, and contingency measures keep the business running.",
+      "subjects": [
+        "ict-third-party",
+        "exit"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-exit-plan"
+      ]
+    },
+    {
+      "id": "art-29(1)",
+      "force": "mandatory",
+      "title": "Assess ICT concentration risk",
+      "text": "Before it contracts for services that support critical or important functions, the financial entity also considers whether the provider would be hard to replace and whether it would have several such contracts with the same or closely connected providers. It weighs the costs and benefits of alternatives, such as other providers, against the needs and objectives in its resilience strategy.",
+      "subjects": [
+        "ict-third-party",
+        "concentration-risk"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-29(2)",
+      "force": "mandatory",
+      "title": "Assess subcontracting, insolvency and third-country risks",
+      "text": "For services that support critical or important functions, the financial entity weighs the benefits and risks of possible subcontracting, in particular to subcontractors in third countries, and assesses whether long or complex chains could impair its own monitoring or supervision by the authority. It considers the insolvency law that would apply to the provider and any obstacle to urgent recovery of its data. For a provider in a third country it also considers compliance with Union data protection rules and whether the law there is effectively enforced.",
+      "subjects": [
+        "ict-third-party",
+        "subcontracting"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-30(1)",
+      "force": "mandatory",
+      "title": "Set out rights and obligations in one written contract",
+      "text": "The contract states clearly in writing the rights and obligations of the financial entity and the ICT third-party service provider. The full contract, service level agreements included, is one written document that both can have on paper or in another durable, accessible format that can be downloaded.",
+      "subjects": [
+        "ict-third-party",
+        "contract"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(a)",
+      "force": "mandatory",
+      "title": "Contract describes the services and any subcontracting",
+      "text": "The contract describes all functions and ICT services clearly and completely. It says whether a service that supports a critical or important function, or a material part of it, may be subcontracted and, if so, on which conditions.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "subcontracting"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(b)",
+      "force": "mandatory",
+      "title": "Contract states service and data locations",
+      "text": "The contract names the regions or countries where the services, subcontracted ones included, are provided and where data is processed and stored. The provider must give notice in advance if it plans to change them.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "data-location"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(c)",
+      "force": "mandatory",
+      "title": "Contract protects data",
+      "text": "The contract provides for the availability, authenticity, integrity and confidentiality of data, personal data included.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "data-protection"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(d)",
+      "force": "mandatory",
+      "title": "Contract secures access to and return of data",
+      "text": "The contract ensures that the financial entity can access, recover and get back its personal and other data in an easily accessible format if the provider becomes insolvent, is resolved or ceases business, or if the contract ends.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "exit"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(e)",
+      "force": "mandatory",
+      "title": "Contract describes service levels",
+      "text": "The contract describes the service levels and is kept in line with their updates and revisions.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "service-level"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(f)",
+      "force": "mandatory",
+      "title": "Contract obliges the provider to help in an incident",
+      "text": "The provider must help the financial entity when an ICT incident connected with the service occurs, at no extra cost or at a cost fixed in advance.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "ict-incident"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(g)",
+      "force": "mandatory",
+      "title": "Contract obliges the provider to cooperate with authorities",
+      "text": "The provider must cooperate fully with the competent and resolution authorities of the financial entity and with the people they appoint.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(h)",
+      "force": "mandatory",
+      "title": "Contract sets termination rights and notice periods",
+      "text": "The contract sets termination rights with minimum notice periods that match what competent and resolution authorities expect.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "exit"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(2)(i)",
+      "force": "mandatory",
+      "title": "Contract covers provider participation in training",
+      "text": "The contract states on which conditions the provider takes part in the security awareness programmes and resilience training of the financial entity.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "training"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(a)",
+      "force": "mandatory",
+      "title": "Critical service contract sets precise performance targets",
+      "text": "For a service that supports a critical or important function, the contract holds full service level descriptions with precise quantitative and qualitative targets. The entity can then monitor the service effectively and have shortfalls corrected without undue delay.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "service-level"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(b)",
+      "force": "mandatory",
+      "title": "Critical service contract sets notice and reporting duties",
+      "text": "For a service that supports a critical or important function, the contract sets notice periods and what the provider must report, including any development that could materially affect its ability to deliver the agreed service levels.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "reporting"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(c)",
+      "force": "mandatory",
+      "title": "Critical service contract requires contingency plans and security",
+      "text": "For a service that supports a critical or important function, the provider must have and test business contingency plans, and must have security measures, tools and policies that are adequate for the regulated services of the financial entity.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "ict-continuity",
+        "ict-security"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(d)",
+      "force": "mandatory",
+      "title": "Critical service contract requires cooperation in threat-led tests",
+      "text": "For a service that supports a critical or important function, the provider must take part and cooperate fully in the threat-led penetration testing of the financial entity.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "tlpt"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(e)",
+      "force": "mandatory",
+      "title": "Critical service contract gives monitoring, access and audit rights",
+      "text": "For a service that supports a critical or important function, the financial entity may monitor the provider continuously. The entity, a third party it appoints and the competent authority have unrestricted rights of access, inspection and audit, may copy relevant documents on site if they are critical to the operations of the provider, and are not hindered by other contracts or policies. Other assurance levels can be agreed if the rights of other clients are affected. The provider must cooperate in on-site inspections and audits, and their scope, procedures and frequency must be disclosed. A microenterprise may agree that an independent third party appointed by the provider exercises these rights, if the microenterprise can request information and assurance from that party at any time.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "audit"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(3)(f)",
+      "force": "mandatory",
+      "title": "Critical service contract provides for exit and transition",
+      "text": "For a service that supports a critical or important function, the contract provides for exit with a mandatory and adequate transition period. During it the provider keeps delivering, to lower the risk of disruption or support resolution or restructuring, and the entity can move to another provider or in-house in a time that fits the complexity of the service.",
+      "subjects": [
+        "ict-third-party",
+        "contract",
+        "exit"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "dora_ict_third_party_services",
+        "value": "critical_or_important"
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-contract"
+      ]
+    },
+    {
+      "id": "art-30(4)",
+      "force": "mandatory",
+      "title": "Consider standard contractual clauses",
+      "text": "When they negotiate a contract, the financial entity and the ICT third-party service provider consider using standard contractual clauses that public authorities have developed for the service.",
+      "subjects": [
+        "ict-third-party",
+        "contract"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-31(12)",
+      "force": "mandatory",
+      "title": "Use a critical third-country provider only with a Union subsidiary",
+      "text": "If an ICT third-party service provider established in a third country has been designated as critical under Article 31, the financial entity uses its services only if the provider has set up a subsidiary in the Union within 12 months of the designation.",
+      "subjects": [
+        "ict-third-party",
+        "third-country"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    },
+    {
+      "id": "art-42(3)",
+      "force": "mandatory",
+      "title": "Consider the risks that oversight of critical providers found",
+      "text": "When competent authorities tell the financial entity which risks the recommendations to a critical ICT third-party service provider identify, the entity considers those risks in managing its ICT third-party risk.",
+      "subjects": [
+        "ict-third-party",
+        "ict-risk"
+      ],
+      "applicability": {
+        "op": "in",
+        "dimension": "dora_ict_third_party_services",
+        "values": [
+          "critical_or_important",
+          "other"
+        ]
+      },
+      "obligatedActors": [
+        "financial entity"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "ict-third-party-assessment"
+      ]
+    }
+  ]
+}

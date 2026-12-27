@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use support::{clause_set_files, package, root};
 
 const NEW_SETS: [&str; 3] = [
-    "eu/dora-2022-2554@2022-12-27",
+    "eu/dora-2022-2554@2022-12-27-data2",
     "eu/mdr-2017-745-vigilance@2026-07-19",
     "unece/vehicle-cybersecurity-r155-notices@2025-01-10",
 ];
@@ -208,7 +208,10 @@ fn the_clauses_of_the_new_sets_are_customer_owned() {
         }
         let id = set["id"].as_str().expect("set id");
         for clause in set["clauses"].as_array().expect("clauses") {
-            if clause["reportingObligations"].as_array().is_none_or(Vec::is_empty) {
+            if clause["reportingObligations"]
+                .as_array()
+                .is_none_or(Vec::is_empty)
+            {
                 continue;
             }
             let clause_id = clause["id"].as_str().expect("clause id");

@@ -205,15 +205,24 @@ const CASES: &[Case] = &[
         uncovered: "7.1.2.2",
         not_applicable: Some("7.1.4"),
     },
-    // No clause of the next two sets has a condition (FR-034).
     Case {
         set: "dora-2022-2554",
-        context: &[],
-        covered: "art-19(3)",
-        cover: Cover::Delegated,
-        uncovered: "art-19(4)(a)",
-        not_applicable: None,
+        context: &[
+            "dora_ict_risk_framework=full",
+            "dora_microenterprise=no",
+            "dora_tlpt_identified=no",
+            "dora_ict_third_party_services=critical_or_important",
+        ],
+        covered: "art-28(3)",
+        cover: Cover::Evidence(&[(
+            "ict-third-party-register",
+            "customer-artifact",
+            "architecture/evidence_store.md",
+        )]),
+        uncovered: "art-6(1)",
+        not_applicable: Some("art-26(1)"),
     },
+    // No clause of this set has a condition (FR-034).
     Case {
         set: "mdr-2017-745-vigilance",
         context: &[],

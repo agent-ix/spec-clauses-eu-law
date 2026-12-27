@@ -84,21 +84,136 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 ### DORA Applicability Table
 
+[FR-040](./FR-040-dora-operational-resilience.md) defines the four inputs.
+
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
-| `art-11(1)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-11(6)(a)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(1)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(2)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(3)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(4)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(6)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `art-12(7)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
-| `delegated-2024-1774-art-25` | `eq dora_recovery_scope in_scope` | Delegated Regulation Article 25 applies to entities subject to DORA Article 11(6) |
-| `art-19(3)` | `always` | [FR-034](./FR-034-reporting-deadlines.md): a person selects the set for an organization that it binds |
-| `art-19(4)(a)` | `always` | FR-034 |
-| `art-19(4)(b)` | `always` | FR-034 |
-| `art-19(4)(c)` | `always` | FR-034 |
+| `art-5(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-5(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-5(3)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 5(3): "other than microenterprises" |
+| `art-5(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(5)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(6)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 6(6): "other than microenterprises" |
+| `art-6(7)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-6(8)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-7` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(3)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 8(3): "other than microenterprises" |
+| `art-8(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(5)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(6)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-8(7)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 8(7): "other than microenterprises" |
+| `art-9(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(a)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(b)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(c)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(d)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(e)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-9(4)(f)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-10(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-10(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-10(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(5)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(6)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(6)(a)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(6)(b)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(7)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 11(7): "other than microenterprises" |
+| `art-11(8)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-11(10)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 11(10): "other than microenterprises" |
+| `art-12(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-12(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-12(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-12(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-12(6)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-12(7)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `delegated-2024-1774-art-25` | `eq dora_ict_risk_framework full` | Delegated Regulation Article 25 applies to entities subject to DORA Article 11(6) |
+| `art-13(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(4)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(5)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(6)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-13(7)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 16(1) and Article 13(7): "other than microenterprises" |
+| `art-14(1)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-14(2)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-14(3)` | `eq dora_ict_risk_framework full` | Article 16(1), first subparagraph: Articles 5 to 15 do not apply to the entities it lists |
+| `art-16(1)(a)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(b)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(c)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(d)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(e)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(f)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(g)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(1)(h)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-16(2)` | `eq dora_ict_risk_framework simplified` | Article 16(1), second subparagraph |
+| `art-17(1)` | `always` | Every financial entity under DORA |
+| `art-17(2)` | `always` | Every financial entity under DORA |
+| `art-17(3)` | `always` | Every financial entity under DORA |
+| `art-18(1)` | `always` | Every financial entity under DORA |
+| `art-18(2)` | `always` | Every financial entity under DORA |
+| `art-19(1)` | `always` | Every financial entity under DORA |
+| `art-19(3)` | `always` | Every financial entity under DORA |
+| `art-19(4)(a)` | `always` | Every financial entity under DORA |
+| `art-19(4)(b)` | `always` | Every financial entity under DORA |
+| `art-19(4)(c)` | `always` | Every financial entity under DORA |
+| `art-24(1)` | `eq dora_microenterprise no` | Article 24(1): "other than microenterprises" |
+| `art-24(2)` | `eq dora_microenterprise no` | Articles 24(1) and 24(2): the testing programme binds entities "other than microenterprises" |
+| `art-24(3)` | `eq dora_microenterprise no` | Article 24(3): "other than microenterprises" |
+| `art-24(4)` | `eq dora_microenterprise no` | Article 24(4): "other than microenterprises" |
+| `art-24(5)` | `eq dora_microenterprise no` | Article 24(5): "other than microenterprises" |
+| `art-24(6)` | `eq dora_microenterprise no` | Article 24(6): "other than microenterprises" |
+| `art-25(1)` | `eq dora_microenterprise no` | Articles 24(1) and 25(1): the testing programme binds entities "other than microenterprises" |
+| `art-25(3)` | `eq dora_microenterprise yes` | Article 25(3) |
+| `art-26(1)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(2)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(3)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(5)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(6)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(7)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-26(8)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-27(1)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-27(2)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-27(3)` | `eq dora_tlpt_identified yes` | Article 26(1): entities identified under Article 26(8), third subparagraph |
+| `art-28(1)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(1): contractual arrangements on the use of ICT services |
+| `art-28(2)` | `all[eq dora_ict_risk_framework full, eq dora_microenterprise no]` | Article 28(2): not the entities of Article 16(1) and not microenterprises |
+| `art-28(3)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(3): contractual arrangements on the use of ICT services |
+| `art-28(4)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(4): contractual arrangements on the use of ICT services |
+| `art-28(5)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(5): contractual arrangements on the use of ICT services |
+| `art-28(6)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(6): contractual arrangements on the use of ICT services |
+| `art-28(7)` | `in dora_ict_third_party_services critical_or_important other` | Article 28(7): contractual arrangements on the use of ICT services |
+| `art-28(8)` | `eq dora_ict_third_party_services critical_or_important` | Article 28(8): ICT services supporting critical or important functions |
+| `art-29(1)` | `eq dora_ict_third_party_services critical_or_important` | Article 29(1): ICT services supporting critical or important functions |
+| `art-29(2)` | `eq dora_ict_third_party_services critical_or_important` | Article 29(2): ICT services supporting critical or important functions |
+| `art-30(1)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(1): contractual arrangements on the use of ICT services |
+| `art-30(2)(a)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(a): contractual arrangements on the use of ICT services |
+| `art-30(2)(b)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(b): contractual arrangements on the use of ICT services |
+| `art-30(2)(c)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(c): contractual arrangements on the use of ICT services |
+| `art-30(2)(d)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(d): contractual arrangements on the use of ICT services |
+| `art-30(2)(e)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(e): contractual arrangements on the use of ICT services |
+| `art-30(2)(f)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(f): contractual arrangements on the use of ICT services |
+| `art-30(2)(g)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(g): contractual arrangements on the use of ICT services |
+| `art-30(2)(h)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(h): contractual arrangements on the use of ICT services |
+| `art-30(2)(i)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(2)(i): contractual arrangements on the use of ICT services |
+| `art-30(3)(a)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(a): ICT services supporting critical or important functions |
+| `art-30(3)(b)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(b): ICT services supporting critical or important functions |
+| `art-30(3)(c)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(c): ICT services supporting critical or important functions |
+| `art-30(3)(d)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(d): ICT services supporting critical or important functions |
+| `art-30(3)(e)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(e): ICT services supporting critical or important functions |
+| `art-30(3)(f)` | `eq dora_ict_third_party_services critical_or_important` | Article 30(3)(f): ICT services supporting critical or important functions |
+| `art-30(4)` | `in dora_ict_third_party_services critical_or_important other` | Article 30(4): contractual arrangements on the use of ICT services |
+| `art-31(12)` | `in dora_ict_third_party_services critical_or_important other` | Article 31(12): contractual arrangements on the use of ICT services |
+| `art-42(3)` | `in dora_ict_third_party_services critical_or_important other` | Article 42(3): contractual arrangements on the use of ICT services |
 
 ### MDR Vigilance Applicability Table
 
