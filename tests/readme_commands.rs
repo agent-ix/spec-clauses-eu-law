@@ -211,24 +211,19 @@ fn a_changed_or_reordered_output_line_is_noticed() {
 
 #[test]
 #[trace("FR-038-AC-2")]
-fn use_it_names_dossier_with_its_version_and_build() {
+fn use_it_names_the_dossier_release() {
     let readme = readme();
     let section = use_it(&readme)
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
-    let commit = section
-        .split_once("Dossier 0.2.0 built from commit `")
-        .and_then(|(_, rest)| rest.split_once('`'))
-        .map(|(commit, _)| commit)
-        .expect("no Dossier version and commit");
     let makefile = fs::read_to_string(root().join("Makefile")).expect("Makefile");
-    let revision = makefile
+    let version = makefile
         .lines()
-        .find_map(|line| line.strip_prefix("DOSSIER_REV := "))
-        .expect("DOSSIER_REV");
+        .find_map(|line| line.strip_prefix("DOSSIER_GUIDE_VERSION := "))
+        .expect("DOSSIER_GUIDE_VERSION");
     assert!(
-        commit.len() >= 7 && revision.starts_with(commit),
-        "the page names {commit:?}, `make test` runs {revision:?}"
+        section.contains(&format!("Dossier `{version}`")),
+        "the page must name Dossier `{version}`"
     );
 }

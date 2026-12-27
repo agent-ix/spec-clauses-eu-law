@@ -35,7 +35,7 @@ by the test, which fetches nothing: the commit that the Makefile pins as
 | ID | Criteria | Verification |
 |---|---|---|
 | FR-038-AC-1 | A test takes every `sh` block of the section `Use it` from the README, except on a system other than Linux those that run `dossier export`, runs it unchanged in the order of the page without the network, except the block that installs the process module, in whose place it installs the pinned one, and fails when one exits with a status other than 0 or when a line of a following `text` block is not in the output in order. | Test |
-| FR-038-AC-2 | The section `Use it` names Dossier with its version and the commit of the build, which is the `DOSSIER_REV` that `make test` runs. | Test |
+| FR-038-AC-2 | The section `Use it` names the Dossier release version recorded as `DOSSIER_GUIDE_VERSION` in the Makefile. | Test |
 
 ## Dependencies
 

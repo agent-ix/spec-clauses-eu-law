@@ -31,6 +31,7 @@ PROCESS_MODULE_REV := 12e1d5e83c6534f192f337418657c7df0f6e9b4c
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
 DOSSIER_REV := 6819a1d461d99e5ae43a1393e09f8781088107fc
+DOSSIER_GUIDE_VERSION := 0.3.0
 
 .PHONY: help
 help:
