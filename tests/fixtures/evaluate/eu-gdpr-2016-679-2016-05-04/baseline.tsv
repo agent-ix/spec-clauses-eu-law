@@ -12,10 +12,10 @@ art-30(1)(d)	mandatory	binding	records-of-processing,data-flow-model
 art-30(1)(e)	mandatory	binding	records-of-processing,data-flow-model	
 art-30(1)(f)	mandatory	binding	records-of-processing,data-flow-model	
 art-30(1)(g)	mandatory	binding	records-of-processing,data-flow-model	
-art-30(2)(a)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(b)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(c)	mandatory	not_binding	records-of-processing,data-flow-model	
-art-30(2)(d)	mandatory	not_binding	records-of-processing,data-flow-model	
+art-30(2)(a)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(b)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(c)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
+art-30(2)(d)	mandatory	not_binding	records-of-processing,data-flow-model	context_value
 art-30(3)	mandatory	binding	records-of-processing	
 art-30(4)	mandatory	binding	records-of-processing,written-procedure	
 art-32(1)(a)	mandatory	binding	security-risk-records,verification-records	

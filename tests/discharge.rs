@@ -337,6 +337,22 @@ impl World {
         path.display().to_string()
     }
 
+    /// Declare `suite` in the registry of the repository; Quoin records no run of
+    /// an undeclared one.
+    fn declare_suite(&self, suite: &str) {
+        let path = self.repo().join("spec/evidence/suites.md");
+        fs::create_dir_all(path.parent().expect("parent")).expect("directory");
+        fs::write(
+            path,
+            format!(
+                "---\nid: SUITES\ntitle: \"Suites\"\ntype: suite-registry\n---\n\n## Suites\n\n\
+                 | ID | Kind | Runner | Entry point |\n| --- | --- | --- | --- |\n\
+                 | {suite} | Unit | example-invalid-runner | tests/TM-001.md |\n"
+            ),
+        )
+        .expect("suite registry");
+    }
+
     /// Retain one record of `kind` and return its `evidence://` reference.
     fn retain(&self, number: usize, kind: &str, corpus: &str) -> String {
         assert!(
@@ -351,7 +367,8 @@ impl World {
                     &json!({"entries": [{"symbol": corpus, "outcome": "pass"}]}),
                 );
                 fs::create_dir_all(self.repo().join("spec")).expect("spec root");
-                let suite = format!("SUITE-{number}");
+                let suite = format!("SUITE-{number:03}");
+                self.declare_suite(&suite);
                 let recorded = run(Command::new(quoin())
                     .args(["evidence", "record", "--suite", &suite])
                     .args(["--tool", "example-invalid-runner 1.0.0"])
@@ -695,9 +712,9 @@ fn a_record_for_one_output_does_not_cover_a_clause_with_three() {
 }
 
 #[test]
-#[ignore = "PLAT-2920: Dossier refuses the run record of the current Quoin"]
+#[ignore = "needs Dossier at DOSSIER_REV in the Makefile; set DOSSIER_BIN"]
 #[trace("FR-008-AC-6")]
-fn plat_2920_a_recorded_run_covers_its_output() {
+fn a_recorded_run_covers_its_output() {
     let sets = manifest_sets();
     for (set, context, clause, records, state) in [
         (
@@ -799,7 +816,13 @@ fn an_ai_act_duty_reads_the_same_before_and_after_its_date() {
         );
     }
     let guide = readme_section("AI Act high-risk obligations");
-    assert!(guide.contains("An evaluation does not show from when a clause applies."));
+    for said in [
+        "An evaluation gives the dates but does not apply them.",
+        "under `applicationDates`",
+        "The matrix of `dossier discharge` does not.",
+    ] {
+        assert!(guide.contains(said), "README: {said}");
+    }
     for (_, date) in AI_ACT_DATES {
         assert!(guide.contains(date), "README: {date}");
     }

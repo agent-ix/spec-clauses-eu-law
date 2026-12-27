@@ -30,7 +30,7 @@ clause_id	force	outcome	expected_outputs	reason_codes
 7.1	recommended	binding	access-control,signed-record,written-procedure	
 7.2	recommended	binding	backup-restore-record,written-procedure	
 8.1	recommended	binding	record-export	
-8.2	recommended	not_binding	record-export,audit-trail	
+8.2	recommended	not_binding	record-export,audit-trail	context_value
 9	recommended	binding	audit-trail,approval-trail,written-procedure	
 10	recommended	binding	change-assurance-record,baseline-record,written-procedure	
 11	recommended	binding	periodic-evaluation-record	

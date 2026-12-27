@@ -35,7 +35,7 @@ IV-1(g)	mandatory	binding	model-description
 IV-1(h)	mandatory	binding	model-description,written-procedure	
 IV-2(a)	mandatory	binding	software-architecture,verification-records	
 IV-2(b)	mandatory	binding	model-description,software-architecture	
-IV-2(c)	mandatory	not_binding	software-architecture	
+IV-2(c)	mandatory	not_binding	software-architecture	context_value
 IV-2(d)	mandatory	binding	data-lineage	
 IV-2(e)	mandatory	binding	human-oversight-design	
 IV-2(f)	mandatory	binding	release-record,verification-records	

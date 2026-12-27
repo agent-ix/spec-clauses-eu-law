@@ -42,6 +42,6 @@ clause_id	force	outcome	expected_outputs	reason_codes
 14(a)	recommended	binding	signature-meaning,signer-registry,written-procedure	
 14(b)	recommended	binding	signed-record,approval-trail	
 14(c)	recommended	binding	signed-record,approval-trail	
-15	recommended	not_binding	batch-certification-record,written-procedure	
+15	recommended	not_binding	batch-certification-record,written-procedure	context_value
 16	recommended	binding	business-continuity-plan	
 17	recommended	binding	archive-verification-record,written-procedure	

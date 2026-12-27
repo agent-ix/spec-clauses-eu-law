@@ -17,27 +17,27 @@ QUOIN_ROOT := tools/quoin
 
 # The Quire CLI that the tests run: a commit of its main branch until the next
 # release.
-QUIRE_CLI_REV := 560fe453caf4409cd8e85f0656e94e5f2a4a33d1
+QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
 
 # The Quoin CLI that the tests run: a commit of its main branch until the next
 # release.
-QUOIN_REV := df94468496392b11ee0759dcf37df9147c25f4b8
+QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
 
 # The spec-artifacts-process commit that the README test installs, in place of
 # the README's install from the default branch: no release accepts the producer
 # name that Dossier writes.
-PROCESS_MODULE_REV := 73565ca659bc7f74c7316bdd8822ed9eb23629d8
+PROCESS_MODULE_REV := e44319eed04bd4c29072b78a498c4e08fa09c603
 
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
-DOSSIER_REV := 59a77637b0aa415d230ff232633d4397efdbbb30
+DOSSIER_REV := 6819a1d461d99e5ae43a1393e09f8781088107fc
 
 .PHONY: help
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
 	@echo "make modules        - build the pinned Quire and Quoin CLIs and install the modules into tools/"
-	@echo "make test           - every test but the PLAT-2920 one; needs DOSSIER_BIN"
+	@echo "make test           - every test; needs DOSSIER_BIN"
 	@echo "make test-public    - the tests that need no private program; names the ones not run"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
@@ -60,8 +60,7 @@ modules:
 .PHONY: test
 test:
 	@test -n "$(DOSSIER_BIN)" || { echo "make test needs DOSSIER_BIN: a dossier program built from $(DOSSIER_REV)." >&2; echo "Without that private program, run make test-public." >&2; exit 1; }
-	$(CARGO) test --locked -- --include-ignored --skip plat_2920
-	@echo "NOT RUN, until PLAT-2920: plat_2920_a_recorded_run_covers_its_output (dossier refuses a current Quoin run record)"
+	$(CARGO) test --locked -- --include-ignored
 
 .PHONY: test-public
 test-public:

@@ -45,6 +45,6 @@ IV-3	mandatory	binding	model-description,human-oversight-design,security-risk-re
 IV-4	mandatory	binding	verification-records	
 IV-5	mandatory	binding	risk-management-records	
 IV-6	mandatory	binding	release-record	
-IV-7	mandatory	not_binding	model-description,verification-records	
+IV-7	mandatory	not_binding	model-description,verification-records	context_value
 IV-8	mandatory	binding	conformity-declaration	
 IV-9	mandatory	binding	post-market-monitoring-plan	

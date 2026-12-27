@@ -32,7 +32,7 @@ IV-1(d)	mandatory	binding	model-description
 IV-1(e)	mandatory	binding	software-architecture	
 IV-1(f)	mandatory	binding	software-architecture	
 IV-1(g)	mandatory	binding	model-description	
-IV-1(h)	mandatory	not_binding	model-description,written-procedure	
+IV-1(h)	mandatory	not_binding	model-description,written-procedure	context_value
 IV-2(a)	mandatory	binding	software-architecture,verification-records	
 IV-2(b)	mandatory	binding	model-description,software-architecture	
 IV-2(c)	mandatory	binding	software-architecture	

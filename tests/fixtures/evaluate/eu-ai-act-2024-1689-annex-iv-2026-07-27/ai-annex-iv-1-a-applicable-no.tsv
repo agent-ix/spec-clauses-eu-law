@@ -25,7 +25,7 @@
 # context: ai_annex_iv_8_applicable=yes
 # context: ai_annex_iv_9_applicable=yes
 clause_id	force	outcome	expected_outputs	reason_codes
-IV-1(a)	mandatory	not_binding	model-description	
+IV-1(a)	mandatory	not_binding	model-description	context_value
 IV-1(b)	mandatory	binding	software-architecture	
 IV-1(c)	mandatory	binding	model-description	
 IV-1(d)	mandatory	binding	model-description	

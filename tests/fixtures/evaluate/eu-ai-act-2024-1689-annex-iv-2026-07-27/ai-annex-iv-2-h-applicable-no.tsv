@@ -40,7 +40,7 @@ IV-2(d)	mandatory	binding	data-lineage
 IV-2(e)	mandatory	binding	human-oversight-design	
 IV-2(f)	mandatory	binding	release-record,verification-records	
 IV-2(g)	mandatory	binding	verification-records	
-IV-2(h)	mandatory	not_binding	security-risk-records,verification-records	
+IV-2(h)	mandatory	not_binding	security-risk-records,verification-records	context_value
 IV-3	mandatory	binding	model-description,human-oversight-design,security-risk-records	
 IV-4	mandatory	binding	verification-records	
 IV-5	mandatory	binding	risk-management-records	

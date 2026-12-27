@@ -13,15 +13,15 @@
 clause_id	force	outcome	expected_outputs	reason_codes
 1	recommended	binding	risk-management-records,written-procedure	
 2	recommended	binding	written-procedure,training-record	
-3.1	recommended	not_binding	supplier-agreement	
-3.2	recommended	not_binding	supplier-assessment	
-3.3	recommended	not_binding	soup-list,supplier-assessment	
-3.4	recommended	not_binding	supplier-assessment	
+3.1	recommended	not_binding	supplier-agreement	context_value
+3.2	recommended	not_binding	supplier-assessment	context_value
+3.3	recommended	not_binding	soup-list,supplier-assessment	context_value
+3.4	recommended	not_binding	supplier-assessment	context_value
 4.1	recommended	binding	system-validation,verification-records	
 4.2	recommended	binding	change-assurance-record,anomaly-list	
 4.3	recommended	binding	system-inventory,software-architecture,data-flow-model	
 4.4	recommended	binding	software-requirements	
-4.5	recommended	not_binding	supplier-assessment,written-procedure	
+4.5	recommended	not_binding	supplier-assessment,written-procedure	context_value
 4.6	recommended	binding	verification-records,system-validation	
 4.7	recommended	binding	verification-records,system-validation	
 4.8	recommended	binding	verification-records,system-validation	

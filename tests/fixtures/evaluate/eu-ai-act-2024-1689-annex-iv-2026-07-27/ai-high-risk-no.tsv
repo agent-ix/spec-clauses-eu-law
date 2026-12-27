@@ -25,26 +25,26 @@
 # context: ai_annex_iv_8_applicable=yes
 # context: ai_annex_iv_9_applicable=yes
 clause_id	force	outcome	expected_outputs	reason_codes
-IV-1(a)	mandatory	not_binding	model-description	
-IV-1(b)	mandatory	not_binding	software-architecture	
-IV-1(c)	mandatory	not_binding	model-description	
-IV-1(d)	mandatory	not_binding	model-description	
-IV-1(e)	mandatory	not_binding	software-architecture	
-IV-1(f)	mandatory	not_binding	software-architecture	
-IV-1(g)	mandatory	not_binding	model-description	
-IV-1(h)	mandatory	not_binding	model-description,written-procedure	
-IV-2(a)	mandatory	not_binding	software-architecture,verification-records	
-IV-2(b)	mandatory	not_binding	model-description,software-architecture	
-IV-2(c)	mandatory	not_binding	software-architecture	
-IV-2(d)	mandatory	not_binding	data-lineage	
-IV-2(e)	mandatory	not_binding	human-oversight-design	
-IV-2(f)	mandatory	not_binding	release-record,verification-records	
-IV-2(g)	mandatory	not_binding	verification-records	
-IV-2(h)	mandatory	not_binding	security-risk-records,verification-records	
-IV-3	mandatory	not_binding	model-description,human-oversight-design,security-risk-records	
-IV-4	mandatory	not_binding	verification-records	
-IV-5	mandatory	not_binding	risk-management-records	
-IV-6	mandatory	not_binding	release-record	
-IV-7	mandatory	not_binding	model-description,verification-records	
-IV-8	mandatory	not_binding	conformity-declaration	
-IV-9	mandatory	not_binding	post-market-monitoring-plan	
+IV-1(a)	mandatory	not_binding	model-description	context_value
+IV-1(b)	mandatory	not_binding	software-architecture	context_value
+IV-1(c)	mandatory	not_binding	model-description	context_value
+IV-1(d)	mandatory	not_binding	model-description	context_value
+IV-1(e)	mandatory	not_binding	software-architecture	context_value
+IV-1(f)	mandatory	not_binding	software-architecture	context_value
+IV-1(g)	mandatory	not_binding	model-description	context_value
+IV-1(h)	mandatory	not_binding	model-description,written-procedure	context_value
+IV-2(a)	mandatory	not_binding	software-architecture,verification-records	context_value
+IV-2(b)	mandatory	not_binding	model-description,software-architecture	context_value
+IV-2(c)	mandatory	not_binding	software-architecture	context_value
+IV-2(d)	mandatory	not_binding	data-lineage	context_value
+IV-2(e)	mandatory	not_binding	human-oversight-design	context_value
+IV-2(f)	mandatory	not_binding	release-record,verification-records	context_value
+IV-2(g)	mandatory	not_binding	verification-records	context_value
+IV-2(h)	mandatory	not_binding	security-risk-records,verification-records	context_value
+IV-3	mandatory	not_binding	model-description,human-oversight-design,security-risk-records	context_value
+IV-4	mandatory	not_binding	verification-records	context_value
+IV-5	mandatory	not_binding	risk-management-records	context_value
+IV-6	mandatory	not_binding	release-record	context_value
+IV-7	mandatory	not_binding	model-description,verification-records	context_value
+IV-8	mandatory	not_binding	conformity-declaration	context_value
+IV-9	mandatory	not_binding	post-market-monitoring-plan	context_value
