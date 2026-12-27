@@ -290,7 +290,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             "set-version" => text(set, "version").to_owned(),
             "application-dates" => match set["source"].get("applicationDates") {
                 Some(Value::Array(_)) => "recorded".to_owned(),
-                None if *value == "none-stated" => "none-stated".to_owned(),
+                None if value == "none-stated" => "none-stated".to_owned(),
                 None => "not-recorded".to_owned(),
                 Some(_) => "an invalid applicationDates member".to_owned(),
             },
