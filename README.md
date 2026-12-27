@@ -1069,7 +1069,8 @@ There is no Python.
 
 ```bash
 make modules        # the pinned modules (npm), and the Quire and Quoin CLIs (cargo install)
-make test           # every test; needs DOSSIER_BIN
+make test           # every test; needs DOSSIER_BIN and DOSSIER_GUIDE_BIN
+make test-readme    # the published-tool walkthrough; needs DOSSIER_GUIDE_BIN
 make test-public    # the tests that need no private program
 make publish-check  # quire publish-check on the module
 make lint           # cargo fmt --check, clippy
@@ -1097,15 +1098,14 @@ fixture, then exports that package through Dossier and the pinned Quire CLI as
 DOCX. It checks Article 35 applicability, a named DOS-PKG client gap and
 DOS-SEC gaps in the file.
 
-The tests that generate or export submission documents need a `dossier` program,
-which is built from a private repository. `make test` requires `DOSSIER_BIN`,
-runs them with all other tests and fails without it. `make test-public` leaves
-them ignored and prints the name of each test it did not run. The export fixtures
-are the output of the revision `DOSSIER_REV` in the `Makefile`
-(`31f6e3503f5e094d07d6917b0727facc4db4b25c`) and are compared byte for byte, so
-a later build can fail them without a defect in the pack. Those tests also need Pandoc 3.14, Engineering Assurance
-and `unzip` on `PATH`, and they pass the process, ISO and object modules as
-registries.
+`make test` needs two Dossier executables from the private repository. Set
+`DOSSIER_BIN` to the build of `DOSSIER_REV` in the [Makefile](Makefile) for the
+byte-for-byte export fixtures. Set `DOSSIER_GUIDE_BIN` to the release named by
+`DOSSIER_GUIDE_VERSION` for the walkthrough. `make test-readme` runs the
+walkthrough on its own. `make test-public` lists the ignored tests that need
+private programs. The document tests also need Pandoc 3.14, Engineering
+Assurance and `unzip` on `PATH`, and pass the process, ISO and object modules
+as registries.
 
 When a clause changes, update its evaluation cases and review the TSV diff:
 it shows every outcome the change moves. CI (`.github/workflows/ci.yml`) is
