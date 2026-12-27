@@ -85,7 +85,11 @@
         ],
         "reason": "Not adopted in the consolidated text that was read. Article 8 calls for delegated acts that apply by 2 August 2028."
       }
-    ]
+    ],
+    "comparison": {
+      "status": "not_compared",
+      "reason": "The clauses were written from the consolidated English text of 27 July 2026. The finished clauses have not been compared with the text a second time."
+    }
   },
   "classificationDimensions": {
     "machinery_annex_iii_applies": {

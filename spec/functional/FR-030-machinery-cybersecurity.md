@@ -33,6 +33,7 @@ The version keeps the date of the source text and adds `data2` for the changed c
 | Technical documentation | Annex IV, Part A, points (a) to (o) |
 
 - Every part of the Regulation without a clause SHALL be named in `scope.omissions` with the reason. The reason for the other hazards of Annex III SHALL say that the manufacturer needs those requirements in addition to this set.
+- `scope.comparison` SHALL say whether the finished clauses were compared with the text. Dossier refuses a `scope` without it.
 - A clause that depends on a hazard SHALL NOT claim that the hazard exists. Annex III, Part B, point 2, leaves that to the risk assessment.
 - The unnumbered lists of section 1.2.1 SHALL have the suffixes `self-evolving`, `behaviour` and `wireless` in the clause ID, because their point letters repeat those of the first list.
 
@@ -68,6 +69,7 @@ The profile SHALL identify installed software and intervention records the manuf
 | FR-030-AC-6 | Exactly one of the clauses of Article 25(2), (3) and (4) binds for each declared conformity route, and none is decided without one. The clauses on self-evolving behaviour, supervision and remote control bind only for the declared kind of product. | Test |
 | FR-030-AC-7 | Every paragraph of Article 10, every point of Annex IV, Part A, and every section of 1.2 is held by a clause. The scope block states an omission with a reason for the other hazards of Annex III, for the other economic operators and for the module annexes. | Test |
 | FR-030-AC-8 | Every clause of the set stands in exactly one section of the submission profile, and the clauses of a section have the same condition. | Test |
+| FR-030-AC-9 | `scope` holds the four parts of `clause-pack-scope/v1`: `schema`, `selection`, `omissions` and `comparison`. The status is `not_compared` with a reason until the clauses have been compared. | Test |
 
 ## Dependencies
 
