@@ -405,7 +405,7 @@ quire clauses evaluate --module $M --authority eu --set gdpr-2016-679 \
 
 for id in access-list data-handling training-log; do
   quoin evidence record-customer-artifact --artifact - <<JSON
-{"artifactId": "$id", "title": "$id", "location": "https://docs.example.com/$id",
+{"artifactId": "$id", "title": "$id", "location": "urn:example:gdpr-demo:$id",
  "suppliedBy": "qa@example.com", "suppliedAt": "2026-11-20T00:00:00Z"}
 JSON
 done
