@@ -290,6 +290,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             "set-version" => text(set, "version").to_owned(),
             "application-dates" => match set["source"].get("applicationDates") {
                 Some(Value::Array(_)) => "recorded".to_owned(),
+                None if *value == "none-stated" => "none-stated".to_owned(),
                 None => "not-recorded".to_owned(),
                 Some(_) => "an invalid applicationDates member".to_owned(),
             },
@@ -334,6 +335,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         found.push(format!("{id}: rows are not in the order of the set"));
     }
 
+    let no_application_day = headers.contains(&("application-dates", "none-stated"));
     for row in &rows {
         let id = row[0];
         for (column, cell) in COLUMNS.iter().zip(row) {
@@ -360,6 +362,11 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
         if applies != "-" && !applies.split("; ").all(is_date) {
             found.push(format!(
                 "{id}: applies is neither a date list nor '-': {applies:?}"
+            ));
+        }
+        if no_application_day && applies != "-" {
+            found.push(format!(
+                "{id}: applies names a day the source does not state"
             ));
         }
         let Some(clause) = clauses.iter().find(|clause| clause["id"] == id) else {
@@ -532,6 +539,14 @@ fn fr_033_ac_7_a_changed_dora_reporting_date_names_the_affected_clauses() {
             .iter()
             .any(|line| line.starts_with("art-19(3):"))
     );
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_fabricated_day_for_month_only_guidance_names_the_clause() {
+    let mdcg = set("eu-mdcg");
+    let changed = with_cell(&mdcg.table, "2.1", "applies", |_| "2020-07-01".to_owned());
+    fails(&mdcg.value, &changed, "2.1", "source does not state");
 }
 
 #[test]
