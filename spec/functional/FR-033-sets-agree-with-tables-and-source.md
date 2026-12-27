@@ -49,11 +49,55 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 ### Machinery Applicability Table
 
+[FR-030](./FR-030-machinery-cybersecurity.md) defines the inputs. `machinery_annex_iii_applies` states that the manufacturer duties and Annex III apply to the product.
+
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
+| `art-10(1)` | `eq machinery_annex_iii_applies yes` | Article 10(1) |
+| `art-10(2)` | `eq machinery_annex_iii_applies yes` | Article 10(2) |
+| `art-10(3)` | `eq machinery_annex_iii_applies yes` | Article 10(3) |
+| `art-10(4)` | `eq machinery_annex_iii_applies yes` | Article 10(4) |
+| `art-10(5)` | `eq machinery_annex_iii_applies yes` | Article 10(5) |
+| `art-10(6)` | `eq machinery_annex_iii_applies yes` | Article 10(6) |
+| `art-10(7)` | `eq machinery_annex_iii_applies yes` | Article 10(7) |
+| `art-10(8)` | `eq machinery_annex_iii_applies yes` | Article 10(8) |
+| `art-10(9)` | `eq machinery_annex_iii_applies yes` | Article 10(9) |
+| `art-10(10)` | `eq machinery_annex_iii_applies yes` | Article 10(10) |
+| `art-18` | `eq machinery_annex_iii_applies yes` | Article 18 |
+| `art-19` | `eq machinery_annex_iii_applies yes` | Article 19 |
+| `art-21` | `eq machinery_annex_iii_applies yes` | Article 21 |
+| `art-24` | `eq machinery_annex_iii_applies yes` | Article 24 |
+| `art-25(2)` | `all[eq machinery_annex_iii_applies yes, eq machinery_conformity_route annex_i_part_a]` | Article 25(2): categories listed in Annex I, Part A |
+| `art-25(3)` | `all[eq machinery_annex_iii_applies yes, eq machinery_conformity_route annex_i_part_b]` | Article 25(3): categories listed in Annex I, Part B |
+| `art-25(4)` | `all[eq machinery_annex_iii_applies yes, eq machinery_conformity_route not_listed]` | Article 25(4): categories not listed in Annex I |
+| `annex-iii-part-b-1` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, Part B, point 1 |
+| `annex-iii-1.1.2` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.1.2 |
+| `annex-iii-1.1.6(f),(g)` | `all[eq machinery_annex_iii_applies yes, eq machinery_self_evolving_behaviour yes]` | Article 8 with Annex III, section 1.1.6, points (f) and (g): "fully or partially self-evolving behaviour or logic" |
 | `annex-iii-1.1.9` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.1.9 |
 | `annex-iii-1.2.1(a),(d)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, points (a) and (d): "Control systems shall be designed and constructed" |
+| `annex-iii-1.2.1(b),(c),(e)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, points (b), (c) and (e): "Control systems shall be designed and constructed" |
 | `annex-iii-1.2.1(f)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes, eq post_market_safety_software_uploads yes]` | Article 8 with Annex III, section 1.2.1, point (f): "safety software uploaded after the machinery or related product has been placed on the market or put into service" |
+| `annex-iii-1.2.1-behaviour` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, behaviour: "Control systems shall be designed and constructed" |
+| `annex-iii-1.2.1-wireless` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, wireless: "Control systems shall be designed and constructed" |
+| `annex-iii-1.2.1-self-evolving(a),(c)` | `all[eq machinery_annex_iii_applies yes, eq machinery_self_evolving_behaviour yes]` | Article 8 with Annex III, section 1.2.1, self-evolving, points (a) and (c): "fully or partially self-evolving behaviour or logic" |
+| `annex-iii-1.2.1-self-evolving(b)` | `all[eq machinery_annex_iii_applies yes, eq machinery_self_evolving_behaviour yes]` | Article 8 with Annex III, section 1.2.1, self-evolving, point (b): "fully or partially self-evolving behaviour or logic" |
+| `annex-iii-1.2.2` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.2.2 |
+| `annex-iii-1.2.3` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.2.3 |
+| `annex-iii-1.2.4` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.2.4 |
+| `annex-iii-1.2.5` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.2.5 |
+| `annex-iii-1.2.6` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.2.6 |
+| `annex-iii-3.2.4` | `all[eq machinery_annex_iii_applies yes, eq machinery_mobility autonomous]` | Article 8 with Annex III, section 3.2.4: "autonomous mobile machinery" |
+| `annex-iii-3.3` | `all[eq machinery_annex_iii_applies yes, in machinery_mobility autonomous other_mobile]` | Article 8 with Annex III, section 3.3: chapter 3 of Annex III covers hazards due to mobility |
+| `annex-iv-part-a(a),(c),(d)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, points (a), (c) and (d) |
+| `annex-iv-part-a(b)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, point (b) |
+| `annex-iv-part-a(e),(f)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, points (e) and (f) |
+| `annex-iv-part-a(g),(o)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, points (g) and (o) |
+| `annex-iv-part-a(h),(l)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, points (h) and (l) |
+| `annex-iv-part-a(i),(j),(k)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, points (i), (j) and (k) |
+| `annex-iv-part-a(m)` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex IV, Part A, point (m) |
+| `annex-iv-part-a(n)` | `all[eq machinery_annex_iii_applies yes, eq machinery_sensor_remote_or_autonomous yes]` | Article 10(2) with Annex IV, Part A, point (n): "sensor-fed, remotely-driven, or autonomous machinery" |
+| `annex-v-part-a` | `eq machinery_annex_iii_applies yes` | Article 10(2) with Annex V, Part A |
+| `annex-vi` | `all[eq machinery_annex_iii_applies yes, eq machinery_conformity_route not_listed]` | Article 25(4) with Annex VI |
 
 ### UNECE R155 Applicability Table
 

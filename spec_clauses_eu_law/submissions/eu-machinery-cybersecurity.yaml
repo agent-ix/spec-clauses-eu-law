@@ -1,13 +1,22 @@
 schemaVersion: submission-profile-v1
 name: eu-machinery-cybersecurity
-title: EU machinery cybersecurity submission
+title: EU machinery software, control system and conformity submission
 bundleId: EU-MACHINERY-CYBERSECURITY
-description: Manufacturer evidence for cybersecurity and safety software traceability under Annex III of Regulation (EU) 2023/1230.
+description: Manufacturer evidence for software, safety control systems, the technical documentation and conformity assessment under Regulation (EU) 2023/1230.
 sections:
+  - id: risk-assessment
+    title: Risk assessment and safety integration
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-10(1)", annex-iii-part-b-1, annex-iii-1.1.2, "annex-iv-part-a(b)"]
+    documents: [threat-model, security-controls, verification-report]
+    clientProvided:
+      - id: machinery-risk-assessment
+        description: Manufacturer risk assessment with the list of Annex III requirements that apply, the protective measure for each, and the residual risks. Include the hazards that the software records do not cover.
   - id: corruption-protection
     title: Protection against corruption
     clauses:
-      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
         ids: [annex-iii-1.1.9]
     documents: [threat-model, security-controls, verification-report, release-record]
     clientProvided:
@@ -16,20 +25,107 @@ sections:
       - id: machinery-intervention-records
         description: Evidence collected on the machinery for interventions on the relevant hardware, installed software or configuration.
   - id: control-system-safety
-    title: Control system resistance and safety limits
+    title: Control system resistance, faults and safety limits
     clauses:
-      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
-        ids: ["annex-iii-1.2.1(a),(d)"]
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["annex-iii-1.2.1(a),(d)", "annex-iii-1.2.1(b),(c),(e)", annex-iii-1.2.1-behaviour, annex-iii-1.2.1-wireless]
     documents: [threat-model, security-controls, verification-report]
     clientProvided:
       - id: manufacturer-safety-function-limits
         description: Manufacturer risk assessment defining the limits of the product's safety functions.
+  - id: control-functions
+    title: Control devices, starting, stopping, modes and connection loss
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: [annex-iii-1.2.2, annex-iii-1.2.3, annex-iii-1.2.4, annex-iii-1.2.5, annex-iii-1.2.6]
+    documents: [verification-report]
   - id: post-market-upload-trace
     title: Post-market safety software upload tracing
     clauses:
-      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27"}
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
         ids: ["annex-iii-1.2.1(f)"]
     documents: [release-record]
     clientProvided:
       - id: post-market-safety-software-log
         description: Manufacturer evidence that tracing is enabled before the first upload and covers intervention data and uploaded safety software versions. Once uploads occur, include field logs and evidence of five-year retention from each upload.
+  - id: self-evolving-behaviour
+    title: Self-evolving behaviour and its records
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["annex-iii-1.1.6(f),(g)", "annex-iii-1.2.1-self-evolving(a),(c)", "annex-iii-1.2.1-self-evolving(b)"]
+    documents: [threat-model, verification-report]
+    clientProvided:
+      - id: safety-decision-records
+        description: Manufacturer evidence that data on safety-related decisions is recorded after sale and kept for one year from its collection.
+  - id: autonomous-mobile-supervision
+    title: Supervision of autonomous mobile machinery
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: [annex-iii-3.2.4]
+    documents: [verification-report]
+  - id: mobile-remote-control
+    title: Remote control of mobile machinery
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: [annex-iii-3.3]
+    documents: [threat-model, security-controls, verification-report]
+  - id: technical-documentation
+    title: Technical documentation
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-10(3)", "annex-iv-part-a(a),(c),(d)", "annex-iv-part-a(e),(f)", "annex-iv-part-a(g),(o)", "annex-iv-part-a(h),(l)", "annex-iv-part-a(i),(j),(k)", "annex-iv-part-a(m)"]
+    documents: [verification-report, release-record]
+    clientProvided:
+      - id: machinery-technical-file
+        description: Manufacturer technical documentation with drawings, applied standards or specifications, design calculations, test reports, production controls and the instructions, kept for at least 10 years.
+  - id: sensor-remote-autonomous-description
+    title: Description of sensor-fed, remote or autonomous safety systems
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["annex-iv-part-a(n)"]
+    documents: [verification-report]
+    clientProvided:
+      - id: sensor-system-description
+        description: Manufacturer description of the characteristics, capabilities, limits, data, development, testing and validation of the system.
+  - id: conformity-assessment-part-a
+    title: Conformity assessment of products in Annex I, Part A
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-25(2)"]
+    clientProvided:
+      - id: notified-body-assessment-part-a
+        description: Manufacturer record of the procedure with a notified body under modules B and C, module H or module G.
+  - id: conformity-assessment-part-b
+    title: Conformity assessment of products in Annex I, Part B
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-25(3)"]
+    clientProvided:
+      - id: conformity-assessment-part-b-record
+        description: Manufacturer record of the procedure chosen, with the reason why module A is available or the certificate of the notified body.
+  - id: conformity-assessment-unlisted
+    title: Internal production control of products not in Annex I
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-25(4)", annex-vi]
+    clientProvided:
+      - id: internal-production-control-record
+        description: Manufacturer record of internal production control under module A.
+  - id: declaration-and-marking
+    title: Declaration of conformity, CE marking and product information
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-10(2)", "art-10(5)", "art-10(6)", "art-10(7)", "art-10(8)", art-21, art-24, annex-v-part-a]
+    clientProvided:
+      - id: eu-declaration-of-conformity
+        description: Signed EU declaration of conformity with the particulars of Annex V, Part A.
+      - id: product-marking-and-instructions
+        description: Evidence of the product identification, contact details and CE marking, and the instructions for use supplied with the product.
+  - id: production-and-market-follow-up
+    title: Series production, market follow-up and modifications
+    clauses:
+      - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
+        ids: ["art-10(4)", "art-10(9)", "art-10(10)", art-18, art-19]
+    clientProvided:
+      - id: production-and-market-records
+        description: Procedures for series production and changes, records of complaints, corrective actions and supply chain contacts, and the assessment of any substantial modification.

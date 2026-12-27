@@ -26,7 +26,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/ai-act-2024-1689-annex-iv` | AI Act Annex IV, technical documentation elements |
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38; consolidated 2025-09-14 with the corrigendum of 2026-05-19 |
-| `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
+| `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, consolidated 2026-07-27: duties of the manufacturer, control systems and software, technical documentation and conformity; see [what it leaves out](#machinery-cybersecurity-submission) |
 | `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, selected paragraphs of section 7, vehicle cybersecurity |
 | `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, vehicle software updates |
 | `eu/dora-2022-2554` | DORA, Regulation (EU) 2022/2554: duties of financial entities in Articles 5 to 14, 16 to 19 and 24 to 30, with the time limits of Delegated Regulation (EU) 2025/301; see [what it leaves out](#dora-digital-operational-resilience) |
@@ -54,7 +54,7 @@ The status date is 2026-12-22, unless a row gives another.
 | `eu/ai-act-2024-1689-annex-iv@2026-07-27` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/eu-gmp-annex-11@2011-01` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/electricity-cybersecurity-2024-1366@2026-05-19` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026; Commission Delegated Regulation (EU) 2025/1759 corrects specified language versions, not the English one | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/machinery-2023-1230@2026-07-27` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/machinery-2023-1230@2026-07-27-data2` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/dora-2022-2554@2022-12-27-data2` | Regulation (EU) 2022/2554, Article 25 of Delegated Regulation (EU) 2024/1774 and Delegated Regulation (EU) 2025/301, Official Journal texts | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
@@ -68,7 +68,7 @@ The status date is 2026-12-22, unless a row gives another.
 | `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
@@ -79,7 +79,7 @@ The status date is 2026-12-22, unless a row gives another.
 | `eu-ai-act-annex-iv` | Regulation (EU) 2024/1689, Annex IV; source version dated 2026-07-27 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-electricity-cybersecurity` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-gdpr-records-and-dpia` | Regulation (EU) 2016/679; source version dated 2016-05-04 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu-machinery-cybersecurity` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `eu-mdr-annex-ii-iii` | MDR Regulation (EU) 2017/745, Annexes II and III; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu-mdr-software` | Regulation (EU) 2017/745, Annexes I and II; source version dated 2026-07-19; MDCG 2019-16, December 2019; July 2020, Rev. 1 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece-vehicle-cybersecurity-updates` | UN Regulation No. 155 [2025/5], Supplement 3, in force 10 January 2025; UN Regulation No. 156, 01 series effective 4 June 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
@@ -286,14 +286,14 @@ Exit codes 2, 3 and 4 indicate command, source or export failure.
 
 ### Machinery cybersecurity submission
 
-Use `eu-machinery-cybersecurity` for the selected cybersecurity and safety
-software traceability provisions of Annex III sections 1.1.9 and 1.2.1
-in the [27 July 2026 consolidation of Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng).
+Use `eu-machinery-cybersecurity` for the duties of the manufacturer, the
+requirements on safety control systems and software, the technical documentation
+and the conformity steps in the [27 July 2026 consolidation of Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng).
 The [Article 54 corrigendum](https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng)
 sets the general application date at 20 January 2027. The manufacturer
 determines product scope and any transitional treatment under Article 52.
 
-**An evaluation and the matrix do not show this date.** The selected provisions
+**An evaluation and the matrix do not show this date.** The provisions
 apply from 20 January 2027, but they are reported as binding from the context
 that you declare, also before that day. The date is not independently verified.
 
@@ -308,12 +308,19 @@ context:
   machinery_annex_iii_applies: yes
   safety_control_system: yes
   post_market_safety_software_uploads: no
+  machinery_conformity_route: not_listed
+  machinery_self_evolving_behaviour: no
+  machinery_sensor_remote_or_autonomous: no
+  machinery_mobility: not_mobile
 YAML
 ```
 
-In this example the Annex III cybersecurity provisions and safety control
-system are in scope. Post-market uploads of safety software are outside the
-declared scope. Declare `post_market_safety_software_uploads: yes` if the product
+In this example the manufacturer duties and Annex III apply, and the product has
+a safety control system. Annex I does not list its category, so internal
+production control is the assessment procedure. Declare `annex_i_part_a` or
+`annex_i_part_b` if Annex I lists it. `machinery_mobility` is `autonomous`,
+`other_mobile` or `not_mobile`. Post-market uploads of safety software are outside
+the declared scope. Declare `post_market_safety_software_uploads: yes` if the product
 has in-scope post-market uploads, even if none has occurred yet.
 
 Use the same `EXPORT_MODULES` paths and process module as the
@@ -349,13 +356,29 @@ test "$status" -le 1 || exit "$status"
 ```
 
 Exit 1 with a fresh DOCX means the package has evidence gaps. The manufacturer
-supplies identification of installed safety software, intervention records
-and, when post-market uploads are in scope, evidence that tracing is enabled for
+supplies the technical documentation, the instructions, the declaration, the
+marking, the record of the conformity assessment, identification of installed
+safety software, intervention records and, when post-market uploads are in scope, evidence that tracing is enabled for
 intervention data and uploaded safety software versions before the first upload.
 After an upload, include the field logs and evidence of five-year retention
 from that upload.
 A release record can support version identification. The manufacturer decides
 whether the collected evidence demonstrates conformity.
+
+Not covered:
+
+- **The other hazards of Annex III**: mechanical, electrical, thermal, noise and
+  lifting hazards, operating positions, warnings and the contents of the
+  instructions. They bind when the hazard exists, so you need them in addition.
+  A package with no open item does not show that the machine is safe.
+- **The steps of modules B, C, G and H.** The set says when you need a notified
+  body, not what the body examines.
+- **Partly completed machinery**, authorised representatives, importers and
+  distributors.
+- **Requirements for high-risk AI systems** that the Commission is to add to
+  Annex III.
+
+`scope.omissions` in the clause file lists each part that is left out.
 
 ### Evaluate other clauses
 
@@ -1066,6 +1089,20 @@ risk management, resilience testing or ICT third-party risk. What to do:
    information that clients get about a significant cyber threat.
 4. Record facts for the new clauses. `art-19(1)` holds the duty to report to the
    authority with the prescribed templates.
+
+### `eu/machinery-2023-1230@2026-07-27-data2` replaces `eu/machinery-2023-1230@2026-07-27`
+
+**The old set held only three clauses**, on Annex III sections 1.1.9 and 1.2.1. A
+package made from it said nothing about the technical documentation, the
+declaration, the CE marking or the conformity assessment. What to do:
+
+1. Change the version in your `.ix` files and commands.
+2. Add the four new inputs to `.ix/source-profile.yaml`, as in
+   [Machinery cybersecurity submission](#machinery-cybersecurity-submission).
+3. Record your facts for `annex-iii-1.1.9`, `annex-iii-1.2.1(a),(d)` and
+   `annex-iii-1.2.1(f)` again under the new version. Their texts did not change.
+4. Record facts for the new clauses and generate your package again. It has
+   twelve new sections.
 
 ### `eu/electricity-cybersecurity-2024-1366@2026-05-19` replaces `eu/electricity-cybersecurity-2024-1366@2025-09-14`
 

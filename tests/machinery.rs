@@ -2,6 +2,7 @@
 
 mod support;
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
@@ -13,37 +14,63 @@ use support::{
 };
 
 const PROFILE: &str = "eu-machinery-cybersecurity";
-const KEY: &str = "eu/machinery-2023-1230@2026-07-27";
-const CLAUSE_FILE: &str = "clauses/eu-machinery-2023-1230-2026-07-27.json";
+const KEY: &str = "eu/machinery-2023-1230@2026-07-27-data2";
+const CLAUSE_FILE: &str = "clauses/eu-machinery-2023-1230-2026-07-27-data2.json";
 const BINDING: &str = "bindings/01-machinery-2023-1230.json";
 const AS_OF: &str = "2027-01-20T00:00:00Z";
 const UPLOAD_GAP: &str = "post-market-safety-software-log";
 
-fn assert_outcomes(context: &[&str], expected: [&str; 3]) {
+/// The outcome of each clause in the context.
+fn outcomes(context: &[&str]) -> BTreeMap<String, String> {
     let query = Query::parse(
         KEY,
         context.iter().map(|entry| (*entry).to_owned()).collect(),
     );
     let result = evaluate(&package(), &query);
     assert!(result.success, "{}", result.text);
-    let rows: Vec<_> = result
+    result
         .stdout
         .lines()
         .skip(1)
         .map(|line| {
             let mut fields = line.split('\t');
-            (fields.next().unwrap(), fields.nth(1).unwrap())
+            (
+                fields.next().unwrap().to_owned(),
+                fields.nth(1).unwrap().to_owned(),
+            )
         })
-        .collect();
-    assert_eq!(
-        rows,
-        [
-            ("annex-iii-1.1.9", expected[0]),
-            ("annex-iii-1.2.1(a),(d)", expected[1]),
-            ("annex-iii-1.2.1(f)", expected[2]),
-        ],
-        "context {context:?}"
-    );
+        .collect()
+}
+
+fn assert_outcomes(context: &[&str], expected: [&str; 3]) {
+    let outcomes = outcomes(context);
+    for (id, expected) in [
+        ("annex-iii-1.1.9", expected[0]),
+        ("annex-iii-1.2.1(a),(d)", expected[1]),
+        ("annex-iii-1.2.1(f)", expected[2]),
+        // The rest of section 1.2.1 that has no condition of its own.
+        ("annex-iii-1.2.1(b),(c),(e)", expected[1]),
+        ("annex-iii-1.2.1-behaviour", expected[1]),
+        ("annex-iii-1.2.1-wireless", expected[1]),
+    ] {
+        assert_eq!(outcomes[id], expected, "{id} in context {context:?}");
+    }
+}
+
+fn set() -> Value {
+    serde_json::from_str(&fs::read_to_string(package().join(CLAUSE_FILE)).expect("clause set"))
+        .expect("clause set JSON")
+}
+
+fn clauses(set: &Value) -> &[Value] {
+    set["clauses"].as_array().expect("clauses")
+}
+
+fn ids(set: &Value) -> Vec<&str> {
+    clauses(set)
+        .iter()
+        .map(|clause| clause["id"].as_str().expect("id"))
+        .collect()
 }
 
 /// Trace: FR-030-AC-1
@@ -79,6 +106,146 @@ fn machinery_applicability_uses_declared_scope() {
         ["not_binding", "not_binding", "not_binding"],
     );
     assert_outcomes(&[], ["unresolved", "unresolved", "unresolved"]);
+    assert!(
+        outcomes(&["machinery_annex_iii_applies=no"])
+            .values()
+            .all(|outcome| outcome == "not_binding")
+    );
+}
+
+/// Trace: FR-030-AC-6
+#[test]
+fn the_conformity_route_and_the_kind_of_product_decide_their_clauses() {
+    const APPLIES: &str = "machinery_annex_iii_applies=yes";
+    /// A declaration, the clauses that depend on it and the ids that bind.
+    const CASES: [(&str, &[&str], &[&str]); 11] = [
+        (
+            "machinery_conformity_route=annex_i_part_a",
+            ROUTES,
+            &["art-25(2)"],
+        ),
+        (
+            "machinery_conformity_route=annex_i_part_b",
+            ROUTES,
+            &["art-25(3)"],
+        ),
+        (
+            "machinery_conformity_route=not_listed",
+            ROUTES,
+            &["art-25(4)", "annex-vi"],
+        ),
+        ("machinery_self_evolving_behaviour=yes", EVOLVING, EVOLVING),
+        ("machinery_self_evolving_behaviour=no", EVOLVING, &[]),
+        ("machinery_sensor_remote_or_autonomous=yes", SENSOR, SENSOR),
+        ("machinery_sensor_remote_or_autonomous=no", SENSOR, &[]),
+        ("machinery_mobility=autonomous", MOBILE, MOBILE),
+        (
+            "machinery_mobility=other_mobile",
+            MOBILE,
+            &["annex-iii-3.3"],
+        ),
+        ("machinery_mobility=not_mobile", MOBILE, &[]),
+        ("safety_control_system=yes", ROUTES, &[]),
+    ];
+    const ROUTES: &[&str] = &["art-25(2)", "art-25(3)", "art-25(4)", "annex-vi"];
+    const EVOLVING: &[&str] = &[
+        "annex-iii-1.1.6(f),(g)",
+        "annex-iii-1.2.1-self-evolving(a),(c)",
+        "annex-iii-1.2.1-self-evolving(b)",
+    ];
+    const SENSOR: &[&str] = &["annex-iv-part-a(n)"];
+    const MOBILE: &[&str] = &["annex-iii-3.2.4", "annex-iii-3.3"];
+    for (declaration, clauses, bound) in CASES {
+        let outcomes = outcomes(&[APPLIES, declaration]);
+        for id in clauses {
+            let expected = match (bound.contains(id), declaration) {
+                (true, _) => "binding",
+                (false, "safety_control_system=yes") => "unresolved",
+                (false, _) => "not_binding",
+            };
+            assert_eq!(outcomes[*id], expected, "{id} with {declaration}");
+        }
+    }
+}
+
+/// Trace: FR-030-AC-7
+#[test]
+fn the_set_holds_each_stated_part_and_names_the_rest() {
+    let set = set();
+    let held = ids(&set);
+    let unique: BTreeSet<&str> = held.iter().copied().collect();
+    assert_eq!(unique.len(), held.len(), "a clause id is used twice");
+    for paragraph in 1..=10 {
+        let id = format!("art-10({paragraph})");
+        assert!(held.contains(&id.as_str()), "no {id}");
+    }
+    let mut points: Vec<char> = held
+        .iter()
+        .filter_map(|id| id.strip_prefix("annex-iv-part-a"))
+        .flat_map(|points| points.chars().filter(char::is_ascii_lowercase))
+        .collect();
+    points.sort_unstable();
+    assert_eq!(points, ('a'..='o').collect::<Vec<_>>());
+    for section in 1..=6 {
+        let id = format!("annex-iii-1.2.{section}");
+        assert!(held.iter().any(|held| held.starts_with(&id)), "no {id}");
+    }
+
+    let mut omitted = Vec::new();
+    for omission in set["scope"]["omissions"].as_array().expect("omissions") {
+        let reason = omission["reason"].as_str().unwrap_or_default();
+        assert!(!reason.is_empty(), "{omission}");
+        let ids = omission["ids"].as_array().expect("ids");
+        omitted.extend(ids.iter().map(|id| id.as_str().expect("id")));
+    }
+    for id in [
+        "annex-iii-1.3-to-1.7",
+        "annex-iii-4-to-6",
+        "art-11",
+        "art-13",
+        "art-15",
+        "annex-vii",
+        "annex-x",
+    ] {
+        assert!(omitted.contains(&id), "{id} is not a stated omission");
+    }
+    assert!(!omitted.iter().any(|id| held.contains(id)));
+}
+
+/// The ids of one `ids: [...]` line. A quoted id holds commas.
+fn listed(line: &str) -> Option<Vec<&str>> {
+    let list = line.trim().strip_prefix("ids: [")?.strip_suffix(']')?;
+    let mut ids = Vec::new();
+    for (at, part) in list.split('"').enumerate() {
+        if at % 2 == 1 {
+            ids.push(part);
+        } else {
+            ids.extend(part.split(',').map(str::trim).filter(|id| !id.is_empty()));
+        }
+    }
+    Some(ids)
+}
+
+/// Trace: FR-030-AC-8
+#[test]
+fn every_clause_stands_in_one_section_of_the_profile() {
+    let set = set();
+    let profile = fs::read_to_string(package().join(format!("submissions/{PROFILE}.yaml")))
+        .expect("submission profile");
+    let mut placed = Vec::new();
+    for section in profile.lines().filter_map(listed) {
+        let conditions: BTreeSet<String> = clauses(&set)
+            .iter()
+            .filter(|clause| section.contains(&clause["id"].as_str().expect("id")))
+            .map(|clause| clause["applicability"].to_string())
+            .collect();
+        assert_eq!(conditions.len(), 1, "{section:?} has several conditions");
+        placed.extend(section);
+    }
+    placed.sort_unstable();
+    let mut held = ids(&set);
+    held.sort_unstable();
+    assert_eq!(placed, held);
 }
 
 /// Trace: FR-030-AC-2
@@ -109,8 +276,7 @@ fn machinery_package_ships_the_clause_set_and_both_profiles() {
         );
     }
 
-    let set: Value =
-        serde_json::from_str(&fs::read_to_string(package().join(CLAUSE_FILE)).unwrap()).unwrap();
+    let set = set();
     let catalog = fs::read_to_string(root().join("spec/spec.md")).expect("pack specification");
     for (name, definition) in set["outputCatalog"]
         .as_object()
