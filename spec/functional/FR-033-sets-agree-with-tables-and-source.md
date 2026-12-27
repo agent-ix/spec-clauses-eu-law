@@ -86,6 +86,15 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
+| `art-11(1)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-11(6)(a)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(1)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(2)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(3)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(4)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(6)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `art-12(7)` | `eq dora_recovery_scope in_scope` | DORA Article 16 scope is supplied by the caller |
+| `delegated-2024-1774-art-25` | `eq dora_recovery_scope in_scope` | Delegated Regulation Article 25 applies to entities subject to DORA Article 11(6) |
 | `art-19(3)` | `always` | [FR-034](./FR-034-reporting-deadlines.md): a person selects the set for an organization that it binds |
 | `art-19(4)(a)` | `always` | FR-034 |
 | `art-19(4)(b)` | `always` | FR-034 |

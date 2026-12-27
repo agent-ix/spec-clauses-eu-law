@@ -331,7 +331,7 @@ R156 separately maps the 01-series RXSWIN assignment process in 7.1.1.3; update 
 
 ## Reporting Deadlines
 
-Five sets carry `reportingObligations` for a reporting clock: the AI Act and R155 sets on existing clauses, and three sets that hold only reporting duties. [FR-034](./functional/FR-034-reporting-deadlines.md) has every rule with its start event, period and recipient. The three sets have only the output `written-procedure`:
+Five sets carry `reportingObligations` for a reporting clock: the AI Act and R155 sets on existing clauses, and three additional sets. [FR-034](./functional/FR-034-reporting-deadlines.md) has every rule with its start event, period and recipient. Every clause carrying a reporting obligation in the three additional sets expects only the output `written-procedure`:
 
 | Set | Clauses | Applicability | Rights |
 |---|---|---|---|
@@ -509,6 +509,15 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | eu-gmp-annex-11 | 15 | batch-certification-record, written-procedure |
 | eu-gmp-annex-11 | 16 | business-continuity-plan |
 | eu-gmp-annex-11 | 17 | archive-verification-record, written-procedure |
+| dora-2022-2554 | art-11(1) | continuity-policy |
+| dora-2022-2554 | art-11(6)(a) | continuity-test-evidence |
+| dora-2022-2554 | art-12(1) | backup-restore-evidence |
+| dora-2022-2554 | art-12(2) | backup-restore-evidence |
+| dora-2022-2554 | art-12(3) | backup-restore-evidence |
+| dora-2022-2554 | art-12(4) | backup-restore-evidence |
+| dora-2022-2554 | art-12(6) | backup-restore-evidence |
+| dora-2022-2554 | art-12(7) | backup-restore-evidence |
+| dora-2022-2554 | delegated-2024-1774-art-25 | continuity-test-evidence |
 | dora-2022-2554 | art-19(3) | written-procedure |
 | dora-2022-2554 | art-19(4)(a) | written-procedure |
 | dora-2022-2554 | art-19(4)(b) | written-procedure |

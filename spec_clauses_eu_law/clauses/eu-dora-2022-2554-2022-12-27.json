@@ -2,7 +2,7 @@
   "schemaVersion": "clause-set-v1",
   "authority": "eu",
   "id": "dora-2022-2554",
-  "title": "DORA reporting of major ICT-related incidents",
+  "title": "DORA ICT recovery and major incident reporting",
   "version": "2022-12-27",
   "reportingObligationSchema": "reporting-packs/v1",
   "rights": {
@@ -10,11 +10,11 @@
     "text": "original",
     "clearance_ref": null,
     "licence": "EUR-Lex legal documents may be reused for commercial or non-commercial purposes unless otherwise specified.",
-    "attribution": "© European Union. Source: <https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng> and <https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/eng>. Changes made."
+    "attribution": "© European Union. Source: <https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng>, <https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj/eng> and <https://eur-lex.europa.eu/eli/reg_del/2025/301/oj/eng>. Changes made."
   },
   "source": {
     "title": "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector",
-    "identifier": "Regulation (EU) 2022/2554, Article 19(3) and (4); time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
+    "identifier": "Regulation (EU) 2022/2554, Articles 11(1), 11(6)(a), 12(1) to (4), (6) and (7), and 19(3) and (4); Commission Delegated Regulation (EU) 2024/1774, Articles 25(1), (2) and (5); incident time limits and contents in Delegated Regulation (EU) 2025/301, Articles 1 to 5",
     "officialUrl": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
     "applicationDates": [
       {
@@ -30,10 +30,28 @@
         "provisions": "Article 5",
         "source": "Delegated Regulation (EU) 2025/301, Article 7 (published 20 February 2025)",
         "clauses": ["art-19(4)(a)", "art-19(4)(b)", "art-19(4)(c)"]
+      },
+      {
+        "date": "2025-01-17",
+        "scope": "DORA recovery and business continuity obligations",
+        "provisions": "Articles 11(1), 11(6)(a), 12(1) to (4), (6) and (7); Delegated Regulation (EU) 2024/1774 Article 25(1), (2) and (5)",
+        "source": "Regulation (EU) 2022/2554, Articles 11(6) and 64; Delegated Regulation (EU) 2024/1774, Article 25(1)",
+        "clauses": ["art-11(1)", "art-11(6)(a)", "art-12(1)", "art-12(2)", "art-12(3)", "art-12(4)", "art-12(6)", "art-12(7)", "delegated-2024-1774-art-25"]
       }
     ]
   },
-  "classificationDimensions": {},
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "The incident reporting clauses apply when the entity is subject to DORA Article 19. The recovery clauses apply only when the selected entity is in scope for Articles 11 and 12; the caller supplies dora_recovery_scope because Article 16 and other entity-specific scope exceptions are not decided by this pack. The set summarizes Article 11(1), 11(6)(a), Article 12(1) to (4), (6) and (7), and Article 25(1), (2) and (5) of Delegated Regulation (EU) 2024/1774.",
+    "omissions": [
+      {"what":"DORA Article 11(2) to (5), 11(6)(b), the third subparagraph of 11(6), and 11(7) to (11)","ids":["art-11(2)","art-11(3)","art-11(4)","art-11(5)","art-11(6)(b)","art-11(6)-regular-review","art-11(7)","art-11(8)","art-11(9)","art-11(10)","art-11(11)"],"reason":"The third subparagraph of Article 11(6) requires regular review of the continuity policy and response and recovery plans, taking account of test results and supervisory reviews and audits; that review duty is outside this bounded recovery-clause selection. The remaining plan detail, governance, crisis management, sector-specific and supervisory duties are also outside the selection."},
+      {"what":"DORA Article 12(5), and the special recovery provisions for central counterparties and data reporting service providers in Article 12(3)","ids":["art-12(5)","art-12(3)-ccp","art-12(3)-data-reporting-service-provider"],"reason":"Article 12(5) sets a secondary processing site duty specific to central securities depositories. The additional central-counterparty and data-reporting-provider clauses apply to those entity types and are outside this general clause selection."},
+      {"what":"Delegated Regulation (EU) 2024/1774 Article 25(3) and (4)","ids":["delegated-2024-1774-art-25(3)","delegated-2024-1774-art-25(4)"],"reason":"These provisions add testing requirements for central counterparties and central securities depositories, respectively, and are outside this general financial-entity clause."}
+    ]
+  },
+  "classificationDimensions": {
+    "dora_recovery_scope": {"values": ["in_scope", "out_of_scope"]}
+  },
   "outputCatalog": {
     "written-procedure": {
       "kind": "procedure",
@@ -41,9 +59,132 @@
       "producers": [
         "customer-artifact"
       ]
+    },
+    "continuity-policy": {
+      "kind": "procedure",
+      "description": "Customer-owned ICT business continuity policy.",
+      "producers": ["customer-artifact"]
+    },
+    "backup-restore-evidence": {
+      "kind": "record",
+      "description": "Customer-owned backup, restoration and recovery evidence.",
+      "producers": ["customer-artifact"]
+    },
+    "continuity-test-evidence": {
+      "kind": "record",
+      "description": "Customer-owned continuity test results, deficiencies and actions.",
+      "producers": ["customer-artifact"]
     }
   },
   "clauses": [
+    {
+      "id": "art-11(1)",
+      "force": "mandatory",
+      "title": "Maintain an ICT business continuity policy",
+      "text": "As part of its ICT risk management framework, the financial entity puts in place a comprehensive ICT business continuity policy as part of its overall business continuity policy.",
+      "subjects": ["ict-continuity", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["continuity-policy"]
+    },
+    {
+      "id": "art-11(6)(a)",
+      "force": "mandatory",
+      "title": "Test ICT continuity and recovery plans",
+      "text": "The financial entity tests ICT business continuity and response and recovery plans for ICT systems supporting all functions at least once a year and after substantive changes to ICT systems supporting critical or important functions. Financial entities other than microenterprises include cyber-attack and switchover scenarios between primary infrastructure and the redundant capacity, backups and facilities needed under Article 12.",
+      "subjects": ["ict-continuity", "ict-recovery", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["continuity-test-evidence"]
+    },
+    {
+      "id": "art-12(1)",
+      "force": "mandatory",
+      "title": "Maintain backup and restoration arrangements",
+      "text": "To restore ICT systems and data with minimum downtime, disruption and loss, the financial entity documents backup policies and procedures specifying data scope and minimum frequency based on information criticality or data confidentiality, together with restoration and recovery procedures and methods.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "art-12(2)",
+      "force": "mandatory",
+      "title": "Activate backup systems safely and test procedures periodically",
+      "text": "The financial entity sets up backup systems that can be activated in accordance with its backup policies and procedures and restoration and recovery procedures and methods. Activation must not jeopardise network and information system security or data availability, authenticity, integrity or confidentiality. Backup, restoration and recovery procedures are tested periodically.",
+      "subjects": ["backup", "ict-recovery", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "art-12(3)",
+      "force": "mandatory",
+      "title": "Restore from own-system backups using segregated systems",
+      "text": "When restoring backup data using its own systems, the financial entity uses ICT systems physically and logically segregated from the source ICT system. Those ICT systems are protected from unauthorised access and ICT corruption and allow timely restoration of services using data and system backups as necessary.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "art-12(4)",
+      "force": "mandatory",
+      "title": "Maintain redundant ICT capacity or assess its need",
+      "text": "Financial entities other than microenterprises maintain redundant ICT capacities with resources, capabilities and functions adequate for business needs. Microenterprises assess the need for such capacities based on their risk profile.",
+      "subjects": ["backup", "ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "art-12(6)",
+      "force": "mandatory",
+      "title": "Set recovery time and point objectives by function",
+      "text": "When determining recovery time and recovery point objectives for each function, financial entities take into account whether the function is critical or important and the potential overall impact on market efficiency. The time objectives ensure that agreed service levels are met in extreme scenarios.",
+      "subjects": ["ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "art-12(7)",
+      "force": "mandatory",
+      "title": "Check data integrity during recovery",
+      "text": "When recovering from an ICT-related incident, financial entities perform necessary checks, including multiple checks and reconciliations, to maintain the highest level of data integrity. They also check data reconstructed from external stakeholders so that data remains consistent between systems.",
+      "subjects": ["ict-recovery"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["backup-restore-evidence"]
+    },
+    {
+      "id": "delegated-2024-1774-art-25",
+      "force": "mandatory",
+      "title": "Test continuity plans against severe but plausible scenarios",
+      "text": "Tests of ICT business continuity plans take account of the business impact analysis and ICT risk assessment and assess continuity of critical or important functions. They use all scenarios considered in the plans, including severe but plausible disruptions such as cyber-attacks and disruption or failure of ICT services provided by ICT third parties. Where applicable, tests assess ICT third-party services and consider risks from provider insolvency, failure and political risks in the provider's jurisdiction. Entities other than microenterprises include switchovers between primary infrastructure and redundant capacity, backups and facilities; these tests verify that critical or important functions continue to operate for sufficient time and can return to normal operation. Tests challenge assumptions, including governance and crisis communications, and use procedures to verify that relevant personnel, ICT third-party service providers, systems and services can respond to the scenarios in Article 26(2). The financial entity documents test results, analyses deficiencies, reports them to the management body and addresses them.",
+      "subjects": ["ict-continuity", "testing"],
+      "applicability": {"op":"eq","dimension":"dora_recovery_scope","value":"in_scope"},
+      "obligatedActors": ["financial entity"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["continuity-test-evidence"]
+    },
     {
       "id": "art-19(3)",
       "force": "mandatory",

@@ -208,6 +208,9 @@ fn the_clauses_of_the_new_sets_are_customer_owned() {
         }
         let id = set["id"].as_str().expect("set id");
         for clause in set["clauses"].as_array().expect("clauses") {
+            if clause["reportingObligations"].as_array().is_none_or(Vec::is_empty) {
+                continue;
+            }
             let clause_id = clause["id"].as_str().expect("clause id");
             assert_eq!(clause["expectedOutputs"], json!(["written-procedure"]));
             assert_eq!(clause["force"], "mandatory", "{id} {clause_id}");
