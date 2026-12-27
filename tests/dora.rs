@@ -339,3 +339,19 @@ fn the_readme_states_the_coverage_the_inputs_and_the_change() {
     ));
     assert!(change.contains("Record your facts for the four clauses again"));
 }
+
+/// Trace: FR-040-AC-6
+#[test]
+fn the_scope_has_every_part_that_dossier_reads() {
+    let set = set();
+    let scope = set["scope"].as_object().expect("scope");
+    let parts: Vec<&str> = scope.keys().map(String::as_str).collect();
+    assert_eq!(parts.len(), 4, "{parts:?}");
+    assert_eq!(scope["schema"], "clause-pack-scope/v1");
+    for part in ["selection", "omissions"] {
+        assert!(!scope[part].is_null(), "no {part}");
+    }
+    assert_eq!(scope["comparison"]["status"], "not_compared");
+    let reason = scope["comparison"]["reason"].as_str().unwrap_or_default();
+    assert!(!reason.trim().is_empty(), "no reason");
+}

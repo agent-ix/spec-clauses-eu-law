@@ -36,6 +36,7 @@ A person selects the set for an entity that DORA binds. The set does not decide 
 - A clause SHALL be one numbered paragraph, or a point where the points need separate evidence or have a condition of their own. Each contract term of Article 30(2) and (3) SHALL be a clause, because a contract is checked term by term.
 - Every provision of the Regulation without a clause SHALL be named in `scope.omissions` with the reason.
 - The omission of a provision that binds only some entities, or of an act that adds binding detail, SHALL say so.
+- `scope.comparison` SHALL say whether the finished clauses were compared with the text. Dossier refuses a `scope` without it.
 
 ### Scope dimensions
 
@@ -76,6 +77,7 @@ The version keeps the date of the source text and adds `data2` for the changed c
 | FR-040-AC-3 | Without ICT services from third parties, no clause of Articles 28 to 31 and 42 binds, except the strategy of Article 28(2). With services that support no critical or important function, the clauses of Articles 28(8), 29 and 30(3) do not bind. | Test |
 | FR-040-AC-4 | A clause with the subject `testing`, `audit`, `review`, `due-diligence`, `records` or `classification` expects at least one output that is not a procedure. | Test |
 | FR-040-AC-5 | The README names the coverage, the inputs, what the set leaves out, and the change of the set key. | Test |
+| FR-040-AC-6 | `scope` holds the four parts of `clause-pack-scope/v1`: `schema`, `selection`, `omissions` and `comparison`. The status is `not_compared` with a reason until the clauses have been compared. | Test |
 
 ## Dependencies
 

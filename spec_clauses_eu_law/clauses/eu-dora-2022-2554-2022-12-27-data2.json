@@ -264,7 +264,11 @@
         ],
         "reason": "Binding technical detail that this set does not cover and that was not read for it. Compliance with a clause on Articles 18, 19, 26 to 28 or 30 also depends on the matching act."
       }
-    ]
+    ],
+    "comparison": {
+      "status": "not_compared",
+      "reason": "The clauses were written from the English text of the Official Journal of 27 December 2022 (OJ L 333), and a test holds each paragraph of Articles 5 to 30 to a clause or an omission. The finished clauses have not been compared with the text a second time, and later amendments were not searched for."
+    }
   },
   "classificationDimensions": {
     "dora_ict_risk_framework": {
