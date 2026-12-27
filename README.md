@@ -94,7 +94,7 @@ its own evidence.
   matrix in the submission packages they generate, show a clause as "Compliant"
   when one record fits one of its outputs.
 - **Quoin 0.47.0 and later do not evaluate the matrix.** The program that took
-  this over applies the rule from the first release after 0.2.0.
+  this over applies the rule from release 0.3.0 onward.
 
 With an older version, one customer document can show these clauses as
 "Compliant" although evidence is missing:

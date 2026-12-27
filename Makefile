@@ -37,7 +37,8 @@ DOSSIER_GUIDE_VERSION := 0.3.0
 help:
 	@echo "make install        - npm ci: the root project (it has no dependencies)"
 	@echo "make modules        - build the pinned Quire and Quoin CLIs and install the modules into tools/"
-	@echo "make test           - every test; needs DOSSIER_BIN"
+	@echo "make test           - every test; needs DOSSIER_BIN and DOSSIER_GUIDE_BIN"
+	@echo "make test-readme    - run the published-tool guide; needs DOSSIER_GUIDE_BIN"
 	@echo "make test-public    - the tests that need no private program; names the ones not run"
 	@echo "make publish-check  - quire publish-check: refuse restricted clause text"
 	@echo "make lint           - cargo fmt --check and clippy"
@@ -60,12 +61,18 @@ modules:
 .PHONY: test
 test:
 	@test -n "$(DOSSIER_BIN)" || { echo "make test needs DOSSIER_BIN: a dossier program built from $(DOSSIER_REV)." >&2; echo "Without that private program, run make test-public." >&2; exit 1; }
-	$(CARGO) test --locked -- --include-ignored
+	@test -n "$(DOSSIER_GUIDE_BIN)" || { echo "make test needs DOSSIER_GUIDE_BIN: Dossier $(DOSSIER_GUIDE_VERSION)." >&2; exit 2; }
+	DOSSIER_BIN="$(DOSSIER_BIN)" DOSSIER_GUIDE_BIN="$(DOSSIER_GUIDE_BIN)" $(CARGO) test --locked -- --include-ignored
+
+.PHONY: test-readme
+test-readme:
+	@test -n "$(DOSSIER_GUIDE_BIN)" || { echo "make test-readme needs DOSSIER_GUIDE_BIN: Dossier $(DOSSIER_GUIDE_VERSION)." >&2; exit 2; }
+	DOSSIER_GUIDE_BIN="$(DOSSIER_GUIDE_BIN)" $(CARGO) test --locked --test readme_commands -- --include-ignored
 
 .PHONY: test-public
 test-public:
 	$(CARGO) test --locked
-	@echo "NOT RUN, because they need the private dossier program (DOSSIER_BIN):"
+	@echo "NOT RUN, because they need private Dossier programs (DOSSIER_BIN or DOSSIER_GUIDE_BIN):"
 	@$(CARGO) test --locked -q -- --list --ignored | grep ': test$$'
 
 .PHONY: publish-check

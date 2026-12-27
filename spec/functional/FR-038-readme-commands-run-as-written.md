@@ -25,17 +25,16 @@ same order. Lines that the page leaves out are marked by the words
 `dossier export` to DOCX runs on Linux only, so the test runs the blocks that
 export on Linux and prints that it left them out on other systems. The commands
 of the `Install` section, which fetch from the network, and those of the
-development section are not part of this requirement. The block that installs
-the current `spec-artifacts-process` module from its default branch is not run
-by the test, which fetches nothing: the commit that the Makefile pins as
-`PROCESS_MODULE_REV` is installed in its place.
+development section are outside this requirement. The test replaces the
+network install block for `spec-artifacts-process` with a local installation
+of that same `PROCESS_MODULE_REV` from the Makefile.
 
 ## Acceptance Criteria
 
 | ID | Criteria | Verification |
 |---|---|---|
 | FR-038-AC-1 | A test takes every `sh` block of the section `Use it` from the README, except on a system other than Linux those that run `dossier export`, runs it unchanged in the order of the page without the network, except the block that installs the process module, in whose place it installs the pinned one, and fails when one exits with a status other than 0 or when a line of a following `text` block is not in the output in order. | Test |
-| FR-038-AC-2 | The section `Use it` names the Dossier release version recorded as `DOSSIER_GUIDE_VERSION` in the Makefile. | Test |
+| FR-038-AC-2 | The section `Use it` names the Dossier release version recorded as `DOSSIER_GUIDE_VERSION` in the Makefile. The executable walkthrough checks that `DOSSIER_GUIDE_BIN --version` prints that release version before running the guide. | Test |
 
 ## Dependencies
 
