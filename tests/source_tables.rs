@@ -700,6 +700,15 @@ fn fr_033_ac_7_a_changed_deadline_or_date_names_the_clause() {
     fails(&changed, &dora.table, "art-19(4)(a)", "times");
 
     let act = set("eu-ai-act-2024-1689-2026");
+    for (id, period, shorter) in [
+        ("art-26", "six months", "five months"),
+        ("art-47", "ten years", "nine years"),
+    ] {
+        let mut changed = act.value.clone();
+        let clause = &mut changed["clauses"][at(&act.value, id)];
+        clause["text"] = json!(text(clause, "text").replace(period, shorter));
+        fails(&changed, &act.table, id, "times");
+    }
     for date in ["2027-12-01", "2027-12-03", "2026-12-02"] {
         let mut changed = act.value.clone();
         changed["source"]["applicationDates"][0]["date"] = json!(date);
