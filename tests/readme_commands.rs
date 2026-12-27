@@ -7,10 +7,9 @@
 //! `QUOIN` may name a Quire CLI and a Quoin other than the pinned ones.
 //!
 //! The test fetches nothing. It installs the pack from this checkout and the
-//! other modules from `tools/`, where `make modules` puts them. The page's
-//! block that installs the current `spec-artifacts-process` module from its
-//! default branch is not run: the commit that the Makefile pins as
-//! `PROCESS_MODULE_REV` is installed in its place.
+//! other modules from `tools/`, where `make modules` puts them. The page and
+//! `PROCESS_MODULE_REV` pin the same process-module revision. The test installs
+//! the local copy in place of fetching it again.
 
 mod support;
 
@@ -35,9 +34,8 @@ const MODULES: [&str; 5] = [
     "spec-objects-security",
 ];
 
-/// The command of the page that installs that module from its default branch.
-const PROCESS_INSTALL: &str =
-    "quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process\n";
+/// The command of the page that installs the pinned process module.
+const PROCESS_INSTALL: &str = "quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@12e1d5e83c6534f192f337418657c7df0f6e9b4c\n";
 
 /// The heading whose commands start in a repository of their own, as its text
 /// says.

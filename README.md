@@ -255,11 +255,11 @@ It does not decide legal applicability or control adequacy, make approval
 decisions or submit materials to an authority.
 
 The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
-and earlier refuse that name, so an export fails with them. Install the current
-module:
+and earlier refuse that name, so an export fails with them. Install the same
+process module revision as the Quoin 0.54.0 default catalog:
 
 ```sh
-quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@12e1d5e83c6534f192f337418657c7df0f6e9b4c
 ```
 
 The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each

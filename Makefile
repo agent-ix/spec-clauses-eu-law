@@ -23,10 +23,9 @@ QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
 # release.
 QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
 
-# The spec-artifacts-process commit that the README test installs, in place of
-# the README's install from the default branch: no release accepts the producer
-# name that Dossier writes.
-PROCESS_MODULE_REV := e44319eed04bd4c29072b78a498c4e08fa09c603
+# The spec-artifacts-process revision used in the guide and the Quoin 0.54.0
+# default catalog.
+PROCESS_MODULE_REV := 12e1d5e83c6534f192f337418657c7df0f6e9b4c
 
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
