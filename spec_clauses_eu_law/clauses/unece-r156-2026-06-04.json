@@ -102,7 +102,7 @@
       "id": "7.2.1.2",
       "force": "mandatory",
       "title": "RXSWIN identity, readability and protection",
-      "text": "Each RXSWIN is uniquely identifiable and is updated when a software modification leads to a type-approval extension or new approval. An RXSWIN is readable through a standardized electronic interface, at least through the standard OBD port. If it is not held on the vehicle, the manufacturer declares linked vehicle or ECU software versions to the approval authority and updates that declaration when versions change. The manufacturer protects RXSWINs and vehicle software-version identifiers against unauthorized modification.",
+      "text": "Each RXSWIN is uniquely identifiable and is updated when a software modification leads to a type-approval extension or new approval. An RXSWIN is readable through a standardized electronic interface, at least through the standard OBD port. If the vehicle does not hold the RXSWIN, the linked vehicle or ECU software versions must be readable through the same interface. The manufacturer declares those versions to the approval authority and updates the declaration when they change. The manufacturer protects RXSWINs and vehicle software-version identifiers against unauthorized modification.",
       "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
       "obligatedActors": ["manufacturer"],
       "approvalRoles": [],
