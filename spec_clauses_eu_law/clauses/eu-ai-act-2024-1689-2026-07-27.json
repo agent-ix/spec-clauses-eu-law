@@ -487,7 +487,7 @@
       "id": "art-18",
       "force": "mandatory",
       "title": "Documentation retention",
-      "text": "The provider keeps the required documentation available to the competent authorities for the applicable retention period.",
+      "text": "The provider keeps the required documentation available to the competent authorities for 10 years after placing the high-risk AI system on the market or putting it into service.",
       "subjects": [
         "ai-system",
         "technical-documentation"
@@ -518,7 +518,7 @@
       "id": "art-19",
       "force": "mandatory",
       "title": "Provider log control",
-      "text": "The provider retains automatically generated logs that are under its control.",
+      "text": "The provider retains automatically generated logs under its control for a period suited to the system's intended purpose, with a minimum of 6 months unless applicable Union or national law provides otherwise.",
       "subjects": [
         "ai-system",
         "technical-documentation"

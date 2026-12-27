@@ -12,15 +12,16 @@ use serde_json::{Value, json};
 use support::times::times;
 use support::{clause_set_files, package, root};
 
-const COLUMNS: [&str; 8] = [
-    "clause", "article", "heading", "title", "deadline", "times", "applies", "quote",
+const COLUMNS: [&str; 9] = [
+    "clause", "article", "heading", "title", "deadline", "times", "applies", "quote", "summary",
 ];
-const HEADERS: [&str; 6] = [
+const HEADERS: [&str; 7] = [
     "url",
     "accessed",
     "set-url",
     "set-version",
     "identifier-dates",
+    "application-dates",
     "exceptions",
 ];
 
@@ -235,7 +236,7 @@ fn exception_differences(set: &Value, value: &str) -> Vec<String> {
 fn differences(set: &Value, table: &str) -> Vec<String> {
     let mut found = Vec::new();
     let mut headers = Vec::new();
-    let mut rows: Vec<[&str; 8]> = Vec::new();
+    let mut rows = Vec::<[&str; COLUMNS.len()]>::new();
     let mut columns_seen = false;
     for line in table.lines() {
         if let Some(comment) = line.strip_prefix("# ") {
@@ -251,12 +252,13 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             }
         } else {
             let cells: Vec<&str> = line.split('\t').collect();
-            match <[&str; 8]>::try_from(cells) {
+            match <[&str; COLUMNS.len()]>::try_from(cells) {
                 Ok(row) => rows.push(row),
                 Err(cells) => found.push(format!(
-                    "{}: the row has {} columns, not 8",
+                    "{}: the row has {} columns, not {}",
                     cells.first().copied().unwrap_or_default(),
-                    cells.len()
+                    cells.len(),
+                    COLUMNS.len()
                 )),
             }
         }
@@ -286,6 +288,11 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             "accessed" => "a date".to_owned(),
             "set-url" => text(&set["source"], "officialUrl").to_owned(),
             "set-version" => text(set, "version").to_owned(),
+            "application-dates" => match set["source"].get("applicationDates") {
+                Some(Value::Array(_)) => "recorded".to_owned(),
+                None => "not-recorded".to_owned(),
+                Some(_) => "an invalid applicationDates member".to_owned(),
+            },
             "identifier-dates" => joined(
                 // By part: `Annex 11 (January 2011)` states no day.
                 text(&set["source"], "identifier")
@@ -336,7 +343,17 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
                 ));
             }
         }
-        let [_, article, _, title, deadline, stated, applies, quote] = *row;
+        let [
+            _,
+            article,
+            _,
+            title,
+            deadline,
+            stated,
+            applies,
+            quote,
+            summary,
+        ] = *row;
         if quote == "-" || title == "-" {
             found.push(format!("{id}: a row needs a title and quoted words"));
         }
@@ -357,6 +374,7 @@ fn differences(set: &Value, table: &str) -> Vec<String> {
             differ("number", article, id);
         }
         differ("title", title, text(clause, "title"));
+        differ("summary", summary, &json!(text(clause, "text")).to_string());
         differ("deadline", deadline, &deadlines(set, clause));
         differ("times", stated, &stated_times(clause));
         if let Some(dates) = set_dates(set, id) {
@@ -460,6 +478,39 @@ fn at(set: &Value, id: &str) -> usize {
         .iter()
         .position(|clause| clause["id"] == id)
         .expect("a clause")
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_changed_prose_with_the_same_times_names_the_clause() {
+    let mut set = set("eu-ai-act-2024-1689-2026");
+    let index = at(&set.value, "art-19");
+    let clause = &mut set.value["clauses"][index];
+    let before = clause.clone();
+    clause["text"] = json!(text(&before, "text").replacen("retains", "deletes", 1));
+    assert_ne!(before["text"], clause["text"]);
+    assert_eq!(stated_times(&before), stated_times(clause));
+    fails(&set.value, &set.table, "art-19", "summary");
+}
+
+#[test]
+#[trace("FR-033-AC-7")]
+fn fr_033_ac_7_a_removed_application_schedule_names_the_header() {
+    let mut set = set("eu-ai-act-2024-1689-2026");
+    assert!(
+        set.value["source"]
+            .as_object_mut()
+            .unwrap()
+            .remove("applicationDates")
+            .is_some()
+    );
+    let found = differences(&set.value, &set.table);
+    assert!(
+        found
+            .iter()
+            .any(|difference| difference.starts_with("header application-dates:")),
+        "{found:?}"
+    );
 }
 
 #[test]
