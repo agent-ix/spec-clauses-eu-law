@@ -27,8 +27,8 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/eu-gmp-annex-11` | EudraLex Volume 4, Annex 11, computerised systems |
 | `eu/electricity-cybersecurity-2024-1366` | Commission Delegated Regulation (EU) 2024/1366, selected paragraphs of Articles 26, 27, 28, 32, 33, 35 and 38; consolidated 2025-09-14 with the corrigendum of 2026-05-19 |
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, consolidated 2026-07-27: duties of the manufacturer, control systems and software, technical documentation and conformity; see [what it leaves out](#machinery-cybersecurity-submission) |
-| `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, selected paragraphs of section 7, vehicle cybersecurity |
-| `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, vehicle software updates |
+| `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, the duties of a vehicle manufacturer in section 7 and paragraph 3.3: management system, vehicle type and reporting |
+| `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, the duties of a vehicle manufacturer in section 7 and paragraph 3.7: update processes, records, security and over-the-air updates |
 | `eu/dora-2022-2554` | DORA, Regulation (EU) 2022/2554: duties of financial entities in Articles 5 to 14, 16 to 19 and 24 to 30, with the time limits of Delegated Regulation (EU) 2025/301; see [what it leaves out](#dora-digital-operational-resilience) |
 | `eu/mdr-2017-745-vigilance` | MDR, Regulation (EU) 2017/745: vigilance reports of the manufacturer in Articles 87 and 89 |
 | `unece/vehicle-cybersecurity-r155-notices` | UN Regulation No. 155, paragraphs 6.9, 6.10 and 8.1, notices to the approval authority |
@@ -55,11 +55,19 @@ The status date is 2026-12-22, unless a row gives another.
 | `eu/eu-gmp-annex-11@2011-01` | EudraLex Volume 4, Annex 11, January 2011 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/electricity-cybersecurity-2024-1366@2026-05-19` | Commission Delegated Regulation (EU) 2024/1366, consolidated to 14 September 2025, with the corrigendum of 19 May 2026; Commission Delegated Regulation (EU) 2025/1759 corrects specified language versions, not the English one | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `eu/machinery-2023-1230@2026-07-27-data2` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
-| `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `unece/vehicle-cybersecurity-r155@2025-01-10-data2` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
+| `unece/vehicle-software-updates-r156@2026-06-04-data2` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `eu/dora-2022-2554@2022-12-27-data2` | Regulation (EU) 2022/2554, Article 25 of Delegated Regulation (EU) 2024/1774 and Delegated Regulation (EU) 2025/301, Official Journal texts | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | Regulation (EU) 2017/745, Articles 87 and 89; source version dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+
+**Not checked in `unece/vehicle-software-updates-r156@2026-06-04-data2`:** the
+clauses added in this version were read in the base text of UN Regulation
+No. 156, not in the document of the 01 series, which could not be opened. Their
+numbers after the 01 series (7.1.1.4 to 7.1.1.13, 7.1.5.1 and 7.1.5.2) are
+derived from the paragraphs that the series inserts. Compare them with
+ECE/TRANS/WP.29/2025/142 before you cite them. The clauses 7.1.1.3, 7.1.2.2,
+7.1.2.3, 7.1.2.5, 7.1.4 and 7.2.1.2 are those of the earlier version.
 
 ### Source profiles
 
@@ -990,6 +998,8 @@ Not covered:
   until six months after a Commission notice. Whether that notice was published was not checked. Until
   then the vigilance rules of the earlier Directives apply.
 - UN Regulation No. 155: duties of the approval authority.
+- UN Regulation No. 156: the notices of paragraphs 6.8, 8.1 and 11.1. No clause
+  set holds them yet.
 - National rules, and the forms of the authorities.
 
 ## What the tool does not do
@@ -1103,6 +1113,37 @@ declaration, the CE marking or the conformity assessment. What to do:
    `annex-iii-1.2.1(f)` again under the new version. Their texts did not change.
 4. Record facts for the new clauses and generate your package again. It has
    twelve new sections.
+
+### `unece/vehicle-cybersecurity-r155@2025-01-10-data2` replaces `unece/vehicle-cybersecurity-r155@2025-01-10`
+
+The source edition stays the same. **The old version held only 3 clauses**, and
+its package showed no gap for the duties that it left out: supplier risks,
+testing before approval, detection of attacks, forensic data, cryptographic
+modules, continual monitoring and the certificate. Change the version in your
+`.ix` files and commands, declare `r155_aftermarket_environment_provided`, record
+your facts again and generate your packages again. The member `scope.omissions`
+names what the set still leaves out.
+
+| Old clause | New clauses |
+|---|---|
+| `7.2.2.2` | `7.2.2.2(a)` to `7.2.2.2(h)`, one for each process |
+| `7.3.3-7.3.4` | `7.3.3-7.3.4`, unchanged |
+| `7.4.1` | `7.4.1`, unchanged |
+| none | `3.3`, `7.2.2.1`, `7.2.2.3`, `7.2.2.4`, `7.2.2.5`, `7.3.1`, `7.3.2`, `7.3.5`, `7.3.6`, `7.3.7(a)` to `7.3.7(c)`, `7.3.8` |
+
+### `unece/vehicle-software-updates-r156@2026-06-04-data2` replaces `unece/vehicle-software-updates-r156@2026-06-04`
+
+The source edition stays the same. **The old version held only 6 clauses**, and
+its package showed no gap for most update processes, for the security of updates
+or for over-the-air updates. Change the version, declare
+`r156_vehicle_type_has_rxswin` and `r156_over_the_air_updates`, record your facts
+again and generate your packages again. Read
+[what was not checked](#clause-sets) before you cite the new clauses.
+
+| Old clause | New clauses |
+|---|---|
+| `7.1.1.3`, `7.1.2.2`, `7.1.2.3`, `7.1.2.5`, `7.1.4`, `7.2.1.2` | the same, unchanged |
+| none | `3.7`, `7.1.1.1`, `7.1.1.2`, `7.1.1.4` to `7.1.1.13`, `7.1.2.1`, `7.1.2.4`, `7.1.3.1` to `7.1.3.3`, `7.1.5.1`, `7.1.5.2`, `7.2.1.1`, `7.2.2.1.1` to `7.2.2.1.3`, `7.2.2.2` to `7.2.2.5` |
 
 ### `eu/electricity-cybersecurity-2024-1366@2026-05-19` replaces `eu/electricity-cybersecurity-2024-1366@2025-09-14`
 

@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "unece",
+  "id": "vehicle-cybersecurity-r155",
+  "title": "Vehicle cybersecurity and cybersecurity management system",
+  "version": "2025-01-10-data2",
+  "reportingObligationSchema": "reporting-packs/v1",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "The set contains original summaries of UN Regulation No. 155 and cites the official text published in the Official Journal of the European Union.",
+    "attribution": "Source: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng | UN/ECE Regulation No. 155, OJ L 2025/5, incorporating valid text to 10 January 2025. This set contains original summaries and changes made."
+  },
+  "source": {
+    "title": "UN Regulation No. 155 — Cyber security and cyber security management system",
+    "identifier": "UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng"
+  },
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "The duties of a vehicle manufacturer in section 7 of the Regulation, on the cybersecurity management system, the vehicle type and reporting, with the retention duty of paragraph 3.3. Counted are the numbered paragraphs of sections 1 to 12, and the lettered points of 7.2.2.2 and 7.3.7, because each is a duty of its own. A person declares whether the Regulation covers the vehicle type. The set does not apply the conditions inside a paragraph, such as the exception in 7.3.1.",
+    "omissions": [
+      {
+        "what": "Paragraphs 1.1 to 1.3 and 2.1 to 2.13",
+        "ids": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6",
+          "2.7",
+          "2.8",
+          "2.9",
+          "2.10",
+          "2.11",
+          "2.12",
+          "2.13"
+        ],
+        "reason": "Scope, relation to other rules and definitions. A person uses them to declare whether the Regulation covers the vehicle type."
+      },
+      {
+        "what": "Paragraphs 3.1, 3.2 and 3.2.1 to 3.2.3",
+        "ids": ["3.1", "3.2", "3.2.1", "3.2.2", "3.2.3"],
+        "reason": "Binds the manufacturer that applies for type approval: who applies and what the application holds. The steps of the application are outside the selection."
+      },
+      {
+        "what": "Paragraphs 4.1 to 4.5",
+        "ids": ["4.1", "4.1.1", "4.1.2", "4.2", "4.3", "4.4", "4.5"],
+        "reason": "Binds the manufacturer that affixes the approval mark. Marking is outside the selection."
+      },
+      {
+        "what": "Paragraphs 5.1 to 5.3.7",
+        "ids": [
+          "5.1",
+          "5.1.1",
+          "5.1.2",
+          "5.1.3",
+          "5.1.4",
+          "5.2",
+          "5.3",
+          "5.3.1",
+          "5.3.2",
+          "5.3.3",
+          "5.3.4",
+          "5.3.5",
+          "5.3.6",
+          "5.3.7"
+        ],
+        "reason": "Tells the approval authority and the technical service how to assess, grant, refuse and share approvals."
+      },
+      {
+        "what": "Paragraph 5.4",
+        "ids": ["5.4"],
+        "reason": "Binds the manufacturer to implement the cybersecurity aspects that paragraph 7.2 covers. The clauses of 7.2 hold them."
+      },
+      {
+        "what": "Paragraphs 6.1, 6.5 to 6.8 and 6.11",
+        "ids": ["6.1", "6.5", "6.6", "6.7", "6.8", "6.11"],
+        "reason": "Tells the authorities how to issue, verify and withdraw the certificate, and states how long it is valid and what its end means for the approvals."
+      },
+      {
+        "what": "Paragraphs 6.2 to 6.4",
+        "ids": ["6.2", "6.3", "6.3.1", "6.3.2", "6.4"],
+        "reason": "Binds the manufacturer that applies for the certificate: documents, a signed declaration and a demonstration of the processes. The steps of the application are outside the selection."
+      },
+      {
+        "what": "Paragraphs 6.9, 6.10 and 8.1",
+        "ids": ["6.9", "6.10", "8.1"],
+        "reason": "Binds the manufacturer to give notices and to renew the certificate. The set vehicle-cybersecurity-r155-notices holds them."
+      },
+      {
+        "what": "Paragraphs 7.1, 7.1.1, 7.2, 7.2.1, 7.2.2, 7.2.2.2, 7.3, 7.3.7 and 7.4",
+        "ids": ["7.1", "7.1.1", "7.2", "7.2.1", "7.2.2", "7.2.2.2", "7.3", "7.3.7", "7.4"],
+        "reason": "Headings, opening words of points that are clauses, the relation to other UN Regulations, and the check by the authority that a management system exists."
+      },
+      {
+        "what": "Paragraph 7.4.2",
+        "ids": ["7.4.2"],
+        "reason": "Tells the authority to verify the reports of 7.4.1. It may require the manufacturer to remedy a measure that is not effective; that duty starts only on its request."
+      },
+      {
+        "what": "Paragraphs 8.1.1 to 8.1.3",
+        "ids": ["8.1.1", "8.1.2", "8.1.3"],
+        "reason": "Tells the approval authority how to decide on a modification."
+      },
+      {
+        "what": "Paragraphs 9.1 and 9.1.1",
+        "ids": ["9.1", "9.1.1"],
+        "reason": "Binds the holder of the approval to record production tests and keep the documents. Conformity of production is outside the selection."
+      },
+      {
+        "what": "Paragraphs 9.1.2, 10.1, 10.2 and 12.1",
+        "ids": ["9.1.2", "10.1", "10.2", "12.1"],
+        "reason": "Addresses the authorities and the Contracting Parties."
+      },
+      {
+        "what": "Paragraph 11.1",
+        "ids": ["11.1"],
+        "reason": "Binds the holder of the approval to tell the authority when production ends for good. The notice is outside the selection."
+      }
+    ],
+    "comparison": {
+      "status": "compared_by_maintainer",
+      "edition": "UN Regulation No. 155, OJ L 2025/5, English text with Supplement 3 to the original version",
+      "method": "The paragraph numbers were listed from the EUR-Lex text and compared with the clauses and the omissions. The text of each clause was compared with the paragraph through a web reader that gives an account of it and short quotes, not the whole text. The annexes and other language versions were not compared.",
+      "date": "2026-12-27",
+      "comparedBy": "AI agent of the maintainer of this module; no person and no third party",
+      "sourceIds": 100
+    }
+  },
+  "classificationDimensions": {
+    "r155_vehicle_in_scope": { "values": ["yes", "no"] },
+    "r155_aftermarket_environment_provided": { "values": ["yes", "no"] }
+  },
+  "outputCatalog": {
+    "security-risk-records": {
+      "kind": "record",
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": ["repository-record:threat", "repository-record:risk", "repository-record:control"]
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": ["run"]
+    },
+    "anomaly-list": {
+      "kind": "record",
+      "description": "Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+    },
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
+    },
+    "supplier-assessment": {
+      "kind": "procedure",
+      "description": "Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it.",
+      "producers": ["customer-artifact"]
+    },
+    "type-approval-record": {
+      "kind": "document",
+      "description": "Customer-supplied approval document, such as a certificate of compliance or the documentation package of an application, and where it is kept; no toolchain producer.",
+      "producers": ["customer-artifact"]
+    }
+  },
+  "clauses": [
+    {
+      "id": "3.3",
+      "force": "mandatory",
+      "title": "Approval documentation kept available",
+      "text": "The documentation has two parts. The manufacturer hands the formal package to the approval authority or its technical service with the application for type approval. It may keep additional material itself, but opens it for inspection at the time of type approval and keeps it available for at least 10 years after production of the vehicle type has definitively ended.",
+      "subjects": ["vehicle-cybersecurity", "type-approval", "record-retention"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["type-approval-record"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.1",
+      "force": "mandatory",
+      "title": "Lifecycle phases covered by the management system",
+      "text": "The manufacturer demonstrates to an approval authority or technical service that its cybersecurity management system applies to the development, production and post-production phases.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "lifecycle"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(a)",
+      "force": "mandatory",
+      "title": "Process for managing cybersecurity in the organisation",
+      "text": "The cybersecurity management system has processes for managing cybersecurity within the organisation of the manufacturer. As for every point of this paragraph, the manufacturer demonstrates that the processes give security adequate consideration, including the Annex 5 risks and mitigations. The manufacturer supplies its governance and process evidence; the toolchain can package vehicle threat, control and verification artifacts but cannot attest the management system.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "governance"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(b)",
+      "force": "mandatory",
+      "title": "Process for identifying risks to vehicle types",
+      "text": "The cybersecurity management system has processes for finding the risks to vehicle types. They consider the threats of Annex 5 Part A and any other relevant threat.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "risk-management"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(c)",
+      "force": "mandatory",
+      "title": "Process for assessing, categorising and treating risks",
+      "text": "The cybersecurity management system has processes that assess and categorise each identified risk and decide how it is treated.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "risk-management"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(d)",
+      "force": "mandatory",
+      "title": "Process for verifying that risks are managed",
+      "text": "The cybersecurity management system has processes that check whether the identified risks are managed appropriately.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "risk-management", "verification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(e)",
+      "force": "mandatory",
+      "title": "Process for testing the cybersecurity of a vehicle type",
+      "text": "The cybersecurity management system has processes for testing how secure a vehicle type is.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "verification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(f)",
+      "force": "mandatory",
+      "title": "Process for keeping the risk assessment current",
+      "text": "The cybersecurity management system has processes that keep the risk assessment up to date.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "risk-management"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(g)",
+      "force": "mandatory",
+      "title": "Process for monitoring, detecting and responding",
+      "text": "The cybersecurity management system has processes that monitor vehicle types for cyber-attacks, threats and vulnerabilities, detect them and respond to them. The processes also assess whether the measures in place stay effective as new threats and vulnerabilities are found.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "vulnerability-monitoring"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.2(h)",
+      "force": "mandatory",
+      "title": "Process for providing data to analyse attacks",
+      "text": "The cybersecurity management system has processes that provide the data needed to analyse attempted and successful cyber-attacks.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "forensics"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.3",
+      "force": "mandatory",
+      "title": "Mitigation within a reasonable timeframe",
+      "text": "The manufacturer demonstrates that its processes mitigate, within a reasonable timeframe, each cyber threat and vulnerability that needs its response. Which ones need a response follows from the categorisation under 7.2.2.2(c) and the monitoring under 7.2.2.2(g). The text sets no period.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "vulnerability-management"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.4",
+      "force": "mandatory",
+      "title": "Continual monitoring of vehicles after registration",
+      "text": "The manufacturer demonstrates that the monitoring under 7.2.2.2(g) is continual. It includes vehicles after their first registration, and the ability to detect and analyse cyber threats, vulnerabilities and cyber-attacks from vehicle data and vehicle logs. That ability respects paragraph 1.3 and the privacy rights of owners and drivers, consent in particular.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "vulnerability-monitoring", "privacy"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.5",
+      "force": "mandatory",
+      "title": "Dependencies on suppliers and service providers",
+      "text": "The manufacturer demonstrates how its cybersecurity management system manages the dependencies that the requirements of 7.2.2.2 create on contracted suppliers, service providers and its own sub-organisations.",
+      "subjects": ["vehicle-cybersecurity", "management-system", "supply-chain"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.1",
+      "force": "mandatory",
+      "title": "Valid certificate for the management system",
+      "text": "The manufacturer holds a certificate of compliance for its cybersecurity management system that is valid and relevant to the vehicle type under approval. There is one exception, for approvals of M, N and O vehicles first issued before 1 July 2024, L vehicles first issued before 1 July 2029, and each extension thereof: a manufacturer that can show that the type could not be developed under the management system shows instead that cybersecurity was adequately considered while the type was developed.",
+      "subjects": ["vehicle-cybersecurity", "type-approval", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["type-approval-record"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.2",
+      "force": "mandatory",
+      "title": "Supplier-related risks of the vehicle type",
+      "text": "For the vehicle type under approval, the manufacturer identifies the risks that come from its suppliers and manages them.",
+      "subjects": ["vehicle-cybersecurity", "risk-management", "supply-chain", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "supplier-assessment"],
+      "needs": { "supplier-assessment": {"supplier-assessment": ["supplier", "scope", "method", "decision"]} },
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.3-7.3.4",
+      "force": "mandatory",
+      "title": "Vehicle-type risk assessment and proportionate mitigations",
+      "text": "For the vehicle type under approval, the manufacturer identifies critical elements and assesses risks from vehicle and external-system interactions. The threat baseline includes Annex 5 Part A. Proportionate mitigations include all relevant Annex 5 Parts B and C measures; where a measure is not relevant or not sufficient for an identified risk, another appropriate mitigation is implemented. For approvals of M, N and O vehicles first issued before 1 July 2024, L vehicles first issued before 1 July 2029, and each extension thereof, when an Annex 5 Part B or C measure is technically infeasible, another appropriate mitigation is implemented and the manufacturer provides its feasibility assessment to the approval authority. A person evaluates the evidence and accepts any residual risk; a vulnerability or anomaly record is supporting evidence rather than a legal conclusion.",
+      "subjects": ["vehicle-cybersecurity", "risk-management", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records", "anomaly-list"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.5",
+      "force": "mandatory",
+      "title": "Secured environments for aftermarket software",
+      "text": "If the vehicle type has dedicated environments in which aftermarket software, services, applications or data are stored and executed, the manufacturer secures them with appropriate and proportionate measures.",
+      "subjects": ["vehicle-cybersecurity", "aftermarket-software", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r155_aftermarket_environment_provided", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.3.6",
+      "force": "mandatory",
+      "title": "Testing of the security measures before approval",
+      "text": "Before type approval, the manufacturer tests the implemented security measures appropriately and sufficiently to verify that they are effective.",
+      "subjects": ["vehicle-cybersecurity", "verification", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.7(a)",
+      "force": "mandatory",
+      "title": "Measures that detect and prevent attacks",
+      "text": "The vehicle type has measures that detect and prevent cyber-attacks against its vehicles.",
+      "subjects": ["vehicle-cybersecurity", "attack-detection", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.7(b)",
+      "force": "mandatory",
+      "title": "Measures that support monitoring by the manufacturer",
+      "text": "The vehicle type has measures that support the ability of the manufacturer to monitor for the threats, vulnerabilities and cyber-attacks relevant to the type.",
+      "subjects": ["vehicle-cybersecurity", "vulnerability-monitoring", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.7(c)",
+      "force": "mandatory",
+      "title": "Measures that provide data for forensic analysis",
+      "text": "The vehicle type has measures that provide the forensic data needed to analyse attempted and successful cyber-attacks.",
+      "subjects": ["vehicle-cybersecurity", "forensics", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.3.8",
+      "force": "mandatory",
+      "title": "Cryptographic modules in line with consensus standards",
+      "text": "The cryptographic modules used to meet the Regulation follow consensus standards. The manufacturer justifies the use of a module that does not.",
+      "subjects": ["vehicle-cybersecurity", "cryptography", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.4.1",
+      "force": "mandatory",
+      "title": "Cybersecurity monitoring report",
+      "text": "The manufacturer reports monitoring outcomes to the approval authority or technical service at least once a year, or more frequently when relevant. Reports include relevant information on new cyber-attacks and confirm whether implemented vehicle-type mitigations remain effective and what additional actions were taken. The manufacturer supplies the monitoring and authority-report records.",
+      "subjects": ["vehicle-cybersecurity", "vulnerability-monitoring", "reporting"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["anomaly-list", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r155_vehicle_in_scope", "value": "yes" },
+      "reportingObligations": [
+        {
+          "regime": "r155-monitoring",
+          "stage": "R155 monitoring report",
+          "deadline": {
+            "kind": "after_report_months",
+            "stage": "R155 monitoring report",
+            "occurrence": "latest",
+            "months": 12
+          },
+          "recipient": "The approval authority or the technical service",
+          "recipientKinds": ["authority", "regulator", "other"],
+          "contents": [
+            "The outcome of the monitoring activities",
+            "Relevant information on new cyber-attacks",
+            "Confirmation that the mitigations for the vehicle types are still effective",
+            "Additional actions taken"
+          ],
+          "citations": ["Paragraph 7.4.1"],
+          "note": "At least once a year, or more frequently if relevant. The text does not say from which day the year is counted. This record counts 12 months from the last report sent, so the first report has no date."
+        }
+      ]
+    }
+  ]
+}

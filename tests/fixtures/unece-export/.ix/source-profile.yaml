@@ -1,5 +1,8 @@
 profile: unece-vehicle-cybersecurity-updates
 context:
   r155_vehicle_in_scope: yes
+  r155_aftermarket_environment_provided: yes
   r156_vehicle_in_scope: yes
   r156_vehicle_approved_to_01_series_and_registered: yes
+  r156_vehicle_type_has_rxswin: yes
+  r156_over_the_air_updates: yes

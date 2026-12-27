@@ -188,21 +188,25 @@ const CASES: &[Case] = &[
         uncovered: "annex-iii-1.2.1(a),(d)",
         not_applicable: Some("annex-iii-1.2.1(f)"),
     },
-    // One condition decides all three clauses of this set (FR-032); the run out
-    // of scope is in `OUT_OF_SCOPE`.
+    // The run out of scope is in `OUT_OF_SCOPE`.
     Case {
         set: "vehicle-cybersecurity-r155",
-        context: &["r155_vehicle_in_scope=yes"],
-        covered: "7.2.2.2",
+        context: &[
+            "r155_vehicle_in_scope=yes",
+            "r155_aftermarket_environment_provided=no",
+        ],
+        covered: "7.2.2.2(a)",
         cover: Cover::Delegated,
         uncovered: "7.4.1",
-        not_applicable: None,
+        not_applicable: Some("7.3.5"),
     },
     Case {
         set: "vehicle-software-updates-r156",
         context: &[
             "r156_vehicle_in_scope=yes",
             "r156_vehicle_approved_to_01_series_and_registered=no",
+            "r156_vehicle_type_has_rxswin=yes",
+            "r156_over_the_air_updates=yes",
         ],
         covered: "7.1.1.3",
         cover: Cover::Delegated,

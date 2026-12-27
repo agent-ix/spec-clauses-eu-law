@@ -2,23 +2,25 @@ schemaVersion: submission-profile-v1
 name: unece-vehicle-cybersecurity-updates
 title: UNECE vehicle cybersecurity and software updates
 bundleId: UNECE-VEHICLE-CYBERSECURITY-UPDATES
-description: Manufacturer evidence package for selected vehicle cybersecurity and software-update requirements under UN Regulations No. 155 and 156. The package exposes declared applicability and evidence gaps without determining approval or conformity.
+description: Manufacturer evidence package for the vehicle cybersecurity and software-update duties of a vehicle manufacturer under UN Regulations No. 155 and 156. The clause sets name the duties that they leave out. The package exposes declared applicability and evidence gaps without determining approval or conformity.
 sections:
   - id: cybersecurity-management-system
     title: Cybersecurity management system and vulnerability monitoring
     clauses:
-      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
-        ids: ["7.2.2.2"]
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10-data2"}
+        ids: ["7.2.2.1", "7.2.2.2(a)", "7.2.2.2(b)", "7.2.2.2(c)", "7.2.2.2(d)", "7.2.2.2(e)", "7.2.2.2(f)", "7.2.2.2(g)", "7.2.2.2(h)", "7.2.2.3", "7.2.2.4", "7.2.2.5"]
     documents: [threat-model, security-controls, vulnerability-management-plan, anomalies, incidents, verification-report]
     clientProvided:
       - id: unece-csms-governance
         description: Manufacturer evidence for CSMS governance, lifecycle processes, supplier dependencies and continuous monitoring.
+      - id: unece-csms-process-descriptions
+        description: Manufacturer's descriptions of the processes for identifying, assessing, categorising, treating and verifying risks, testing vehicle types, keeping the risk assessment current, monitoring, detecting and responding, mitigating within a reasonable timeframe and providing data to analyse attacks.
       - id: vehicle-vulnerability-findings
         description: Manufacturer's vehicle-specific vulnerability and cyber-attack findings, response status and actions for review by the approval authority.
   - id: annual-monitoring-report
     title: Annual cybersecurity monitoring report
     clauses:
-      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10-data2"}
         ids: ["7.4.1"]
     documents: [anomalies, incidents, verification-report]
     clientProvided:
@@ -27,8 +29,8 @@ sections:
   - id: vehicle-type-risk-and-controls
     title: Vehicle-type threat baseline and mitigation evidence
     clauses:
-      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10"}
-        ids: ["7.3.3-7.3.4"]
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10-data2"}
+        ids: ["7.3.2", "7.3.3-7.3.4", "7.3.5", "7.3.6", "7.3.7(a)", "7.3.7(b)", "7.3.7(c)", "7.3.8"]
     documents: [threat-model, security-controls, anomalies, verification-report]
     clientProvided:
       - id: vehicle-annex-5-threat-analysis
@@ -37,11 +39,41 @@ sections:
         description: Manufacturer's record of the appropriate implemented alternative when an Annex 5 Part B or C mitigation is not relevant or not sufficient; for M, N and O approvals first issued before 1 July 2024, L approvals first issued before 1 July 2029, and each extension, this includes the technical-feasibility assessment for any infeasible measure submitted to the approval authority.
       - id: vehicle-risk-assessment-context
         description: Manufacturer-confirmed vehicle-type critical elements, external-system interactions and residual-risk decisions.
+      - id: vehicle-supplier-risk-assessments
+        description: Manufacturer's assessments of the supplier-related risks of the vehicle type and how each is managed.
+      - id: vehicle-security-test-results
+        description: Manufacturer's tests, carried out before type approval, that show the implemented security measures to be effective, including the measures for detection, prevention, monitoring support and forensic data.
+      - id: vehicle-cryptographic-module-list
+        description: Manufacturer's list of the cryptographic modules used, the consensus standard that each follows, and the justification for each that follows none.
+  - id: approval-certificate-and-retention
+    title: Certificate and retained approval documentation
+    clauses:
+      - set: {authority: unece, id: vehicle-cybersecurity-r155, version: "2025-01-10-data2"}
+        ids: ["3.3", "7.3.1"]
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
+        ids: ["3.7"]
+    documents: [verification-report]
+    clientProvided:
+      - id: vehicle-csms-certificate
+        description: Manufacturer's valid certificate of compliance for the cybersecurity management system relevant to the vehicle type, or, for the approvals that paragraph 7.3.1 excepts, its evidence that the type could not be developed under the system and that cybersecurity was considered.
+      - id: vehicle-approval-documentation-index
+        description: Manufacturer's index of the formal documentation packages and the additional material for both Regulations, where they are kept, and how they stay available for at least 10 years after production ends.
+  - id: software-update-processes
+    title: Software update management processes
+    clauses:
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
+        ids: ["7.1.1.1", "7.1.1.2", "7.1.1.4", "7.1.1.5", "7.1.1.6", "7.1.1.7", "7.1.1.8", "7.1.1.9", "7.1.1.10", "7.1.1.11", "7.1.1.12", "7.1.1.13"]
+    documents: [release-record, verification-report]
+    clientProvided:
+      - id: vehicle-update-process-descriptions
+        description: Manufacturer's descriptions of the processes to identify software and hardware, access and verify RXSWIN information, find interdependencies and target vehicles, confirm compatibility, assess the effect of an update on type approval, functions and safe operation, inform users and give authorities the records.
+      - id: vehicle-update-impact-assessments
+        description: Manufacturer's recorded assessment for each update of its effect on type-approved systems, on functions and parameters that legislation defines, and on other systems needed for safe and continued operation.
   - id: software-update-management
     title: RXSWIN assignment and software-update records
     clauses:
-      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04"}
-        ids: ["7.1.1.3", "7.1.2.2", "7.1.2.3", "7.1.2.5"]
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
+        ids: ["7.1.1.3", "7.1.2.1", "7.1.2.2", "7.1.2.3", "7.1.2.4", "7.1.2.5"]
     documents: [release-record, verification-report]
     clientProvided:
       - id: vehicle-software-update-change-report
@@ -50,10 +82,32 @@ sections:
         description: Manufacturer's before-and-after configurations of affected type-approved systems, unique hardware and software identifiers, software versions and relevant vehicle or system parameters.
       - id: vehicle-rx-swin-auditable-register
         description: Manufacturer's auditable per-RXSWIN register of relevant software before and after updates, software versions and integrity-validation data.
+      - id: vehicle-update-target-vehicles
+        description: Manufacturer's list of target vehicles for each update, with the confirmation that their last known configuration is compatible.
+  - id: software-update-security
+    title: Security of updates and of the update process
+    clauses:
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
+        ids: ["7.1.3.1", "7.1.3.2", "7.1.3.3", "7.2.1.1"]
+    documents: [threat-model, security-controls, verification-report]
+    clientProvided:
+      - id: vehicle-update-protection-evidence
+        description: Manufacturer's evidence that updates, the update process and the delivery system are protected, that a compromised or invalid update is reasonably prevented, and that software functions and code are verified and validated.
+  - id: over-the-air-updates
+    title: Over-the-air updates
+    clauses:
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
+        ids: ["7.1.5.1", "7.1.5.2", "7.2.2.1.1", "7.2.2.1.2", "7.2.2.1.3", "7.2.2.2", "7.2.2.3", "7.2.2.4", "7.2.2.5"]
+    documents: [verification-report]
+    clientProvided:
+      - id: vehicle-over-the-air-safety-evidence
+        description: Manufacturer's evidence for the vehicle type on recovery after a failed update, power, preconditions, safe execution, updates while driving and updates that need a skilled person.
+      - id: vehicle-over-the-air-user-information
+        description: Manufacturer's evidence of what the vehicle user is told before and after an over-the-air update.
   - id: registered-01-series-update-restriction
     title: Updates to already registered 01-series vehicles
     clauses:
-      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04"}
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
         ids: ["7.1.4"]
     documents: [release-record, verification-report]
     clientProvided:
@@ -62,7 +116,7 @@ sections:
   - id: rxswin-use-and-protection
     title: RXSWIN identity, readability and protection
     clauses:
-      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04"}
+      - set: {authority: unece, id: vehicle-software-updates-r156, version: "2026-06-04-data2"}
         ids: ["7.2.1.2"]
     documents: [release-record, security-controls, verification-report]
     clientProvided:

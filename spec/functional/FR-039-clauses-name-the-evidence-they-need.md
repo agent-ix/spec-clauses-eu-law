@@ -40,6 +40,9 @@ kind of evidence and the facts that the record must show, and no record type.
 | `gdpr-2016-679` | `backup-restore-record` | `recovery-drill` | `timed_restore` | `art-32(1)(c)` |
 | `eu-gmp-annex-11` | `backup-restore-record` | `recovery-drill` | `backup_check`, `timed_restore` | `7.2` |
 | `eu-gmp-annex-11` | `business-continuity-plan` | `recovery-drill` | `plan`, `timed_restore` | `16` |
+| `vehicle-cybersecurity-r155` | `written-procedure` | `approved-procedure` | `original`, `approval`, `in_effect` | `7.2.2.2(b)`, `7.2.2.2(c)`, `7.2.2.2(d)`, `7.2.2.2(e)`, `7.2.2.2(f)` |
+| `vehicle-cybersecurity-r155` | `supplier-assessment` | `supplier-assessment` | `supplier`, `scope`, `method`, `decision` | `7.3.2` |
+| `vehicle-software-updates-r156` | `written-procedure` | `approved-procedure` | `original`, `approval`, `in_effect` | `7.1.1.2`, `7.1.1.5`, `7.1.1.8`, `7.1.3.3`, `7.1.5.1` |
 
 - `written-procedure`: A written procedure answers the clause when its record gives the place of the original, the approval and the date from which it applies. A person reads whether the approval is one, and whether the procedure covers the clause.
 - `supplier-assessment`: An assessment answers the clause when it says which supplier, what for, how and with which decision.

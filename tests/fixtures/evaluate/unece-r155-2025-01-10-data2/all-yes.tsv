@@ -1,0 +1,27 @@
+# set: unece/vehicle-cybersecurity-r155@2025-01-10-data2
+# context: r155_vehicle_in_scope=yes
+# context: r155_aftermarket_environment_provided=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+3.3	mandatory	binding	type-approval-record	
+7.2.2.1	mandatory	binding	written-procedure	
+7.2.2.2(a)	mandatory	binding	written-procedure	
+7.2.2.2(b)	mandatory	binding	security-risk-records,written-procedure	
+7.2.2.2(c)	mandatory	binding	security-risk-records,written-procedure	
+7.2.2.2(d)	mandatory	binding	verification-records,written-procedure	
+7.2.2.2(e)	mandatory	binding	verification-records,written-procedure	
+7.2.2.2(f)	mandatory	binding	security-risk-records,written-procedure	
+7.2.2.2(g)	mandatory	binding	written-procedure	
+7.2.2.2(h)	mandatory	binding	written-procedure	
+7.2.2.3	mandatory	binding	written-procedure	
+7.2.2.4	mandatory	binding	written-procedure	
+7.2.2.5	mandatory	binding	written-procedure	
+7.3.1	mandatory	binding	type-approval-record	
+7.3.2	mandatory	binding	security-risk-records,supplier-assessment	
+7.3.3-7.3.4	mandatory	binding	security-risk-records,verification-records,anomaly-list	
+7.3.5	mandatory	binding	security-risk-records,verification-records	
+7.3.6	mandatory	binding	verification-records	
+7.3.7(a)	mandatory	binding	security-risk-records,verification-records	
+7.3.7(b)	mandatory	binding	security-risk-records,verification-records	
+7.3.7(c)	mandatory	binding	security-risk-records,verification-records	
+7.3.8	mandatory	binding	security-risk-records,verification-records	
+7.4.1	mandatory	binding	anomaly-list,verification-records	
