@@ -1,0 +1,48 @@
+# set: eu/machinery-2023-1230@2026-07-27-data2
+# context: machinery_annex_iii_applies=yes
+clause_id	force	outcome	expected_outputs	reason_codes
+art-10(1)	mandatory	binding	risk-management-records,verification-records	
+art-10(2)	mandatory	binding	machinery-technical-file,machinery-conformity-assessment-record,conformity-declaration,machinery-marking-record	
+art-10(3)	mandatory	binding	machinery-technical-file,conformity-declaration,release-record	
+art-10(4)	mandatory	binding	written-procedure,machinery-post-market-record	
+art-10(5)	mandatory	binding	machinery-marking-record	
+art-10(6)	mandatory	binding	machinery-marking-record	
+art-10(7)	mandatory	binding	machinery-instructions	
+art-10(8)	mandatory	binding	conformity-declaration,machinery-instructions	
+art-10(9)	mandatory	binding	machinery-post-market-record	
+art-10(10)	mandatory	binding	written-procedure	
+art-18	mandatory	binding	risk-management-records,machinery-conformity-assessment-record,conformity-declaration	
+art-19	mandatory	binding	machinery-post-market-record	
+art-21	mandatory	binding	conformity-declaration	
+art-24	mandatory	binding	machinery-marking-record	
+art-25(2)	mandatory	unresolved	machinery-conformity-assessment-record	missing_dimension
+art-25(3)	mandatory	unresolved	machinery-conformity-assessment-record	missing_dimension
+art-25(4)	mandatory	unresolved	machinery-conformity-assessment-record	missing_dimension
+annex-iii-part-b-1	mandatory	binding	risk-management-records,security-risk-records	
+annex-iii-1.1.2	mandatory	binding	risk-management-records,verification-records,machinery-instructions	
+annex-iii-1.1.6(f),(g)	mandatory	unresolved	software-requirements,verification-records	missing_dimension
+annex-iii-1.1.9	mandatory	binding	security-risk-records,verification-records,release-record,signed-record,machinery-field-traceability	
+annex-iii-1.2.1(a),(d)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+annex-iii-1.2.1(b),(c),(e)	mandatory	unresolved	software-requirements,risk-management-records,verification-records	missing_dimension
+annex-iii-1.2.1(f)	mandatory	unresolved	release-record,signed-record,machinery-field-traceability	missing_dimension,missing_dimension
+annex-iii-1.2.1-behaviour	mandatory	unresolved	software-requirements,verification-records	missing_dimension
+annex-iii-1.2.1-wireless	mandatory	unresolved	software-requirements,verification-records	missing_dimension
+annex-iii-1.2.1-self-evolving(a),(c)	mandatory	unresolved	software-requirements,risk-management-records,verification-records	missing_dimension
+annex-iii-1.2.1-self-evolving(b)	mandatory	unresolved	software-requirements,verification-records,machinery-field-traceability	missing_dimension
+annex-iii-1.2.2	mandatory	binding	software-requirements,verification-records	
+annex-iii-1.2.3	mandatory	binding	software-requirements,verification-records	
+annex-iii-1.2.4	mandatory	binding	software-requirements,verification-records	
+annex-iii-1.2.5	mandatory	binding	software-requirements,verification-records	
+annex-iii-1.2.6	mandatory	binding	software-requirements,risk-management-records,verification-records	
+annex-iii-3.2.4	mandatory	unresolved	software-requirements,verification-records	missing_dimension
+annex-iii-3.3	mandatory	unresolved	software-requirements,verification-records,security-risk-records	missing_dimension
+annex-iv-part-a(a),(c),(d)	mandatory	binding	machinery-technical-file,software-architecture	
+annex-iv-part-a(b)	mandatory	binding	risk-management-records,security-risk-records	
+annex-iv-part-a(e),(f)	mandatory	binding	machinery-technical-file	
+annex-iv-part-a(g),(o)	mandatory	binding	verification-records,machinery-technical-file	
+annex-iv-part-a(h),(l)	mandatory	binding	written-procedure,machinery-technical-file	
+annex-iv-part-a(i),(j),(k)	mandatory	binding	machinery-instructions,machinery-technical-file	
+annex-iv-part-a(m)	mandatory	binding	release-record,machinery-technical-file	
+annex-iv-part-a(n)	mandatory	unresolved	machinery-technical-file,verification-records	missing_dimension
+annex-v-part-a	mandatory	binding	conformity-declaration	
+annex-vi	mandatory	unresolved	machinery-conformity-assessment-record,machinery-technical-file,conformity-declaration	missing_dimension

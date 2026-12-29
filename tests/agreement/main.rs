@@ -300,11 +300,6 @@ fn clauses_of_the_small_sets_apply_as_their_tables_say_for_every_combination() {
             "AI Act High-Risk Obligations Table",
         ),
         (
-            "eu/machinery-2023-1230",
-            TABLES,
-            "Machinery Applicability Table",
-        ),
-        (
             "unece/vehicle-cybersecurity-r155",
             TABLES,
             "UNECE R155 Applicability Table",
@@ -355,20 +350,28 @@ fn clauses_of_the_small_sets_apply_as_their_tables_say_for_every_combination() {
 )]
 fn clauses_of_the_large_sets_apply_as_their_tables_say_for_every_combination_they_read() {
     let mut errors = Vec::new();
-    for (name, heading, column) in [
+    for (name, file, heading, column) in [
         (
             "eu/ai-act-2024-1689-annex-iv",
+            "spec.md",
             "AI Act Annex IV Table",
             "Applicability expression",
         ),
         (
             "eu/eu-gmp-annex-11",
+            "spec.md",
             "Annex 11 Clause Table",
+            "Applicability",
+        ),
+        (
+            "eu/machinery-2023-1230",
+            TABLES,
+            "Machinery Applicability Table",
             "Applicability",
         ),
     ] {
         let (key, set) = set(name);
-        let rules = rules("spec.md", heading, column);
+        let rules = rules(file, heading, column);
         let evaluations: Vec<Evaluation> = combinations_read(&set, &rules)
             .into_iter()
             .map(|context| {

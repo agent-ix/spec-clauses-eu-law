@@ -3,3 +3,7 @@ context:
   machinery_annex_iii_applies: yes
   safety_control_system: yes
   post_market_safety_software_uploads: no
+  machinery_conformity_route: annex_i_part_a
+  machinery_self_evolving_behaviour: no
+  machinery_sensor_remote_or_autonomous: no
+  machinery_mobility: not_mobile

@@ -32,6 +32,7 @@ This specification defines a clause-only regulatory module with sets for EU law 
 - The MDR set and profiles state the transition of Article 120 (FR-037).
 - The README usage commands run as written (FR-038).
 - Clauses that a record of another module can answer name the kind of evidence and the facts that they need (FR-039).
+- Machinery set `eu/machinery-2023-1230@2026-07-27-data2`: the duties of the manufacturer, safety control systems and software, the technical documentation and conformity assessment (FR-030).
 - DORA set `eu/dora-2022-2554@2022-12-27-data2`: the duties of financial entities on ICT risk management, incidents, resilience testing and ICT third-party risk (FR-040).
 - Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
 - GDPR Articles 25, 30, 32 and 35; the person-supplied controller/processor, high-risk-processing, and Article 30(5) applicability values; human approval for DPIA residual-risk acceptance; and the security-analysis skill's coverage boundary for GDPR material.
@@ -404,6 +405,11 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | anomaly-list | record | Unresolved anomalies reported by the package consumer's `anomaly report`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | release-record | record | Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet. |
 | machinery-field-traceability | record | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery. |
+| machinery-technical-file | document | Manufacturer-supplied technical documentation of the machinery or related product; no toolchain producer. |
+| machinery-instructions | document | Manufacturer-supplied instructions for use and safety information; no toolchain producer. |
+| machinery-marking-record | record | Manufacturer-supplied evidence of the identification, contact details and CE marking on the product. |
+| machinery-conformity-assessment-record | record | Manufacturer-supplied record of the conformity assessment procedure, with the notified body certificate where one is required. |
+| machinery-post-market-record | record | Manufacturer-supplied record of sample tests, complaints, corrective actions, notices to authorities and supply chain contacts. |
 | it-requirements-statement | document | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use; no toolchain producer. |
 | written-procedure | procedure | Customer-owned written procedure. |
 | signed-record | record | Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet. |
@@ -474,6 +480,11 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 |---|---|---|
 | verification-records | run | `quoin evidence record` run records of test suites. |
 | machinery-field-traceability | customer-artifact | Record that the manufacturer supplies as the customer; no command makes it. |
+| machinery-technical-file | customer-artifact | Document or record that the manufacturer supplies as the customer; no command makes it. |
+| machinery-instructions | customer-artifact | Document or record that the manufacturer supplies as the customer; no command makes it. |
+| machinery-marking-record | customer-artifact | Document or record that the manufacturer supplies as the customer; no command makes it. |
+| machinery-conformity-assessment-record | customer-artifact | Document or record that the manufacturer supplies as the customer; no command makes it. |
+| machinery-post-market-record | customer-artifact | Document or record that the manufacturer supplies as the customer; no command makes it. |
 | it-requirements-statement | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | written-procedure | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | access-control | customer-artifact | Document or record that the customer supplies; no command makes it. |
@@ -550,6 +561,7 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | eu-gmp-annex-11 | 15 | batch-certification-record, written-procedure |
 | eu-gmp-annex-11 | 16 | business-continuity-plan |
 | eu-gmp-annex-11 | 17 | archive-verification-record, written-procedure |
+| machinery-2023-1230 | art-10(10) | written-procedure |
 | dora-2022-2554 | art-9(4)(a) | written-procedure |
 | dora-2022-2554 | art-9(4)(f) | written-procedure |
 | dora-2022-2554 | art-11(1) | continuity-policy |
@@ -575,7 +587,7 @@ A clause whose expected outputs are all procedures is customer-owned and require
 
 ## Requirements Architecture
 
-FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. FR-034 defines the reporting deadlines of DORA, the AI Act, the MDR and R155. FR-035 requires the submission profiles to show the recorded incidents. FR-036 names the generated security risk assessment in the MDR software profile. FR-037 states the MDR transition of Article 120. FR-038 requires the README usage commands to run as written. FR-039 lists the clauses that name the kind of evidence and the facts that they need. FR-040 defines the coverage and inputs of the DORA set. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
+FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery set on software, control systems, technical documentation and conformity, and its submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. FR-034 defines the reporting deadlines of DORA, the AI Act, the MDR and R155. FR-035 requires the submission profiles to show the recorded incidents. FR-036 names the generated security risk assessment in the MDR software profile. FR-037 states the MDR transition of Article 120. FR-038 requires the README usage commands to run as written. FR-039 lists the clauses that name the kind of evidence and the facts that they need. FR-040 defines the coverage and inputs of the DORA set. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
 
 Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032, FR-034 through FR-040; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006; FR-034 → FR-001, FR-006, FR-017, FR-032. FR-035 → FR-005, FR-006. FR-036 → FR-005, FR-035. FR-037 → FR-003. FR-038 → FR-027. FR-039 → FR-006. FR-040 → FR-001, FR-006, FR-034. NFR-004 constrains FR-023 through FR-028.
 

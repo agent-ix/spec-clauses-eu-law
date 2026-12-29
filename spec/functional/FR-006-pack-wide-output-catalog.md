@@ -66,7 +66,12 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | ict-third-party-register | Customer-owned register of information on contracts for ICT services and the yearly report on it | catalog |
 | ict-third-party-strategy | Customer-owned strategy and policy on ICT third-party risk | catalog |
 | it-requirements-statement | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use | catalog |
+| machinery-conformity-assessment-record | Manufacturer-supplied record of the conformity assessment procedure, with the notified body certificate where one is required | catalog |
 | machinery-field-traceability | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery | catalog |
+| machinery-instructions | Manufacturer-supplied instructions for use and safety information | catalog |
+| machinery-marking-record | Manufacturer-supplied evidence of the identification, contact details and CE marking on the product | catalog |
+| machinery-post-market-record | Manufacturer-supplied record of sample tests, complaints, corrective actions, notices to authorities and supply chain contacts | catalog |
+| machinery-technical-file | Manufacturer-supplied technical documentation of the machinery or related product | catalog |
 | model-description | Customer-supplied original description of AI system purpose, version, behavior, limits and use | catalog |
 | periodic-evaluation-record | Customer-owned periodic evaluation of a system's validated and compliant state | catalog |
 | post-market-monitoring-plan | Customer-supplied provider plan and evidence for post-market performance monitoring | catalog |

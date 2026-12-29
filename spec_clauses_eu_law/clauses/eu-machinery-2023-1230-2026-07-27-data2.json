@@ -1,0 +1,1520 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "eu",
+  "id": "machinery-2023-1230",
+  "title": "Machinery safety control systems, software, technical file and conformity",
+  "version": "2026-07-27-data2",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "EUR-Lex consolidated legal texts are available for reuse under the EUR-Lex legal notice; this set contains original summaries, with changes made.",
+    "attribution": "© European Union. Source: https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng | This set contains original summaries and changes made. EUR-Lex legal notice: https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en"
+  },
+  "source": {
+    "title": "Regulation (EU) 2023/1230 on machinery",
+    "identifier": "Regulation (EU) 2023/1230, consolidated to 27 July 2026, Articles 10, 18, 19, 21, 24 and 25(2) to (4); Annex III, Part B, point 1 and sections 1.1.2, 1.1.6(f) and (g), 1.1.9, 1.2, 3.2.4 and 3.3 (introductory part); Annex IV, Part A; Annex V, Part A; Annex VI; corrected Article 54 gives 20 January 2027 as the general application date",
+    "officialUrl": "https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng"
+  },
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "Select this set for the manufacturer of machinery or a related product, or for the person that Article 18 treats as one. It holds the general duties of that manufacturer, the parts of Annex III on risk assessment, safety integration, protection against corruption, control systems and autonomous operation, and the technical documentation, declaration and module A. A requirement of Annex III applies only when its hazard exists for the product, except sections 1.1.2, 1.7.3 and 1.7.4 (Annex III, Part B, point 2); the set does not decide that. The caller declares whether the duties apply, which conformity assessment route Annex I leads to, and whether the product has a safety control system, uploads of safety software after sale, self-evolving behaviour, safety operations driven by sensors, remote control or autonomy, and mobility.",
+    "omissions": [
+      {
+        "what": "Annex III sections 1.1.3 to 1.1.5, 1.1.6(a) to (e), 1.1.7, 1.1.8, 1.3 to 1.7, chapter 2, sections 3.1, 3.2.1 to 3.2.3, 3.3.1 to 3.6, and chapters 4 to 6",
+        "ids": [
+          "annex-iii-1.1.3-to-1.1.5",
+          "annex-iii-1.1.6(a)-(e)",
+          "annex-iii-1.1.7",
+          "annex-iii-1.1.8",
+          "annex-iii-1.3-to-1.7",
+          "annex-iii-2",
+          "annex-iii-3.1",
+          "annex-iii-3.2.1-to-3.2.3",
+          "annex-iii-3.3.1-to-3.6",
+          "annex-iii-4-to-6"
+        ],
+        "reason": "Requirements on mechanical, electrical, thermal, noise, lifting and other hazards, on operating positions, on warnings, marking and the contents of the instructions, and on particular kinds of machinery. They bind when the hazard exists. The manufacturer needs them in addition to this set."
+      },
+      {
+        "what": "Annexes VII to X",
+        "ids": [
+          "annex-vii",
+          "annex-viii",
+          "annex-ix",
+          "annex-x"
+        ],
+        "reason": "Detailed steps of modules B, C, H and G. The clauses on Article 25(2) and (3) say when one of them is required; the steps are agreed with the notified body."
+      },
+      {
+        "what": "Articles 11 to 17 and 22, Annex IV, Part B, Annex V, Part B, and Annex XI",
+        "ids": [
+          "art-11",
+          "art-12",
+          "art-13",
+          "art-14",
+          "art-15",
+          "art-16",
+          "art-17",
+          "art-22",
+          "annex-iv-part-b",
+          "annex-v-part-b",
+          "annex-xi"
+        ],
+        "reason": "Duties for partly completed machinery and of authorised representatives, importers and distributors. An importer or distributor that sells under its own name, or changes a product so that compliance may be affected, has the duties of a manufacturer under Article 17."
+      },
+      {
+        "what": "Articles 1 to 9, 20, 23, 25(1) and (5), 26 to 54, and Annexes I, II and XII",
+        "ids": [
+          "art-1-to-9",
+          "art-20",
+          "art-23",
+          "art-25(1)",
+          "art-25(5)",
+          "art-26-to-54",
+          "annex-i",
+          "annex-ii",
+          "annex-xii"
+        ],
+        "reason": "Scope, definitions, lists of categories, presumption of conformity, notified bodies, market surveillance, emergency procedures, and transitional and final provisions. Under Article 20(9), a certificate from a listed European cybersecurity scheme gives a presumption of conformity with sections 1.1.9 and 1.2.1 as far as it covers them. Under Article 52, products placed on the market before 20 January 2027 under the earlier Directive may stay available."
+      },
+      {
+        "what": "Requirements for high-risk AI systems that the Commission is to add to Annex III under Article 8",
+        "ids": [
+          "annex-iii-high-risk-ai"
+        ],
+        "reason": "Not adopted in the consolidated text that was read. Article 8 calls for delegated acts that apply by 2 August 2028."
+      }
+    ],
+    "comparison": {
+      "status": "not_compared",
+      "reason": "The clauses were written from the consolidated English text of 27 July 2026. The finished clauses have not been compared with the text a second time."
+    }
+  },
+  "classificationDimensions": {
+    "machinery_annex_iii_applies": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "safety_control_system": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "post_market_safety_software_uploads": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "machinery_conformity_route": {
+      "values": [
+        "annex_i_part_a",
+        "annex_i_part_b",
+        "not_listed"
+      ]
+    },
+    "machinery_self_evolving_behaviour": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "machinery_sensor_remote_or_autonomous": {
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    "machinery_mobility": {
+      "values": [
+        "autonomous",
+        "other_mobile",
+        "not_mobile"
+      ]
+    }
+  },
+  "outputCatalog": {
+    "risk-management-records": {
+      "kind": "record",
+      "description": "`spec-objects-safety` `hazard` and `failure_mode` artifacts; the package consumer's `risk-summary`.",
+      "producers": [
+        "repository-record:hazard",
+        "repository-record:failure_mode"
+      ]
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": [
+        "run"
+      ]
+    },
+    "machinery-technical-file": {
+      "kind": "document",
+      "description": "Manufacturer-supplied technical documentation of the machinery or related product; no toolchain producer.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "machinery-conformity-assessment-record": {
+      "kind": "record",
+      "description": "Manufacturer-supplied record of the conformity assessment procedure, with the notified body certificate where one is required.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "conformity-declaration": {
+      "kind": "document",
+      "description": "Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "machinery-marking-record": {
+      "kind": "record",
+      "description": "Manufacturer-supplied evidence of the identification, contact details and CE marking on the product.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "release-record": {
+      "kind": "record",
+      "description": "Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+    },
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "machinery-post-market-record": {
+      "kind": "record",
+      "description": "Manufacturer-supplied record of sample tests, complaints, corrective actions, notices to authorities and supply chain contacts.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "machinery-instructions": {
+      "kind": "document",
+      "description": "Manufacturer-supplied instructions for use and safety information; no toolchain producer.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "security-risk-records": {
+      "kind": "record",
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": [
+        "repository-record:threat",
+        "repository-record:risk",
+        "repository-record:control"
+      ]
+    },
+    "software-requirements": {
+      "kind": "record",
+      "description": "Requirements authored with the `spec-artifacts-iso` StR, FR, and NFR archetypes.",
+      "producers": [
+        "repository-record:FR",
+        "repository-record:NFR",
+        "repository-record:StR"
+      ]
+    },
+    "signed-record": {
+      "kind": "record",
+      "description": "Signed commits and tags verified by the `signature-verify` capability. No accepted evidence: only a check of the signatures or approvals proves this, and this set names no evidence record kind for it yet."
+    },
+    "machinery-field-traceability": {
+      "kind": "record",
+      "description": "Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery.",
+      "producers": [
+        "customer-artifact"
+      ]
+    },
+    "software-architecture": {
+      "kind": "record",
+      "description": "`spec-objects-architecture` `part`, `port`, `connection`, and `allocation` artifacts; ADR artifacts from `spec-artifacts-process`.",
+      "producers": [
+        "repository-record:part",
+        "repository-record:port",
+        "repository-record:connection",
+        "repository-record:allocation",
+        "repository-record:ADR"
+      ]
+    }
+  },
+  "clauses": [
+    {
+      "id": "art-10(1)",
+      "force": "mandatory",
+      "title": "Design and construct to the Annex III requirements",
+      "text": "A manufacturer that places machinery or a related product on the market, or puts it into service, makes sure that its design and construction meet the applicable health and safety requirements of Annex III.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "risk-management-records",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "art-10(2)",
+      "force": "mandatory",
+      "title": "Complete the file, assessment, declaration and marking first",
+      "text": "Before the product is placed on the market or put into service, the manufacturer has the technical documentation ready and has completed the conformity assessment procedure, itself or through another party. When the assessment shows that the product complies, the manufacturer issues the EU declaration of conformity and applies the CE marking.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-technical-file",
+        "machinery-conformity-assessment-record",
+        "conformity-declaration",
+        "machinery-marking-record"
+      ]
+    },
+    {
+      "id": "art-10(3)",
+      "force": "mandatory",
+      "title": "Keep the technical file and declaration for 10 years",
+      "text": "The technical documentation and the declaration stay available to market surveillance authorities for 10 years or longer from the placing on the market or putting into service. A national authority that gives reasons can also obtain the source code or programming logic held in the file, if it needs that code to check compliance with Annex III.",
+      "subjects": [
+        "machinery",
+        "records",
+        "software-traceability"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-technical-file",
+        "conformity-declaration",
+        "release-record"
+      ]
+    },
+    {
+      "id": "art-10(4)",
+      "force": "mandatory",
+      "title": "Keep series production in conformity",
+      "text": "For series production, procedures keep each product in conformity when the process, the design, the product characteristics or the standards and specifications behind the declaration change. Where the risks make it appropriate, the manufacturer tests samples of products already on the market and investigates the results. If necessary it keeps a register of complaints, non-conforming products and recalls, and it tells distributors about this monitoring.",
+      "subjects": [
+        "machinery",
+        "change-management",
+        "post-market"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "machinery-post-market-record"
+      ]
+    },
+    {
+      "id": "art-10(5)",
+      "force": "mandatory",
+      "title": "Identify the product and its year of construction",
+      "text": "The product shows its model, series or type, the year in which its manufacture was completed, and any batch, serial or other number that identifies it. If size or nature prevents this, the information is on the packaging or in an accompanying document.",
+      "subjects": [
+        "machinery",
+        "marking"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-marking-record"
+      ]
+    },
+    {
+      "id": "art-10(6)",
+      "force": "mandatory",
+      "title": "Give the manufacturer's contact details",
+      "text": "The product shows the name or trade mark of the manufacturer, one postal address and a digital contact, in a language that users and authorities understand easily. If the product cannot carry them, they are on the packaging or in an accompanying document.",
+      "subjects": [
+        "machinery",
+        "marking"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-marking-record"
+      ]
+    },
+    {
+      "id": "art-10(7)",
+      "force": "mandatory",
+      "title": "Supply instructions for use and safety information",
+      "text": "Clear and legible instructions, in a language that the Member State accepts for its users, accompany the product and name its model. Digital instructions are allowed if the product shows how to reach them; if users can print, download and save them, also when they are embedded in the product software; and if they stay online for the expected lifetime and for 10 years or longer from the placing on the market. A user who asks at the time of purchase gets paper instructions free of charge within one month. If non-professional users may use the product, the essential safety information is on paper.",
+      "subjects": [
+        "machinery",
+        "instructions"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-instructions"
+      ]
+    },
+    {
+      "id": "art-10(8)",
+      "force": "mandatory",
+      "title": "Supply the declaration of conformity with the product",
+      "text": "The declaration accompanies the product, or the instructions give the internet address or machine-readable code that leads to it. A digital declaration stays online for the expected lifetime and in any event for 10 years or longer.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "conformity-declaration",
+        "machinery-instructions"
+      ]
+    },
+    {
+      "id": "art-10(9)",
+      "force": "mandatory",
+      "title": "Correct non-conforming products and tell authorities of risks",
+      "text": "A manufacturer that has reason to believe that a product does not conform immediately corrects, withdraws or recalls it. If the product presents a risk, the manufacturer also immediately informs the authorities of each Member State where it supplied the product or put it into service, with details of the non-conformity and the action taken.",
+      "subjects": [
+        "machinery",
+        "post-market",
+        "corrective-action"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-post-market-record"
+      ]
+    },
+    {
+      "id": "art-10(10)",
+      "force": "mandatory",
+      "title": "Answer reasoned requests and cooperate with authorities",
+      "text": "When a national authority makes a reasoned request, the manufacturer gives it everything needed to show conformity, on paper or digitally and in a language the authority understands easily. It also cooperates in action to remove risks that its products present.",
+      "subjects": [
+        "machinery",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure"
+      ]
+    },
+    {
+      "id": "art-18",
+      "force": "mandatory",
+      "title": "Treat a substantial modification as new manufacture",
+      "text": "Whoever substantially modifies a product that is already on the market or in service takes on the duties of a manufacturer under Article 10 for the affected product, as the risk assessment shows. A digital change can be a substantial modification. That person declares conformity on their sole responsibility and applies the Article 25 procedure. A non-professional user who modifies a product for their own use is exempt.",
+      "subjects": [
+        "machinery",
+        "change-management",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "person who substantially modifies the product"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "risk-management-records",
+        "machinery-conformity-assessment-record",
+        "conformity-declaration"
+      ]
+    },
+    {
+      "id": "art-19",
+      "force": "mandatory",
+      "title": "Identify suppliers and customers for 10 years",
+      "text": "On request, the manufacturer tells market surveillance authorities which economic operators supplied it with machinery products and which it supplied. It keeps that information for 10 years or longer after each supply.",
+      "subjects": [
+        "machinery",
+        "records",
+        "authority-request"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-post-market-record"
+      ]
+    },
+    {
+      "id": "art-21",
+      "force": "mandatory",
+      "title": "Issue and maintain the EU declaration of conformity",
+      "text": "The declaration states that the applicable Annex III requirements have been shown to be met. It follows the model in Annex V, Part A, holds what the chosen assessment module asks for, is kept current and is translated as each Member State requires. If several Union acts require a declaration, one declaration covers and identifies them all. By issuing it, the manufacturer takes responsibility for compliance.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "conformity-declaration"
+      ]
+    },
+    {
+      "id": "art-24",
+      "force": "mandatory",
+      "title": "Apply the CE marking correctly",
+      "text": "The CE marking is on the product before it is placed on the market or put into service, and is visible, legible and indelible. If the nature of the product does not allow or justify that, it is on the packaging and the accompanying documents. When a notified body takes part in the assessment procedure, its identification number follows the marking.",
+      "subjects": [
+        "machinery",
+        "marking",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-marking-record"
+      ]
+    },
+    {
+      "id": "art-25(2)",
+      "force": "mandatory",
+      "title": "Use a notified body for Annex I Part A products",
+      "text": "For a category in Annex I, Part A, the manufacturer applies one of three procedures: EU type-examination followed by conformity to type (modules B and C), full quality assurance (module H), or unit verification (module G). Internal production control alone is not available. Part A includes safety components, and machinery with embedded systems, whose self-evolving behaviour uses machine learning to ensure safety functions.",
+      "subjects": [
+        "machinery",
+        "conformity",
+        "notified-body"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_conformity_route",
+            "value": "annex_i_part_a"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-conformity-assessment-record"
+      ]
+    },
+    {
+      "id": "art-25(3)",
+      "force": "mandatory",
+      "title": "Choose the procedure for Annex I Part B products",
+      "text": "For a category in Annex I, Part B, internal production control (module A) is available only if the product follows harmonised standards or common specifications that are specific to the category and cover every relevant requirement. Otherwise the manufacturer applies modules B and C, module H or module G. Part B includes logic units that ensure safety functions.",
+      "subjects": [
+        "machinery",
+        "conformity",
+        "notified-body"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_conformity_route",
+            "value": "annex_i_part_b"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-conformity-assessment-record"
+      ]
+    },
+    {
+      "id": "art-25(4)",
+      "force": "mandatory",
+      "title": "Apply internal production control to unlisted products",
+      "text": "For a category that Annex I does not list, the manufacturer applies internal production control (module A).",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_conformity_route",
+            "value": "not_listed"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-conformity-assessment-record"
+      ]
+    },
+    {
+      "id": "annex-iii-part-b-1",
+      "force": "mandatory",
+      "title": "Carry out an iterative risk assessment and risk reduction",
+      "text": "A risk assessment establishes which Annex III requirements apply, and its results drive the design. The manufacturer repeats these steps: set the limits of the product, foreseeable misuse included; find the hazards; estimate and evaluate the risks; and remove hazards or reduce risks in the order of section 1.1.2. The assessment covers hazards from behaviour that is intended to evolve over the lifecycle at varying levels of autonomy, and risks between machines that work together as one.",
+      "subjects": [
+        "machinery",
+        "risk-assessment"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "risk-management-records",
+        "security-risk-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.1.2",
+      "force": "mandatory",
+      "title": "Integrate safety in the design in the set order",
+      "text": "The product is fit for its function and can be operated, set and maintained safely over its foreseeable lifetime, also under foreseeable misuse. The manufacturer first designs hazards out or minimises them, then adds protective measures, then informs users of the risks that remain. The design considers operators who wear protective equipment. Where applicable, users can test the safety functions with the equipment and test procedures supplied.",
+      "subjects": [
+        "machinery",
+        "risk-assessment",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "risk-management-records",
+        "verification-records",
+        "machinery-instructions"
+      ]
+    },
+    {
+      "id": "annex-iii-1.1.6(f),(g)",
+      "force": "mandatory",
+      "title": "Adapt the interface of self-evolving machinery to people",
+      "text": "For machinery that is intended to evolve its own behaviour at varying levels of autonomy, the human-machine interface suits the operators who can be expected. Where relevant, the machinery responds to people adequately and tells operators in an understandable way what it is about to do and why.",
+      "subjects": [
+        "machinery",
+        "autonomy",
+        "human-interface"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_self_evolving_behaviour",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.1.9",
+      "force": "mandatory",
+      "title": "Protection of safety-related hardware, software and data",
+      "text": "Design connections and access so interactions with local or remote equipment cannot create a hazard. Protect hardware that affords access to compliance-critical software, and identify and protect compliance-critical software and data against accidental or deliberate changes. Keep the identity of installed software needed for safe operation accessible. Preserve evidence of interventions involving relevant hardware and of interventions or changes involving installed software or configuration. Repository release and signature records can support version identification. Inspect the actual installation and field records separately.",
+      "subjects": [
+        "machinery",
+        "cybersecurity",
+        "software-integrity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "security-risk-records",
+        "verification-records",
+        "release-record",
+        "signed-record",
+        "machinery-field-traceability"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1(a),(d)",
+      "force": "mandatory",
+      "title": "Control system resistance and safety limits",
+      "text": "Where the circumstances and risks warrant it, design control systems to tolerate the stresses and external influences they can reasonably face, including foreseeable malicious action that could lead to harm. Derive the safety functions' limits from the manufacturer's risk assessment. Prevent changes to settings or rules, including changes made while a machine learns, wherever those changes could create a hazard.",
+      "subjects": [
+        "machinery",
+        "cybersecurity",
+        "control-system-safety"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "safety_control_system",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "security-risk-records",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1(b),(c),(e)",
+      "force": "mandatory",
+      "title": "Keep faults, logic errors and human errors from causing hazards",
+      "text": "No hazardous situation results from a fault in control system hardware or logic, from an error in that logic, or from a mistake that an operator can reasonably be expected to make.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "software"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "safety_control_system",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "risk-management-records",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1(f)",
+      "force": "mandatory",
+      "title": "Post-market safety software upload traceability",
+      "text": "Enable tracing of intervention data and safety software versions before the first safety software upload after placing the machinery on the market or putting it into service. Keep the resulting trace available for five years from each upload, solely to demonstrate Annex III conformity in response to a reasoned request from a competent national authority. Release artifacts can identify the software version. The manufacturer supplies evidence that tracing is enabled and, after uploads, the field logs and retention evidence.",
+      "subjects": [
+        "machinery",
+        "software-traceability"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "safety_control_system",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "post_market_safety_software_uploads",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "release-record",
+        "signed-record",
+        "machinery-field-traceability"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1-behaviour",
+      "force": "mandatory",
+      "title": "Control starting, stopping, parameters and protective devices",
+      "text": "The control system prevents an unexpected start and uncontrolled change of parameters, settings or rules that could create a hazard, learning phases included. A stop command that was given always takes effect, moving parts can stop freely, and nothing the product holds or moves falls or is thrown out. Protective devices stay effective or command a stop. In an assembly, the safety-related parts of the control system act coherently on the whole.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "software"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "safety_control_system",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1-wireless",
+      "force": "mandatory",
+      "title": "Keep wireless control safe when communication fails",
+      "text": "Where control is wireless, lost or faulty communication does not create a hazard.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "wireless"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "safety_control_system",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1-self-evolving(a),(c)",
+      "force": "mandatory",
+      "title": "Keep self-evolving systems within limits and correctable",
+      "text": "Control systems with self-evolving behaviour and varying autonomy keep the product within its defined task and movement space. People can correct the product at any time so that it stays inherently safe.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "autonomy"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_self_evolving_behaviour",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "risk-management-records",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.1-self-evolving(b)",
+      "force": "mandatory",
+      "title": "Record safety decisions of self-evolving systems for one year",
+      "text": "After the product is on the market or in service, software-based safety systems with self-evolving behaviour can record data on their safety-related decisions. The data is kept for one year from its collection, only to show conformity with Annex III when a national authority makes a reasoned request.",
+      "subjects": [
+        "machinery",
+        "software-traceability",
+        "autonomy"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_self_evolving_behaviour",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records",
+        "machinery-field-traceability"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.2",
+      "force": "mandatory",
+      "title": "Design control devices for deliberate and safe use",
+      "text": "Control devices are visible, unambiguous, strong enough and outside danger zones unless they must be inside, and a hazardous action needs a deliberate movement. A device with several actions displays the one selected, with confirmation where necessary. Indicators needed for safety are readable from the control position. Before a start, the operator can see that danger zones are empty, the system prevents a start while someone is there, or a warning gives time to leave. One control position excludes the others except for stopping.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "human-interface"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.3",
+      "force": "mandatory",
+      "title": "Start only by a deliberate command",
+      "text": "A start, a restart after any stop, or a significant change of operating conditions needs a deliberate command on the control provided. Another device or automatic mode may do this only if no hazard results. Where several start controls or a set sequence could endanger people, further devices rule that out.",
+      "subjects": [
+        "machinery",
+        "control-system-safety"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.4",
+      "force": "mandatory",
+      "title": "Provide normal, operational and emergency stops",
+      "text": "A control brings the product safely to a complete stop, and each workstation can stop the functions that its hazards require. Stop has priority over start and cuts the energy to the actuators, or the stop is monitored and held if energy must remain. Emergency stop devices are available in every mode, act as fast as possible without new risk, hold until released on purpose and do not restart the product. Exceptions exist for portable hand-held or hand-guided products and where the device would not lessen the risk. In products that work together, a stop also reaches related equipment that would be dangerous if it continued.",
+      "subjects": [
+        "machinery",
+        "control-system-safety"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.5",
+      "force": "mandatory",
+      "title": "Make the selected operating mode override the others",
+      "text": "The selected mode overrides every other mode except the emergency stop. Modes that need different protection have a selector that locks in each position, or another method that limits functions to certain operators. Work with a guard or protective device disabled is possible only in a mode that disables the others, needs sustained action, reduces the risk and ignores the sensors as triggers, or else in a mode with other measures that keep the zone safe.",
+      "subjects": [
+        "machinery",
+        "control-system-safety"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-1.2.6",
+      "force": "mandatory",
+      "title": "Stay safe when power or network connection fails",
+      "text": "Loss, return or fluctuation of the power supply or of the communication network connection creates no hazard. In particular, the product does not start unexpectedly, does not change parameters dangerously, still obeys a stop already commanded, holds its parts and loads, and keeps protective devices effective or commands a stop.",
+      "subjects": [
+        "machinery",
+        "control-system-safety",
+        "network"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "risk-management-records",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-3.2.4",
+      "force": "mandatory",
+      "title": "Provide a supervisory function for autonomous mobile machinery",
+      "text": "Where relevant, autonomous mobile machinery has a supervisory function for autonomous mode. A remote supervisor receives complete and accurate information on operation, movement and safe position, and alerts on unforeseen or dangerous situations. The function lets the supervisor only stop, start or move the product to a safe position and state, and only while they can see the working area and the protective devices operate. Without an active supervisory function the machinery cannot operate.",
+      "subjects": [
+        "machinery",
+        "autonomy",
+        "supervision"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_mobility",
+            "value": "autonomous"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-iii-3.3",
+      "force": "mandatory",
+      "title": "Limit remote control to the intended machine and user",
+      "text": "For mobile machinery, steps prevent unauthorised use of the controls where necessary. A remote control unit clearly identifies the machine it controls and affects only that machine and the intended functions, and the machine responds only to its intended control units. The control system of autonomous mobile machinery performs the safety functions by itself, also when a remote supervisor gives commands.",
+      "subjects": [
+        "machinery",
+        "cybersecurity",
+        "control-system-safety",
+        "wireless"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "in",
+            "dimension": "machinery_mobility",
+            "values": [
+              "autonomous",
+              "other_mobile"
+            ]
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "software-requirements",
+        "verification-records",
+        "security-risk-records"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(a),(c),(d)",
+      "force": "mandatory",
+      "title": "Describe the product, its intended use and its design",
+      "text": "The file describes the product and its intended use in full. It holds design and manufacturing drawings of the product, its components, sub-assemblies and circuits, with the explanations needed to understand them and how the product operates.",
+      "subjects": [
+        "machinery",
+        "technical-documentation"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-technical-file",
+        "software-architecture"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(b)",
+      "force": "mandatory",
+      "title": "Document the risk assessment and protective measures",
+      "text": "The file shows how the risk assessment was done. It lists the Annex III requirements that apply, describes the protective measure that meets each one and, when appropriate, states the residual risks.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "risk-assessment"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "risk-management-records",
+        "security-risk-records"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(e),(f)",
+      "force": "mandatory",
+      "title": "State the standards and specifications applied",
+      "text": "The file names the harmonised standards or common specifications applied, with the parts used if they were applied in part. For every requirement that they do not cover, it describes the other technical specifications used.",
+      "subjects": [
+        "machinery",
+        "technical-documentation"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-technical-file"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(g),(o)",
+      "force": "mandatory",
+      "title": "Keep the results of calculations, tests and research",
+      "text": "The file holds the results of design calculations, tests, inspections and examinations that verify the applicable requirements. It also holds the results of research and tests on components, fittings or the product that show it can be assembled and put into service safely.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "testing"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "verification-records",
+        "machinery-technical-file"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(h),(l)",
+      "force": "mandatory",
+      "title": "Describe how production stays in conformity",
+      "text": "The file describes how production is kept in line with the design specifications and, for series production, the internal measures that keep the product in conformity.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "change-management"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "written-procedure",
+        "machinery-technical-file"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(i),(j),(k)",
+      "force": "mandatory",
+      "title": "Include the instructions and incorporated declarations",
+      "text": "The file holds a copy of the instructions for use. Where appropriate it also holds the declaration of incorporation and assembly instructions of partly completed machinery, and the declarations of conformity of products built into the machinery.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "instructions"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-instructions",
+        "machinery-technical-file"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(m)",
+      "force": "mandatory",
+      "title": "Hold the source code or logic of safety software",
+      "text": "The file covers the source code or programming logic of safety-related software. A national authority obtains it on a reasoned request when it is needed to check compliance with Annex III.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "software-traceability"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "release-record",
+        "machinery-technical-file"
+      ]
+    },
+    {
+      "id": "annex-iv-part-a(n)",
+      "force": "mandatory",
+      "title": "Describe sensor-driven, remote or autonomous safety systems",
+      "text": "For sensor-fed, remotely driven or autonomous products whose safety-related operations depend on sensor data, the file describes, where appropriate, what the system can and cannot do, its data, and how it was developed, tested and validated.",
+      "subjects": [
+        "machinery",
+        "technical-documentation",
+        "autonomy"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_sensor_remote_or_autonomous",
+            "value": "yes"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-technical-file",
+        "verification-records"
+      ]
+    },
+    {
+      "id": "annex-v-part-a",
+      "force": "mandatory",
+      "title": "Give the required particulars in the declaration",
+      "text": "The declaration identifies the product so that it can be traced, and names the manufacturer and any authorised representative. It says that the manufacturer alone is responsible, and lists the Union legislation and the standards or specifications applied, with dates and parts. It states the notified body with its certificate, or the use of module A, where applicable. It is signed with name, function, place and date. Lifting machinery that can only be assembled where it is used also states that address.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "conformity-declaration"
+      ]
+    },
+    {
+      "id": "annex-vi",
+      "force": "mandatory",
+      "title": "Carry out internal production control",
+      "text": "Under module A the manufacturer draws up the technical documentation, makes manufacture and its monitoring keep products in line with it, marks each product, and issues a declaration for each model on its sole responsibility. It keeps both for national authorities for 10 years or longer.",
+      "subjects": [
+        "machinery",
+        "conformity"
+      ],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          {
+            "op": "eq",
+            "dimension": "machinery_annex_iii_applies",
+            "value": "yes"
+          },
+          {
+            "op": "eq",
+            "dimension": "machinery_conformity_route",
+            "value": "not_listed"
+          }
+        ]
+      },
+      "obligatedActors": [
+        "manufacturer"
+      ],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": [
+        "machinery-conformity-assessment-record",
+        "machinery-technical-file",
+        "conformity-declaration"
+      ]
+    }
+  ]
+}
