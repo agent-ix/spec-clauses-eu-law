@@ -25,7 +25,7 @@ This specification defines a clause-only regulatory module with sets for EU law 
 - Repository `agent-ix/spec-clauses-eu-law`, npm package `@agent-ix/spec-clauses-eu-law` (module directory `spec_clauses_eu_law`), module `clause_sets`.
 - MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, and AI Act sets `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`.
 - Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, and output bindings stating which tool command produces each expected output or that the customer supplies it.
-- UNECE sets `unece/vehicle-cybersecurity-r155@2025-01-10` and `unece/vehicle-software-updates-r156@2026-06-04` for selected vehicle cybersecurity and software-update provisions.
+- UNECE sets `unece/vehicle-cybersecurity-r155@2025-01-10-data2` and `unece/vehicle-software-updates-r156@2026-06-04-data2` for the duties of a vehicle manufacturer on vehicle cybersecurity and software updates. The `scope` member of each set names every paragraph that it leaves out.
 - Reporting deadlines of DORA, the AI Act, the MDR and UN Regulation No. 155 (FR-034), with the sets `eu/dora-2022-2554@2022-12-27-data2`, `eu/mdr-2017-745-vigilance@2026-07-19` and `unece/vehicle-cybersecurity-r155-notices@2025-01-10`.
 - The submission profiles show the recorded incidents in the sections about them (FR-035).
 - The MDR software profile names the generated security risk assessment (FR-036).
@@ -327,7 +327,11 @@ The installed module ships `submissions/eu-electricity-cybersecurity.yaml`, a su
 
 ## UNECE Vehicle Cybersecurity and Software Updates
 
-The module declares `unece/vehicle-cybersecurity-r155@2025-01-10`, using UN Regulation No. 155 as published in OJ L 2025/5, and `unece/vehicle-software-updates-r156@2026-06-04`, using the R156 01 series effective on 4 June 2026. R155 7.3.3–7.3.4 summaries include the Annex 5 Part A threat, vulnerability and attack-method baseline and relevant Part B vehicle mitigations and Part C mitigations for areas outside vehicles. If a Part B or C measure is not relevant or not sufficient for an identified risk, another appropriate mitigation is implemented. For M, N and O approvals first issued before 1 July 2024, L approvals first issued before 1 July 2029, and each extension, a technically infeasible Part B or C measure requires another appropriate mitigation and provision of the technical-feasibility assessment to the approval authority. R155 7.4.1 reports have a minimum annual cadence and are more frequent when relevant. R156 source metadata identifies base text ECE/TRANS/WP.29/2020/80 and its 9 March 2021 Official Journal publication, alongside the 01-series amendment and depositary notice. Its §7.1.2.5 summary and update evidence include confirmation of safe and secure execution. The pack maps these duties to threat-model, security-controls, vulnerability/anomaly and verification evidence; the manufacturer supplies CSMS governance and actual authority reports.
+The module declares `unece/vehicle-cybersecurity-r155@2025-01-10-data2`, using UN Regulation No. 155 as published in OJ L 2025/5, and `unece/vehicle-software-updates-r156@2026-06-04-data2`, using the R156 01 series effective on 4 June 2026. R155 7.3.3–7.3.4 summaries include the Annex 5 Part A threat, vulnerability and attack-method baseline and relevant Part B vehicle mitigations and Part C mitigations for areas outside vehicles. If a Part B or C measure is not relevant or not sufficient for an identified risk, another appropriate mitigation is implemented. For M, N and O approvals first issued before 1 July 2024, L approvals first issued before 1 July 2029, and each extension, a technically infeasible Part B or C measure requires another appropriate mitigation and provision of the technical-feasibility assessment to the approval authority. R155 7.4.1 reports have a minimum annual cadence and are more frequent when relevant. R156 source metadata identifies base text ECE/TRANS/WP.29/2020/80 and its 9 March 2021 Official Journal publication, alongside the 01-series amendment and depositary notice. Its §7.1.2.5 summary and update evidence include confirmation of safe and secure execution. The pack maps these duties to threat-model, security-controls, vulnerability/anomaly and verification evidence; the manufacturer supplies CSMS governance and actual authority reports.
+
+The R155 set also holds the retention duty of 3.3; the lifecycle phases, each point of 7.2.2.2 as a clause of its own, mitigation in a reasonable timeframe, continual monitoring and supplier dependencies of 7.2.2.1 to 7.2.2.5; and the certificate, supplier risks, aftermarket environments, testing, detection, monitoring support, forensic data and cryptographic modules of 7.3.1, 7.3.2 and 7.3.5 to 7.3.8. A person declares with `r155_aftermarket_environment_provided` whether 7.3.5 applies.
+
+The R156 set holds the retention duty of 3.7, all processes of 7.1.1, all records of 7.1.2, update security in 7.1.3 and 7.2.1.1, and the over-the-air rules of 7.1.5 and 7.2.2. A person declares with `r156_vehicle_type_has_rxswin` whether 7.1.1.4 and 7.1.1.5 apply and with `r156_over_the_air_updates` whether 7.1.5 and 7.2.2 apply. The clauses added to this version were read in the base text. The numbers and quoted words of section 7 were checked against the test forms of Japan's approval authority, which hold the text of the 01 series, and not against the amending document.
 
 R156 separately maps the 01-series RXSWIN assignment process in 7.1.1.3; update configuration, auditable register and update description records in 7.1.2.2, 7.1.2.3 and 7.1.2.5; the restriction in 7.1.4 for already registered vehicles approved to the 01 series; and RXSWIN identity, readability and protection in 7.2.1.2. The 7.1.4 applicability context is separate from the general assignment process. DOS-REL can receive an Engineering Assurance `--release-verify` result; the manufacturer supplies the vehicle-specific link among a verified repository release, vehicle type, RXSWIN or declared software versions, and update artifacts. The versioned source cites the UNECE amendment text and the UN depositary notification confirming its 4 June 2026 entry into force. Both Regulations use separate person-supplied scope declarations; the tool reports unresolved applicability and evidence gaps and does not make approval or conformity decisions.
 
@@ -433,6 +437,7 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | human-oversight-design | record | Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls; no toolchain producer. |
 | post-market-monitoring-plan | document | Customer-supplied provider plan and evidence for post-market performance monitoring; no toolchain producer. |
 | conformity-declaration | document | Customer-supplied EU declaration of conformity and its controlled reference; no toolchain producer. |
+| type-approval-record | document | Customer-supplied approval document, such as a certificate of compliance or the documentation package of an application, and where it is kept; no toolchain producer. |
 | supplier-agreement | procedure | Customer-owned formal agreement with a third party that provides or supports a computerised system; no quoin, quire or engineering-assurance command produces it. |
 | supplier-assessment | procedure | Customer-owned assessment of a supplier's competence, quality system and audit information; no quoin, quire or engineering-assurance command produces it. |
 | electricity-cybersecurity-report-profile | document | Customer-owned report content on electricity cybersecurity applicability, evidence and gaps; Quoin packages declared items but does not decide legal applicability or accept risk. |
@@ -501,6 +506,7 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 | human-oversight-design | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | post-market-monitoring-plan | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | conformity-declaration | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| type-approval-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | supplier-agreement | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | supplier-assessment | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | electricity-cybersecurity-report-profile | customer-artifact | Document or record that the customer supplies; no command makes it. |
@@ -581,6 +587,24 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | mdr-2017-745-vigilance | art-87(8) | written-procedure |
 | mdr-2017-745-vigilance | art-89(5) | written-procedure |
 | mdr-2017-745-vigilance | art-89(8) | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.1 | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.2(a) | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.2(g) | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.2(h) | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.3 | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.4 | written-procedure |
+| vehicle-cybersecurity-r155 | 7.2.2.5 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.1 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.4 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.6 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.7 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.9 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.10 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.11 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.12 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.1.13 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.2.1 | written-procedure |
+| vehicle-software-updates-r156 | 7.1.5.2 | written-procedure |
 | vehicle-cybersecurity-r155-notices | 6.9 | written-procedure |
 | vehicle-cybersecurity-r155-notices | 6.10 | written-procedure |
 | vehicle-cybersecurity-r155-notices | 8.1 | written-procedure |

@@ -103,20 +103,68 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
-| `7.2.2.2` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2 |
+| `3.3` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 3.3 |
+| `7.2.2.1` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.1 |
+| `7.2.2.2(a)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(a) |
+| `7.2.2.2(b)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(b) |
+| `7.2.2.2(c)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(c) |
+| `7.2.2.2(d)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(d) |
+| `7.2.2.2(e)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(e) |
+| `7.2.2.2(f)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(f) |
+| `7.2.2.2(g)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(g) |
+| `7.2.2.2(h)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.2(h) |
+| `7.2.2.3` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.3 |
+| `7.2.2.4` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.4 |
+| `7.2.2.5` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.2.5 |
+| `7.3.1` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.1 |
+| `7.3.2` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.2 |
 | `7.3.3-7.3.4` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1, 7.3.3 and 7.3.4 |
+| `7.3.5` | `all[eq r155_vehicle_in_scope yes, eq r155_aftermarket_environment_provided yes]` | Paragraphs 1.1 and 7.3.5: the environments "if provided" |
+| `7.3.6` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.6 |
+| `7.3.7(a)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.7(a) |
+| `7.3.7(b)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.7(b) |
+| `7.3.7(c)` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.7(c) |
+| `7.3.8` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.3.8 |
 | `7.4.1` | `eq r155_vehicle_in_scope yes` | Paragraphs 1.1 and 7.4.1 |
 
 ### UNECE R156 Applicability Table
 
 | Clause ID | Applicability | Source of the condition |
 |---|---|---|
+| `3.7` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 3.7 |
+| `7.1.1.1` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.1 |
+| `7.1.1.2` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.2 |
 | `7.1.1.3` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.3 |
+| `7.1.1.4` | `all[eq r156_vehicle_in_scope yes, eq r156_vehicle_type_has_rxswin yes]` | Paragraphs 1.1 and 7.1.1.4: a vehicle type "that has an RXSWIN" |
+| `7.1.1.5` | `all[eq r156_vehicle_in_scope yes, eq r156_vehicle_type_has_rxswin yes]` | Paragraphs 1.1 and 7.1.1.5: a vehicle type "that has an RXSWIN" |
+| `7.1.1.6` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.6 |
+| `7.1.1.7` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.7 |
+| `7.1.1.8` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.8 |
+| `7.1.1.9` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.9 |
+| `7.1.1.10` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.10 |
+| `7.1.1.11` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.11 |
+| `7.1.1.12` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.12 |
+| `7.1.1.13` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.1.13 |
+| `7.1.2.1` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.2.1 |
 | `7.1.2.2` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.2.2 |
 | `7.1.2.3` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.2.3 |
+| `7.1.2.4` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.2.4 |
 | `7.1.2.5` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.2.5 |
+| `7.1.3.1` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.3.1 |
+| `7.1.3.2` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.3.2 |
+| `7.1.3.3` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.1.3.3 |
 | `7.1.4` | `all[eq r156_vehicle_in_scope yes, eq r156_vehicle_approved_to_01_series_and_registered yes]` | Paragraphs 1.1 and 7.1.4: vehicles "approved to the 01 series of amendments of this Regulation already registered in the market" |
+| `7.1.5.1` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.1.5.1, under the heading for updates over the air |
+| `7.1.5.2` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.1.5.2, under the heading for updates over the air |
+| `7.2.1.1` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.1.1 |
 | `7.2.1.2` | `eq r156_vehicle_in_scope yes` | Paragraphs 1.1 and 7.2.1.2 |
+| `7.2.2.1.1` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.1.1, under the heading for updates over the air |
+| `7.2.2.1.2` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.1.2, under the heading for updates over the air |
+| `7.2.2.1.3` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.1.3, under the heading for updates over the air |
+| `7.2.2.2` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.2, under the heading for updates over the air |
+| `7.2.2.3` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.3, under the heading for updates over the air |
+| `7.2.2.4` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.4, under the heading for updates over the air |
+| `7.2.2.5` | `all[eq r156_vehicle_in_scope yes, eq r156_over_the_air_updates yes]` | Paragraphs 1.1 and 7.2.2.5, under the heading for updates over the air |
 
 ### UNECE R155 Notices Applicability Table
 

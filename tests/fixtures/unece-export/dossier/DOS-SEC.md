@@ -61,6 +61,28 @@ None in the selected scope.
 - `no_permission` DOS-SEC: no permission record exists in the selected scope
 - `no_audit_event` DOS-SEC: no audit event record exists in the selected scope
 - `no_data_flow` DOS-SEC: no connection or data-sink record exists in the selected scope
-- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04 7.2.1.2: the clause is binding in a security-controls section and no control maps to it
-- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10 7.2.2.2: the clause is binding in a security-controls section and no control maps to it
-- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10 7.3.3-7.3.4: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04-data2 7.1.3.1: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04-data2 7.1.3.2: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04-data2 7.1.3.3: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04-data2 7.2.1.1: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-software-updates-r156@2026-06-04-data2 7.2.1.2: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.1: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(a): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(b): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(c): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(d): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(e): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(f): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(g): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.2(h): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.3: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.4: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.2.2.5: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.2: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.3-7.3.4: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.5: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.6: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.7(a): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.7(b): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.7(c): the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` unece/vehicle-cybersecurity-r155@2025-01-10-data2 7.3.8: the clause is binding in a security-controls section and no control maps to it

@@ -54,7 +54,7 @@ fn the_clauses_need_what_the_requirement_lists() {
             );
         }
     }
-    assert_eq!(listed.len(), 39);
+    assert_eq!(listed.len(), 50);
 
     let mut declared = Needs::new();
     for set in clause_sets() {

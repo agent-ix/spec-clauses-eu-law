@@ -1,0 +1,37 @@
+# set: unece/vehicle-software-updates-r156@2026-06-04-data2
+# context: r156_vehicle_in_scope=no
+clause_id	force	outcome	expected_outputs	reason_codes
+3.7	mandatory	not_binding	type-approval-record	context_value
+7.1.1.1	mandatory	not_binding	written-procedure	context_value
+7.1.1.2	mandatory	not_binding	verification-records,written-procedure	context_value
+7.1.1.3	mandatory	not_binding	release-record,verification-records	context_value
+7.1.1.4	mandatory	not_binding	written-procedure	context_value
+7.1.1.5	mandatory	not_binding	verification-records,written-procedure	context_value
+7.1.1.6	mandatory	not_binding	written-procedure	context_value
+7.1.1.7	mandatory	not_binding	written-procedure	context_value
+7.1.1.8	mandatory	not_binding	verification-records,written-procedure	context_value
+7.1.1.9	mandatory	not_binding	written-procedure	context_value
+7.1.1.10	mandatory	not_binding	written-procedure	context_value
+7.1.1.11	mandatory	not_binding	written-procedure	context_value
+7.1.1.12	mandatory	not_binding	written-procedure	context_value
+7.1.1.13	mandatory	not_binding	written-procedure	context_value
+7.1.2.1	mandatory	not_binding	written-procedure	context_value
+7.1.2.2	mandatory	not_binding	release-record,verification-records	context_value
+7.1.2.3	mandatory	not_binding	release-record,verification-records	context_value
+7.1.2.4	mandatory	not_binding	release-record,verification-records	context_value
+7.1.2.5	mandatory	not_binding	release-record,verification-records	context_value
+7.1.3.1	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.1.3.2	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.1.3.3	mandatory	not_binding	verification-records,written-procedure	context_value
+7.1.4	mandatory	not_binding	release-record,verification-records	context_value
+7.1.5.1	mandatory	not_binding	verification-records,written-procedure	context_value
+7.1.5.2	mandatory	not_binding	written-procedure	context_value
+7.2.1.1	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.2.1.2	mandatory	not_binding	release-record,verification-records	context_value
+7.2.2.1.1	mandatory	not_binding	verification-records	context_value
+7.2.2.1.2	mandatory	not_binding	verification-records	context_value
+7.2.2.1.3	mandatory	not_binding	verification-records	context_value
+7.2.2.2	mandatory	not_binding	verification-records	context_value
+7.2.2.3	mandatory	not_binding	verification-records	context_value
+7.2.2.4	mandatory	not_binding	verification-records	context_value
+7.2.2.5	mandatory	not_binding	verification-records	context_value

@@ -28,7 +28,7 @@ Tag: v1.0.0
 
 ## Baseline commit
 
-Baseline commit: 61d2c9f6af77310df292109396f11ebdf1d41eac
+Baseline commit: 01d52eb4503e6074a0aa4c03c934cd8c330bd150
 
 Snapshot baseline commit: not stated
 
@@ -59,7 +59,7 @@ Verifier identity: not provided as a distinct field by the source approval contr
 
 ## Source files
 
-The source files below `spec` and `dossier/sources` are those of the baseline commit 61d2c9f6af77310df292109396f11ebdf1d41eac. Outside `spec`, `dossier` and `release`, 3 committed file(s) differ from this commit, code and tests included. The first is applicability.json. Release inputs, generated documents and changes that are not committed are not counted.
+The source files below `spec` and `dossier/sources` are those of the baseline commit 01d52eb4503e6074a0aa4c03c934cd8c330bd150. Outside `spec`, `dossier` and `release`, 3 committed file(s) differ from this commit, code and tests included. The first is applicability.json. Release inputs, generated documents and changes that are not committed are not counted.
 
 ## Gaps
 

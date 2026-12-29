@@ -2,6 +2,7 @@
 
 mod support;
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 use std::process::Command;
@@ -13,8 +14,8 @@ use support::{
 };
 
 const PROFILE: &str = "unece-vehicle-cybersecurity-updates";
-const R155: &str = "unece/vehicle-cybersecurity-r155@2025-01-10";
-const R156: &str = "unece/vehicle-software-updates-r156@2026-06-04";
+const R155: &str = "unece/vehicle-cybersecurity-r155@2025-01-10-data2";
+const R156: &str = "unece/vehicle-software-updates-r156@2026-06-04-data2";
 const AS_OF: &str = "2026-12-21T00:00:00Z";
 
 fn clause_outcomes(key: &str, context: &[&str]) -> Vec<(String, String)> {
@@ -142,93 +143,206 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
 /// Trace: FR-032-AC-1, FR-032-AC-2
 #[test]
 fn unece_sets_respect_person_declared_scope() {
+    let with = |key: &str, context: &[&str], outcome: &str| -> Vec<String> {
+        clause_outcomes(key, context)
+            .into_iter()
+            .filter(|(_, actual)| actual == outcome)
+            .map(|(id, _)| id)
+            .collect()
+    };
+    let in_scope = "r155_vehicle_in_scope=yes";
+    let total = clause_outcomes(R155, &[]).len();
+    assert_eq!(total, 23);
+    assert_eq!(with(R155, &[], "unresolved").len(), total);
     assert_eq!(
-        clause_outcomes(R155, &["r155_vehicle_in_scope=yes"]),
-        [
-            ("7.2.2.2".to_owned(), "binding".to_owned()),
-            ("7.3.3-7.3.4".to_owned(), "binding".to_owned()),
-            ("7.4.1".to_owned(), "binding".to_owned()),
-        ]
+        with(R155, &["r155_vehicle_in_scope=no"], "not_binding").len(),
+        total
     );
+    assert_eq!(with(R155, &[in_scope], "unresolved"), ["7.3.5"]);
     assert_eq!(
-        clause_outcomes(R155, &[])
-            .iter()
-            .map(|(_, outcome)| outcome.as_str())
-            .collect::<Vec<_>>(),
-        ["unresolved", "unresolved", "unresolved"]
-    );
-    assert_eq!(
-        clause_outcomes(R155, &["r155_vehicle_in_scope=no"])
-            .iter()
-            .map(|(_, outcome)| outcome.as_str())
-            .collect::<Vec<_>>(),
-        ["not_binding", "not_binding", "not_binding"]
-    );
-    assert_eq!(
-        clause_outcomes(
-            R156,
-            &[
-                "r156_vehicle_in_scope=yes",
-                "r156_vehicle_approved_to_01_series_and_registered=yes",
-            ]
-        ),
-        [
-            ("7.1.1.3".to_owned(), "binding".to_owned()),
-            ("7.1.2.2".to_owned(), "binding".to_owned()),
-            ("7.1.2.3".to_owned(), "binding".to_owned()),
-            ("7.1.2.5".to_owned(), "binding".to_owned()),
-            ("7.1.4".to_owned(), "binding".to_owned()),
-            ("7.2.1.2".to_owned(), "binding".to_owned()),
-        ]
-    );
-    assert_eq!(
-        clause_outcomes(
-            R156,
-            &[
-                "r156_vehicle_in_scope=yes",
-                "r156_vehicle_approved_to_01_series_and_registered=no",
-            ]
-        )
-        .iter()
-        .map(|(_, outcome)| outcome.as_str())
-        .collect::<Vec<_>>(),
-        [
-            "binding",
-            "binding",
-            "binding",
-            "binding",
-            "not_binding",
-            "binding"
-        ]
-    );
-    assert_eq!(
-        clause_outcomes(R156, &["r156_vehicle_in_scope=yes"])
-            .iter()
-            .map(|(_, outcome)| outcome.as_str())
-            .collect::<Vec<_>>(),
-        [
-            "binding",
-            "binding",
-            "binding",
-            "binding",
-            "unresolved",
-            "binding"
-        ]
-    );
-    assert_eq!(
-        clause_outcomes(R156, &["r156_vehicle_in_scope=no"])
-            .iter()
-            .map(|(_, outcome)| outcome.as_str())
-            .collect::<Vec<_>>(),
-        [
-            "not_binding",
-            "not_binding",
-            "not_binding",
-            "not_binding",
-            "not_binding",
+        with(
+            R155,
+            &[in_scope, "r155_aftermarket_environment_provided=no"],
             "not_binding"
-        ]
+        ),
+        ["7.3.5"]
     );
+    assert_eq!(
+        with(
+            R155,
+            &[in_scope, "r155_aftermarket_environment_provided=yes"],
+            "binding"
+        )
+        .len(),
+        total
+    );
+
+    let in_scope = "r156_vehicle_in_scope=yes";
+    let total = clause_outcomes(R156, &[]).len();
+    assert_eq!(total, 34);
+    assert_eq!(with(R156, &[], "unresolved").len(), total);
+    assert_eq!(
+        with(R156, &["r156_vehicle_in_scope=no"], "not_binding").len(),
+        total
+    );
+    let over_the_air = [
+        "7.1.5.1",
+        "7.1.5.2",
+        "7.2.2.1.1",
+        "7.2.2.1.2",
+        "7.2.2.1.3",
+        "7.2.2.2",
+        "7.2.2.3",
+        "7.2.2.4",
+        "7.2.2.5",
+    ];
+    for (input, clauses) in [
+        (
+            "r156_vehicle_approved_to_01_series_and_registered",
+            &["7.1.4"][..],
+        ),
+        ("r156_vehicle_type_has_rxswin", &["7.1.1.4", "7.1.1.5"]),
+        ("r156_over_the_air_updates", &over_the_air),
+    ] {
+        let declared = |value: &str| format!("{input}={value}");
+        assert_eq!(
+            with(R156, &[in_scope, &declared("no")], "not_binding"),
+            clauses
+        );
+        let binding = with(R156, &[in_scope, &declared("yes")], "binding");
+        assert!(clauses.iter().all(|id| binding.iter().any(|b| b == id)));
+        assert_eq!(binding.len(), total - 12 + clauses.len(), "{input}");
+    }
+}
+
+/// The clause set in `file` and the ids of its source.
+fn set_and_source(file: &str, source: &str) -> (Value, BTreeSet<String>) {
+    let set = fs::read_to_string(package().join("clauses").join(file)).expect("clause set");
+    let list = fs::read_to_string(root().join("tests/data/clause-source-ids").join(source))
+        .expect("ids of the source");
+    assert!(list.contains("# Origin: ") && list.contains("# Read: "));
+    let mut ids = BTreeSet::new();
+    for line in list.lines().filter(|line| !line.starts_with('#')) {
+        assert!(ids.insert(line.to_owned()), "{line} is listed twice");
+    }
+    (serde_json::from_str(&set).expect("clause set JSON"), ids)
+}
+
+/// Every difference between the ids of the source and the set with its stated
+/// omissions. Empty when each id is accounted for once.
+fn unaccounted(set: &Value, source: &BTreeSet<String>) -> Vec<String> {
+    let list = |value: &Value| -> Vec<String> {
+        value
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|id| id.as_str().expect("an id").to_owned())
+            .collect()
+    };
+    let held: Vec<String> = set["clauses"]
+        .as_array()
+        .expect("clauses")
+        .iter()
+        .flat_map(|clause| match clause["id"].as_str().expect("clause id") {
+            "7.3.3-7.3.4" => vec!["7.3.3".to_owned(), "7.3.4".to_owned()],
+            id => vec![id.to_owned()],
+        })
+        .collect();
+    let mut errors = Vec::new();
+    let mut seen = BTreeMap::<String, usize>::new();
+    for id in &held {
+        *seen.entry(id.clone()).or_default() += 1;
+    }
+    for omission in set["scope"]["omissions"].as_array().expect("omissions") {
+        for member in ["what", "reason"] {
+            assert!(!omission[member].as_str().expect(member).is_empty());
+        }
+        for id in list(&omission["ids"]) {
+            *seen.entry(id).or_default() += 1;
+        }
+        for id in list(&omission["heldBy"]) {
+            if !held.contains(&id) {
+                errors.push(format!("heldBy names {id}, which is no clause"));
+            }
+        }
+    }
+    for (id, count) in &seen {
+        if *count != 1 {
+            errors.push(format!("{id} is stated {count} times"));
+        }
+        if !source.contains(id) {
+            errors.push(format!("{id} is no id of the source"));
+        }
+    }
+    errors.extend(
+        source
+            .iter()
+            .filter(|id| !seen.contains_key(*id))
+            .map(|id| format!("{id} is neither a clause nor a stated omission")),
+    );
+    errors
+}
+
+/// Trace: FR-032-AC-6
+#[test]
+fn every_paragraph_is_a_clause_or_a_stated_omission() {
+    for (file, source) in [
+        ("unece-r155-2025-01-10-data2.json", "unece-r155.txt"),
+        ("unece-r156-2026-06-04-data2.json", "unece-r156.txt"),
+    ] {
+        let (set, ids) = set_and_source(file, source);
+        assert_eq!(set["scope"]["schema"], "clause-pack-scope/v1");
+        // Dossier refuses a scope without a comparison.
+        let comparison = &set["scope"]["comparison"];
+        match comparison["status"].as_str() {
+            Some("compared_by_maintainer") => {
+                // The clause for two paragraphs counts as one id there.
+                assert_eq!(comparison["sourceIds"], ids.len() - 1, "{file}");
+            }
+            Some("not_compared") => {
+                let reason = comparison["reason"].as_str().expect("a reason");
+                assert!(reason.contains("ECE/TRANS/WP.29/2025/142"), "{reason}");
+            }
+            other => panic!("{file}: comparison status {other:?}"),
+        }
+        let errors = unaccounted(&set, &ids);
+        assert!(errors.is_empty(), "{file}: {}", errors.join("\n"));
+        for index in 0..set["clauses"].as_array().expect("clauses").len() {
+            let mut copy = set.clone();
+            let removed = copy["clauses"]
+                .as_array_mut()
+                .expect("clauses")
+                .remove(index);
+            assert!(
+                !unaccounted(&copy, &ids).is_empty(),
+                "{} can go unseen",
+                removed["id"]
+            );
+        }
+    }
+}
+
+/// Trace: FR-032-AC-7
+#[test]
+fn the_readme_moves_a_reader_to_the_new_versions() {
+    let readme = fs::read_to_string(root().join("README.md")).expect("README");
+    for key in [R155, R156] {
+        let old = key.strip_suffix("-data2").expect("a data revision");
+        let heading = format!("### `{key}` replaces `{old}`\n");
+        let section = readme
+            .split_once(&heading)
+            .unwrap_or_else(|| panic!("README has no section {heading}"))
+            .1;
+        let section = section.split("\n### ").next().expect("a section");
+        assert!(section.contains("| Old clause | New clauses |"), "{key}");
+    }
+    let unchecked = readme
+        .split_once(&format!("**Not checked in `{R156}`:**"))
+        .expect("the README names what was not checked")
+        .1;
+    for words in ["7.1.1.4 to 7.1.1.13", "7.1.5.1 and 7.1.5.2", "base text"] {
+        assert!(unchecked.contains(words), "{words}");
+    }
 }
 
 /// Trace: FR-032-AC-3, FR-032-AC-4, FR-032-AC-5
@@ -271,7 +385,11 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
         ("cybersecurity-management-system", "applies"),
         ("annual-monitoring-report", "applies"),
         ("vehicle-type-risk-and-controls", "applies"),
+        ("approval-certificate-and-retention", "applies"),
+        ("software-update-processes", "applies"),
         ("software-update-management", "applies"),
+        ("software-update-security", "applies"),
+        ("over-the-air-updates", "applies"),
         ("registered-01-series-update-restriction", "applies"),
         ("rxswin-use-and-protection", "applies"),
     ] {
@@ -294,6 +412,18 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
         "vehicle-01-series-registration-coverage",
         "vehicle-release-identity-linkage",
         "vehicle-rxswin-access-and-protection",
+        "unece-csms-process-descriptions",
+        "vehicle-supplier-risk-assessments",
+        "vehicle-security-test-results",
+        "vehicle-cryptographic-module-list",
+        "vehicle-csms-certificate",
+        "vehicle-approval-documentation-index",
+        "vehicle-update-process-descriptions",
+        "vehicle-update-impact-assessments",
+        "vehicle-update-target-vehicles",
+        "vehicle-update-protection-evidence",
+        "vehicle-over-the-air-safety-evidence",
+        "vehicle-over-the-air-user-information",
     ] {
         assert!(
             package_doc
@@ -381,6 +511,18 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
         "vehicle-01-series-registration-coverage",
         "vehicle-release-identity-linkage",
         "vehicle-rxswin-access-and-protection",
+        "unece-csms-process-descriptions",
+        "vehicle-supplier-risk-assessments",
+        "vehicle-security-test-results",
+        "vehicle-cryptographic-module-list",
+        "vehicle-csms-certificate",
+        "vehicle-approval-documentation-index",
+        "vehicle-update-process-descriptions",
+        "vehicle-update-impact-assessments",
+        "vehicle-update-target-vehicles",
+        "vehicle-update-protection-evidence",
+        "vehicle-over-the-air-safety-evidence",
+        "vehicle-over-the-air-user-information",
     ] {
         assert_docx_gap(&document.stdout, item);
     }
@@ -391,17 +533,17 @@ fn unece_submission_exports_committed_applicability_and_evidence_gaps() {
 fn unece_source_profile_and_package_metadata_match_the_sets() {
     let manifest = fs::read_to_string(root().join("spec_clauses_eu_law/manifest.yaml"))
         .expect("module manifest");
-    assert!(manifest.contains("clauses/unece-r155-2025-01-10.json"));
-    assert!(manifest.contains("clauses/unece-r156-2026-06-04.json"));
+    assert!(manifest.contains("clauses/unece-r155-2025-01-10-data2.json"));
+    assert!(manifest.contains("clauses/unece-r156-2026-06-04-data2.json"));
 
     let profile =
         fs::read_to_string(package().join("profiles/unece-vehicle-cybersecurity-updates.yaml"))
             .expect("UNECE source profile");
     assert!(profile.contains("name: unece-vehicle-cybersecurity-updates"));
     assert!(profile.contains("id: vehicle-cybersecurity-r155"));
-    assert!(profile.contains("version: \"2025-01-10\""));
+    assert!(profile.contains("version: \"2025-01-10-data2\""));
     assert!(profile.contains("id: vehicle-software-updates-r156"));
-    assert!(profile.contains("version: \"2026-06-04\""));
+    assert!(profile.contains("version: \"2026-06-04-data2\""));
 
     let submission =
         fs::read_to_string(package().join("submissions/unece-vehicle-cybersecurity-updates.yaml"))
@@ -422,6 +564,18 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
         "vehicle-01-series-registration-coverage",
         "vehicle-release-identity-linkage",
         "vehicle-rxswin-access-and-protection",
+        "unece-csms-process-descriptions",
+        "vehicle-supplier-risk-assessments",
+        "vehicle-security-test-results",
+        "vehicle-cryptographic-module-list",
+        "vehicle-csms-certificate",
+        "vehicle-approval-documentation-index",
+        "vehicle-update-process-descriptions",
+        "vehicle-update-impact-assessments",
+        "vehicle-update-target-vehicles",
+        "vehicle-update-protection-evidence",
+        "vehicle-over-the-air-safety-evidence",
+        "vehicle-over-the-air-user-information",
     ] {
         assert!(
             submission.contains(item),
@@ -433,8 +587,8 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
         "a repository release signature alone is not vehicle-specific evidence"
     );
     for path in [
-        "clauses/unece-r155-2025-01-10.json",
-        "clauses/unece-r156-2026-06-04.json",
+        "clauses/unece-r155-2025-01-10-data2.json",
+        "clauses/unece-r156-2026-06-04-data2.json",
         "profiles/unece-vehicle-cybersecurity-updates.yaml",
         "submissions/unece-vehicle-cybersecurity-updates.yaml",
     ] {
@@ -453,8 +607,8 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
             .expect("package archive filename"),
     );
     for path in [
-        "clauses/unece-r155-2025-01-10.json",
-        "clauses/unece-r156-2026-06-04.json",
+        "clauses/unece-r155-2025-01-10-data2.json",
+        "clauses/unece-r156-2026-06-04-data2.json",
         "profiles/unece-vehicle-cybersecurity-updates.yaml",
         "submissions/unece-vehicle-cybersecurity-updates.yaml",
     ] {
@@ -477,16 +631,16 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
     let catalog = fs::read_to_string(root().join("spec/spec.md")).expect("EU output catalog");
     for (path, version, title, identifier, official_url, attribution) in [
         (
-            "clauses/unece-r155-2025-01-10.json",
-            "2025-01-10",
+            "clauses/unece-r155-2025-01-10-data2.json",
+            "2025-01-10-data2",
             "UN Regulation No. 155 — Cyber security and cyber security management system",
             "UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025",
             "https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng",
             "Source: https://eur-lex.europa.eu/eli/reg/2025/5/oj/eng | UN/ECE Regulation No. 155, OJ L 2025/5, incorporating valid text to 10 January 2025. This set contains original summaries and changes made.",
         ),
         (
-            "clauses/unece-r156-2026-06-04.json",
-            "2026-06-04",
+            "clauses/unece-r156-2026-06-04-data2.json",
+            "2026-06-04-data2",
             "UN Regulation No. 156 — Software update and software update management system",
             "UN Regulation No. 156, base text ECE/TRANS/WP.29/2020/80 (OJ L 82, 9 March 2021, pp. 60–74 [2021/388]), as amended by the 01 series effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
             "https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.29/2025/142&l=en&t=pdf",
@@ -546,26 +700,22 @@ fn unece_source_profile_and_package_metadata_match_the_sets() {
                 );
             }
         } else {
-            let ids: Vec<_> = clauses
-                .iter()
-                .map(|clause| clause["id"].as_str().expect("clause id"))
-                .collect();
+            let clause = |id: &str| {
+                clauses
+                    .iter()
+                    .find(|clause| clause["id"] == id)
+                    .unwrap_or_else(|| panic!("no clause {id}"))
+            };
             assert_eq!(
-                ids,
-                [
-                    "7.1.1.3", "7.1.2.2", "7.1.2.3", "7.1.2.5", "7.1.4", "7.2.1.2"
-                ]
-            );
-            assert_eq!(
-                clauses[4]["applicability"]["terms"][1]["dimension"],
+                clause("7.1.4")["applicability"]["terms"][1]["dimension"],
                 "r156_vehicle_approved_to_01_series_and_registered"
             );
             assert_eq!(
-                clauses[5]["applicability"]["dimension"],
+                clause("7.2.1.2")["applicability"]["dimension"],
                 "r156_vehicle_in_scope"
             );
             assert!(
-                clauses[3]["text"]
+                clause("7.1.2.5")["text"]
                     .as_str()
                     .expect("update text")
                     .contains("safely and securely")

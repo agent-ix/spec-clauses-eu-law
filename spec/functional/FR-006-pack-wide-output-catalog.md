@@ -87,6 +87,7 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | system-inventory | Customer-owned inventory of GMP-relevant computerised systems and their functionality | catalog |
 | system-validation | validation evidence | README, You supply |
 | training-record | Customer-owned training record | catalog |
+| type-approval-record | Customer-supplied approval document, such as a certificate of compliance or the documentation package of an application | catalog |
 | written-procedure | Customer-owned written procedure | catalog |
 
 ## Acceptance Criteria

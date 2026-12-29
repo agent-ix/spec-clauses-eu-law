@@ -17,7 +17,7 @@ const NEW_SETS: [&str; 3] = [
 ];
 const EXTENDED_SETS: [&str; 2] = [
     "eu/ai-act-2024-1689@2026-07-27",
-    "unece/vehicle-cybersecurity-r155@2025-01-10",
+    "unece/vehicle-cybersecurity-r155@2025-01-10-data2",
 ];
 
 /// One reporting record and the clause that carries it.

@@ -1,0 +1,26 @@
+# set: unece/vehicle-cybersecurity-r155@2025-01-10-data2
+# context: r155_vehicle_in_scope=no
+clause_id	force	outcome	expected_outputs	reason_codes
+3.3	mandatory	not_binding	type-approval-record	context_value
+7.2.2.1	mandatory	not_binding	written-procedure	context_value
+7.2.2.2(a)	mandatory	not_binding	written-procedure	context_value
+7.2.2.2(b)	mandatory	not_binding	security-risk-records,written-procedure	context_value
+7.2.2.2(c)	mandatory	not_binding	security-risk-records,written-procedure	context_value
+7.2.2.2(d)	mandatory	not_binding	verification-records,written-procedure	context_value
+7.2.2.2(e)	mandatory	not_binding	verification-records,written-procedure	context_value
+7.2.2.2(f)	mandatory	not_binding	security-risk-records,written-procedure	context_value
+7.2.2.2(g)	mandatory	not_binding	written-procedure	context_value
+7.2.2.2(h)	mandatory	not_binding	written-procedure	context_value
+7.2.2.3	mandatory	not_binding	written-procedure	context_value
+7.2.2.4	mandatory	not_binding	written-procedure	context_value
+7.2.2.5	mandatory	not_binding	written-procedure	context_value
+7.3.1	mandatory	not_binding	type-approval-record	context_value
+7.3.2	mandatory	not_binding	security-risk-records,supplier-assessment	context_value
+7.3.3-7.3.4	mandatory	not_binding	security-risk-records,verification-records,anomaly-list	context_value
+7.3.5	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.3.6	mandatory	not_binding	verification-records	context_value
+7.3.7(a)	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.3.7(b)	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.3.7(c)	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.3.8	mandatory	not_binding	security-risk-records,verification-records	context_value
+7.4.1	mandatory	not_binding	anomaly-list,verification-records	context_value

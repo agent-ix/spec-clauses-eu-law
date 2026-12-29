@@ -1,0 +1,25 @@
+# set: unece/vehicle-cybersecurity-r155@2025-01-10-data2
+clause_id	force	outcome	expected_outputs	reason_codes
+3.3	mandatory	unresolved	type-approval-record	missing_dimension
+7.2.2.1	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.2(a)	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.2(b)	mandatory	unresolved	security-risk-records,written-procedure	missing_dimension
+7.2.2.2(c)	mandatory	unresolved	security-risk-records,written-procedure	missing_dimension
+7.2.2.2(d)	mandatory	unresolved	verification-records,written-procedure	missing_dimension
+7.2.2.2(e)	mandatory	unresolved	verification-records,written-procedure	missing_dimension
+7.2.2.2(f)	mandatory	unresolved	security-risk-records,written-procedure	missing_dimension
+7.2.2.2(g)	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.2(h)	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.3	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.4	mandatory	unresolved	written-procedure	missing_dimension
+7.2.2.5	mandatory	unresolved	written-procedure	missing_dimension
+7.3.1	mandatory	unresolved	type-approval-record	missing_dimension
+7.3.2	mandatory	unresolved	security-risk-records,supplier-assessment	missing_dimension
+7.3.3-7.3.4	mandatory	unresolved	security-risk-records,verification-records,anomaly-list	missing_dimension
+7.3.5	mandatory	unresolved	security-risk-records,verification-records	missing_dimension,missing_dimension
+7.3.6	mandatory	unresolved	verification-records	missing_dimension
+7.3.7(a)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+7.3.7(b)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+7.3.7(c)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+7.3.8	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
+7.4.1	mandatory	unresolved	anomaly-list,verification-records	missing_dimension

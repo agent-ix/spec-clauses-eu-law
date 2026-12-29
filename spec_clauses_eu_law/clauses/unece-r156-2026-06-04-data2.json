@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "clause-set-v1",
+  "authority": "unece",
+  "id": "vehicle-software-updates-r156",
+  "title": "Vehicle software updates and software update management system",
+  "version": "2026-06-04-data2",
+  "rights": {
+    "structure": "citation_only",
+    "text": "original",
+    "clearance_ref": null,
+    "licence": "The set contains original summaries of UN Regulation No. 156 and cites official UNECE and United Nations amendment records.",
+    "attribution": "Source: https://unece.org/sites/default/files/2025-09/ECE-TRANS-WP29-2025-142e.pdf | 01 series effective 4 June 2026, confirmed by <https://treaties.un.org/doc/Publication/CN/2026/CN.237.2026-Eng.pdf>. This set contains original summaries and changes made."
+  },
+  "source": {
+    "title": "UN Regulation No. 156 — Software update and software update management system",
+    "identifier": "UN Regulation No. 156, base text ECE/TRANS/WP.29/2020/80 (OJ L 82, 9 March 2021, pp. 60–74 [2021/388]), as amended by the 01 series effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188",
+    "officialUrl": "https://documents.un.org/api/symbol/access?s=ECE/TRANS/WP.29/2025/142&l=en&t=pdf"
+  },
+  "scope": {
+    "schema": "clause-pack-scope/v1",
+    "selection": "The duties of a vehicle manufacturer in section 7 of the Regulation, on the software update management system and the vehicle type, with the retention duty of paragraph 3.7. Counted are the numbered paragraphs of sections 1 to 12 of the base text, numbered as after the 01 series. The transitional provisions that the 01 series adds are not counted.",
+    "omissions": [
+      {
+        "what": "Paragraphs 1.1 and 2.1 to 2.11",
+        "ids": ["1.1", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "2.11"],
+        "reason": "Scope and definitions. A person uses them to declare whether the Regulation covers the vehicle type."
+      },
+      {
+        "what": "Paragraphs 3.1 to 3.6",
+        "ids": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6"],
+        "reason": "Binds the manufacturer that applies for type approval: who applies, what the application holds and the vehicle for the tests. The steps of the application are outside the selection."
+      },
+      {
+        "what": "Paragraphs 4.1 to 4.5",
+        "ids": ["4.1", "4.1.1", "4.1.2", "4.2", "4.3", "4.4", "4.5"],
+        "reason": "Binds the manufacturer that affixes the approval mark. Marking is outside the selection."
+      },
+      {
+        "what": "Paragraphs 5.1 to 5.3",
+        "ids": ["5.1", "5.1.1", "5.2", "5.3"],
+        "reason": "Tells the approval authority and the technical service how to assess, grant and communicate approvals."
+      },
+      {
+        "what": "Paragraphs 6.1, 6.5 to 6.7, 6.9 and 6.10",
+        "ids": ["6.1", "6.5", "6.6", "6.7", "6.9", "6.10"],
+        "reason": "Tells the authorities how to issue, verify, renew and withdraw the certificate, and states how long it is valid."
+      },
+      {
+        "what": "Paragraphs 6.2 to 6.4",
+        "ids": ["6.2", "6.3", "6.3.1", "6.3.2", "6.4"],
+        "reason": "Binds the manufacturer that applies for the certificate: documents, a signed declaration and a demonstration of the processes. The steps of the application are outside the selection."
+      },
+      {
+        "what": "Paragraphs 6.8, 8.1 and 11.1",
+        "ids": ["6.8", "8.1", "11.1"],
+        "reason": "Binds the manufacturer to give notice of a change that affects the certificate, of a modification of the vehicle type and of the end of production. No set of this pack holds these notices yet."
+      },
+      {
+        "what": "Paragraphs 7.1, 7.1.1, 7.1.2, 7.1.3, 7.1.5, 7.2, 7.2.1, 7.2.2 and 7.2.2.1",
+        "ids": ["7.1", "7.1.1", "7.1.2", "7.1.3", "7.1.5", "7.2", "7.2.1", "7.2.2", "7.2.2.1"],
+        "reason": "Headings and opening words of paragraphs that are clauses."
+      },
+      {
+        "what": "Paragraphs 7.2.1.2.1 to 7.2.1.2.3",
+        "ids": ["7.2.1.2.1", "7.2.1.2.2", "7.2.1.2.3"],
+        "reason": "Binds the manufacturer on the identity, readability and protection of the RXSWIN. One clause holds all three.",
+        "heldBy": ["7.2.1.2"]
+      },
+      {
+        "what": "Paragraphs 8.1.1 to 8.1.3",
+        "ids": ["8.1.1", "8.1.2", "8.1.3"],
+        "reason": "Tells the approval authority how to decide on a modification."
+      },
+      {
+        "what": "Paragraphs 9.1 and 9.1.1",
+        "ids": ["9.1", "9.1.1"],
+        "reason": "Binds the holder of the approval to record production tests and keep the documents. Conformity of production is outside the selection."
+      },
+      {
+        "what": "Paragraphs 9.1.2, 9.1.3, 10.1, 10.2 and 12.1",
+        "ids": ["9.1.2", "9.1.3", "10.1", "10.2", "12.1"],
+        "reason": "Addresses the authorities and the Contracting Parties."
+      }
+    ],
+    "comparison": {
+      "status": "not_compared",
+      "reason": "The clauses added in this version were not compared with the document of the 01 series, ECE/TRANS/WP.29/2025/142, which could not be opened. They were read in the base text of the Regulation. The numbers and quoted words of section 7 were found on 29 December 2026 in the test forms TRIAS 99-R156-02 and TRIAS 17(2)-R156-02 of Japan's approval authority, which hold the text of the 01 series. Paragraph 3.7 was read in the base text only."
+    }
+  },
+  "classificationDimensions": {
+    "r156_vehicle_in_scope": { "values": ["yes", "no"] },
+    "r156_vehicle_approved_to_01_series_and_registered": { "values": ["yes", "no"] },
+    "r156_vehicle_type_has_rxswin": { "values": ["yes", "no"] },
+    "r156_over_the_air_updates": { "values": ["yes", "no"] }
+  },
+  "outputCatalog": {
+    "release-record": {
+      "kind": "record",
+      "description": "Release evidence snapshot produced by the package consumer's `release snapshot`. No accepted evidence: only the output of the command proves this, and this set names no evidence record kind for it yet."
+    },
+    "verification-records": {
+      "kind": "record",
+      "description": "`quire matrix` / `quoin matrix` results and `quoin evidence record`.",
+      "producers": ["run"]
+    },
+    "security-risk-records": {
+      "kind": "record",
+      "description": "`spec-objects-security` threat, risk, and control records.",
+      "producers": ["repository-record:threat", "repository-record:risk", "repository-record:control"]
+    },
+    "written-procedure": {
+      "kind": "procedure",
+      "description": "Customer-owned written procedure.",
+      "producers": ["customer-artifact"]
+    },
+    "type-approval-record": {
+      "kind": "document",
+      "description": "Customer-supplied approval document, such as a certificate of compliance or the documentation package of an application, and where it is kept; no toolchain producer.",
+      "producers": ["customer-artifact"]
+    }
+  },
+  "clauses": [
+    {
+      "id": "3.7",
+      "force": "mandatory",
+      "title": "Approval documentation kept available",
+      "text": "The documentation has two parts. The manufacturer hands the formal package to the approval authority or its technical service with the application for type approval. It may keep additional material itself, but opens it for inspection at the time of type approval and keeps it available for at least 10 years after production of the vehicle type has definitively ended.",
+      "subjects": ["vehicle-software-update", "type-approval", "record-retention"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["type-approval-record"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.1",
+      "force": "mandatory",
+      "title": "Update information documented and held securely",
+      "text": "The manufacturer has a process that documents the information relevant to the Regulation, holds it securely and can make it available to an approval authority or technical service on request.",
+      "subjects": ["vehicle-software-update", "management-system", "update-record"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.2",
+      "force": "mandatory",
+      "title": "Unique identification of software versions and hardware",
+      "text": "The manufacturer has a process that uniquely identifies every initial and updated software version of a type-approved system, with its integrity-validation data, and the relevant hardware components.",
+      "subjects": ["vehicle-software-update", "software-identification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.3",
+      "force": "mandatory",
+      "title": "Assign RXSWINs for approval-relevant updates",
+      "text": "The manufacturer has a process to assign a dedicated RXSWIN to every Regulation No. X type approval for which it executes updates to type-approval-relevant software of the electronic control system contributing to that approval's relevant vehicle characteristics.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.4",
+      "force": "mandatory",
+      "title": "RXSWIN information accessible and updated",
+      "text": "For a vehicle type that has an RXSWIN, the manufacturer has a process to access and update the information on that RXSWIN before and after an update. This includes updating the software versions and the integrity-validation data of the relevant software for each RXSWIN.",
+      "subjects": ["vehicle-software-update", "software-identification", "update-record"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_vehicle_type_has_rxswin", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.1.1.5",
+      "force": "mandatory",
+      "title": "Installed software consistent with the RXSWIN",
+      "text": "For a vehicle type that has an RXSWIN, the manufacturer has a process to verify that the software versions on the components of a type-approved system are those that the relevant RXSWIN defines.",
+      "subjects": ["vehicle-software-update", "software-identification", "verification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_vehicle_type_has_rxswin", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.1.1.6",
+      "force": "mandatory",
+      "title": "Interdependencies with other systems",
+      "text": "The manufacturer has a process to identify the interdependencies between the updated system and other systems.",
+      "subjects": ["vehicle-software-update", "update-assessment"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.7",
+      "force": "mandatory",
+      "title": "Identification of the target vehicles",
+      "text": "The manufacturer has a process to identify the vehicles for which an update is meant.",
+      "subjects": ["vehicle-software-update", "update-assessment", "target-vehicles"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.8",
+      "force": "mandatory",
+      "title": "Compatibility confirmed before an update is issued",
+      "text": "Before an update is issued, the manufacturer has a process to confirm that it is compatible with the configuration of the target vehicles. This includes an assessment of their last known software and hardware configuration.",
+      "subjects": ["vehicle-software-update", "update-assessment", "target-vehicles", "verification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.9",
+      "force": "mandatory",
+      "title": "Effect of an update on type-approved systems",
+      "text": "The manufacturer has a process to assess, identify and record whether an update affects a type-approved system. The process considers whether the update changes a parameter that defines the system or with which the system was approved.",
+      "subjects": ["vehicle-software-update", "update-assessment", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.10",
+      "force": "mandatory",
+      "title": "Effect of an update on functions and approval",
+      "text": "The manufacturer has a process to assess, identify and record whether an update adds, alters or enables functions that were absent or disabled at type approval, or alters or disables parameters or functions that legislation defines. The process considers whether the information package needs changes, whether test results still cover the modified vehicle, and whether a change of functions affects the type approval.",
+      "subjects": ["vehicle-software-update", "update-assessment", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.11",
+      "force": "mandatory",
+      "title": "Effect of an update on safe and continued operation",
+      "text": "The manufacturer has a process to assess, identify and record whether an update affects any other system that the vehicle needs for safe and continued operation, or adds or alters functions compared with those at registration.",
+      "subjects": ["vehicle-software-update", "update-assessment", "safety"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.12",
+      "force": "mandatory",
+      "title": "Process for informing vehicle users about updates",
+      "text": "The manufacturer has a process by which vehicle users can be informed about updates.",
+      "subjects": ["vehicle-software-update", "user-information"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.1.13",
+      "force": "mandatory",
+      "title": "Update records available to authorities",
+      "text": "The manufacturer has a process to make the RXSWIN register of 7.1.2.3 and the target-vehicle records of 7.1.2.4 available to the responsible authorities or technical services. Purposes include type approval, conformity of production, market surveillance, recalls and periodic technical inspection.",
+      "subjects": ["vehicle-software-update", "update-record", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.1",
+      "force": "mandatory",
+      "title": "Description of the update processes",
+      "text": "The manufacturer records and stores a description of the processes that it uses for updates and of the standards with which it shows compliance.",
+      "subjects": ["vehicle-software-update", "management-system", "update-record"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.2",
+      "force": "mandatory",
+      "title": "Record system configuration before and after updates",
+      "text": "For each update, the manufacturer records the before-and-after configuration of relevant type-approved systems, including unique hardware and software identifiers, software versions, and relevant vehicle or system parameters.",
+      "subjects": ["vehicle-software-update", "update-record", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.3",
+      "force": "mandatory",
+      "title": "Maintain an auditable register for each RXSWIN",
+      "text": "For every RXSWIN, the manufacturer records the software relevant to it before and after an update, including software versions and integrity-validation data for each relevant software item.",
+      "subjects": ["vehicle-software-update", "software-identification", "update-record"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.4",
+      "force": "mandatory",
+      "title": "Record of target vehicles and their compatibility",
+      "text": "For each update, the manufacturer records and stores the target vehicles and the confirmation that their last known configuration is compatible with the update.",
+      "subjects": ["vehicle-software-update", "update-record", "target-vehicles"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.2.5",
+      "force": "mandatory",
+      "title": "Document each software update",
+      "text": "For each update, the manufacturer records its purpose, affected vehicle systems or functions, whether they are type-approved, whether the update affects their approval requirements or parameters, whether approval was sought, how it may be executed and under what conditions, confirmation that verification and validation procedures passed, and confirmation that the update will be conducted safely and securely.",
+      "subjects": ["vehicle-software-update", "update-record", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.3.1",
+      "force": "mandatory",
+      "title": "Updates protected against manipulation",
+      "text": "The manufacturer demonstrates how it protects updates so that manipulation before the update process starts is reasonably prevented.",
+      "subjects": ["vehicle-software-update", "update-security"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.3.2",
+      "force": "mandatory",
+      "title": "Update processes and delivery system protected",
+      "text": "The manufacturer demonstrates how it protects its update processes, including the development of the update delivery system, so that compromise is reasonably prevented.",
+      "subjects": ["vehicle-software-update", "update-security"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.3.3",
+      "force": "mandatory",
+      "title": "Verification and validation of update software",
+      "text": "The manufacturer demonstrates that its processes for verifying and validating the functions and the code of the software used in the vehicle are appropriate.",
+      "subjects": ["vehicle-software-update", "update-security", "verification"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.1.4",
+      "force": "mandatory",
+      "title": "Restrict updates to already registered 01-series vehicles",
+      "text": "The manufacturer does not execute software updates to vehicles approved to the R156 01 series and already registered in the market unless an RXSWIN has been assigned to every Regulation No. X type approval assessed by the process in paragraph 7.1.1.9.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_vehicle_approved_to_01_series_and_registered", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.1.5.1",
+      "force": "mandatory",
+      "title": "Safety of over-the-air updates while driving",
+      "text": "For over-the-air updates, the manufacturer demonstrates the processes with which it assesses that an update carried out while the vehicle is driven does not affect safety.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records", "written-procedure"],
+      "needs": { "written-procedure": {"approved-procedure": ["original", "approval", "in_effect"]} },
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.1.5.2",
+      "force": "mandatory",
+      "title": "Skilled person for updates that need one",
+      "text": "If an over-the-air update needs a specific skilled or complex action to be completed, such as recalibrating a sensor, the manufacturer demonstrates the processes that let the update proceed only when a person with that skill is present or controls the process.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["written-procedure"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.1.1",
+      "force": "mandatory",
+      "title": "Authenticity and integrity of updates",
+      "text": "The authenticity and integrity of updates are protected so that a compromised or invalid update is reasonably prevented.",
+      "subjects": ["vehicle-software-update", "update-security", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["security-risk-records", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.1.2",
+      "force": "mandatory",
+      "title": "RXSWIN identity, readability and protection",
+      "text": "Each RXSWIN is uniquely identifiable and is updated when a software modification leads to a type-approval extension or new approval. An RXSWIN is readable through a standardized electronic interface, at least through the standard OBD port. If the vehicle does not hold the RXSWIN, the linked vehicle or ECU software versions must be readable through the same interface. The manufacturer declares those versions to the approval authority and updates the declaration when they change. The manufacturer protects RXSWINs and vehicle software-version identifiers against unauthorized modification.",
+      "subjects": ["vehicle-software-update", "software-identification", "type-approval"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["release-record", "verification-records"],
+      "applicability": { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" }
+    },
+    {
+      "id": "7.2.2.1.1",
+      "force": "mandatory",
+      "title": "Recovery from a failed or interrupted update",
+      "text": "For over-the-air updates, the vehicle can restore its systems to the previous version after an update fails or is interrupted, or can be placed into a safe state.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.1.2",
+      "force": "mandatory",
+      "title": "Enough power to complete an update",
+      "text": "An over-the-air update is executed only when the vehicle has enough power to complete it, including the power for a possible recovery to the previous version or for reaching a safe state.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.1.3",
+      "force": "mandatory",
+      "title": "Safe execution of a safety-relevant update",
+      "text": "If executing an over-the-air update may affect the safety of the vehicle, the manufacturer demonstrates how it is executed safely, by technical means that bring the vehicle into a state in which safe execution is possible.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.2",
+      "force": "mandatory",
+      "title": "User information before an update",
+      "text": "The manufacturer demonstrates that the vehicle user can be informed before an over-the-air update is executed: its purpose, including how critical it is and whether it serves a recall, safety or security; the changes to vehicle functions; the expected time to complete it; the functions unavailable meanwhile; and instructions that help to execute it safely. One notice may cover a group of updates with similar content.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "user-information", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.3",
+      "force": "mandatory",
+      "title": "No driving during an update that makes it unsafe",
+      "text": "If executing an over-the-air update while driving may be unsafe, the manufacturer demonstrates how the vehicle is kept from being driven during the update, and how the driver is kept from using any function that would affect the safety of the vehicle or the success of the update.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "safety", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.4",
+      "force": "mandatory",
+      "title": "User information after an update",
+      "text": "After an over-the-air update, the manufacturer demonstrates how the vehicle user can be informed whether it succeeded or failed, which changes were made and, where applicable, which parts of the user manual changed.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "user-information", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    },
+    {
+      "id": "7.2.2.5",
+      "force": "mandatory",
+      "title": "Preconditions met before an update",
+      "text": "The vehicle executes an over-the-air update only after the preconditions for it are met.",
+      "subjects": ["vehicle-software-update", "over-the-air-update", "vehicle-type"],
+      "obligatedActors": ["manufacturer"],
+      "approvalRoles": [],
+      "styles": {},
+      "expectedOutputs": ["verification-records"],
+      "applicability": {
+        "op": "all",
+        "terms": [
+          { "op": "eq", "dimension": "r156_vehicle_in_scope", "value": "yes" },
+          { "op": "eq", "dimension": "r156_over_the_air_updates", "value": "yes" }
+        ]
+      }
+    }
+  ]
+}
