@@ -36,10 +36,15 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | access-control | repository permission settings | README, You supply |
 | archive-verification-record | Customer-owned check of archived data for accessibility, readability and integrity | catalog |
 | asset-inventory | Customer-owned inventory of the high-impact and critical-impact assets, kept apart from the risk assessment report | catalog |
+| backup-restore-evidence | Customer-owned backup, restoration and recovery evidence | catalog |
 | backup-restore-record | Customer-owned evidence that backups are taken and restoration is checked | catalog |
 | batch-certification-record | Customer-owned record of who certified batch release and their authority | catalog |
 | business-continuity-plan | Customer-owned documented and tested continuity arrangements for a critical process | catalog |
+| business-impact-analysis | Customer-owned analysis of the business impact of severe ICT disruption | catalog |
 | conformity-declaration | Customer-supplied EU declaration of conformity and its controlled reference | catalog |
+| continuity-plan | Customer-owned ICT business continuity, response and recovery plans | catalog |
+| continuity-policy | Customer-owned ICT business continuity policy | catalog |
+| continuity-test-evidence | Customer-owned continuity test results, deficiencies and actions | catalog |
 | cyber-attack-information-record | Customer-owned record of information shared on a cyber-attack or cyber threat | catalog |
 | data-lineage | Customer-supplied record of provenance, selection, preparation and transformations for data used by the AI system | catalog |
 | dpia | DPIA (people write it) | README, You supply |
@@ -47,6 +52,19 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | event-logging-design | Customer-supplied record of declared events, retention and access controls for AI system logs | catalog |
 | fda-certification-record | Evidence that the electronic-signature certification was submitted to FDA. | US catalog |
 | human-oversight-design | Customer-supplied record of human oversight roles, measures, competence and output-interpretation controls | catalog |
+| ict-asset-register | Customer-owned register of ICT supported functions, information assets, ICT assets and their dependencies | catalog |
+| ict-audit-record | Customer-owned record of internal ICT audits, their findings and the follow-up | catalog |
+| ict-exit-plan | Customer-owned exit strategy, exit plan and transition plan for ICT services | catalog |
+| ict-governance-record | Customer-owned record of management body decisions, oversight, assigned roles and reports on ICT risk | catalog |
+| ict-incident-record | Customer-owned record of ICT-related incidents and cyber threats, with classification, impact, root cause and review | catalog |
+| ict-risk-assessment-record | Customer-owned record of ICT risk assessments, threats, vulnerabilities and risk scenarios | catalog |
+| ict-risk-framework | Customer-owned ICT risk management framework, with its strategies, policies, procedures and protocols | catalog |
+| ict-risk-review-record | Customer-owned record of reviews of the ICT risk management framework, the lessons used and the changes made | catalog |
+| ict-security-control-evidence | Customer-owned evidence that ICT security, monitoring, detection and change controls operate | catalog |
+| ict-third-party-assessment | Customer-owned assessment of ICT third-party service providers, contracts and concentration risk, with audits of providers | catalog |
+| ict-third-party-contract | Customer-owned contract for ICT services with its required terms | catalog |
+| ict-third-party-register | Customer-owned register of information on contracts for ICT services and the yearly report on it | catalog |
+| ict-third-party-strategy | Customer-owned strategy and policy on ICT third-party risk | catalog |
 | it-requirements-statement | Customer-supplied statement of minimum hardware, network and IT-security requirements for instructions for use | catalog |
 | machinery-field-traceability | Manufacturer-supplied identification of installed safety software and records of interventions and relevant uploads on deployed machinery | catalog |
 | model-description | Customer-supplied original description of AI system purpose, version, behavior, limits and use | catalog |
@@ -54,6 +72,8 @@ Each EU set SHALL list `producers` in its catalog entry for the outputs the "EU 
 | post-market-monitoring-plan | Customer-supplied provider plan and evidence for post-market performance monitoring | catalog |
 | privacy-by-default-settings | Customer-supplied record of declared default processing settings and data-minimisation choices | catalog |
 | processing-access-control | customer-supplied evidence of who may process personal data and on whose instructions | catalog |
+| resilience-test-programme | Customer-owned digital operational resilience testing programme and test scope | catalog |
+| resilience-test-record | Customer-owned record of resilience tests, testers, findings, remediation and validation | catalog |
 | security-monitoring-record | Customer-owned record of security logs, monitoring and analysis for the perimeters | catalog |
 | supplier-agreement | Customer-owned formal agreement with a third party that provides or supports a computerised system | catalog |
 | supplier-assessment | Customer-owned assessment of a supplier's competence, quality system and audit information | catalog |

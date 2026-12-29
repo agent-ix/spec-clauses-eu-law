@@ -29,7 +29,7 @@ clause as a pointer to the source, not a replacement for it. See
 | `eu/machinery-2023-1230` | Machinery Regulation (EU) 2023/1230, Annex III sections 1.1.9 and 1.2.1, consolidated 2026-07-27 |
 | `unece/vehicle-cybersecurity-r155` | UN Regulation No. 155, selected paragraphs of section 7, vehicle cybersecurity |
 | `unece/vehicle-software-updates-r156` | UN Regulation No. 156, 01 series, vehicle software updates |
-| `eu/dora-2022-2554` | DORA, Regulation (EU) 2022/2554: Article 19(3) and (4), with the time limits of Delegated Regulation (EU) 2025/301 |
+| `eu/dora-2022-2554` | DORA, Regulation (EU) 2022/2554: duties of financial entities in Articles 5 to 14, 16 to 19 and 24 to 30, with the time limits of Delegated Regulation (EU) 2025/301; see [what it leaves out](#dora-digital-operational-resilience) |
 | `eu/mdr-2017-745-vigilance` | MDR, Regulation (EU) 2017/745: vigilance reports of the manufacturer in Articles 87 and 89 |
 | `unece/vehicle-cybersecurity-r155-notices` | UN Regulation No. 155, paragraphs 6.9, 6.10 and 8.1, notices to the approval authority |
 
@@ -41,7 +41,7 @@ back it. The pack maps no clause to another law or framework.
 
 The entries below have not been independently checked against their cited
 sources. Status: `not independently verified; authored and reviewed by AI agents`.
-The status date is 2026-12-22.
+The status date is 2026-12-22, unless a row gives another.
 
 ### Clause sets
 
@@ -57,7 +57,7 @@ The status date is 2026-12-22.
 | `eu/machinery-2023-1230@2026-07-27` | Regulation (EU) 2023/1230, consolidated to 27 July 2026 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-cybersecurity-r155@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-software-updates-r156@2026-06-04` | UN Regulation No. 156 as amended by the 01 series, effective 4 June 2026; ECE/TRANS/WP.29/2025/142 as amended by paragraph 78(c) of ECE/TRANS/WP.29/1188 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
-| `eu/dora-2022-2554@2022-12-27` | Regulation (EU) 2022/2554 and Delegated Regulation (EU) 2025/301, Official Journal texts | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
+| `eu/dora-2022-2554@2022-12-27-data2` | Regulation (EU) 2022/2554, Article 25 of Delegated Regulation (EU) 2024/1774 and Delegated Regulation (EU) 2025/301, Official Journal texts | not independently verified; authored and reviewed by AI agents | 2026-12-27 |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | Regulation (EU) 2017/745, Articles 87 and 89; source version dated 2026-07-19 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
@@ -860,6 +860,54 @@ covers the clauses of the set only.
 The clauses `art-38(3)` and `art-38(6)` also hold their report as data under
 `reportingObligations`, for a tool that computes reporting deadlines.
 
+### DORA digital operational resilience
+
+The set is for a financial entity that DORA binds. It covers governance, ICT
+risk management, incidents, resilience testing and ICT third-party risk. You
+declare four facts:
+
+| Input | Values |
+|---|---|
+| `dora_ict_risk_framework` | `simplified` for an entity that Article 16(1) lists, such as a small and non-interconnected investment firm; `full` for any other |
+| `dora_microenterprise` | `yes` or `no`, by the definition in Article 3, point (60) |
+| `dora_tlpt_identified` | `yes` when your competent authority has identified you for threat-led penetration testing |
+| `dora_ict_third_party_services` | `critical_or_important` when any ICT service that you contract supports a critical or important function; `other` when none does; `none` when you contract no ICT service. Services from a company in your own group count |
+
+No command produces evidence for these clauses. You supply every document and
+record.
+
+| Clauses | You supply | Limits |
+|---|---|---|
+| art-5(1) to art-5(4) | ICT risk management framework; management body decisions and assigned roles; training record | full framework; art-5(3) not for a microenterprise |
+| art-6(1) to art-6(8) | ICT risk management framework and resilience strategy; reviews; internal audits and follow-up; written procedure | full framework; art-6(6) not for a microenterprise |
+| art-7, art-9(1) to art-9(4)(f), art-10(1) to art-10(3) | written procedures; evidence that security, detection and change controls operate; test record | full framework |
+| art-8(1) to art-8(7) | register of functions, assets and dependencies; ICT risk assessments | full framework; art-8(3) and art-8(7) not for a microenterprise |
+| art-11(1) to art-11(10), art-12(1) to art-12(7), delegated-2024-1774-art-25 | continuity policy and plans; business impact analysis; continuity tests; backup and restoration evidence; incident record | full framework; art-11(7) and art-11(10) not for a microenterprise |
+| art-13(1) to art-13(7), art-14(1) to art-14(3) | risk assessments and reviews; incident record; training record; written procedures for communication | full framework; art-13(7) not for a microenterprise |
+| art-16(1)(a) to art-16(2) | the simplified framework and its reviews; control, incident, continuity and test records; training record | simplified framework |
+| art-17(1) to art-19(4)(c) | incident procedure; record of incidents and threats with their classification | None; [reporting deadlines](#reporting-deadlines) |
+| art-24(1) to art-25(3) | resilience testing programme; test record with findings and remediation | not for a microenterprise, except art-25(3), which is only for one |
+| art-26(1) to art-27(3) | scope and results of threat-led penetration tests; testers' qualifications; tester contracts | only when your authority identified you |
+| art-28(1) to art-31(12), art-42(3) | third-party risk strategy; register of ICT contracts; assessments of providers; the contracts; exit plan | ICT services contracted; art-28(8), art-29 and art-30(3) only for services that support critical or important functions; art-28(2) depends on the framework and on microenterprise status instead |
+
+Not covered:
+
+- **Technical detail in other acts.** The delegated and implementing acts under
+  DORA add binding requirements on security policies, incident thresholds, ICT
+  contracts, the register of information, subcontracting and threat-led
+  penetration testing. The set holds only Article 25 of Delegated Regulation
+  (EU) 2024/1774 and the reporting time limits. A matrix with no open clause
+  does not show that you meet those acts.
+- **Duties of particular entities.** The set leaves out what binds only central
+  securities depositories, central counterparties or data reporting service
+  providers. It does not name payment-related incidents (Article 23).
+- **Options.** Outsourced reporting or verification, pooled testing and
+  arrangements for sharing threat information.
+- **Oversight.** Duties of critical ICT third-party service providers and of
+  authorities.
+
+`scope.omissions` in the clause file lists each provision that is left out.
+
 ### Reporting deadlines
 
 The pack carries the rules from which a reporting clock computes when a report
@@ -1000,8 +1048,24 @@ Not covered:
 ## Changes to clause sets
 
 A clause set gets a new version when its source edition or its clause ids
-change. Evidence facts are stored under the version, so record them again for
+change. When the source edition stays, the version keeps its date and gets a
+suffix such as `data2`. Evidence facts are stored under the version, so record them again for
 the new one. An evaluation that names a replaced version stops with an error.
+
+### `eu/dora-2022-2554@2022-12-27-data2` replaces `eu/dora-2022-2554@2022-12-27`
+
+**The old set held only incident reports.** Its four clauses were `art-19(3)`
+and `art-19(4)(a)` to `(c)`. A matrix with no open clause said nothing about ICT
+risk management, resilience testing or ICT third-party risk. What to do:
+
+1. Change the version in your `.ix` files and commands.
+2. Declare the four inputs in
+   [DORA digital operational resilience](#dora-digital-operational-resilience).
+3. Record your facts for the four clauses again under the new version. Their
+   reports and time limits did not change. `art-19(3)` now also names the
+   information that clients get about a significant cyber threat.
+4. Record facts for the new clauses. `art-19(1)` holds the duty to report to the
+   authority with the prescribed templates.
 
 ### `eu/electricity-cybersecurity-2024-1366@2026-05-19` replaces `eu/electricity-cybersecurity-2024-1366@2025-09-14`
 

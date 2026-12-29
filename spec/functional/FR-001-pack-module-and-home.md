@@ -22,7 +22,7 @@ The repository SHALL use `spec/`, package `spec_clauses_eu_law`, and one `clause
 - `eu/machinery-2023-1230@2026-07-27`
 - `unece/vehicle-cybersecurity-r155@2025-01-10`
 - `unece/vehicle-software-updates-r156@2026-06-04`
-- `eu/dora-2022-2554@2022-12-27`
+- `eu/dora-2022-2554@2022-12-27-data2`
 - `eu/mdr-2017-745-vigilance@2026-07-19`
 - `unece/vehicle-cybersecurity-r155-notices@2025-01-10`
 

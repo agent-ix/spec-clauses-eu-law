@@ -1,0 +1,132 @@
+# set: eu/dora-2022-2554@2022-12-27-data2
+# context: dora_ict_risk_framework=simplified
+# context: dora_microenterprise=yes
+# context: dora_tlpt_identified=no
+# context: dora_ict_third_party_services=other
+clause_id	force	outcome	expected_outputs	reason_codes
+art-5(1)	mandatory	not_binding	ict-risk-framework	context_value
+art-5(2)	mandatory	not_binding	ict-governance-record	context_value
+art-5(3)	mandatory	not_binding	ict-governance-record	context_value
+art-5(4)	mandatory	not_binding	ict-governance-record,training-record	context_value
+art-6(1)	mandatory	not_binding	ict-risk-framework	context_value
+art-6(2)	mandatory	not_binding	ict-risk-framework	context_value
+art-6(3)	mandatory	not_binding	ict-risk-framework,written-procedure	context_value
+art-6(4)	mandatory	not_binding	ict-governance-record	context_value
+art-6(5)	mandatory	not_binding	ict-risk-framework,ict-risk-review-record	context_value
+art-6(6)	mandatory	not_binding	ict-audit-record	context_value
+art-6(7)	mandatory	not_binding	ict-audit-record,written-procedure	context_value
+art-6(8)	mandatory	not_binding	ict-risk-framework	context_value
+art-7	mandatory	not_binding	ict-security-control-evidence	context_value
+art-8(1)	mandatory	not_binding	ict-asset-register	context_value
+art-8(2)	mandatory	not_binding	ict-risk-assessment-record	context_value
+art-8(3)	mandatory	not_binding	ict-risk-assessment-record	context_value
+art-8(4)	mandatory	not_binding	ict-asset-register	context_value
+art-8(5)	mandatory	not_binding	ict-asset-register	context_value
+art-8(6)	mandatory	not_binding	ict-asset-register	context_value
+art-8(7)	mandatory	not_binding	ict-risk-assessment-record	context_value
+art-9(1)	mandatory	not_binding	ict-security-control-evidence	context_value
+art-9(2)	mandatory	not_binding	written-procedure,ict-security-control-evidence	context_value
+art-9(3)	mandatory	not_binding	ict-security-control-evidence	context_value
+art-9(4)(a)	mandatory	not_binding	written-procedure	context_value
+art-9(4)(b)	mandatory	not_binding	written-procedure,ict-security-control-evidence	context_value
+art-9(4)(c)	mandatory	not_binding	written-procedure,ict-security-control-evidence	context_value
+art-9(4)(d)	mandatory	not_binding	written-procedure,ict-security-control-evidence	context_value
+art-9(4)(e)	mandatory	not_binding	written-procedure,ict-security-control-evidence	context_value
+art-9(4)(f)	mandatory	not_binding	written-procedure	context_value
+art-10(1)	mandatory	not_binding	ict-security-control-evidence,resilience-test-record	context_value
+art-10(2)	mandatory	not_binding	ict-security-control-evidence	context_value
+art-10(3)	mandatory	not_binding	ict-security-control-evidence	context_value
+art-11(1)	mandatory	not_binding	continuity-policy	context_value
+art-11(2)	mandatory	not_binding	continuity-plan	context_value
+art-11(3)	mandatory	not_binding	continuity-plan,ict-audit-record	context_value
+art-11(4)	mandatory	not_binding	continuity-plan,continuity-test-evidence	context_value
+art-11(5)	mandatory	not_binding	business-impact-analysis	context_value
+art-11(6)	mandatory	not_binding	continuity-policy,ict-risk-review-record	context_value
+art-11(6)(a)	mandatory	not_binding	continuity-test-evidence	context_value
+art-11(6)(b)	mandatory	not_binding	continuity-test-evidence	context_value
+art-11(7)	mandatory	not_binding	ict-governance-record,written-procedure	context_value
+art-11(8)	mandatory	not_binding	ict-incident-record	context_value
+art-11(10)	mandatory	not_binding	ict-incident-record	context_value
+art-12(1)	mandatory	not_binding	backup-restore-evidence	context_value
+art-12(2)	mandatory	not_binding	backup-restore-evidence	context_value
+art-12(3)	mandatory	not_binding	backup-restore-evidence	context_value
+art-12(4)	mandatory	not_binding	backup-restore-evidence	context_value
+art-12(6)	mandatory	not_binding	backup-restore-evidence	context_value
+art-12(7)	mandatory	not_binding	backup-restore-evidence	context_value
+delegated-2024-1774-art-25	mandatory	not_binding	continuity-test-evidence	context_value
+art-13(1)	mandatory	not_binding	ict-risk-assessment-record	context_value
+art-13(2)	mandatory	not_binding	ict-incident-record	context_value
+art-13(3)	mandatory	not_binding	ict-risk-assessment-record,ict-risk-review-record	context_value
+art-13(4)	mandatory	not_binding	ict-risk-review-record	context_value
+art-13(5)	mandatory	not_binding	ict-governance-record	context_value
+art-13(6)	mandatory	not_binding	training-record	context_value
+art-13(7)	mandatory	not_binding	ict-risk-assessment-record	context_value
+art-14(1)	mandatory	not_binding	written-procedure	context_value
+art-14(2)	mandatory	not_binding	written-procedure	context_value
+art-14(3)	mandatory	not_binding	ict-governance-record	context_value
+art-16(1)(a)	mandatory	binding	ict-risk-framework	
+art-16(1)(b)	mandatory	binding	ict-security-control-evidence	
+art-16(1)(c)	mandatory	binding	ict-security-control-evidence	
+art-16(1)(d)	mandatory	binding	ict-incident-record,ict-security-control-evidence	
+art-16(1)(e)	mandatory	binding	ict-asset-register	
+art-16(1)(f)	mandatory	binding	continuity-plan,backup-restore-evidence	
+art-16(1)(g)	mandatory	binding	continuity-test-evidence,resilience-test-record	
+art-16(1)(h)	mandatory	binding	ict-risk-assessment-record,training-record	
+art-16(2)	mandatory	binding	ict-risk-review-record	
+art-17(1)	mandatory	binding	written-procedure	
+art-17(2)	mandatory	binding	ict-incident-record,written-procedure	
+art-17(3)	mandatory	binding	written-procedure,ict-incident-record	
+art-18(1)	mandatory	binding	ict-incident-record	
+art-18(2)	mandatory	binding	ict-incident-record	
+art-19(1)	mandatory	binding	written-procedure	
+art-19(3)	mandatory	binding	written-procedure	
+art-19(4)(a)	mandatory	binding	written-procedure	
+art-19(4)(b)	mandatory	binding	written-procedure	
+art-19(4)(c)	mandatory	binding	written-procedure	
+art-24(1)	mandatory	not_binding	resilience-test-programme	context_value
+art-24(2)	mandatory	not_binding	resilience-test-programme	context_value
+art-24(3)	mandatory	not_binding	resilience-test-programme	context_value
+art-24(4)	mandatory	not_binding	resilience-test-record	context_value
+art-24(5)	mandatory	not_binding	resilience-test-record,written-procedure	context_value
+art-24(6)	mandatory	not_binding	resilience-test-record	context_value
+art-25(1)	mandatory	not_binding	resilience-test-record	context_value
+art-25(3)	mandatory	binding	resilience-test-record	
+art-26(1)	mandatory	not_binding	resilience-test-record	context_value
+art-26(2)	mandatory	not_binding	resilience-test-programme,resilience-test-record	context_value
+art-26(3)	mandatory	not_binding	resilience-test-record	context_value
+art-26(5)	mandatory	not_binding	resilience-test-record	context_value
+art-26(6)	mandatory	not_binding	resilience-test-record	context_value
+art-26(7)	mandatory	not_binding	resilience-test-record	context_value
+art-26(8)	mandatory	not_binding	resilience-test-record	context_value
+art-27(1)	mandatory	not_binding	resilience-test-record	context_value
+art-27(2)	mandatory	not_binding	resilience-test-record	context_value
+art-27(3)	mandatory	not_binding	resilience-test-record,ict-third-party-contract	context_value
+art-28(1)	mandatory	binding	ict-third-party-strategy	
+art-28(2)	mandatory	not_binding	ict-third-party-strategy,ict-governance-record	context_value
+art-28(3)	mandatory	binding	ict-third-party-register	
+art-28(4)	mandatory	binding	ict-third-party-assessment	
+art-28(5)	mandatory	binding	ict-third-party-assessment	
+art-28(6)	mandatory	binding	ict-third-party-assessment	
+art-28(7)	mandatory	binding	ict-third-party-contract	
+art-28(8)	mandatory	not_binding	ict-exit-plan	context_value
+art-29(1)	mandatory	not_binding	ict-third-party-assessment	context_value
+art-29(2)	mandatory	not_binding	ict-third-party-assessment	context_value
+art-30(1)	mandatory	binding	ict-third-party-contract	
+art-30(2)(a)	mandatory	binding	ict-third-party-contract	
+art-30(2)(b)	mandatory	binding	ict-third-party-contract	
+art-30(2)(c)	mandatory	binding	ict-third-party-contract	
+art-30(2)(d)	mandatory	binding	ict-third-party-contract	
+art-30(2)(e)	mandatory	binding	ict-third-party-contract	
+art-30(2)(f)	mandatory	binding	ict-third-party-contract	
+art-30(2)(g)	mandatory	binding	ict-third-party-contract	
+art-30(2)(h)	mandatory	binding	ict-third-party-contract	
+art-30(2)(i)	mandatory	binding	ict-third-party-contract	
+art-30(3)(a)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(3)(b)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(3)(c)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(3)(d)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(3)(e)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(3)(f)	mandatory	not_binding	ict-third-party-contract	context_value
+art-30(4)	mandatory	binding	ict-third-party-assessment	
+art-31(12)	mandatory	binding	ict-third-party-assessment	
+art-42(3)	mandatory	binding	ict-third-party-assessment	

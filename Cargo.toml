@@ -17,6 +17,10 @@ serde_json = "1"
 agent-ix-clause-pack-test-support = { git = "https://github.com/agent-ix/spec-objects-security", rev = "fab70d267f9fb90bc2908a95c005a19112e3af6f" }
 
 [[test]]
+name = "dora"
+path = "tests/dora.rs"
+
+[[test]]
 name = "clause_needs"
 path = "tests/clause_needs.rs"
 

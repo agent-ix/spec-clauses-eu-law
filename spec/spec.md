@@ -26,12 +26,13 @@ This specification defines a clause-only regulatory module with sets for EU law 
 - MDR set `eu/mdr-2017-745@2026-07-19`, MDCG set `eu-mdcg/mdcg-2019-16@rev1`, GDPR set `eu/gdpr-2016-679@2016-05-04`, and AI Act sets `eu/ai-act-2024-1689@2026-07-27` and `eu/ai-act-2024-1689-annex-iv@2026-07-27`.
 - Annex 11 set `eu/eu-gmp-annex-11@2011-01`: every numbered paragraph of the January 2011 Annex 11, person-supplied scope dimensions, and output bindings stating which tool command produces each expected output or that the customer supplies it.
 - UNECE sets `unece/vehicle-cybersecurity-r155@2025-01-10` and `unece/vehicle-software-updates-r156@2026-06-04` for selected vehicle cybersecurity and software-update provisions.
-- Reporting deadlines of DORA, the AI Act, the MDR and UN Regulation No. 155 (FR-034), with the sets `eu/dora-2022-2554@2022-12-27`, `eu/mdr-2017-745-vigilance@2026-07-19` and `unece/vehicle-cybersecurity-r155-notices@2025-01-10`.
+- Reporting deadlines of DORA, the AI Act, the MDR and UN Regulation No. 155 (FR-034), with the sets `eu/dora-2022-2554@2022-12-27-data2`, `eu/mdr-2017-745-vigilance@2026-07-19` and `unece/vehicle-cybersecurity-r155-notices@2025-01-10`.
 - The submission profiles show the recorded incidents in the sections about them (FR-035).
 - The MDR software profile names the generated security risk assessment (FR-036).
 - The MDR set and profiles state the transition of Article 120 (FR-037).
 - The README usage commands run as written (FR-038).
 - Clauses that a record of another module can answer name the kind of evidence and the facts that they need (FR-039).
+- DORA set `eu/dora-2022-2554@2022-12-27-data2`: the duties of financial entities on ICT risk management, incidents, resilience testing and ICT third-party risk (FR-040).
 - Set identities, sources, rights metadata, clause identifiers, applicability, expected outputs, shared output catalog, customer-owned obligations, and synthetic reference corpus rules.
 - GDPR Articles 25, 30, 32 and 35; the person-supplied controller/processor, high-risk-processing, and Article 30(5) applicability values; human approval for DPIA residual-risk acceptance; and the security-analysis skill's coverage boundary for GDPR material.
 - AI Act high-risk provider obligations in Articles 9–20, 43, 47, 72 and 73; deployer obligations in Article 26; Annex IV technical-documentation elements; and person-supplied high-risk, operator-role and per-point applicability values.
@@ -335,7 +336,7 @@ Five sets carry `reportingObligations` for a reporting clock: the AI Act and R15
 
 | Set | Clauses | Applicability | Rights |
 |---|---|---|---|
-| `eu/dora-2022-2554@2022-12-27` | Article 19(3) and 19(4), points (a) to (c) | always | EUR-Lex legal documents may be reused unless otherwise specified |
+| `eu/dora-2022-2554@2022-12-27-data2` | Article 19(3) and 19(4), points (a) to (c); the other clauses are in FR-040 | always | EUR-Lex legal documents may be reused unless otherwise specified |
 | `eu/mdr-2017-745-vigilance@2026-07-19` | Articles 87(3) to (6), 87(8), 89(5) and 89(8) | always | as the MDR set |
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | Paragraphs 6.9, 6.10 and 8.1 | `eq r155_vehicle_in_scope yes` | as the R155 set |
 
@@ -433,6 +434,26 @@ The same artifact has the same name, kind and description in every EU-law set. E
 | asset-inventory | record | Customer-owned inventory of the high-impact and critical-impact assets, kept apart from the risk assessment report; no quoin, quire or engineering-assurance command produces it. |
 | security-monitoring-record | record | Customer-owned record of security logs, monitoring and analysis for the perimeters; it names the managed security service providers used and the single point of contact. |
 | cyber-attack-information-record | record | Customer-owned record of information shared on a cyber-attack or cyber threat; it gives the classification, the time from which a deadline ran, the time of submission, the recipients and the marking. |
+| continuity-policy | procedure | Customer-owned ICT business continuity policy. |
+| backup-restore-evidence | record | Customer-owned backup, restoration and recovery evidence. |
+| continuity-test-evidence | record | Customer-owned continuity test results, deficiencies and actions. |
+| continuity-plan | document | Customer-owned ICT business continuity, response and recovery plans. |
+| business-impact-analysis | document | Customer-owned analysis of the business impact of severe ICT disruption. |
+| ict-risk-framework | document | Customer-owned ICT risk management framework, with its strategies, policies, procedures and protocols. |
+| ict-governance-record | record | Customer-owned record of management body decisions, oversight, assigned roles and reports on ICT risk. |
+| ict-risk-review-record | record | Customer-owned record of reviews of the ICT risk management framework, the lessons used and the changes made. |
+| ict-risk-assessment-record | record | Customer-owned record of ICT risk assessments, threats, vulnerabilities and risk scenarios. |
+| ict-audit-record | record | Customer-owned record of internal ICT audits, their findings and the follow-up. |
+| ict-asset-register | record | Customer-owned register of ICT supported functions, information assets, ICT assets and their dependencies. |
+| ict-security-control-evidence | record | Customer-owned evidence that ICT security, monitoring, detection and change controls operate. |
+| ict-incident-record | record | Customer-owned record of ICT-related incidents and cyber threats, with classification, impact, root cause and review. |
+| resilience-test-programme | document | Customer-owned digital operational resilience testing programme and test scope. |
+| resilience-test-record | record | Customer-owned record of resilience tests, testers, findings, remediation and validation. |
+| ict-third-party-strategy | document | Customer-owned strategy and policy on ICT third-party risk. |
+| ict-third-party-register | record | Customer-owned register of information on contracts for ICT services and the yearly report on it. |
+| ict-third-party-assessment | record | Customer-owned assessment of ICT third-party service providers, contracts and concentration risk, with audits of providers. |
+| ict-third-party-contract | document | Customer-owned contract for ICT services with its required terms. |
+| ict-exit-plan | document | Customer-owned exit strategy, exit plan and transition plan for ICT services. |
 | system-inventory | procedure | Customer-owned inventory of GMP-relevant computerised systems and their functionality; no quoin, quire or engineering-assurance command produces it. |
 | backup-restore-record | procedure | Customer-owned evidence that backups are taken and restoration is checked; no quoin, quire or engineering-assurance command produces it. |
 | periodic-evaluation-record | procedure | Customer-owned periodic evaluation of a system's validated and compliant state; no quoin, quire or engineering-assurance command produces it. |
@@ -476,6 +497,26 @@ An output whose evidence is a retained record in the quoin evidence store carrie
 | asset-inventory | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | security-monitoring-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | cyber-attack-information-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| continuity-policy | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
+| backup-restore-evidence | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| continuity-test-evidence | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| continuity-plan | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| business-impact-analysis | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-risk-framework | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-governance-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-risk-review-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-risk-assessment-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-audit-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-asset-register | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-security-control-evidence | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-incident-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| resilience-test-programme | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| resilience-test-record | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-third-party-strategy | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-third-party-register | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-third-party-assessment | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-third-party-contract | customer-artifact | Document or record that the customer supplies; no command makes it. |
+| ict-exit-plan | customer-artifact | Document or record that the customer supplies; no command makes it. |
 | system-inventory | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | backup-restore-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
 | periodic-evaluation-record | customer-artifact | Procedure or record that the customer owns and supplies; no command makes it. |
@@ -509,15 +550,14 @@ A clause whose expected outputs are all procedures is customer-owned and require
 | eu-gmp-annex-11 | 15 | batch-certification-record, written-procedure |
 | eu-gmp-annex-11 | 16 | business-continuity-plan |
 | eu-gmp-annex-11 | 17 | archive-verification-record, written-procedure |
+| dora-2022-2554 | art-9(4)(a) | written-procedure |
+| dora-2022-2554 | art-9(4)(f) | written-procedure |
 | dora-2022-2554 | art-11(1) | continuity-policy |
-| dora-2022-2554 | art-11(6)(a) | continuity-test-evidence |
-| dora-2022-2554 | art-12(1) | backup-restore-evidence |
-| dora-2022-2554 | art-12(2) | backup-restore-evidence |
-| dora-2022-2554 | art-12(3) | backup-restore-evidence |
-| dora-2022-2554 | art-12(4) | backup-restore-evidence |
-| dora-2022-2554 | art-12(6) | backup-restore-evidence |
-| dora-2022-2554 | art-12(7) | backup-restore-evidence |
-| dora-2022-2554 | delegated-2024-1774-art-25 | continuity-test-evidence |
+| dora-2022-2554 | art-13(6) | training-record |
+| dora-2022-2554 | art-14(1) | written-procedure |
+| dora-2022-2554 | art-14(2) | written-procedure |
+| dora-2022-2554 | art-17(1) | written-procedure |
+| dora-2022-2554 | art-19(1) | written-procedure |
 | dora-2022-2554 | art-19(3) | written-procedure |
 | dora-2022-2554 | art-19(4)(a) | written-procedure |
 | dora-2022-2554 | art-19(4)(b) | written-procedure |
@@ -535,9 +575,9 @@ A clause whose expected outputs are all procedures is customer-owned and require
 
 ## Requirements Architecture
 
-FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. FR-034 defines the reporting deadlines of DORA, the AI Act, the MDR and R155. FR-035 requires the submission profiles to show the recorded incidents. FR-036 names the generated security risk assessment in the MDR software profile. FR-037 states the MDR transition of Article 120. FR-038 requires the README usage commands to run as written. FR-039 lists the clauses that name the kind of evidence and the facts that they need. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
+FR-001 through FR-015 define module home, rights, MDR, MDCG and GDPR clauses and applicability, catalog, customer-owned obligations, skill mapping, and corpus. FR-016 through FR-022 define the AI Act sets, provider/deployer obligations, Annex IV table, human decision evidence and application dates. NFR-001 defines the general licensing and standards boundary; NFR-002 defines the GDPR-specific source and original-expression boundary; NFR-003 defines the AI Act source and standards boundary. FR-023 through FR-028 define the Annex 11 set, its clause table and applicability, output bindings, corpus discharge and human decisions; NFR-004 defines the Annex 11 source and rights boundary. FR-029 defines the electricity network code set and submission profile. FR-030 defines the machinery cybersecurity set and submission profile. FR-031 defines the MDR Annex II and III technical documentation index. FR-032 defines the UNECE R155 and R156 clause sets and submission profile. FR-034 defines the reporting deadlines of DORA, the AI Act, the MDR and R155. FR-035 requires the submission profiles to show the recorded incidents. FR-036 names the generated security risk assessment in the MDR software profile. FR-037 states the MDR transition of Article 120. FR-038 requires the README usage commands to run as written. FR-039 lists the clauses that name the kind of evidence and the facts that they need. FR-040 defines the coverage and inputs of the DORA set. StR-001 records the manufacturer's need for reviewable evidence; US-001 describes the human review outcome. All functional requirements trace to US-001.
 
-Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032, FR-034 through FR-039; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006; FR-034 → FR-001, FR-006, FR-017, FR-032. FR-035 → FR-005, FR-006. FR-036 → FR-005, FR-035. FR-037 → FR-003. FR-038 → FR-027. FR-039 → FR-006. NFR-004 constrains FR-023 through FR-028.
+Dependency graph (an edge A → B means A depends on B): FR-003 → FR-001, FR-002, FR-006; FR-004 → FR-003; FR-005 → FR-001, FR-002, FR-003, FR-006; FR-006 → FR-001; FR-007 → FR-006; FR-008 → FR-001, FR-003, FR-004, FR-005, FR-006, FR-007; FR-009 → FR-001, FR-002, FR-006; FR-010 → FR-009; FR-011 → FR-010; FR-012 → FR-010, FR-011; FR-013 → FR-010, FR-011; FR-015 → FR-009, FR-010; FR-016 → FR-001, FR-002; FR-017 → FR-016, FR-006; FR-018 → FR-016, FR-006; FR-019 → FR-017, FR-018; FR-020 → FR-017, FR-018; FR-022 → FR-016. NFR-001 constrains FR-001 through FR-022 and FR-029 through FR-032, FR-034 through FR-040; NFR-002 constrains FR-009 through FR-015; NFR-003 constrains FR-016 through FR-022. FR-023 → FR-001, FR-002; FR-024 → FR-023, FR-006; FR-025 → FR-024, FR-006; FR-027 → FR-024, FR-025, FR-007, FR-008; FR-028 → FR-024, FR-027; FR-029 → FR-001, FR-006; FR-030 → FR-006; FR-031 → FR-001, FR-003, FR-005, FR-006; FR-032 → FR-001, FR-006; FR-034 → FR-001, FR-006, FR-017, FR-032. FR-035 → FR-005, FR-006. FR-036 → FR-005, FR-035. FR-037 → FR-003. FR-038 → FR-027. FR-039 → FR-006. FR-040 → FR-001, FR-006, FR-034. NFR-004 constrains FR-023 through FR-028.
 
 ## Upstream Contracts
 
