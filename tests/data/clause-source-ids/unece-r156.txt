@@ -4,7 +4,8 @@
 # https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42021X0388
 # Read: 2026-12-27, through a web reader that listed the numbers.
 # Unit: each numbered paragraph of sections 1 to 12, numbered as after the 01
-# series, which inserts 7.1.1.3 and 7.1.4. The new numbers are derived and were
+# series, which inserts 7.1.1.3 and 7.1.4. The new numbers
+# agree with the test form TRIAS 99-R156-02 of Japan's approval authority. They were
 # not checked against ECE/TRANS/WP.29/2025/142.
 1.1
 2.1

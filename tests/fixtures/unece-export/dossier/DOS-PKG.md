@@ -109,7 +109,7 @@ This page compares the sections with the clause packs below, not with the publis
 - Result: 34 of the 34 binding clauses of this pack are in a section
 - Installed pack: 34 clauses
 - Scope, as the pack states it: The duties of a vehicle manufacturer in section 7 of the Regulation, on the software update management system and the vehicle type, with the retention duty of paragraph 3.7. Counted are the numbered paragraphs of sections 1 to 12 of the base text, numbered as after the 01 series. The transitional provisions that the 01 series adds are not counted.
-- Verification status: nobody compared the pack with its source. The clauses added in this version were compared with the base text of the Regulation only. The document of the 01 series, ECE/TRANS/WP.29/2025/142, could not be opened, so the numbers 7.1.1.4 to 7.1.1.13, 7.1.5, 7.1.5.1 and 7.1.5.2 are derived from the paragraphs that it inserts. Compare them with that document before you cite them.
+- Verification status: nobody compared the pack with its source. The clauses added in this version were not compared with the document of the 01 series, ECE/TRANS/WP.29/2025/142, which could not be opened. They were read in the base text of the Regulation. The numbers and quoted words of section 7 were found on 29 December 2026 in the test forms TRIAS 99-R156-02 and TRIAS 17(2)-R156-02 of Japan's approval authority, which hold the text of the 01 series. Paragraph 3.7 was read in the base text only.
 - Ids of the source that the pack states as left out: 65
 
 | Left out by the pack | Ids | Reason | Content held by |

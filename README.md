@@ -62,12 +62,14 @@ The status date is 2026-12-22, unless a row gives another.
 | `unece/vehicle-cybersecurity-r155-notices@2025-01-10` | UN Regulation No. 155 [2025/5], Supplement 3 to the original version, in force 10 January 2025 | not independently verified; authored and reviewed by AI agents | 2026-12-22 |
 
 **Not checked in `unece/vehicle-software-updates-r156@2026-06-04-data2`:** the
-clauses added in this version were read in the base text of UN Regulation
-No. 156, not in the document of the 01 series, which could not be opened. Their
-numbers after the 01 series (7.1.1.4 to 7.1.1.13, 7.1.5.1 and 7.1.5.2) are
-derived from the paragraphs that the series inserts. Compare them with
-ECE/TRANS/WP.29/2025/142 before you cite them. The clauses 7.1.1.3, 7.1.2.2,
-7.1.2.3, 7.1.2.5, 7.1.4 and 7.2.1.2 are those of the earlier version.
+clauses added in this version were not compared with the document of the 01
+series, ECE/TRANS/WP.29/2025/142, which could not be opened. They were read in
+the base text of UN Regulation No. 156. For section 7, the numbers
+(7.1.1.4 to 7.1.1.13, 7.1.5.1 and 7.1.5.2 are new in the 01 series) and the
+quoted words were then found in the test forms TRIAS 99-R156-02 and 17(2)-R156-02 of Japan's
+approval authority, which hold the text of the 01 series. Those forms do not
+hold paragraph 3.7. The clauses 7.1.1.3, 7.1.2.2, 7.1.2.3, 7.1.2.5, 7.1.4 and
+7.2.1.2 are those of the earlier version.
 
 ### Source profiles
 

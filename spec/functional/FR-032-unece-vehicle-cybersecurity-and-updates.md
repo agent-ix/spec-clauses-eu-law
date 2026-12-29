@@ -31,7 +31,7 @@ The `unece-vehicle-cybersecurity-updates` submission profile SHALL map R155 vehi
 | FR-032-AC-4 | The submission profile selects registered threat-model, security-controls, vulnerability/anomaly, verification and release-record documents, and `incidents` in the sections on the cybersecurity management system and the annual monitoring report, whose clauses ask for cyber-attacks; it names manufacturer-supplied evidence for the R155 cadence, Annex 5 threat/mitigation assessment, R156 update records including safe and secure execution confirmation, and vehicle-specific release identity linkage. | Test |
 | FR-032-AC-5 | An in-scope profile generates documents matching committed fixtures, then exports those committed documents with a supplied release-verification result; the DOCX contains an applicability row and every named evidence gap in its diagnostic paragraph. | Test |
 | FR-032-AC-6 | Every numbered paragraph of sections 1 to 12 of each Regulation, as `tests/data/clause-source-ids/` lists them, is a clause or a stated omission, once. A removed clause is reported with its paragraph. | Test |
-| FR-032-AC-7 | The README lists the clauses of the replaced set versions with the clauses that hold them now, and says which numbers and wording were not checked against the amending document of R156. | Test |
+| FR-032-AC-7 | The README lists the clauses of the replaced set versions with the clauses that hold them now, and says which R156 clauses were not compared with the amending document and what their numbers were checked against. | Test |
 
 ## Dependencies
 
