@@ -66,6 +66,7 @@ The version keeps the date of the source text and adds `data2` for the changed c
 
 - Regulation (EU) 2022/2554, Official Journal text of 27 December 2022, read on 27 December 2026 at the address in the comparison table of [FR-033](./FR-033-sets-agree-with-tables-and-source.md).
 - Not read for this set: the delegated and implementing acts under DORA other than Article 25 of Delegated Regulation (EU) 2024/1774 and Articles 1 to 5 of Delegated Regulation (EU) 2025/301.
+- Compared again on 29 December 2026 with the English texts; `scope.comparison` of the set says how.
 - Not checked: whether a later act amends Regulation (EU) 2022/2554.
 
 ## Acceptance Criteria
@@ -77,7 +78,7 @@ The version keeps the date of the source text and adds `data2` for the changed c
 | FR-040-AC-3 | Without ICT services from third parties, no clause of Articles 28 to 31 and 42 binds, except the strategy of Article 28(2). With services that support no critical or important function, the clauses of Articles 28(8), 29 and 30(3) do not bind. | Test |
 | FR-040-AC-4 | A clause with the subject `testing`, `audit`, `review`, `due-diligence`, `records` or `classification` expects at least one output that is not a procedure. | Test |
 | FR-040-AC-5 | The README names the coverage, the inputs, what the set leaves out, and the change of the set key. | Test |
-| FR-040-AC-6 | `scope` holds the four parts of `clause-pack-scope/v1`: `schema`, `selection`, `omissions` and `comparison`. The status is `not_compared` with a reason until the clauses have been compared. | Test |
+| FR-040-AC-6 | `scope` holds the four parts of `clause-pack-scope/v1`: `schema`, `selection`, `omissions` and `comparison`. The status is `not_compared` with a reason until the clauses have been compared, then `compared_by_maintainer` with the edition, method, date, author and a count of clause and omitted ids. | Test |
 
 ## Dependencies
 
