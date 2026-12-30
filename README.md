@@ -269,7 +269,9 @@ decisions or submit materials to an authority.
 The documents name Dossier as their producer, and clauses of this pack name
 evidence kinds that the process and operational modules declare.
 `spec-artifacts-process` 0.45.0 and earlier refuse that name, so an export fails
-with them. Install version 0.46.0:
+with them. The export also loads two modules that Quoin does not install by
+default: `spec-objects-enterprise` 0.11.0 and `spec-objects-governance` 0.4.0.
+Install process module version 0.46.0:
 
 ```sh
 quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@14625b5ef02e74c12af17a6f28e6c718feaae700
