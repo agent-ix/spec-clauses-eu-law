@@ -351,7 +351,19 @@ fn the_scope_has_every_part_that_dossier_reads() {
     for part in ["selection", "omissions"] {
         assert!(!scope[part].is_null(), "no {part}");
     }
-    assert_eq!(scope["comparison"]["status"], "not_compared");
-    let reason = scope["comparison"]["reason"].as_str().unwrap_or_default();
-    assert!(!reason.trim().is_empty(), "no reason");
+    let comparison = &scope["comparison"];
+    assert_eq!(comparison["status"], "compared_by_maintainer");
+    for part in ["edition", "method", "date", "comparedBy"] {
+        let said = comparison[part].as_str().unwrap_or_default();
+        assert!(!said.trim().is_empty(), "no {part}");
+    }
+    // Dossier refuses a count that differs from the clauses and omitted ids.
+    let omitted: usize = scope["omissions"]
+        .as_array()
+        .expect("omissions")
+        .iter()
+        .map(|omission| omission["ids"].as_array().expect("ids").len())
+        .sum();
+    let clauses = set["clauses"].as_array().expect("clauses").len();
+    assert_eq!(comparison["sourceIds"], clauses + omitted);
 }

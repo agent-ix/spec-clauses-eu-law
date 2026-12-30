@@ -8,7 +8,7 @@ sections:
     title: Risk assessment and safety integration
     clauses:
       - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
-        ids: ["art-10(1)", annex-iii-part-b-1, annex-iii-1.1.2, "annex-iv-part-a(b)"]
+        ids: ["art-10(1)", annex-iii-part-b-1, annex-iii-1.1.2, "annex-iii-1.1.6(f),(g)", "annex-iv-part-a(b)"]
     documents: [threat-model, security-controls, verification-report]
     clientProvided:
       - id: machinery-risk-assessment
@@ -52,7 +52,7 @@ sections:
     title: Self-evolving behaviour and its records
     clauses:
       - set: {authority: eu, id: machinery-2023-1230, version: "2026-07-27-data2"}
-        ids: ["annex-iii-1.1.6(f),(g)", "annex-iii-1.2.1-self-evolving(a),(c)", "annex-iii-1.2.1-self-evolving(b)"]
+        ids: ["annex-iii-1.2.1-self-evolving(a),(c)", "annex-iii-1.2.1-self-evolving(b)"]
     documents: [threat-model, verification-report]
     clientProvided:
       - id: safety-decision-records

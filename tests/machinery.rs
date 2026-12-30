@@ -149,7 +149,6 @@ fn the_conformity_route_and_the_kind_of_product_decide_their_clauses() {
     ];
     const ROUTES: &[&str] = &["art-25(2)", "art-25(3)", "art-25(4)", "annex-vi"];
     const EVOLVING: &[&str] = &[
-        "annex-iii-1.1.6(f),(g)",
         "annex-iii-1.2.1-self-evolving(a),(c)",
         "annex-iii-1.2.1-self-evolving(b)",
     ];
@@ -496,7 +495,19 @@ fn the_scope_has_every_part_that_dossier_reads() {
     for part in ["selection", "omissions"] {
         assert!(!scope[part].is_null(), "no {part}");
     }
-    assert_eq!(scope["comparison"]["status"], "not_compared");
-    let reason = scope["comparison"]["reason"].as_str().unwrap_or_default();
-    assert!(!reason.trim().is_empty(), "no reason");
+    let comparison = &scope["comparison"];
+    assert_eq!(comparison["status"], "compared_by_maintainer");
+    for part in ["edition", "method", "date", "comparedBy"] {
+        let said = comparison[part].as_str().unwrap_or_default();
+        assert!(!said.trim().is_empty(), "no {part}");
+    }
+    // Dossier refuses a count that differs from the clauses and omitted ids.
+    let omitted: usize = scope["omissions"]
+        .as_array()
+        .expect("omissions")
+        .iter()
+        .map(|omission| omission["ids"].as_array().expect("ids").len())
+        .sum();
+    let clauses = set["clauses"].as_array().expect("clauses").len();
+    assert_eq!(comparison["sourceIds"], clauses + omitted);
 }

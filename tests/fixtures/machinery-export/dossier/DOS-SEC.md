@@ -62,6 +62,7 @@ None in the selected scope.
 - `no_audit_event` DOS-SEC: no audit event record exists in the selected scope
 - `no_data_flow` DOS-SEC: no connection or data-sink record exists in the selected scope
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.2: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.6(f),(g): the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.9: the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-behaviour: the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-wireless: the clause is binding in a security-controls section and no control maps to it

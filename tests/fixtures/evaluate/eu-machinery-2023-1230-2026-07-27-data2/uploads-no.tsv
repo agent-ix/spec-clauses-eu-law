@@ -26,7 +26,7 @@ art-25(3)	mandatory	not_binding	machinery-conformity-assessment-record	context_v
 art-25(4)	mandatory	binding	machinery-conformity-assessment-record	
 annex-iii-part-b-1	mandatory	binding	risk-management-records,security-risk-records	
 annex-iii-1.1.2	mandatory	binding	risk-management-records,verification-records,machinery-instructions	
-annex-iii-1.1.6(f),(g)	mandatory	not_binding	software-requirements,verification-records	context_value
+annex-iii-1.1.6(f),(g)	mandatory	binding	software-requirements,verification-records	
 annex-iii-1.1.9	mandatory	binding	security-risk-records,verification-records,release-record,signed-record,machinery-field-traceability	
 annex-iii-1.2.1(a),(d)	mandatory	binding	security-risk-records,verification-records	
 annex-iii-1.2.1(b),(c),(e)	mandatory	binding	software-requirements,risk-management-records,verification-records	

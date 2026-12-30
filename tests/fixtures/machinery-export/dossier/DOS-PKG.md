@@ -51,14 +51,14 @@ Healthy describes evidence present in this project's current store. Removed suit
 
 | Section | Title | Applicability | Clauses | Documents | Provided by the client |
 |---|---|---|---|---|---|
-| risk-assessment | Risk assessment and safety integration | applies | eu/machinery-2023-1230@2026-07-27-data2 art-10(1); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-part-b-1; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.2; eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(b) | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (14 gaps); DOS-VR incomplete (1 gaps) | machinery-risk-assessment: Manufacturer risk assessment with the list of Annex III requirements that apply, the protective measure for each, and the residual risks. Include the hazards that the software records do not cover. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
-| corruption-protection | Protection against corruption | applies | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.9 | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (14 gaps); DOS-VR incomplete (1 gaps); DOS-REL incomplete (2 gaps) | installed-safety-software-identification: Accessible identification of installed software needed for safe operation, linked to the actual machinery configuration. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed; machinery-intervention-records: Evidence collected on the machinery for interventions on the relevant hardware, installed software or configuration. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
-| control-system-safety | Control system resistance, faults and safety limits | applies | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(a),(d); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(b),(c),(e); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-behaviour; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-wireless | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (14 gaps); DOS-VR incomplete (1 gaps) | manufacturer-safety-function-limits: Manufacturer risk assessment defining the limits of the product's safety functions. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
+| risk-assessment | Risk assessment and safety integration | applies | eu/machinery-2023-1230@2026-07-27-data2 art-10(1); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-part-b-1; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.2; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.6(f),(g); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(b) | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (15 gaps); DOS-VR incomplete (1 gaps) | machinery-risk-assessment: Manufacturer risk assessment with the list of Annex III requirements that apply, the protective measure for each, and the residual risks. Include the hazards that the software records do not cover. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
+| corruption-protection | Protection against corruption | applies | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.9 | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (15 gaps); DOS-VR incomplete (1 gaps); DOS-REL incomplete (2 gaps) | installed-safety-software-identification: Accessible identification of installed software needed for safe operation, linked to the actual machinery configuration. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed; machinery-intervention-records: Evidence collected on the machinery for interventions on the relevant hardware, installed software or configuration. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
+| control-system-safety | Control system resistance, faults and safety limits | applies | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(a),(d); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(b),(c),(e); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-behaviour; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-wireless | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (15 gaps); DOS-VR incomplete (1 gaps) | manufacturer-safety-function-limits: Manufacturer risk assessment defining the limits of the product's safety functions. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | control-functions | Control devices, starting, stopping, modes and connection loss | applies | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.2; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.3; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.4; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.5; eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.6 | DOS-VR incomplete (1 gaps) | none |
 | post-market-upload-trace | Post-market safety software upload tracing | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(f) | DOS-REL incomplete (2 gaps) | post-market-safety-software-log: Manufacturer evidence that tracing is enabled before the first upload and covers intervention data and uploaded safety software versions. Once uploads occur, include field logs and evidence of five-year retention from each upload. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
-| self-evolving-behaviour | Self-evolving behaviour and its records | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.6(f),(g); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(a),(c); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(b) | DOS-TM incomplete (1 gaps); DOS-VR incomplete (1 gaps) | safety-decision-records: Manufacturer evidence that data on safety-related decisions is recorded after sale and kept for one year from its collection. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
+| self-evolving-behaviour | Self-evolving behaviour and its records | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(a),(c); eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(b) | DOS-TM incomplete (1 gaps); DOS-VR incomplete (1 gaps) | safety-decision-records: Manufacturer evidence that data on safety-related decisions is recorded after sale and kept for one year from its collection. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | autonomous-mobile-supervision | Supervision of autonomous mobile machinery | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-3.2.4 | DOS-VR incomplete (1 gaps) | none |
-| mobile-remote-control | Remote control of mobile machinery | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-3.3 | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (14 gaps); DOS-VR incomplete (1 gaps) | none |
+| mobile-remote-control | Remote control of mobile machinery | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iii-3.3 | DOS-TM incomplete (1 gaps); DOS-SEC incomplete (15 gaps); DOS-VR incomplete (1 gaps) | none |
 | technical-documentation | Technical documentation | applies | eu/machinery-2023-1230@2026-07-27-data2 art-10(3); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(a),(c),(d); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(e),(f); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(g),(o); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(h),(l); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(i),(j),(k); eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(m) | DOS-VR incomplete (1 gaps); DOS-REL incomplete (2 gaps) | machinery-technical-file: Manufacturer technical documentation with drawings, applied standards or specifications, design calculations, test reports, production controls and the instructions, kept for at least 10 years. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | sensor-remote-autonomous-description | Description of sensor-fed, remote or autonomous safety systems | does not apply | eu/machinery-2023-1230@2026-07-27-data2 annex-iv-part-a(n) | DOS-VR incomplete (1 gaps) | sensor-system-description: Manufacturer description of the characteristics, capabilities, limits, data, development, testing and validation of the system. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
 | conformity-assessment-part-a | Conformity assessment of products in Annex I, Part A | applies | eu/machinery-2023-1230@2026-07-27-data2 art-25(2) | none | notified-body-assessment-part-a: Manufacturer record of the procedure with a notified body under modules B and C, module H or module G. — unconfirmed (no client confirmation was recorded); accepted exception: none recorded; substantive verification: not assessed |
@@ -70,7 +70,6 @@ Healthy describes evidence present in this project's current store. Removed suit
 ### Clauses in these sections that are not binding
 
 - Section post-market-upload-trace, does not bind: eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1(f): post_market_safety_software_uploads is "no"
-- Section self-evolving-behaviour, does not bind: eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.6(f),(g): machinery_self_evolving_behaviour is "no"
 - Section self-evolving-behaviour, does not bind: eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(a),(c): machinery_self_evolving_behaviour is "no"
 - Section self-evolving-behaviour, does not bind: eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-self-evolving(b): machinery_self_evolving_behaviour is "no"
 - Section autonomous-mobile-supervision, does not bind: eu/machinery-2023-1230@2026-07-27-data2 annex-iii-3.2.4: machinery_mobility is "not_mobile"
@@ -82,7 +81,7 @@ Healthy describes evidence present in this project's current store. Removed suit
 
 ## Source-profile evaluation
 
-- Evaluation file: sha256:c885729cc2aa2b0ae20c8b40e6bebb7038583f777ddd9ef29b8c8306fe958922
+- Evaluation file: sha256:ea71d4c4b394dd84250df0b776f1450695627afd3cdb8d4fb48d54e934813595
 - Source profile: eu-machinery-cybersecurity
 - Compared with `.ix/source-profile.yaml`: every value of this file is in the evaluation
 - The values that this file does not state were compared with the source profile.
@@ -95,7 +94,7 @@ Each count is over every clause set of the evaluation.
 |---|---|---|
 | machinery_conformity_route | annex_i_part_a | 3 (eu/machinery-2023-1230@2026-07-27-data2: 3) |
 | machinery_mobility | not_mobile | 2 (eu/machinery-2023-1230@2026-07-27-data2: 2) |
-| machinery_self_evolving_behaviour | no | 3 (eu/machinery-2023-1230@2026-07-27-data2: 3) |
+| machinery_self_evolving_behaviour | no | 2 (eu/machinery-2023-1230@2026-07-27-data2: 2) |
 | machinery_sensor_remote_or_autonomous | no | 1 (eu/machinery-2023-1230@2026-07-27-data2: 1) |
 | post_market_safety_software_uploads | no | 1 (eu/machinery-2023-1230@2026-07-27-data2: 1) |
 
@@ -105,11 +104,15 @@ This page compares the sections with the clause packs below, not with the publis
 
 ### Clause pack eu/machinery-2023-1230@2026-07-27-data2
 
-- Compared: 45 clauses of the evaluation; 35 binding, 10 not binding, 0 unresolved
-- Result: 35 of the 35 binding clauses of this pack are in a section
+- Compared: 45 clauses of the evaluation; 36 binding, 9 not binding, 0 unresolved
+- Result: 36 of the 36 binding clauses of this pack are in a section
 - Installed pack: 45 clauses
 - Scope, as the pack states it: Select this set for the manufacturer of machinery or a related product, or for the person that Article 18 treats as one. It holds the general duties of that manufacturer, the parts of Annex III on risk assessment, safety integration, protection against corruption, control systems and autonomous operation, and the technical documentation, declaration and module A. A requirement of Annex III applies only when its hazard exists for the product, except sections 1.1.2, 1.7.3 and 1.7.4 (Annex III, Part B, point 2); the set does not decide that. The caller declares whether the duties apply, which conformity assessment route Annex I leads to, and whether the product has a safety control system, uploads of safety software after sale, self-evolving behaviour, safety operations driven by sensors, remote control or autonomy, and mobility.
-- Verification status: nobody compared the pack with its source. The clauses were written from the consolidated English text of 27 July 2026. The finished clauses have not been compared with the text a second time.
+- Verification status: not independently verified. The maintainer of the pack compared it with its source on 2026-12-29.
+- Edition: Consolidated English text of 27 July 2026 (CELEX 02023R1230-20260727), which holds the corrigendum of 4 July 2023
+- Method: The consolidated text was downloaded in full from EUR-Lex. The title, text and applicability of each clause were compared with the provision. Of the reasons of the omissions, the statements about Article 8, Article 20(9), Article 52 and Annex III, Part B, point 2, were checked; the others were not checked one by one. Other language versions were not compared.
+- Compared by: AI agent of the maintainer of this module; no person and no third party
+- Ids in the source: 80
 - Ids of the source that the pack states as left out: 35
 
 | Left out by the pack | Ids | Reason | Content held by |
@@ -155,12 +158,12 @@ This page compares the sections with the clause packs below, not with the publis
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 art-25(2): the clause is binding and no control of the repository maps it
 - `client_item_unconfirmed` conformity-assessment-part-a: notified-body-assessment-part-a is not confirmed: no client confirmation was recorded
 - `section_document_incomplete` control-functions: DOS-VR carries 1 gap(s)
-- `section_document_incomplete` control-system-safety: DOS-SEC carries 14 gap(s)
+- `section_document_incomplete` control-system-safety: DOS-SEC carries 15 gap(s)
 - `section_document_incomplete` control-system-safety: DOS-TM carries 1 gap(s)
 - `section_document_incomplete` control-system-safety: DOS-VR carries 1 gap(s)
 - `client_item_unconfirmed` control-system-safety: manufacturer-safety-function-limits is not confirmed: no client confirmation was recorded
 - `section_document_incomplete` corruption-protection: DOS-REL carries 2 gap(s)
-- `section_document_incomplete` corruption-protection: DOS-SEC carries 14 gap(s)
+- `section_document_incomplete` corruption-protection: DOS-SEC carries 15 gap(s)
 - `section_document_incomplete` corruption-protection: DOS-TM carries 1 gap(s)
 - `section_document_incomplete` corruption-protection: DOS-VR carries 1 gap(s)
 - `client_item_unconfirmed` corruption-protection: installed-safety-software-identification is not confirmed: no client confirmation was recorded
@@ -168,7 +171,7 @@ This page compares the sections with the clause packs below, not with the publis
 - `client_item_unconfirmed` declaration-and-marking: eu-declaration-of-conformity is not confirmed: no client confirmation was recorded
 - `client_item_unconfirmed` declaration-and-marking: product-marking-and-instructions is not confirmed: no client confirmation was recorded
 - `client_item_unconfirmed` production-and-market-follow-up: production-and-market-records is not confirmed: no client confirmation was recorded
-- `section_document_incomplete` risk-assessment: DOS-SEC carries 14 gap(s)
+- `section_document_incomplete` risk-assessment: DOS-SEC carries 15 gap(s)
 - `section_document_incomplete` risk-assessment: DOS-TM carries 1 gap(s)
 - `section_document_incomplete` risk-assessment: DOS-VR carries 1 gap(s)
 - `client_item_unconfirmed` risk-assessment: machinery-risk-assessment is not confirmed: no client confirmation was recorded
