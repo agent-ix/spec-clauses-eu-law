@@ -295,6 +295,9 @@ fn electricity_submission_omits_nonbinding_conditional_client_gaps() {
         "spec-objects-business",
         "spec-objects-safety",
         "spec-objects-security",
+        "spec-objects-enterprise",
+        "spec-objects-governance",
+        "spec-objects-operational",
     ] {
         export.arg("--module").arg(module_named(name));
     }
