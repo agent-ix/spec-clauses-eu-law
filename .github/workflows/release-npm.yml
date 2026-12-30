@@ -7,6 +7,7 @@ name: Release npm
 #   2. engineering-assurance `content-rights-tree` scans every file of the npm
 #      archive that would be published and must accept it; a finding prints
 #      only its path, line and category, never the matched text.
+# A release goes to the internal npm unless npmjs is picked for that run.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +15,13 @@ on:
         description: Version to publish (for example 0.1.0)
         required: false
         type: string
+      registry:
+        description: "Where to publish. npmjs is public and can't be undone"
+        type: choice
+        options:
+          - internal
+          - npmjs
+        default: internal
       dry_run:
         description: Run all publication checks and skip upload
         required: false
@@ -72,3 +80,6 @@ jobs:
     uses: agent-ix/nodejs-actions/.github/workflows/release-npm-module.yml@main
     with:
       version: ${{ inputs.version }}
+      registry: ${{ inputs.registry }}
+    secrets:
+      GCP_KEY: ${{ inputs.registry == 'internal' && secrets.GCP_PYPI_KEY || '' }}
