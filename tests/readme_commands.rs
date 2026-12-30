@@ -98,19 +98,6 @@ fn sessions(section: &str) -> Vec<Session> {
     sessions
 }
 
-/// The commands of a session that this system can run. Quire exports to DOCX on
-/// Linux only.
-fn runnable(commands: &[String]) -> Vec<String> {
-    let (kept, left_out): (Vec<String>, Vec<String>) = commands
-        .iter()
-        .cloned()
-        .partition(|block| cfg!(target_os = "linux") || !block.contains("dossier export "));
-    for block in left_out {
-        println!("NOT RUN, because dossier export needs Linux:\n{block}");
-    }
-    kept
-}
-
 /// The lines of `expected` that are not in `output` in this order.
 fn missing<'a>(expected: &'a str, output: &str) -> Vec<&'a str> {
     let mut rest = output.lines();
@@ -208,7 +195,7 @@ fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
         assert!(!session.commands.is_empty(), "session {index}: no commands");
         let output = shell(
             &format!("readme-{index}"),
-            &runnable(&session.commands),
+            &session.commands,
             &dossier,
         );
         for printed in &session.printed {

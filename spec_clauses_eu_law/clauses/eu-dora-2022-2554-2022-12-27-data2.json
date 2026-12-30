@@ -2283,7 +2283,7 @@
       "id": "art-19(4)(a)",
       "force": "mandatory",
       "title": "Initial notification of a major incident",
-      "text": "The financial entity sends the competent authority an initial notification within 4 hours from the classification of the incident as major and no later than 24 hours from awareness. When it classifies the incident as major later than that, 4 hours from the classification remain. An entity that cannot meet the limit tells the competent authority no later than the limit and explains why.",
+      "text": "The financial entity sends the competent authority an initial notification within 4 hours from the classification of the incident as major and no later than 24 hours from awareness. When it classifies the incident as major later than that, 4 hours from the classification remain. An entity that cannot meet the limit tells the competent authority without undue delay, and no later than the limit, and explains why.",
       "subjects": [
         "ict-incident",
         "reporting"
@@ -2319,6 +2319,7 @@
           "citations": [
             "Regulation (EU) 2022/2554, Article 19(4), point (a)",
             "Delegated Regulation (EU) 2025/301, Article 5(1), point (a), and Article 5(2)",
+            "Delegated Regulation (EU) 2025/301, Article 5(3)",
             "Delegated Regulation (EU) 2025/301, Articles 1 and 2"
           ],
           "note": "Send it as early as possible, within 4 hours from the classification of the incident as major and no later than 24 hours from awareness of the incident. When the entity classifies the incident as major only after those 24 hours, 4 hours from the classification remain. For a due date on a weekend or a bank holiday, Article 5(4) allows some entities to report by noon of the next working day; this record gives the earlier date."
@@ -2329,7 +2330,7 @@
       "id": "art-19(4)(b)",
       "force": "mandatory",
       "title": "Intermediate report on a major incident",
-      "text": "The financial entity sends an intermediate report as soon as the status of the incident or its handling changes significantly, and at the latest 72 hours from the initial notification, even when nothing has changed. It sends updated ones without undue delay whenever there is a relevant status update, when regular activities are recovered and when the authority asks. An entity that cannot meet the limit tells the competent authority no later than the limit and explains why.",
+      "text": "The financial entity sends an intermediate report as soon as the status of the incident changes significantly or its handling changes because of new information, and at the latest 72 hours from the initial notification, even when nothing has changed. It sends updated ones without undue delay whenever there is a relevant status update, when regular activities are recovered and when the authority asks. An entity that cannot meet the limit tells the competent authority without undue delay, and no later than the limit, and explains why.",
       "subjects": [
         "ict-incident",
         "reporting"
@@ -2367,6 +2368,7 @@
           "citations": [
             "Regulation (EU) 2022/2554, Article 19(4), point (b)",
             "Delegated Regulation (EU) 2025/301, Article 5(1), point (b)",
+            "Delegated Regulation (EU) 2025/301, Article 5(3)",
             "Delegated Regulation (EU) 2025/301, Articles 1 and 3"
           ],
           "note": "Due within 72 hours from the submission of the initial notification, also when the status has not changed. An updated intermediate report follows without undue delay, and in any case when regular activities are recovered; the text gives no number for it. The authority may also request one. Article 5(4) on weekends and bank holidays applies as for the initial notification; this record gives the earlier date."
@@ -2377,7 +2379,7 @@
       "id": "art-19(4)(c)",
       "force": "mandatory",
       "title": "Final report on a major incident",
-      "text": "The financial entity sends a final report no later than one month after the intermediate report or the latest updated one, with the root causes and the actual effects. An entity that cannot meet the limit tells the competent authority no later than the limit and explains why.",
+      "text": "The financial entity sends a final report no later than one month after the intermediate report or the latest updated one, with the root causes and the actual effects. An entity that cannot meet the limit tells the competent authority without undue delay, and no later than the limit, and explains why.",
       "subjects": [
         "ict-incident",
         "reporting"
@@ -2415,6 +2417,7 @@
           "citations": [
             "Regulation (EU) 2022/2554, Article 19(4), point (c)",
             "Delegated Regulation (EU) 2025/301, Article 5(1), point (c)",
+            "Delegated Regulation (EU) 2025/301, Article 5(3)",
             "Delegated Regulation (EU) 2025/301, Articles 1 and 4"
           ],
           "note": "Due no later than one month after the submission of the intermediate report or, where applicable, of the latest updated intermediate report. Article 5(4) of Delegated Regulation (EU) 2025/301 lets every financial entity submit the final report by noon of the next working day when the limit falls on a weekend day or a bank holiday; the exclusions of Article 5(5) and (6) do not apply to the final report. This record gives the earlier date."
