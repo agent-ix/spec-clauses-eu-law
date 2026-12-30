@@ -184,7 +184,7 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
-Use Dossier `0.3.0`, Quoin 0.54.0 and Quire CLI 0.60.0 for these commands.
+Use Dossier `0.5.0`, Quoin 0.54.1 and Quire CLI 0.62.1 for these commands.
 The `dossier export` commands need Linux. The first commands need the modules
 of [Install](#install), Pandoc and Git.
 
@@ -216,9 +216,14 @@ ARCHITECTURE_MODULE="$IX_ROOT/filament/modules/spec-objects-architecture"
 BUSINESS_MODULE="$IX_ROOT/filament/modules/spec-objects-business"
 SAFETY_MODULE="$IX_ROOT/filament/modules/spec-objects-safety"
 SECURITY_MODULE="$IX_ROOT/filament/modules/spec-objects-security"
+ENTERPRISE_MODULE="$IX_ROOT/filament/modules/spec-objects-enterprise"
+GOVERNANCE_MODULE="$IX_ROOT/filament/modules/spec-objects-governance"
+OPERATIONAL_MODULE="$IX_ROOT/filament/modules/spec-objects-operational"
 EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MODULE"
   --module "$ARCHITECTURE_MODULE" --module "$BUSINESS_MODULE"
-  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
+  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE"
+  --module "$ENTERPRISE_MODULE" --module "$GOVERNANCE_MODULE"
+  --module "$OPERATIONAL_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
 git add .ix
@@ -261,12 +266,13 @@ and vulnerability evidence.
 It does not decide legal applicability or control adequacy, make approval
 decisions or submit materials to an authority.
 
-The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
-and earlier refuse that name, so an export fails with them. Install the same
-process module revision as the Quoin 0.54.0 default catalog:
+The documents name Dossier as their producer, and clauses of this pack name
+evidence kinds that the process and operational modules declare.
+`spec-artifacts-process` 0.45.0 and earlier refuse that name, so an export fails
+with them. Install version 0.46.0:
 
 ```sh
-quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@12e1d5e83c6534f192f337418657c7df0f6e9b4c
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@14625b5ef02e74c12af17a6f28e6c718feaae700
 ```
 
 The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each

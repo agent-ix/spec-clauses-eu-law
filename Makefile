@@ -15,23 +15,21 @@ CARGO ?= cargo
 QUIRE ?= tools/quire-cli/bin/quire
 QUOIN_ROOT := tools/quoin
 
-# The Quire CLI that the tests run: a commit of its main branch until the next
-# release.
-QUIRE_CLI_REV := 278d8f64ab6e098f965bbcd699cfe74e06810f2e
+# The Quire CLI that the tests run: the v0.62.1 release.
+QUIRE_CLI_REV := 708f99d39a44e4b5cfc51d03ba7a5df7c243addd
 
-# The Quoin CLI that the tests run: a commit of its main branch until the next
-# release.
-QUOIN_REV := b6394de9353d62367ee355369d345e9452ebd8a9
+# The Quoin CLI that the tests run: the v0.54.1 release.
+QUOIN_REV := d15b217189a97956ee034cec04f0476d535cc9c7
 
-# The spec-artifacts-process revision used in the guide and the Quoin 0.54.0
-# default catalog.
-PROCESS_MODULE_REV := 12e1d5e83c6534f192f337418657c7df0f6e9b4c
+# The spec-artifacts-process revision used in the guide and the tests: v0.46.0,
+# the first release that declares the evidence kinds that clauses name.
+PROCESS_MODULE_REV := 14625b5ef02e74c12af17a6f28e6c718feaae700
 
 # The Dossier commit whose output is committed under tests/fixtures/*-export/.
 # The export tests compare that output byte for byte, so another build can fail
 # them. Regenerate the fixtures when this changes.
-DOSSIER_REV := 6819a1d461d99e5ae43a1393e09f8781088107fc
-DOSSIER_GUIDE_VERSION := 0.3.0
+DOSSIER_REV := 47de0ce89465c9d37568292187b6318c0e715ff3
+DOSSIER_GUIDE_VERSION := 0.5.0
 
 .PHONY: help
 help:

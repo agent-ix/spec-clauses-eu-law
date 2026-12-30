@@ -24,10 +24,13 @@ use support::{module_named, package, process_module, quire, quoin, root, run, sc
 
 /// The modules that the page's commands name, besides this pack and the
 /// process module.
-const MODULES: [&str; 5] = [
+const MODULES: [&str; 8] = [
     "spec-artifacts-iso",
     "spec-objects-architecture",
     "spec-objects-business",
+    "spec-objects-enterprise",
+    "spec-objects-governance",
+    "spec-objects-operational",
     "spec-objects-safety",
     "spec-objects-security",
 ];
