@@ -7,14 +7,14 @@ document_kind: "rmm"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
+  version: "0.5.0"
 produced_by:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
-  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
+  version: "0.5.0"
+  commit: "47de0ce89465c9d37568292187b6318c0e715ff3"
 engine:
   name: quoin
-  version: "0.54.0"
+  version: "0.54.1"
 as_of: "2026-12-21T00:00:00Z"
 ---
 

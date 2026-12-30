@@ -7,14 +7,14 @@ document_kind: "release-record"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
+  version: "0.5.0"
 produced_by:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
-  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
+  version: "0.5.0"
+  commit: "47de0ce89465c9d37568292187b6318c0e715ff3"
 engine:
   name: quoin
-  version: "0.54.0"
+  version: "0.54.1"
 ---
 
 # Release record
@@ -36,10 +36,12 @@ Snapshot baseline commit: not stated
 
 Status: released
 
-Approval verification: verified
+Approval verification: not checked by Dossier
 
-Verified approver: Ada Example
-Verified meaning: \["release authorization"\]
+Dossier did not run release-verify or verify a signature. This section states what the supplied release-verify result says, which states the approval as approved with a valid signature.
+
+Stated approver: Ada Example
+Stated meaning: \["release authorization"\]
 Approval record id: UNECE-REL-1
 Approval record digest: sha256:unece-demonstration-record
 Approval tag: v1.0.0
@@ -56,6 +58,10 @@ Verifier identity: not provided as a distinct field by the source approval contr
 ## Evidence at release
 
 ## Version history
+
+## Release tag
+
+The tag v1.0.0 of this repository is at the release commit 9aeb7076cea41977c284134d3eb2dc546dca4f5f that the release-verify result states.
 
 ## Source files
 

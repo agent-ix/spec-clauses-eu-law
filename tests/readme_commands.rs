@@ -24,15 +24,16 @@ use support::{module_named, package, process_module, quire, quoin, root, run, sc
 
 /// The modules that the page's commands name, besides this pack and the
 /// process module.
+/// In install order: a module follows the modules that its schemas import.
 const MODULES: [&str; 8] = [
     "spec-artifacts-iso",
     "spec-objects-architecture",
     "spec-objects-business",
+    "spec-objects-safety",
+    "spec-objects-security",
     "spec-objects-enterprise",
     "spec-objects-governance",
     "spec-objects-operational",
-    "spec-objects-safety",
-    "spec-objects-security",
 ];
 
 /// The heading whose commands start in a repository of their own, as its text

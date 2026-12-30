@@ -27,6 +27,6 @@
   "signed_at": "2026-12-01T00:00:00Z",
   "signed_at_source": "tagger_date",
   "accepted_anomalies": [],
-  "release_commit": "release-commit",
+  "release_commit": "9aeb7076cea41977c284134d3eb2dc546dca4f5f",
   "baseline_commit": "01d52eb4503e6074a0aa4c03c934cd8c330bd150"
 }
