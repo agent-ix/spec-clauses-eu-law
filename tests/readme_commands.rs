@@ -193,11 +193,7 @@ fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
     let mut compared = 0;
     for (index, session) in sessions.iter().enumerate() {
         assert!(!session.commands.is_empty(), "session {index}: no commands");
-        let output = shell(
-            &format!("readme-{index}"),
-            &session.commands,
-            &dossier,
-        );
+        let output = shell(&format!("readme-{index}"), &session.commands, &dossier);
         for printed in &session.printed {
             assert_eq!(
                 missing(printed, &output),
