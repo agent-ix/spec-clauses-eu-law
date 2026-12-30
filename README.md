@@ -160,6 +160,17 @@ quoin module ensure-defaults
 quoin module install github:agent-ix/spec-clauses-eu-law//spec_clauses_eu_law
 ```
 
+The electricity submission under [Use it](#use-it) also needs two modules that
+`ensure-defaults` does not install:
+
+```sh
+quoin module install package:@agent-ix/spec-objects-enterprise@0.11.0
+quoin module install github:agent-ix/spec-objects-governance//spec_objects_governance@v0.4.0
+```
+
+`spec-objects-governance` 0.4.0 is not on npm, and its repository is private, so
+only readers with access to it can run the second command.
+
 Check it with `quoin module list`. The default modules provide the record
 types behind commands such as `dossier risk-summary`.
 
@@ -184,9 +195,8 @@ cargo install --git https://github.com/agent-ix/engineering-assurance \
 
 ## Use it
 
-Use Dossier `0.3.0`, Quoin 0.54.0 and Quire CLI 0.60.0 for these commands.
-The `dossier export` commands need Linux. The first commands need the modules
-of [Install](#install), Pandoc and Git.
+Use Dossier `0.5.0`, Quoin 0.54.1 and Quire CLI 0.62.1 for these commands.
+The first commands need the modules of [Install](#install), Pandoc and Git.
 
 The package also ships the `eu-electricity-cybersecurity` submission profile.
 Install the module and select its electricity clause set in the project's
@@ -216,9 +226,14 @@ ARCHITECTURE_MODULE="$IX_ROOT/filament/modules/spec-objects-architecture"
 BUSINESS_MODULE="$IX_ROOT/filament/modules/spec-objects-business"
 SAFETY_MODULE="$IX_ROOT/filament/modules/spec-objects-safety"
 SECURITY_MODULE="$IX_ROOT/filament/modules/spec-objects-security"
+ENTERPRISE_MODULE="$IX_ROOT/filament/modules/spec-objects-enterprise"
+GOVERNANCE_MODULE="$IX_ROOT/filament/modules/spec-objects-governance"
+OPERATIONAL_MODULE="$IX_ROOT/filament/modules/spec-objects-operational"
 EXPORT_MODULES=(--module "$MODULE" --module "$PROCESS_MODULE" --module "$ISO_MODULE"
   --module "$ARCHITECTURE_MODULE" --module "$BUSINESS_MODULE"
-  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE")
+  --module "$SAFETY_MODULE" --module "$SECURITY_MODULE"
+  --module "$ENTERPRISE_MODULE" --module "$GOVERNANCE_MODULE"
+  --module "$OPERATIONAL_MODULE")
 SCOPE="$PWD"
 mkdir -p "$SCOPE/spec"
 git add .ix
@@ -261,16 +276,18 @@ and vulnerability evidence.
 It does not decide legal applicability or control adequacy, make approval
 decisions or submit materials to an authority.
 
-The documents name Dossier as their producer. `spec-artifacts-process` 0.45.0
-and earlier refuse that name, so an export fails with them. Install the same
-process module revision as the Quoin 0.54.0 default catalog:
+The documents name Dossier as their producer, and clauses of this pack name
+evidence kinds that the process and operational modules declare.
+`spec-artifacts-process` 0.45.0 and earlier refuse that name, so an export fails
+with them. Install version 0.46.0:
 
 ```sh
-quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@12e1d5e83c6534f192f337418657c7df0f6e9b4c
+quoin module install github:agent-ix/spec-artifacts-process//spec_artifacts_process@14625b5ef02e74c12af17a6f28e6c718feaae700
 ```
 
-The export to DOCX runs on Linux only: Quire refuses it on macOS. It uses each
-schema and registry root:
+The export to DOCX needs an `engineering-assurance` that can contain the
+document converter. On macOS arm64, 0.22.0 does and 0.14.1 does not. The export
+uses each schema and registry root:
 
 ```sh
 git add dossier electricity-applicability.json electricity-bindings

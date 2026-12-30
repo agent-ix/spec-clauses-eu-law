@@ -24,12 +24,16 @@ use support::{module_named, package, process_module, quire, quoin, root, run, sc
 
 /// The modules that the page's commands name, besides this pack and the
 /// process module.
-const MODULES: [&str; 5] = [
+/// In install order: a module follows the modules that its schemas import.
+const MODULES: [&str; 8] = [
     "spec-artifacts-iso",
     "spec-objects-architecture",
     "spec-objects-business",
     "spec-objects-safety",
     "spec-objects-security",
+    "spec-objects-enterprise",
+    "spec-objects-governance",
+    "spec-objects-operational",
 ];
 
 /// The heading whose commands start in a repository of their own, as its text
@@ -92,19 +96,6 @@ fn sessions(section: &str) -> Vec<Session> {
         }
     }
     sessions
-}
-
-/// The commands of a session that this system can run. Quire exports to DOCX on
-/// Linux only.
-fn runnable(commands: &[String]) -> Vec<String> {
-    let (kept, left_out): (Vec<String>, Vec<String>) = commands
-        .iter()
-        .cloned()
-        .partition(|block| cfg!(target_os = "linux") || !block.contains("dossier export "));
-    for block in left_out {
-        println!("NOT RUN, because dossier export needs Linux:\n{block}");
-    }
-    kept
 }
 
 /// The lines of `expected` that are not in `output` in this order.
@@ -202,11 +193,7 @@ fn the_commands_of_use_it_run_and_print_what_the_page_shows() {
     let mut compared = 0;
     for (index, session) in sessions.iter().enumerate() {
         assert!(!session.commands.is_empty(), "session {index}: no commands");
-        let output = shell(
-            &format!("readme-{index}"),
-            &runnable(&session.commands),
-            &dossier,
-        );
+        let output = shell(&format!("readme-{index}"), &session.commands, &dossier);
         for printed in &session.printed {
             assert_eq!(
                 missing(printed, &output),

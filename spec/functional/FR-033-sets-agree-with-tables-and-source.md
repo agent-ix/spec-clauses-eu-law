@@ -72,7 +72,7 @@ The IDs name, one by one, the provisions that the set holds as clauses. A paragr
 | `art-25(4)` | `all[eq machinery_annex_iii_applies yes, eq machinery_conformity_route not_listed]` | Article 25(4): categories not listed in Annex I |
 | `annex-iii-part-b-1` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, Part B, point 1 |
 | `annex-iii-1.1.2` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.1.2 |
-| `annex-iii-1.1.6(f),(g)` | `all[eq machinery_annex_iii_applies yes, eq machinery_self_evolving_behaviour yes]` | Article 8 with Annex III, section 1.1.6, points (f) and (g): "fully or partially self-evolving behaviour or logic" |
+| `annex-iii-1.1.6(f),(g)` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.1.6, points (f) and (g) |
 | `annex-iii-1.1.9` | `eq machinery_annex_iii_applies yes` | Article 8 with Annex III, section 1.1.9 |
 | `annex-iii-1.2.1(a),(d)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, points (a) and (d): "Control systems shall be designed and constructed" |
 | `annex-iii-1.2.1(b),(c),(e)` | `all[eq machinery_annex_iii_applies yes, eq safety_control_system yes]` | Article 8 with Annex III, section 1.2.1, points (b), (c) and (e): "Control systems shall be designed and constructed" |

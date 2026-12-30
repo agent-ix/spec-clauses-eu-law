@@ -87,8 +87,12 @@
       }
     ],
     "comparison": {
-      "status": "not_compared",
-      "reason": "The clauses were written from the consolidated English text of 27 July 2026. The finished clauses have not been compared with the text a second time."
+      "status": "compared_by_maintainer",
+      "edition": "Consolidated English text of 27 July 2026 (CELEX 02023R1230-20260727), which holds the corrigendum of 4 July 2023",
+      "method": "The consolidated text was downloaded in full from EUR-Lex. The title, text and applicability of each clause were compared with the provision. Of the reasons of the omissions, the statements about Article 8, Article 20(9), Article 52 and Annex III, Part B, point 2, were checked; the others were not checked one by one. Other language versions were not compared.",
+      "date": "2026-12-29",
+      "comparedBy": "AI agent of the maintainer of this module; no person and no third party",
+      "sourceIds": 80
     }
   },
   "classificationDimensions": {
@@ -399,7 +403,7 @@
       "id": "art-10(7)",
       "force": "mandatory",
       "title": "Supply instructions for use and safety information",
-      "text": "Clear and legible instructions, in a language that the Member State accepts for its users, accompany the product and name its model. Digital instructions are allowed if the product shows how to reach them; if users can print, download and save them, also when they are embedded in the product software; and if they stay online for the expected lifetime and for 10 years or longer from the placing on the market. A user who asks at the time of purchase gets paper instructions free of charge within one month. If non-professional users may use the product, the essential safety information is on paper.",
+      "text": "Clear and legible instructions, in a language that the Member State accepts for its users, accompany the product and name its model. Digital instructions are allowed if the product, or where that is impossible its packaging or an accompanying document, shows how to reach them; if users can print, download and save them, also when they are embedded in the product software; and if they stay online for the expected lifetime and for 10 years or longer from the placing on the market. A user who asks at the time of purchase gets paper instructions free of charge within one month. If non-professional users may use the product, the essential safety information is on paper.",
       "subjects": [
         "machinery",
         "instructions"
@@ -715,7 +719,7 @@
       "id": "annex-iii-1.1.2",
       "force": "mandatory",
       "title": "Integrate safety in the design in the set order",
-      "text": "The product is fit for its function and can be operated, set and maintained safely over its foreseeable lifetime, also under foreseeable misuse. The manufacturer first designs hazards out or minimises them, then adds protective measures, then informs users of the risks that remain. The design considers operators who wear protective equipment. Where applicable, users can test the safety functions with the equipment and test procedures supplied.",
+      "text": "The product is fit for its function and can be operated, set and maintained safely over its foreseeable lifetime, also under foreseeable misuse. The design prevents abnormal use that would create a risk, and where appropriate the instructions warn of ways the product should not be used. The manufacturer first designs hazards out or minimises them, then adds protective measures, then informs users of the risks that remain. The design considers operators who wear protective equipment. Where applicable, users can test the safety functions with the equipment and test procedures supplied.",
       "subjects": [
         "machinery",
         "risk-assessment",
@@ -740,27 +744,17 @@
     {
       "id": "annex-iii-1.1.6(f),(g)",
       "force": "mandatory",
-      "title": "Adapt the interface of self-evolving machinery to people",
-      "text": "For machinery that is intended to evolve its own behaviour at varying levels of autonomy, the human-machine interface suits the operators who can be expected. Where relevant, the machinery responds to people adequately and tells operators in an understandable way what it is about to do and why.",
+      "title": "Adapt the human-machine interface to the operators",
+      "text": "The human-machine interface suits the foreseeable characteristics of the operators, also on a product that is intended to evolve its own behaviour at varying levels of autonomy. Where relevant, such a product also responds to people adequately and tells operators in an understandable way what it is about to do and why.",
       "subjects": [
         "machinery",
         "autonomy",
         "human-interface"
       ],
       "applicability": {
-        "op": "all",
-        "terms": [
-          {
-            "op": "eq",
-            "dimension": "machinery_annex_iii_applies",
-            "value": "yes"
-          },
-          {
-            "op": "eq",
-            "dimension": "machinery_self_evolving_behaviour",
-            "value": "yes"
-          }
-        ]
+        "op": "eq",
+        "dimension": "machinery_annex_iii_applies",
+        "value": "yes"
       },
       "obligatedActors": [
         "manufacturer"
@@ -776,7 +770,7 @@
       "id": "annex-iii-1.1.9",
       "force": "mandatory",
       "title": "Protection of safety-related hardware, software and data",
-      "text": "Design connections and access so interactions with local or remote equipment cannot create a hazard. Protect hardware that affords access to compliance-critical software, and identify and protect compliance-critical software and data against accidental or deliberate changes. Keep the identity of installed software needed for safe operation accessible. Preserve evidence of interventions involving relevant hardware and of interventions or changes involving installed software or configuration. Repository release and signature records can support version identification. Inspect the actual installation and field records separately.",
+      "text": "Design connections and access so interactions with local or remote equipment cannot create a hazard. Protect hardware that affords access to compliance-critical software, and identify and protect compliance-critical software and data against accidental or deliberate changes. Keep the identity of installed software needed for safe operation accessible. The product collects evidence of legitimate or illegitimate interventions in that hardware, and of interventions in or changes to its installed software or configuration. Repository release and signature records can support version identification. Inspect the actual installation and field records separately.",
       "subjects": [
         "machinery",
         "cybersecurity",
@@ -1021,7 +1015,7 @@
       "id": "annex-iii-1.2.1-self-evolving(b)",
       "force": "mandatory",
       "title": "Record safety decisions of self-evolving systems for one year",
-      "text": "After the product is on the market or in service, software-based safety systems with self-evolving behaviour can record data on their safety-related decisions. The data is kept for one year from its collection, only to show conformity with Annex III when a national authority makes a reasoned request.",
+      "text": "Once the product is on the market or in service, recording of data on safety-related decisions is enabled for its software-based safety systems that ensure a safety function, safety components included. The data is kept for one year from its collection, only to show conformity with Annex III when a national authority makes a reasoned request.",
       "subjects": [
         "machinery",
         "software-traceability",
@@ -1057,7 +1051,7 @@
       "id": "annex-iii-1.2.2",
       "force": "mandatory",
       "title": "Design control devices for deliberate and safe use",
-      "text": "Control devices are visible, unambiguous, strong enough and outside danger zones unless they must be inside, and a hazardous action needs a deliberate movement. A device with several actions displays the one selected, with confirmation where necessary. Indicators needed for safety are readable from the control position. Before a start, the operator can see that danger zones are empty, the system prevents a start while someone is there, or a warning gives time to leave. One control position excludes the others except for stopping.",
+      "text": "Control devices are visible, unambiguous, strong enough and outside danger zones unless they must be inside, and a hazardous action needs a deliberate movement. A device with several actions displays the one selected, with confirmation where necessary. A control's movement matches its effect, and its position and operation add no risk. Where necessary, the product can be controlled only from set places. Each of several operating positions has all the control devices it needs, without operators endangering each other. Indicators needed for safety are readable from the control position. Before a start, the operator can see that danger zones are empty, the system prevents a start while someone is there, or a warning gives time to leave. One control position excludes the others except for stopping.",
       "subjects": [
         "machinery",
         "control-system-safety",
@@ -1082,7 +1076,7 @@
       "id": "annex-iii-1.2.3",
       "force": "mandatory",
       "title": "Start only by a deliberate command",
-      "text": "A start, a restart after any stop, or a significant change of operating conditions needs a deliberate command on the control provided. Another device or automatic mode may do this only if no hazard results. Where several start controls or a set sequence could endanger people, further devices rule that out.",
+      "text": "A start, a restart after any stop, or a significant change of operating conditions needs a deliberate command on the control provided. Another device may give the command for a restart or a change of operating conditions if no hazard results. In automatic mode a start, restart or change may happen without intervention if no hazard results. Additional devices rule out danger from several start controls, and where safety requires a set sequence, devices ensure it.",
       "subjects": [
         "machinery",
         "control-system-safety"
@@ -1106,7 +1100,7 @@
       "id": "annex-iii-1.2.4",
       "force": "mandatory",
       "title": "Provide normal, operational and emergency stops",
-      "text": "A control brings the product safely to a complete stop, and each workstation can stop the functions that its hazards require. Stop has priority over start and cuts the energy to the actuators, or the stop is monitored and held if energy must remain. Emergency stop devices are available in every mode, act as fast as possible without new risk, hold until released on purpose and do not restart the product. Exceptions exist for portable hand-held or hand-guided products and where the device would not lessen the risk. In products that work together, a stop also reaches related equipment that would be dangerous if it continued.",
+      "text": "A control brings the product safely to a complete stop, and each workstation can stop the functions that its hazards require. Stop has priority over start and cuts the energy to the actuators, or the stop is monitored and held if energy must remain. Emergency stop devices are available in every mode, act as fast as possible without new risk, hold until released on purpose and do not restart the product. They back up other safeguards and do not replace them. Exceptions exist for portable hand-held or hand-guided products and where the device would not lessen the risk. In products that work together, a stop also reaches related equipment that would be dangerous if it continued.",
       "subjects": [
         "machinery",
         "control-system-safety"
@@ -1130,7 +1124,7 @@
       "id": "annex-iii-1.2.5",
       "force": "mandatory",
       "title": "Make the selected operating mode override the others",
-      "text": "The selected mode overrides every other mode except the emergency stop. Modes that need different protection have a selector that locks in each position, or another method that limits functions to certain operators. Work with a guard or protective device disabled is possible only in a mode that disables the others, needs sustained action, reduces the risk and ignores the sensors as triggers, or else in a mode with other measures that keep the zone safe.",
+      "text": "The selected mode overrides every other mode except the emergency stop. Modes that need different protection have a selector that locks in each position, or another method that limits functions to certain operators. Work with a guard or protective device disabled is possible only in a mode that disables the others, needs sustained action, allows hazardous functions only at reduced risk with no hazard from linked sequences, and ignores the sensors as triggers, or else in a mode with other measures that keep the zone safe. The operator can control the parts being worked on from the adjustment point.",
       "subjects": [
         "machinery",
         "control-system-safety"
@@ -1154,7 +1148,7 @@
       "id": "annex-iii-1.2.6",
       "force": "mandatory",
       "title": "Stay safe when power or network connection fails",
-      "text": "Loss, return or fluctuation of the power supply or of the communication network connection creates no hazard. In particular, the product does not start unexpectedly, does not change parameters dangerously, still obeys a stop already commanded, holds its parts and loads, and keeps protective devices effective or commands a stop.",
+      "text": "Loss, return or fluctuation of the power supply or of the communication network connection creates no hazard. In particular, the product does not start unexpectedly, does not change parameters dangerously, still obeys a stop already commanded, lets moving parts be stopped automatically or by hand, holds its parts and loads, and keeps protective devices effective or commands a stop.",
       "subjects": [
         "machinery",
         "control-system-safety",
@@ -1180,7 +1174,7 @@
       "id": "annex-iii-3.2.4",
       "force": "mandatory",
       "title": "Provide a supervisory function for autonomous mobile machinery",
-      "text": "Where relevant, autonomous mobile machinery has a supervisory function for autonomous mode. A remote supervisor receives complete and accurate information on operation, movement and safe position, and alerts on unforeseen or dangerous situations. The function lets the supervisor only stop, start or move the product to a safe position and state, and only while they can see the working area and the protective devices operate. Without an active supervisory function the machinery cannot operate.",
+      "text": "Where relevant, autonomous mobile machinery has a supervisory function for autonomous mode. A remote supervisor receives complete and accurate information on operation, movement and safe position, and alerts on unforeseen or dangerous situations. The function lets the supervisor only stop, start or move the product to a safe position and state, and only while they can see, directly or indirectly, the movement and the working area and the protective devices operate. Without an active supervisory function the machinery cannot operate.",
       "subjects": [
         "machinery",
         "autonomy",

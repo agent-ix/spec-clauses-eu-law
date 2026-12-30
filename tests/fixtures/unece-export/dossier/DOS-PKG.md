@@ -7,14 +7,14 @@ document_kind: "submission-package"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
+  version: "0.5.0"
 produced_by:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
-  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
+  version: "0.5.0"
+  commit: "47de0ce89465c9d37568292187b6318c0e715ff3"
 engine:
   name: quoin
-  version: "0.54.0"
+  version: "0.54.1"
 ---
 
 # UNECE vehicle cybersecurity and software updates
@@ -131,7 +131,7 @@ This page compares the sections with the clause packs below, not with the publis
 
 The source files below `spec` and `dossier/sources` are those of the baseline commit 01d52eb4503e6074a0aa4c03c934cd8c330bd150. Outside `spec`, `dossier` and `release`, 3 committed file(s) differ from this commit, code and tests included. The first is applicability.json. Release inputs, generated documents and changes that are not committed are not counted.
 
-The release tag v1.0.0 is confirmed by a released result of Engineering Assurance.
+The EA result of this release states released for the tag v1.0.0. Dossier did not verify that result.
 
 ## Gaps
 

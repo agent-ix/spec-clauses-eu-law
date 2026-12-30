@@ -20,7 +20,7 @@ art-25(3)	mandatory	unresolved	machinery-conformity-assessment-record	missing_di
 art-25(4)	mandatory	unresolved	machinery-conformity-assessment-record	missing_dimension
 annex-iii-part-b-1	mandatory	binding	risk-management-records,security-risk-records	
 annex-iii-1.1.2	mandatory	binding	risk-management-records,verification-records,machinery-instructions	
-annex-iii-1.1.6(f),(g)	mandatory	unresolved	software-requirements,verification-records	missing_dimension
+annex-iii-1.1.6(f),(g)	mandatory	binding	software-requirements,verification-records	
 annex-iii-1.1.9	mandatory	binding	security-risk-records,verification-records,release-record,signed-record,machinery-field-traceability	
 annex-iii-1.2.1(a),(d)	mandatory	unresolved	security-risk-records,verification-records	missing_dimension
 annex-iii-1.2.1(b),(c),(e)	mandatory	unresolved	software-requirements,risk-management-records,verification-records	missing_dimension

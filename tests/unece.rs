@@ -133,8 +133,17 @@ fn generate(scope: &Path, home: &Path, declaration: &str) -> String {
     assert_eq!(parsed["profile"], PROFILE);
     assert_eq!(parsed["sets"].as_array().expect("profile sets").len(), 2);
     fs::write(scope.join("applicability.json"), report).expect("write applicability");
-    // The release-verification input names this first commit as its baseline.
+    // The release-verification input names this first commit as its baseline,
+    // and the next one as the release. Dossier refuses a released result whose
+    // tag is not at that commit.
     commit(scope, &[".ix"]);
+    commit(scope, &[".ix"]);
+    let tag = run(Command::new("git")
+        .args(["tag", "-f", "v1.0.0"])
+        .env("GIT_CONFIG_GLOBAL", "/dev/null")
+        .env("GIT_CONFIG_NOSYSTEM", "1")
+        .current_dir(scope));
+    assert!(tag.success, "{}", tag.text);
     commit_all(scope);
     assert_status(&mut dossier("generate", scope, home), 1);
     fs::read_to_string(scope.join("dossier/DOS-PKG.md")).expect("generated submission")

@@ -7,14 +7,14 @@ document_kind: "security-controls"
 generated_by: quoin dossier
 producer_identity:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
+  version: "0.5.0"
 produced_by:
   name: dossier
-  version: "0.2.0-199-g6819a1d4"
-  commit: "6819a1d461d99e5ae43a1393e09f8781088107fc"
+  version: "0.5.0"
+  commit: "47de0ce89465c9d37568292187b6318c0e715ff3"
 engine:
   name: quoin
-  version: "0.54.0"
+  version: "0.54.1"
 ---
 
 # Security controls, access and data flows
@@ -62,6 +62,7 @@ None in the selected scope.
 - `no_audit_event` DOS-SEC: no audit event record exists in the selected scope
 - `no_data_flow` DOS-SEC: no connection or data-sink record exists in the selected scope
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.2: the clause is binding in a security-controls section and no control maps to it
+- `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.6(f),(g): the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.1.9: the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-behaviour: the clause is binding in a security-controls section and no control maps to it
 - `clause_without_control` eu/machinery-2023-1230@2026-07-27-data2 annex-iii-1.2.1-wireless: the clause is binding in a security-controls section and no control maps to it
