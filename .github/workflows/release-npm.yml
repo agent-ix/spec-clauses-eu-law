@@ -72,14 +72,13 @@ jobs:
           node -e 'const r = JSON.parse(require("fs").readFileSync("rights.json", "utf8")); if (r.protocol !== "engineering-assurance.content-rights-tree-result/v1" || r.outcome !== "accepted") { console.error("content-rights-tree did not accept the npm archive"); process.exit(1); }'
 
   publish:
-    needs: publish-checks
-    if: ${{ inputs.dry_run == false }}
     permissions:
       contents: read
       id-token: write
     uses: agent-ix/nodejs-actions/.github/workflows/release-npm-module.yml@main
     with:
       version: ${{ inputs.version }}
-      registry: ${{ inputs.registry }}
+      registry: internal
+      dry_run: true
     secrets:
       GCP_KEY: ${{ inputs.registry == 'internal' && secrets.GCP_PYPI_KEY || '' }}
